@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Lộ trình học ReactJS bài bản: từ nền tảng, Hooks, kiến trúc, quy tắc thiết kế đến Material UI (MUI)." />
+  <meta name="theme-color" content="#101827" />
+  <title>React Learning Hub — Học React bài bản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng khóa học">
+      <a class="brand" id="brandHome" href="#home" aria-label="React Learning Hub trang chủ">
+        <span class="brand-mark">R<span>.</span></span>
+        <span class="brand-copy"><strong>react<span>hub</span></strong><small>LEARNING PATH</small></span>
+      </a>
+      <div class="sidebar-course">
+        <div class="course-kicker">LỘ TRÌNH HỌC TẬP</div>
+        <div class="course-name">ReactJS từ cơ bản đến thực chiến</div>
+        <div class="progress-mini"><span id="sidebarProgress"></span></div>
+        <div class="progress-meta"><span id="sidebarProgressText">0 / 20 bài hoàn thành</span><span id="sidebarPercent">0%</span></div>
+      </div>
+      <nav class="lesson-nav" id="lessonNav"></nav>
+      <div class="sidebar-bottom">
+        <a href="https://react.dev/learn" target="_blank" rel="noreferrer">Tài liệu React chính thức <span>↗</span></a>
+        <a href="https://mui.com/material-ui/getting-started/" target="_blank" rel="noreferrer">Tài liệu MUI <span>↗</span></a>
+        <div class="sidebar-footnote">Học chậm mà chắc · Làm dự án nhỏ · Ôn lại thường xuyên</div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" aria-label="Mở menu">☰</button>
+        <div class="breadcrumbs"><span>HỌC TẬP</span><b>/</b><strong id="breadcrumbCurrent">Tổng quan</strong></div>
+        <div class="top-actions">
+          <label class="search-box" for="searchInput"><span class="search-symbol">⌕</span><input id="searchInput" type="search" placeholder="Tìm bài học, khái niệm..." autocomplete="off" /><kbd>Ctrl K</kbd></label>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Chuyển giao diện sáng/tối" title="Đổi giao diện">◐</button>
+        </div>
+      </header>
+
+      <section class="search-results" id="searchResults" hidden aria-live="polite"></section>
+
+      <div class="content-wrap">
+        <section id="homeView" class="home-view">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> FRONTEND DEVELOPER ROADMAP</div>
+              <h1>Xây nền tảng React<br /><span>vững từ gốc.</span></h1>
+              <p class="hero-lede">Một lộ trình có hệ thống để hiểu cách React hoạt động, tổ chức code dễ bảo trì, thiết kế UI tốt và xây dựng ứng dụng thực tế với Material UI.</p>
+              <div class="hero-actions">
+                <button class="primary-button" id="startLearning">Bắt đầu học <span>→</span></button>
+                <a class="text-link" href="#curriculum" id="viewRoadmap">Xem lộ trình <span>↓</span></a>
+              </div>
+              <div class="hero-note"><span class="note-icon">✳</span> Không chỉ học cú pháp — hãy học cách tư duy khi xây dựng giao diện.</div>
+            </div>
+            <div class="hero-visual" aria-label="Minh họa cấu trúc component React">
+              <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+              <div class="visual-card card-back"><span class="mini-window-dots">● ● ●</span><div class="code-line short"></div><div class="code-line mid"></div><div class="code-line long"></div><div class="code-line tiny"></div></div>
+              <div class="visual-card card-front"><div class="react-symbol">⚛</div><div class="visual-title">Build with<br /><strong>components.</strong></div><div class="visual-tags"><span>UI</span><span>STATE</span><span>HOOKS</span></div></div>
+              <div class="floating-chip chip-top">{ } JSX</div><div class="floating-chip chip-bottom">useState( )</div>
+              <div class="visual-caption">THINK · BUILD · REFACTOR</div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-card"><span class="stat-icon purple">▤</span><div><strong>20 chương</strong><small>Từ nhập môn đến nâng cao</small></div></div>
+            <div class="stat-card"><span class="stat-icon orange">⌘</span><div><strong>50+ chủ điểm</strong><small>Khái niệm và quy tắc thực hành</small></div></div>
+            <div class="stat-card"><span class="stat-icon green">◉</span><div><strong>Thực hành</strong><small>Ví dụ code và bài tập dự án</small></div></div>
+          </div>
+
+          <div class="section-heading" id="curriculum"><div><div class="section-kicker">LEARNING PATH</div><h2>Lộ trình của bạn</h2><p>Đi theo thứ tự để kiến thức được xây trên nền tảng vững chắc.</p></div><span class="section-aside">20 BÀI HỌC</span></div>
+          <div class="roadmap-grid" id="roadmapGrid"></div>
+
+          <div class="home-bottom-grid">
+            <div class="panel next-panel"><div class="panel-label">GỢI Ý BẮT ĐẦU</div><h3>Trước khi viết React,<br />hãy hiểu JavaScript.</h3><p>React không thay thế HTML, CSS hay JavaScript. Nắm vững nền tảng sẽ giúp bạn hiểu state, props, closures, bất đồng bộ và cách component hoạt động.</p><button class="inline-action" data-open-lesson="foundation">Ôn nền tảng <span>→</span></button></div>
+            <div class="panel progress-panel"><div class="progress-panel-top"><div><div class="panel-label">TIẾN ĐỘ CỦA BẠN</div><h3>Học đều mỗi ngày.</h3></div><div class="progress-ring" id="progressRing"><span id="progressRingValue">0%</span></div></div><div class="progress-bar-large"><span id="homeProgress"></span></div><div class="progress-panel-bottom"><span id="homeProgressCount">0 trên 20 bài đã hoàn thành</span><button class="reset-progress" id="resetProgress">Đặt lại tiến độ</button></div></div>
+          </div>
+        </section>
+
+        <article id="lessonView" class="lesson-view" hidden>
+          <div class="lesson-topline"><span class="lesson-category" id="lessonCategory">NỀN TẢNG</span><span class="lesson-duration" id="lessonDuration">12 phút đọc</span></div>
+          <h1 id="lessonTitle"></h1>
+          <p class="lesson-intro" id="lessonIntro"></p>
+          <div class="lesson-meta-row"><span class="lesson-number" id="lessonNumber">BÀI 01 / 20</span><span class="lesson-updated">Tài liệu học tập · Có ví dụ minh họa</span></div>
+          <div class="lesson-body" id="lessonBody"></div>
+          <div class="lesson-footer">
+            <div class="lesson-complete-copy"><strong>Đã nắm được nội dung?</strong><span>Đánh dấu để theo dõi tiến độ học tập.</span></div>
+            <button id="completeLesson" class="complete-button">✓ Đánh dấu hoàn thành</button>
+          </div>
+          <div class="lesson-pagination"><button id="prevLesson" class="page-button">← Bài trước</button><button id="nextLesson" class="page-button next">Bài tiếp theo →</button></div>
+        </article>
+
+        <footer class="site-footer"><span>REACTHUB <b>·</b> LEARN WITH INTENTION</span><span>Được xây dựng để học tập và thực hành.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

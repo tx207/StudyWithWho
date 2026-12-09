@@ -1,0 +1,1051 @@
+{
+  "metadata": {
+    "title": "Minna no Nihongo Kanji Eigoban – Second Edition",
+    "language": "Japanese kanji with Vietnamese-facing website metadata to be enriched",
+    "unit_count": 50,
+    "volume_I_kanji_entries": 220,
+    "volume_II_kanji_entries": 316,
+    "total_kanji_entries": 536,
+    "unique_kanji_characters": 535,
+    "duplicate_placements": [
+      {
+        "character": "有",
+        "units": [
+          14,
+          38
+        ]
+      }
+    ],
+    "important_note": "Counts are per unit placement. The character 有 appears in both Unit 14 and Unit 38; keep both learning placements while using one canonical master Kanji record if the database is normalized.",
+    "unit_structure": "Units 1-20 are Volume I. Units 21-23 are warm-up/review units with no new target kanji. Units 24-50 are Volume II.",
+    "sources": [
+      {
+        "name": "3A Network – Official Volume I product page",
+        "url": "https://www.3anet.co.jp/np/en/books/2358/",
+        "supports": "Official 220-kanji count for Volume I."
+      },
+      {
+        "name": "3A Network – Official Volume II product page",
+        "url": "https://www.3anet.co.jp/np/en/books/2458/",
+        "supports": "Official 316-kanji count for Volume II; total 536 across both books."
+      },
+      {
+        "name": "en nihongo – Kanji List for Minna no Nihongo 1",
+        "url": "https://en-nihongo.com/japanesetips/kanji/kanji-list-for-minna-no-nihongo/",
+        "supports": "Unit-level characters for Units 1-25, including empty Units 21-23 and new characters in Units 24-25."
+      },
+      {
+        "name": "en nihongo – Kanji List for Minna no Nihongo 2",
+        "url": "https://en-nihongo.com/japanesetips/kanji/kanji-list-for-minna-no-nihongo-2/",
+        "supports": "Unit-level characters for Units 26-50."
+      },
+      {
+        "name": "Yamagata University – Kanji 2 course schedule",
+        "url": "https://www.yamagata-u.ac.jp/en/files/1717/7328/4935/06_2026_.pdf",
+        "supports": "Book II unit sequencing; Units 21-23 warming-up, then Units 24-50."
+      }
+    ],
+    "data_quality": {
+      "per_volume_counts_match_publisher": true,
+      "total_entries_match_publisher": true,
+      "unique_character_count": 535,
+      "duplicates": [
+        {
+          "character": "有",
+          "units": [
+            14,
+            38
+          ]
+        }
+      ]
+    }
+  },
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "日",
+        "月",
+        "火",
+        "水",
+        "木",
+        "金",
+        "土",
+        "山",
+        "川",
+        "田"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "一",
+        "二",
+        "三",
+        "四",
+        "五",
+        "六",
+        "七",
+        "八",
+        "九",
+        "十",
+        "百",
+        "千",
+        "万",
+        "円"
+      ],
+      "kanji_count": 14
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "学",
+        "生",
+        "先",
+        "会",
+        "社",
+        "員",
+        "医",
+        "者",
+        "本",
+        "中",
+        "国",
+        "人"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "今",
+        "朝",
+        "昼",
+        "晩",
+        "時",
+        "分",
+        "半",
+        "午",
+        "前",
+        "後",
+        "休",
+        "毎",
+        "何"
+      ],
+      "kanji_count": 13
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "行",
+        "来",
+        "校",
+        "週",
+        "去",
+        "年",
+        "駅",
+        "電",
+        "車",
+        "自",
+        "転"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "高",
+        "安",
+        "大",
+        "小",
+        "新",
+        "古",
+        "青",
+        "白",
+        "赤",
+        "黒"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 7,
+      "title": "Unit 7",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "上",
+        "下",
+        "父",
+        "母",
+        "子",
+        "手",
+        "好",
+        "主",
+        "肉",
+        "魚",
+        "食",
+        "飲",
+        "物"
+      ],
+      "kanji_count": 13
+    },
+    {
+      "unit": 8,
+      "title": "Unit 8",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "近",
+        "間",
+        "右",
+        "左",
+        "外",
+        "男",
+        "女",
+        "犬"
+      ],
+      "kanji_count": 8
+    },
+    {
+      "unit": 9,
+      "title": "Unit 9",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "書",
+        "聞",
+        "読",
+        "見",
+        "話",
+        "買",
+        "起",
+        "帰",
+        "友",
+        "達"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 10,
+      "title": "Unit 10",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "茶",
+        "酒",
+        "写",
+        "真",
+        "紙",
+        "映",
+        "画",
+        "店",
+        "英",
+        "語"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 11,
+      "title": "Unit 11",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "送",
+        "切",
+        "貸",
+        "借",
+        "旅",
+        "教",
+        "習",
+        "勉",
+        "強",
+        "花"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 12,
+      "title": "Unit 12",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "歩",
+        "待",
+        "立",
+        "止",
+        "雨",
+        "入",
+        "出",
+        "売",
+        "使",
+        "作"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 13,
+      "title": "Unit 13",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "明",
+        "暗",
+        "広",
+        "多",
+        "少",
+        "長",
+        "短",
+        "悪",
+        "重",
+        "軽",
+        "早"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 14,
+      "title": "Unit 14",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "便",
+        "利",
+        "元",
+        "気",
+        "親",
+        "有",
+        "名",
+        "地",
+        "鉄",
+        "仕",
+        "事"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 15,
+      "title": "Unit 15",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "東",
+        "西",
+        "南",
+        "北",
+        "京",
+        "夜",
+        "料",
+        "理",
+        "口",
+        "目",
+        "足",
+        "曜"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 16,
+      "title": "Unit 16",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "降",
+        "思",
+        "寝",
+        "終",
+        "言",
+        "知",
+        "動",
+        "同",
+        "漢",
+        "字",
+        "方"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 17,
+      "title": "Unit 17",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "図",
+        "館",
+        "銀",
+        "町",
+        "住",
+        "度",
+        "服",
+        "着",
+        "音",
+        "楽",
+        "持"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 18,
+      "title": "Unit 18",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "春",
+        "夏",
+        "秋",
+        "冬",
+        "道",
+        "堂",
+        "建",
+        "病",
+        "院",
+        "体",
+        "運",
+        "乗"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 19,
+      "title": "Unit 19",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "家",
+        "内",
+        "族",
+        "兄",
+        "弟",
+        "奥",
+        "姉",
+        "妹",
+        "海",
+        "計"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 20,
+      "title": "Unit 20",
+      "volume": "I",
+      "type": "new_kanji",
+      "kanji": [
+        "部",
+        "屋",
+        "室",
+        "窓",
+        "開",
+        "閉",
+        "歌",
+        "意",
+        "味",
+        "天",
+        "考"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 21,
+      "title": "Unit 21",
+      "volume": "II",
+      "type": "review",
+      "kanji": [],
+      "kanji_count": 0,
+      "note": "Warm-up/review unit; no new target kanji in the published unit list."
+    },
+    {
+      "unit": 22,
+      "title": "Unit 22",
+      "volume": "II",
+      "type": "review",
+      "kanji": [],
+      "kanji_count": 0,
+      "note": "Warm-up/review unit; no new target kanji in the published unit list."
+    },
+    {
+      "unit": 23,
+      "title": "Unit 23",
+      "volume": "II",
+      "type": "review",
+      "kanji": [],
+      "kanji_count": 0,
+      "note": "Warm-up/review unit; no new target kanji in the published unit list."
+    },
+    {
+      "unit": 24,
+      "title": "Unit 24",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "試",
+        "験",
+        "問",
+        "題",
+        "答",
+        "耳",
+        "用",
+        "始",
+        "集",
+        "研",
+        "究",
+        "台"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 25,
+      "title": "Unit 25",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "飯",
+        "場",
+        "正",
+        "世",
+        "界",
+        "急",
+        "特",
+        "県",
+        "低",
+        "弱",
+        "不"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 26,
+      "title": "Unit 26",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "議",
+        "駐",
+        "帽",
+        "横",
+        "市",
+        "役",
+        "所",
+        "拾",
+        "捨",
+        "遅",
+        "遠",
+        "歳"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 27,
+      "title": "Unit 27",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "声",
+        "具",
+        "鳥",
+        "夢",
+        "波",
+        "末",
+        "座",
+        "走",
+        "登",
+        "修",
+        "願",
+        "階"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 28,
+      "title": "Unit 28",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "形",
+        "品",
+        "力",
+        "熱",
+        "心",
+        "経",
+        "景",
+        "色",
+        "眠",
+        "説",
+        "選",
+        "通"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 29,
+      "title": "Unit 29",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "番",
+        "号",
+        "袋",
+        "忘",
+        "落",
+        "汚",
+        "洗",
+        "付",
+        "覚",
+        "取",
+        "調",
+        "辺",
+        "側"
+      ],
+      "kanji_count": 13
+    },
+    {
+      "unit": 30,
+      "title": "Unit 30",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "皿",
+        "隅",
+        "机",
+        "引",
+        "箱",
+        "置",
+        "片",
+        "復",
+        "予",
+        "約",
+        "並",
+        "連",
+        "絡"
+      ],
+      "kanji_count": 13
+    },
+    {
+      "unit": 31,
+      "title": "Unit 31",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "園",
+        "飛",
+        "機",
+        "将",
+        "神",
+        "定",
+        "顔",
+        "受",
+        "決"
+      ],
+      "kanji_count": 9
+    },
+    {
+      "unit": 32,
+      "title": "Unit 32",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "星",
+        "雪",
+        "空",
+        "夕",
+        "済",
+        "合",
+        "込",
+        "冷",
+        "練",
+        "勝",
+        "続",
+        "遊",
+        "最",
+        "際"
+      ],
+      "kanji_count": 14
+    },
+    {
+      "unit": 33,
+      "title": "Unit 33",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "席",
+        "荷",
+        "危",
+        "険",
+        "禁",
+        "触",
+        "投",
+        "吸",
+        "伝",
+        "曲",
+        "戻"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 34,
+      "title": "Unit 34",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "組",
+        "歯",
+        "菓",
+        "甘",
+        "苦",
+        "磨",
+        "浴",
+        "踊",
+        "質",
+        "回",
+        "次"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 35,
+      "title": "Unit 35",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "葉",
+        "橋",
+        "向",
+        "島",
+        "港",
+        "活",
+        "湯",
+        "昔",
+        "涼",
+        "結",
+        "婚",
+        "変",
+        "換",
+        "押"
+      ],
+      "kanji_count": 14
+    },
+    {
+      "unit": 36,
+      "title": "Unit 36",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "野",
+        "菜",
+        "船",
+        "記",
+        "泳",
+        "初",
+        "別",
+        "渡",
+        "過",
+        "違",
+        "慣",
+        "必"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 37,
+      "title": "Unit 37",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "絵",
+        "寺",
+        "池",
+        "石",
+        "油",
+        "原",
+        "輸",
+        "呼",
+        "頼",
+        "注",
+        "招"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 38,
+      "title": "Unit 38",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "卵",
+        "村",
+        "岸",
+        "工",
+        "製",
+        "冊",
+        "無",
+        "難",
+        "速",
+        "有",
+        "負",
+        "散"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 39,
+      "title": "Unit 39",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "震",
+        "交",
+        "代",
+        "複",
+        "雑",
+        "狭",
+        "恥",
+        "困",
+        "死",
+        "倒",
+        "勢",
+        "途"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 40,
+      "title": "Unit 40",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "靴",
+        "都",
+        "返",
+        "表",
+        "発",
+        "確",
+        "残",
+        "数",
+        "若",
+        "配",
+        "以"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 41,
+      "title": "Unit 41",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "祝",
+        "舞",
+        "産",
+        "祖",
+        "娘",
+        "息",
+        "文",
+        "法",
+        "宿",
+        "直",
+        "替",
+        "珍"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 42,
+      "title": "Unit 42",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "政",
+        "治",
+        "化",
+        "律",
+        "両",
+        "緑",
+        "欲",
+        "要",
+        "包",
+        "沸",
+        "払",
+        "全"
+      ],
+      "kanji_count": 12
+    },
+    {
+      "unit": 43,
+      "title": "Unit 43",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "米",
+        "辞",
+        "符",
+        "暑",
+        "寒",
+        "暖",
+        "咲",
+        "消",
+        "増",
+        "迎",
+        "枚"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 44,
+      "title": "Unit 44",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "頭",
+        "髪",
+        "薬",
+        "洋",
+        "痛",
+        "厚",
+        "薄",
+        "太",
+        "静",
+        "泣",
+        "笑",
+        "割",
+        "倍"
+      ],
+      "kanji_count": 13
+    },
+    {
+      "unit": 45,
+      "title": "Unit 45",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "点",
+        "皆",
+        "資",
+        "給",
+        "賃",
+        "値",
+        "段",
+        "風",
+        "念",
+        "働"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 46,
+      "title": "Unit 46",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "彼",
+        "因",
+        "係",
+        "卒",
+        "業",
+        "相",
+        "談",
+        "乾",
+        "届",
+        "焼"
+      ],
+      "kanji_count": 10
+    },
+    {
+      "unit": 47,
+      "title": "Unit 47",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "祭",
+        "科",
+        "庭",
+        "報",
+        "実",
+        "誌",
+        "憶",
+        "務",
+        "怖",
+        "吹",
+        "失",
+        "敗",
+        "亡"
+      ],
+      "kanji_count": 13
+    },
+    {
+      "unit": 48,
+      "title": "Unit 48",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "徒",
+        "君",
+        "牛",
+        "乳",
+        "柔",
+        "準",
+        "備",
+        "営",
+        "忙",
+        "留",
+        "由"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 49,
+      "title": "Unit 49",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "存",
+        "様",
+        "妻",
+        "首",
+        "疲",
+        "勤",
+        "泊",
+        "張",
+        "越",
+        "格",
+        "札"
+      ],
+      "kanji_count": 11
+    },
+    {
+      "unit": 50,
+      "title": "Unit 50",
+      "volume": "II",
+      "type": "new_kanji",
+      "kanji": [
+        "宅",
+        "私",
+        "然",
+        "式",
+        "参",
+        "伺",
+        "申",
+        "拝",
+        "案",
+        "到",
+        "優"
+      ],
+      "kanji_count": 11
+    }
+  ]
+}

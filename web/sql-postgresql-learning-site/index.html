@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tài liệu học SQL và PostgreSQL: thiết kế database, tối ưu truy vấn, transaction, toàn vẹn dữ liệu và vận hành production.">
+  <meta name="theme-color" content="#101a25">
+  <title>SQL / PostgreSQL Field Guide — Học và vận hành database</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d151e;
+      --bg-soft: #111d28;
+      --panel: #152330;
+      --panel-2: #1a2b39;
+      --line: #2a3b49;
+      --text: #e9f0f3;
+      --muted: #a4b4bd;
+      --subtle: #718692;
+      --mint: #83e0c0;
+      --mint-2: #b4f1dc;
+      --cyan: #8cc8e8;
+      --amber: #f0c27b;
+      --rose: #e99aa3;
+      --code: #0a1118;
+      --shadow: 0 22px 60px rgba(0,0,0,.23);
+      --radius: 18px;
+      --sidebar: 264px;
+      --content: 900px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.72 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: .005em;
+    }
+    a { color: var(--mint); text-decoration: none; }
+    a:hover { color: var(--mint-2); text-decoration: underline; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    ::selection { background: rgba(131,224,192,.25); }
+    .topbar {
+      height: 66px; position: fixed; inset: 0 0 auto 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 0 28px; background: rgba(13,21,30,.88); backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(131,224,192,.12);
+    }
+    .brand { display:flex; align-items:center; gap:11px; min-width: 230px; color: var(--text); font-weight:750; letter-spacing:-.03em; }
+    .brand:hover { text-decoration:none; }
+    .brand-mark { width:34px; height:34px; display:grid; place-items:center; border-radius:10px; color:#10221d; background:var(--mint); font:800 15px/1 ui-monospace,monospace; box-shadow:0 0 25px rgba(131,224,192,.15); }
+    .brand small { display:block; color:var(--subtle); font-size:10px; letter-spacing:.14em; font-weight:700; text-transform:uppercase; margin-top:-2px; }
+    .top-meta { display:flex; align-items:center; gap:16px; color:var(--muted); font-size:12px; }
+    .top-meta .status { display:flex; align-items:center; gap:7px; }
+    .dot { width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px rgba(131,224,192,.6); }
+    .mobile-menu { display:none; border:1px solid var(--line); color:var(--text); background:var(--panel); border-radius:10px; padding:8px 11px; }
+    .layout { display:grid; grid-template-columns: var(--sidebar) minmax(0,1fr); min-height:100vh; padding-top:66px; }
+    .sidebar {
+      position:fixed; top:66px; bottom:0; left:0; width:var(--sidebar); padding:26px 17px 28px 22px;
+      overflow:auto; border-right:1px solid var(--line); background: #0f1923;
+    }
+    .side-label { color:var(--subtle); font-size:10px; letter-spacing:.16em; text-transform:uppercase; font-weight:800; padding:0 11px; margin:14px 0 9px; }
+    .nav-link { display:flex; align-items:center; gap:11px; padding:9px 11px; border-radius:10px; color:var(--muted); font-size:13px; margin:2px 0; transition:.18s ease; }
+    .nav-link:hover { background:var(--panel); color:var(--text); text-decoration:none; }
+    .nav-link.active { background:rgba(131,224,192,.1); color:var(--mint-2); box-shadow:inset 2px 0 var(--mint); }
+    .nav-num { width:20px; color:var(--subtle); font:11px ui-monospace,monospace; }
+    .nav-link.active .nav-num { color:var(--mint); }
+    .side-note { margin:24px 8px 0; padding:14px; border:1px solid var(--line); border-radius:13px; color:var(--muted); font-size:11px; line-height:1.6; background:linear-gradient(145deg,rgba(131,224,192,.06),transparent); }
+    .side-note strong { display:block; color:var(--mint-2); margin-bottom:4px; font-size:12px; }
+    main { grid-column:2; min-width:0; }
+    .content { max-width:var(--content); margin:0 auto; padding:48px 54px 110px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--mint); font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.16em; }
+    .eyebrow:before { content:""; width:25px; height:1px; background:var(--mint); }
+    .hero { position:relative; padding:42px 0 50px; border-bottom:1px solid var(--line); overflow:hidden; }
+    .hero:after { content:"SQL"; position:absolute; right:-22px; top:2px; color:rgba(131,224,192,.045); font:900 clamp(150px,24vw,280px)/1 ui-monospace,monospace; letter-spacing:-.13em; pointer-events:none; }
+    h1 { max-width:760px; font-size:clamp(43px,6vw,68px); line-height:1.05; letter-spacing:-.065em; margin:19px 0 20px; position:relative; z-index:1; }
+    h1 .accent { color:var(--mint); }
+    .hero-desc { max-width:630px; color:var(--muted); font-size:17px; line-height:1.8; position:relative; z-index:1; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:11px; margin-top:27px; position:relative; z-index:1; }
+    .btn { display:inline-flex; align-items:center; gap:9px; padding:11px 16px; border:1px solid var(--line); border-radius:10px; color:var(--text); background:var(--panel); font-size:13px; font-weight:700; transition:.18s ease; }
+    .btn:hover { transform:translateY(-1px); border-color:#58766f; text-decoration:none; }
+    .btn.primary { color:#10221d; background:var(--mint); border-color:var(--mint); }
+    .btn.primary:hover { background:var(--mint-2); }
+    .hero-foot { display:flex; flex-wrap:wrap; gap:20px; margin-top:34px; color:var(--subtle); font-size:11px; position:relative; z-index:1; }
+    .hero-foot span { display:flex; align-items:center; gap:7px; }
+    .hero-foot b { color:var(--text); font-weight:650; }
+    .section { padding:54px 0 18px; border-bottom:1px solid var(--line); scroll-margin-top:82px; }
+    .section:last-of-type { border:0; }
+    .section-head { display:flex; gap:17px; align-items:flex-start; margin-bottom:24px; }
+    .section-index { flex:0 0 44px; height:44px; display:grid; place-items:center; border-radius:13px; border:1px solid rgba(131,224,192,.28); color:var(--mint); background:rgba(131,224,192,.07); font:700 13px ui-monospace,monospace; }
+    h2 { margin:0; font-size:clamp(26px,3.2vw,35px); line-height:1.2; letter-spacing:-.045em; }
+    .section-kicker { display:block; margin-top:6px; color:var(--subtle); font-size:11px; text-transform:uppercase; letter-spacing:.12em; font-weight:750; }
+    h3 { margin:28px 0 10px; font-size:19px; letter-spacing:-.025em; }
+    h4 { margin:0 0 7px; font-size:14px; }
+    p { margin:10px 0 14px; color:var(--muted); }
+    strong { color:var(--text); font-weight:700; }
+    .lead { font-size:16px; color:#c0cdd2; line-height:1.8; }
+    .grid-2, .grid-3 { display:grid; gap:13px; margin:20px 0; }
+    .grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .card { border:1px solid var(--line); border-radius:14px; padding:17px 18px; background:linear-gradient(155deg,rgba(26,43,57,.9),rgba(21,35,48,.66)); min-width:0; }
+    .card p { font-size:13px; margin:6px 0 0; line-height:1.65; }
+    .card .tag { display:inline-block; margin-bottom:9px; font:700 10px ui-monospace,monospace; color:var(--mint); letter-spacing:.1em; text-transform:uppercase; }
+    .callout { display:flex; gap:13px; padding:15px 17px; margin:18px 0; border:1px solid rgba(140,200,232,.22); border-left:3px solid var(--cyan); border-radius:12px; background:rgba(140,200,232,.055); }
+    .callout.warn { border-color:rgba(240,194,123,.25); border-left-color:var(--amber); background:rgba(240,194,123,.055); }
+    .callout.danger { border-color:rgba(233,154,163,.25); border-left-color:var(--rose); background:rgba(233,154,163,.055); }
+    .callout .symbol { flex:0 0 20px; color:var(--cyan); font-weight:900; font-size:15px; }
+    .callout.warn .symbol { color:var(--amber); }
+    .callout.danger .symbol { color:var(--rose); }
+    .callout p { margin:0; font-size:13px; }
+    .callout strong { color:var(--text); }
+    ul.clean, ol.clean { color:var(--muted); padding-left:21px; margin:10px 0 17px; }
+    ul.clean li, ol.clean li { padding:3px 0 3px 3px; }
+    li::marker { color:var(--mint); }
+    .code-wrap { margin:17px 0 20px; border:1px solid #283b49; border-radius:13px; overflow:hidden; background:var(--code); box-shadow:var(--shadow); }
+    .code-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:9px 13px; background:#14212c; border-bottom:1px solid #283b49; color:var(--subtle); font:10px ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; }
+    .copy-btn { padding:5px 9px; border:1px solid #334957; border-radius:7px; color:var(--muted); background:#1b2b38; font-size:10px; }
+    .copy-btn:hover { color:var(--mint-2); border-color:#5c8b7c; }
+    pre { margin:0; padding:17px 18px 19px; overflow:auto; color:#d5e4e7; font:12px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size:2; }
+    code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    :not(pre) > code { color:var(--mint-2); background:rgba(131,224,192,.09); border:1px solid rgba(131,224,192,.11); border-radius:5px; padding:2px 5px; font-size:.88em; }
+    .kw { color:#8cc8e8; } .fn { color:#c7a7ee; } .str { color:#b3d993; } .cm { color:#708b95; font-style:italic; } .num { color:#f0c27b; }
+    .table-wrap { overflow-x:auto; margin:17px 0 20px; border:1px solid var(--line); border-radius:12px; }
+    table { border-collapse:collapse; width:100%; min-width:570px; font-size:12px; }
+    th,td { text-align:left; vertical-align:top; padding:11px 13px; border-bottom:1px solid var(--line); }
+    th { color:var(--mint-2); background:#14222e; font-size:10px; text-transform:uppercase; letter-spacing:.09em; }
+    td { color:var(--muted); }
+    tr:last-child td { border-bottom:0; }
+    td:first-child { color:var(--text); font-weight:650; }
+    .pill { display:inline-flex; padding:3px 8px; border-radius:20px; color:var(--mint-2); background:rgba(131,224,192,.09); font:10px ui-monospace,monospace; }
+    .steps { counter-reset:step; display:grid; gap:10px; margin:18px 0; }
+    .step { counter-increment:step; display:grid; grid-template-columns:35px 1fr; gap:13px; padding:13px 15px; border:1px solid var(--line); border-radius:12px; background:rgba(21,35,48,.55); }
+    .step:before { content:counter(step,decimal-leading-zero); color:var(--mint); font:700 12px ui-monospace,monospace; padding-top:2px; }
+    .step p { margin:3px 0 0; font-size:13px; }
+    .checklist { display:grid; gap:8px; margin:16px 0; }
+    .check { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:13px; background:rgba(21,35,48,.45); }
+    .check input { accent-color:var(--mint); margin-top:5px; flex:0 0 auto; }
+    .check:has(input:checked) { border-color:rgba(131,224,192,.35); color:#d9e9e5; }
+    .progress-shell { margin:20px 0; padding:16px 18px; border:1px solid var(--line); border-radius:14px; background:var(--panel); }
+    .progress-row { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:12px; margin-bottom:9px; }
+    .progress-track { height:6px; border-radius:20px; background:#263846; overflow:hidden; }
+    .progress-fill { width:0%; height:100%; background:var(--mint); border-radius:20px; transition:width .25s ease; }
+    .search-box { position:relative; margin:18px 0 6px; }
+    .search-box input { width:100%; padding:12px 42px 12px 14px; border:1px solid var(--line); border-radius:11px; outline:none; background:var(--panel); color:var(--text); }
+    .search-box input:focus { border-color:#6aa78e; box-shadow:0 0 0 3px rgba(131,224,192,.08); }
+    .search-box span { position:absolute; right:14px; top:10px; color:var(--subtle); font-size:13px; }
+    .topic-index { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:14px 0 22px; }
+    .topic-link { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; color:var(--muted); background:rgba(21,35,48,.45); font-size:12px; }
+    .topic-link:hover { color:var(--mint-2); border-color:#527669; text-decoration:none; }
+    .topic-link small { color:var(--subtle); font:10px ui-monospace,monospace; }
+    .footer { margin-top:58px; padding-top:25px; border-top:1px solid var(--line); color:var(--subtle); font-size:11px; }
+    .footer-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .back-top { color:var(--mint); }
+    .muted { color:var(--subtle); }
+    .hidden-by-search { display:none !important; }
+    @media (max-width: 1050px) { :root { --sidebar:230px; } .content { padding-left:40px; padding-right:40px; } }
+    @media (max-width: 800px) {
+      .topbar { padding:0 17px; } .mobile-menu { display:block; } .top-meta { display:none; }
+      .layout { display:block; } .sidebar { z-index:45; transform:translateX(-102%); transition:transform .22s ease; width:280px; box-shadow:var(--shadow); }
+      .sidebar.open { transform:translateX(0); } main { display:block; } .content { padding:35px 25px 75px; }
+      .hero { padding-top:32px; } .hero:after { right:-10px; top:32px; } .grid-3 { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 560px) {
+      .brand { min-width:0; font-size:13px; } .brand small { font-size:9px; } .content { padding-left:18px; padding-right:18px; }
+      h1 { font-size:43px; } .hero-desc { font-size:15px; } .grid-2,.grid-3,.topic-index { grid-template-columns:1fr; }
+      .section { padding-top:40px; } .section-index { flex-basis:38px; height:38px; } h2 { font-size:27px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*:before,*:after { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Về đầu trang">
+      <span class="brand-mark">{;}</span><span>DATA FIELD GUIDE<small>SQL · POSTGRESQL</small></span>
+    </a>
+    <div class="top-meta"><span class="status"><i class="dot"></i> Tài liệu học tập độc lập</span><span>FOUNDATIONS → PRODUCTION</span></div>
+    <button class="mobile-menu" id="menuToggle" aria-label="Mở mục lục" aria-expanded="false">☰ Mục lục</button>
+  </header>
+
+  <div class="layout" id="top">
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục">
+      <div class="side-label">Bắt đầu</div>
+      <a class="nav-link active" href="#overview"><span class="nav-num">00</span> Tổng quan & lộ trình</a>
+      <a class="nav-link" href="#sql-basics"><span class="nav-num">01</span> Nền tảng SQL</a>
+      <a class="nav-link" href="#postgres"><span class="nav-num">02</span> Tư duy PostgreSQL</a>
+      <div class="side-label">Kỹ năng cốt lõi</div>
+      <a class="nav-link" href="#design"><span class="nav-num">03</span> Thiết kế database</a>
+      <a class="nav-link" href="#integrity"><span class="nav-num">04</span> Toàn vẹn dữ liệu</a>
+      <a class="nav-link" href="#performance"><span class="nav-num">05</span> Tối ưu truy vấn</a>
+      <a class="nav-link" href="#transactions"><span class="nav-num">06</span> Transaction & locking</a>
+      <div class="side-label">Production</div>
+      <a class="nav-link" href="#operations"><span class="nav-num">07</span> Vận hành production</a>
+      <a class="nav-link" href="#workflow"><span class="nav-num">08</span> Quy trình thực chiến</a>
+      <a class="nav-link" href="#glossary"><span class="nav-num">09</span> Tra cứu nhanh</a>
+      <div class="side-note"><strong>Nguyên tắc xuyên suốt</strong>Đo lường trước khi tối ưu. Đặt ràng buộc ở database. Kiểm thử khả năng phục hồi, không chỉ kiểm thử lúc hệ thống chạy tốt.</div>
+    </aside>
+
+    <main>
+      <div class="content">
+        <section class="hero" id="overview">
+          <div class="eyebrow">A practical learning path</div>
+          <h1>Hiểu dữ liệu.<br><span class="accent">Làm chủ SQL.</span></h1>
+          <p class="hero-desc">Cẩm nang từ SQL nền tảng đến PostgreSQL trong môi trường thực tế. Học cách mô hình hóa dữ liệu, đọc execution plan, kiểm soát đồng thời và xây dựng một database đáng tin cậy khi chạy production.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#sql-basics">Bắt đầu học <span aria-hidden="true">↘</span></a>
+            <a class="btn" href="#workflow">Xem checklist production <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-foot"><span><b>10</b> chương</span><span><b>SQL</b> nền tảng</span><span><b>PostgreSQL</b> chuyên sâu</span><span><b>0</b> backend cần thiết</span></div>
+        </section>
+
+        <section class="section" aria-labelledby="roadmap-title">
+          <div class="section-head"><div class="section-index">PATH</div><div><h2 id="roadmap-title">Lộ trình học</h2><span class="section-kicker">Từ câu lệnh đầu tiên đến hệ thống production</span></div></div>
+          <p class="lead">Học theo thứ tự, vì kỹ năng vận hành database phụ thuộc vào hiểu biết về mô hình dữ liệu, ràng buộc, execution plan và hành vi transaction.</p>
+          <div class="grid-3">
+            <article class="card"><span class="tag">01 — 02 / Foundation</span><h4>Nắm ngôn ngữ và hệ quản trị</h4><p>Phân biệt SQL với PostgreSQL, hiểu schema, kiểu dữ liệu, JOIN, aggregate và MVCC.</p></article>
+            <article class="card"><span class="tag">03 — 06 / Engineering</span><h4>Thiết kế và kiểm soát</h4><p>Chuẩn hóa mô hình, đặt constraint, tối ưu index, đọc plan và xử lý tranh chấp dữ liệu.</p></article>
+            <article class="card"><span class="tag">07 — 09 / Operations</span><h4>Vận hành có trách nhiệm</h4><p>Backup, restore, giám sát, bảo mật, migration, incident response và checklist triển khai.</p></article>
+          </div>
+          <div class="search-box"><input id="topicSearch" type="search" placeholder="Tìm chủ đề: index, ACID, backup, EXPLAIN..." aria-label="Tìm trong mục lục"><span>⌕</span></div>
+          <div class="topic-index" id="topicIndex">
+            <a class="topic-link" href="#sql-basics"><span>SELECT, JOIN, GROUP BY</span><small>SQL</small></a>
+            <a class="topic-link" href="#postgres"><span>MVCC, schema, JSONB</span><small>PG</small></a>
+            <a class="topic-link" href="#design"><span>Normalization, keys, ERD</span><small>DESIGN</small></a>
+            <a class="topic-link" href="#integrity"><span>PK, FK, CHECK, UNIQUE</span><small>DATA</small></a>
+            <a class="topic-link" href="#performance"><span>Index, EXPLAIN, pagination</span><small>PERF</small></a>
+            <a class="topic-link" href="#transactions"><span>ACID, isolation, deadlock</span><small>TX</small></a>
+            <a class="topic-link" href="#operations"><span>Backup, WAL, monitoring</span><small>OPS</small></a>
+            <a class="topic-link" href="#workflow"><span>Pre-release checklist</span><small>RUNBOOK</small></a>
+          </div>
+        </section>
+
+        <section class="section" id="sql-basics">
+          <div class="section-head"><div class="section-index">01</div><div><h2>Nền tảng SQL</h2><span class="section-kicker">Structured Query Language · ngôn ngữ truy vấn có cấu trúc</span></div></div>
+          <p class="lead">SQL mô tả <em>kết quả dữ liệu muốn nhận</em>, còn hệ quản trị cơ sở dữ liệu (DBMS) quyết định cách thực thi. Đây là ngôn ngữ khai báo (declarative), không phải chuỗi chỉ thị tuần tự như trong một ngôn ngữ lập trình thông thường.</p>
+          <div class="grid-2">
+            <article class="card"><span class="tag">DQL</span><h4>Truy vấn dữ liệu</h4><p><code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>JOIN</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>.</p></article>
+            <article class="card"><span class="tag">DML</span><h4>Thay đổi dữ liệu</h4><p><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>MERGE</code>. Luôn hiểu phạm vi tác động trước khi chạy.</p></article>
+            <article class="card"><span class="tag">DDL</span><h4>Định nghĩa cấu trúc</h4><p><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>. Thay đổi schema cần migration có kiểm soát.</p></article>
+            <article class="card"><span class="tag">DCL / TCL</span><h4>Quyền và giao dịch</h4><p><code>GRANT</code>, <code>REVOKE</code>, <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code>.</p></article>
+          </div>
+          <h3>Truy vấn cơ bản</h3>
+          <p>Ví dụ một hệ thống bán hàng có bảng <code>customers</code>, <code>orders</code> và <code>order_items</code>. Hãy chỉ lấy cột cần dùng, lọc dữ liệu sớm theo logic và đặt tên alias rõ ràng.</p>
+          <div class="code-wrap"><div class="code-head"><span>SQL · SELECT + JOIN + aggregate</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">SELECT</span>
+    c.id,
+    c.full_name,
+    <span class="fn">COUNT</span>(o.id) <span class="kw">AS</span> order_count,
+    <span class="fn">COALESCE</span>(<span class="fn">SUM</span>(o.total_amount), <span class="num">0</span>) <span class="kw">AS</span> lifetime_value
+<span class="kw">FROM</span> customers c
+<span class="kw">LEFT JOIN</span> orders o <span class="kw">ON</span> o.customer_id = c.id
+    <span class="kw">AND</span> o.status = <span class="str">'paid'</span>
+<span class="kw">WHERE</span> c.created_at &gt;= <span class="str">TIMESTAMPTZ '2026-01-01 00:00:00+00'</span>
+<span class="kw">GROUP BY</span> c.id, c.full_name
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(o.id) &gt;= <span class="num">2</span>
+<span class="kw">ORDER BY</span> lifetime_value <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">20</span>;</code></pre></div>
+          <div class="callout"><span class="symbol">i</span><p><strong>Điểm cần nhớ:</strong> Điều kiện lọc ở <code>ON</code> của <code>LEFT JOIN</code> khác với điều kiện tương tự đặt ở <code>WHERE</code>. Đưa điều kiện của bảng bên phải vào <code>WHERE</code> có thể loại các dòng không có bản ghi khớp, làm kết quả gần như <code>INNER JOIN</code>.</p></div>
+          <h3>Những khái niệm phải hiểu chắc</h3>
+          <div class="table-wrap"><table><thead><tr><th>Khái niệm</th><th>Ý nghĩa</th><th>Lưu ý thực tế</th></tr></thead><tbody>
+            <tr><td>NULL</td><td>Giá trị chưa biết / không áp dụng, không đồng nghĩa 0 hay chuỗi rỗng.</td><td>Dùng <code>IS NULL</code>; xử lý logic ba trạng thái.</td></tr>
+            <tr><td>JOIN</td><td>Kết hợp hàng từ nhiều quan hệ theo điều kiện.</td><td>Kiểm tra cardinality để tránh nhân bản dòng ngoài ý muốn.</td></tr>
+            <tr><td>GROUP BY</td><td>Gom nhóm để tính aggregate.</td><td>Phân biệt lọc trước nhóm (<code>WHERE</code>) và sau nhóm (<code>HAVING</code>).</td></tr>
+            <tr><td>CTE</td><td>Đặt tên cho một truy vấn con với <code>WITH</code>.</td><td>Tăng tính dễ đọc; không mặc định rằng CTE luôn nhanh hơn subquery.</td></tr>
+            <tr><td>Window function</td><td>Tính trên một cửa sổ dòng mà không gộp các dòng thành một.</td><td>Hữu ích cho ranking, running total và phân tích theo nhóm.</td></tr>
+          </tbody></table></div>
+          <div class="code-wrap"><div class="code-head"><span>SQL · Window function</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">SELECT</span>
+    customer_id,
+    id <span class="kw">AS</span> order_id,
+    total_amount,
+    <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> (
+        <span class="kw">PARTITION BY</span> customer_id
+        <span class="kw">ORDER BY</span> created_at <span class="kw">DESC</span>, id <span class="kw">DESC</span>
+    ) <span class="kw">AS</span> order_rank
+<span class="kw">FROM</span> orders;</code></pre></div>
+        </section>
+
+        <section class="section" id="postgres">
+          <div class="section-head"><div class="section-index">02</div><div><h2>Tư duy PostgreSQL</h2><span class="section-kicker">Relational database · MVCC · extensibility</span></div></div>
+          <p class="lead">PostgreSQL là một hệ quản trị cơ sở dữ liệu quan hệ mã nguồn mở, hỗ trợ SQL và nhiều tính năng mở rộng. Hiểu PostgreSQL không chỉ là biết cú pháp riêng, mà còn là hiểu cách nó lưu trữ phiên bản dòng, lập kế hoạch thực thi và xử lý cạnh tranh giữa các transaction.</p>
+          <div class="grid-3">
+            <article class="card"><span class="tag">MVCC</span><h4>Multi-Version Concurrency Control</h4><p>Reader và writer thường ít chặn nhau hơn nhờ các phiên bản tuple và snapshot phù hợp.</p></article>
+            <article class="card"><span class="tag">WAL</span><h4>Write-Ahead Logging</h4><p>Ghi log thay đổi trước khi trang dữ liệu tương ứng được ghi bền vững; nền tảng cho crash recovery và replication.</p></article>
+            <article class="card"><span class="tag">Extensible</span><h4>Mở rộng theo nhu cầu</h4><p>Extension, kiểu dữ liệu, operator, index access method, function và procedural language.</p></article>
+          </div>
+          <h3>Những đặc điểm nên biết</h3>
+          <ul class="clean">
+            <li><strong>Schema:</strong> namespace logic để nhóm object; một database có thể có nhiều schema.</li>
+            <li><strong>JSONB:</strong> lưu dữ liệu JSON ở dạng nhị phân đã phân tích, hỗ trợ operator và GIN index; không nên biến mọi dữ liệu quan hệ thành JSONB.</li>
+            <li><strong>Identity:</strong> dùng <code>GENERATED ... AS IDENTITY</code> cho cột sinh giá trị; không giả định ID tăng liên tục không có khoảng trống.</li>
+            <li><strong>Timestamp:</strong> ưu tiên <code>timestamptz</code> cho thời điểm thực; lưu UTC ở tầng ứng dụng và hiển thị theo múi giờ nghiệp vụ.</li>
+            <li><strong>Autovacuum:</strong> hỗ trợ dọn tuple cũ và cập nhật thống kê; không nên tắt chỉ để xử lý tạm một vấn đề hiệu năng.</li>
+          </ul>
+          <div class="callout warn"><span class="symbol">!</span><p><strong>MVCC không có nghĩa là không bao giờ lock.</strong> Các thao tác ghi vẫn có thể xung đột; DDL, row-level lock, foreign key check và các transaction kéo dài đều có thể tạo chờ đợi.</p></div>
+          <h3>SQL chuẩn và phần mở rộng PostgreSQL</h3>
+          <div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Ví dụ PostgreSQL</th><th>Khi phù hợp</th></tr></thead><tbody>
+            <tr><td>Kiểu dữ liệu</td><td><code>UUID</code>, <code>JSONB</code>, <code>INET</code>, range types</td><td>Biểu diễn dữ liệu domain rõ nghĩa.</td></tr>
+            <tr><td>Truy vấn</td><td><code>RETURNING</code>, <code>ON CONFLICT</code>, <code>DISTINCT ON</code></td><td>Giảm round trip và xử lý upsert có chủ đích.</td></tr>
+            <tr><td>Index</td><td>B-tree, GIN, GiST, BRIN, hash</td><td>Chọn theo toán tử truy vấn và phân bố dữ liệu.</td></tr>
+            <tr><td>Vận hành</td><td>WAL, streaming replication, logical replication</td><td>Khôi phục, sao chép hoặc tích hợp dữ liệu.</td></tr>
+          </tbody></table></div>
+        </section>
+
+        <section class="section" id="design">
+          <div class="section-head"><div class="section-index">03</div><div><h2>Thiết kế database</h2><span class="section-kicker">Data modeling · normalization · schema evolution</span></div></div>
+          <p class="lead">Một schema tốt phản ánh đúng domain, bảo vệ các bất biến quan trọng và giúp các truy vấn phổ biến có đường đi rõ ràng. Đừng bắt đầu bằng việc tạo thật nhiều bảng; hãy bắt đầu bằng việc xác định thực thể, quan hệ và quy tắc nghiệp vụ.</p>
+          <h3>Quy trình thiết kế thực tế</h3>
+          <div class="steps">
+            <div class="step"><div><strong>Thu thập quy tắc nghiệp vụ</strong><p>Xác định entity, vòng đời dữ liệu, cardinality (1–1, 1–N, N–N), quy tắc duy nhất, dữ liệu bắt buộc và cách dữ liệu thay đổi theo thời gian.</p></div></div>
+            <div class="step"><div><strong>Vẽ ERD và xác định khóa</strong><p>Chọn primary key ổn định; xác định foreign key; tách bảng liên kết cho quan hệ N–N; cân nhắc natural key so với surrogate key.</p></div></div>
+            <div class="step"><div><strong>Chuẩn hóa cấu trúc</strong><p>Loại bỏ lặp dữ liệu và phụ thuộc bất thường; giữ từng thuộc tính ở đúng nơi sở hữu nguồn sự thật.</p></div></div>
+            <div class="step"><div><strong>Chọn kiểu dữ liệu và constraint</strong><p>Đặt kiểu theo ý nghĩa domain, đơn vị đo và độ chính xác; biến quy tắc quan trọng thành constraint trong database.</p></div></div>
+            <div class="step"><div><strong>Thiết kế theo access pattern</strong><p>Liệt kê truy vấn quan trọng, tần suất, độ lớn dữ liệu và SLA; sau đó mới quyết định index, partition hay denormalization.</p></div></div>
+          </div>
+          <h3>Normalization: chuẩn hóa đến đâu?</h3>
+          <div class="table-wrap"><table><thead><tr><th>Mức</th><th>Ý tưởng</th><th>Ví dụ lỗi cần tránh</th></tr></thead><tbody>
+            <tr><td>1NF</td><td>Giá trị thuộc tính có tính nguyên tố trong ngữ cảnh domain; không nhét danh sách giá trị vào một cột khi cần truy vấn từng phần tử.</td><td><code>product_ids = '3,8,11'</code>.</td></tr>
+            <tr><td>2NF</td><td>Đạt 1NF; thuộc tính không khóa phụ thuộc đầy đủ vào toàn bộ khóa ứng viên (đặc biệt khi khóa ghép).</td><td>Tên sản phẩm lặp trong bảng dòng đơn hàng chỉ vì phụ thuộc một phần vào khóa ghép.</td></tr>
+            <tr><td>3NF</td><td>Đạt 2NF; giảm phụ thuộc bắc cầu giữa thuộc tính không khóa.</td><td>Lưu tên tỉnh lặp lại theo mã tỉnh trong mọi bản ghi địa chỉ.</td></tr>
+          </tbody></table></div>
+          <p>Chuẩn hóa thường là điểm khởi đầu an toàn. Denormalization chỉ nên làm khi có lý do đo được: giảm join trên đường đọc nóng, tạo summary/materialized view, hoặc lưu snapshot lịch sử theo yêu cầu nghiệp vụ. Phải có chiến lược đồng bộ và kiểm chứng dữ liệu dẫn xuất.</p>
+          <h3>Mẫu schema tham khảo</h3>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · DDL mẫu</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">CREATE TABLE</span> customers (
+    id          bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+    email       text <span class="kw">NOT NULL UNIQUE</span>,
+    full_name   text <span class="kw">NOT NULL</span>,
+    created_at  timestamptz <span class="kw">NOT NULL DEFAULT now()</span>
+);
+
+<span class="kw">CREATE TABLE</span> orders (
+    id          bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+    customer_id bigint <span class="kw">NOT NULL REFERENCES</span> customers(id),
+    status      text <span class="kw">NOT NULL CHECK</span> (status <span class="kw">IN</span> (<span class="str">'pending'</span>, <span class="str">'paid'</span>, <span class="str">'cancelled'</span>)),
+    total       numeric(<span class="num">12</span>, <span class="num">2</span>) <span class="kw">NOT NULL CHECK</span> (total &gt;= <span class="num">0</span>),
+    created_at  timestamptz <span class="kw">NOT NULL DEFAULT now()</span>
+);
+
+<span class="cm">-- PostgreSQL không tự tạo index trên cột tham chiếu ở phía child.</span>
+<span class="kw">CREATE INDEX</span> orders_customer_id_idx <span class="kw">ON</span> orders(customer_id);</code></pre></div>
+          <div class="callout"><span class="symbol">i</span><p><strong>Kiểu dữ liệu là một quyết định thiết kế.</strong> Dùng <code>numeric</code> cho số tiền cần độ chính xác thập phân; không dùng <code>float</code> cho phép tính tiền. Chọn <code>date</code>, <code>timestamp</code> hay <code>timestamptz</code> dựa trên ý nghĩa của dữ liệu, không dựa vào thói quen.</p></div>
+          <h3>Surrogate key hay natural key?</h3>
+          <div class="grid-2">
+            <article class="card"><span class="tag">Surrogate</span><h4>ID kỹ thuật</h4><p>Ví dụ <code>bigint</code> identity hoặc <code>UUID</code>. Ổn định khi thuộc tính nghiệp vụ đổi; thường thuận tiện làm khóa tham chiếu.</p></article>
+            <article class="card"><span class="tag">Natural</span><h4>Khóa nghiệp vụ</h4><p>Ví dụ mã quốc gia hoặc số định danh domain. Có ý nghĩa nghiệp vụ nhưng cần đánh giá tính ổn định, uniqueness và dữ liệu nhạy cảm.</p></article>
+          </div>
+          <p>Không có lựa chọn đúng cho mọi hệ thống. Có thể dùng surrogate primary key và thêm <code>UNIQUE</code> cho natural key để bảo toàn uniqueness nghiệp vụ.</p>
+        </section>
+
+        <section class="section" id="integrity">
+          <div class="section-head"><div class="section-index">04</div><div><h2>Đảm bảo tính toàn vẹn dữ liệu</h2><span class="section-kicker">Integrity constraints · invariants · consistency</span></div></div>
+          <p class="lead">Database nên là tuyến phòng thủ cuối cùng cho các quy tắc dữ liệu. Validation ở UI hoặc service rất hữu ích cho trải nghiệm và thông báo lỗi, nhưng không thay thế constraint vì dữ liệu có thể được ghi từ nhiều service, job, script hoặc phiên SQL khác nhau.</p>
+          <div class="table-wrap"><table><thead><tr><th>Constraint</th><th>Bảo vệ điều gì?</th><th>Ví dụ</th></tr></thead><tbody>
+            <tr><td>PRIMARY KEY</td><td>Định danh duy nhất và không NULL.</td><td><code>PRIMARY KEY (id)</code></td></tr>
+            <tr><td>FOREIGN KEY</td><td>Giá trị tham chiếu phải tồn tại ở bảng cha (theo hành vi FK).</td><td><code>REFERENCES customers(id)</code></td></tr>
+            <tr><td>NOT NULL</td><td>Thuộc tính bắt buộc phải có giá trị.</td><td><code>email text NOT NULL</code></td></tr>
+            <tr><td>UNIQUE</td><td>Không cho phép trùng khóa/cột theo quy tắc NULL của PostgreSQL.</td><td><code>UNIQUE (tenant_id, code)</code></td></tr>
+            <tr><td>CHECK</td><td>Điều kiện hợp lệ trên một dòng.</td><td><code>CHECK (quantity &gt; 0)</code></td></tr>
+            <tr><td>EXCLUDE</td><td>Không cho phép hai dòng xung đột theo operator class đã chỉ định.</td><td>Khoảng thời gian đặt phòng không chồng lấn.</td></tr>
+          </tbody></table></div>
+          <h3>Ví dụ: ngăn dữ liệu trùng khi nhiều request cùng đến</h3>
+          <p>Kiểm tra bằng code kiểu “đã tồn tại chưa?” rồi mới insert có thể gặp race condition. Đặt uniqueness ở database và xử lý conflict bằng câu lệnh có tính nguyên tử.</p>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · Upsert an toàn</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">CREATE TABLE</span> subscriptions (
+    id          bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+    user_id     bigint <span class="kw">NOT NULL</span>,
+    plan_code   text <span class="kw">NOT NULL</span>,
+    created_at  timestamptz <span class="kw">NOT NULL DEFAULT now()</span>,
+    <span class="kw">CONSTRAINT</span> subscriptions_user_plan_uk <span class="kw">UNIQUE</span> (user_id, plan_code)
+);
+
+<span class="kw">INSERT INTO</span> subscriptions (user_id, plan_code)
+<span class="kw">VALUES</span> (<span class="num">42</span>, <span class="str">'pro'</span>)
+<span class="kw">ON CONFLICT</span> (user_id, plan_code) <span class="kw">DO NOTHING</span>;</code></pre></div>
+          <h3>Những điểm tinh tế dễ bỏ sót</h3>
+          <ul class="clean">
+            <li><strong>NULL và UNIQUE:</strong> theo mặc định, PostgreSQL xem các giá trị NULL là khác nhau trong unique constraint; có thể dùng <code>NULLS NOT DISTINCT</code> khi cần quy tắc khác.</li>
+            <li><strong>Foreign key:</strong> index ở cột được tham chiếu thường có sẵn nhờ PK/UNIQUE; index ở cột tham chiếu phía child cần cân nhắc tạo riêng để hỗ trợ JOIN và thao tác delete/update ở parent.</li>
+            <li><strong>CHECK:</strong> phù hợp cho điều kiện trên cùng một hàng. Không dùng CHECK để đảm bảo tổng hợp hoặc điều kiện phụ thuộc các hàng khác.</li>
+            <li><strong>ON DELETE:</strong> chọn <code>RESTRICT</code>, <code>CASCADE</code>, <code>SET NULL</code>… theo vòng đời nghiệp vụ, không chọn cascade chỉ vì tiện.</li>
+            <li><strong>Soft delete:</strong> cột <code>deleted_at</code> không tự giải quyết mọi ràng buộc. Cần xác định uniqueness có áp dụng cho bản ghi đã xóa hay không.</li>
+          </ul>
+          <div class="callout warn"><span class="symbol">!</span><p><strong>Toàn vẹn xuyên nhiều dòng cần thiết kế concurrency.</strong> Dùng unique/exclusion/FK khi có thể; nếu invariant phức tạp, cần transaction, khóa phù hợp hoặc cơ chế kiểm soát chuyên biệt. Chỉ validate ở application có thể không đủ khi hai transaction chạy đồng thời.</p></div>
+        </section>
+
+        <section class="section" id="performance">
+          <div class="section-head"><div class="section-index">05</div><div><h2>Tối ưu truy vấn</h2><span class="section-kicker">Query planning · indexes · measurement</span></div></div>
+          <p class="lead">Tối ưu là quá trình đo — tìm nút thắt — thay đổi — đo lại. Đừng thêm index theo cảm giác hoặc viết lại SQL chỉ vì câu lệnh trông “phức tạp”. Hãy dùng dữ liệu thực, execution plan và workload đại diện.</p>
+          <h3>Đọc execution plan trước khi sửa query</h3>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · EXPLAIN</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">EXPLAIN</span> (<span class="kw">ANALYZE</span>, <span class="kw">BUFFERS</span>, <span class="kw">VERBOSE</span>)
+<span class="kw">SELECT</span> id, created_at, total
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> customer_id = <span class="num">42</span>
+<span class="kw">ORDER BY</span> created_at <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">50</span>;</code></pre></div>
+          <p>Các thành phần cần quan sát: loại scan, join strategy, estimated rows so với actual rows, số vòng lặp, buffer hit/read, sort, filter và thời gian ở từng node. Cost là đơn vị ước lượng nội bộ của planner, không phải mili giây.</p>
+          <div class="callout danger"><span class="symbol">!</span><p><strong>EXPLAIN ANALYZE thực thi câu lệnh.</strong> Với <code>SELECT</code>, nó chạy truy vấn; với <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>, nó thực sự thay đổi dữ liệu. Chỉ thử trên môi trường an toàn hoặc dùng transaction rồi rollback khi phù hợp; trigger và tác dụng phụ khác vẫn cần được cân nhắc.</p></div>
+          <h3>Chọn index theo access pattern</h3>
+          <div class="table-wrap"><table><thead><tr><th>Loại</th><th>Phù hợp với</th><th>Gợi ý</th></tr></thead><tbody>
+            <tr><td>B-tree</td><td>So sánh bằng, range, sort, prefix pattern phù hợp.</td><td>Loại mặc định cho phần lớn truy vấn OLTP.</td></tr>
+            <tr><td>GIN</td><td>Containment/element search trên JSONB, array, full-text.</td><td>Index mạnh cho tìm kiếm thành phần; tốn dung lượng và chi phí ghi.</td></tr>
+            <tr><td>GiST</td><td>Spatial, range và các toán tử theo cấu trúc.</td><td>Thường dùng cùng PostGIS hoặc range/exclusion.</td></tr>
+            <tr><td>BRIN</td><td>Bảng rất lớn, dữ liệu có tương quan vật lý với thứ tự cột.</td><td>Rất nhỏ, nhưng lọc có thể kém chính xác hơn B-tree.</td></tr>
+          </tbody></table></div>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · Index thực tế</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">-- Truy vấn lọc theo customer và sắp xếp theo thời gian</span>
+<span class="kw">CREATE INDEX</span> orders_customer_created_idx
+    <span class="kw">ON</span> orders (customer_id, created_at <span class="kw">DESC</span>);
+
+<span class="cm">-- Partial index: chỉ index nhóm bản ghi đang chờ</span>
+<span class="kw">CREATE INDEX</span> orders_pending_created_idx
+    <span class="kw">ON</span> orders (created_at)
+    <span class="kw">WHERE</span> status = <span class="str">'pending'</span>;
+
+<span class="cm">-- Expression index cho truy vấn không phân biệt hoa thường</span>
+<span class="kw">CREATE INDEX</span> users_lower_email_idx
+    <span class="kw">ON</span> users (<span class="fn">lower</span>(email));</code></pre></div>
+          <h3>Nguyên tắc tối ưu thường có hiệu quả</h3>
+          <div class="grid-2">
+            <article class="card"><span class="tag">01 / Predicate</span><h4>Giữ điều kiện có thể dùng index</h4><p>Tránh bọc cột trong function nếu chưa có expression index phù hợp. Kiểm tra cast không cần thiết và kiểu dữ liệu của tham số.</p></article>
+            <article class="card"><span class="tag">02 / Projection</span><h4>Chỉ lấy cột cần thiết</h4><p>Tránh <code>SELECT *</code> trên đường nóng; giảm I/O, dữ liệu truyền qua mạng và áp lực serialize.</p></article>
+            <article class="card"><span class="tag">03 / Cardinality</span><h4>Hiểu số dòng trước/sau JOIN</h4><p>Kiểm tra quan hệ một-nhiều, dữ liệu trùng và thống kê. Sai cardinality estimate có thể kéo theo plan kém.</p></article>
+            <article class="card"><span class="tag">04 / Pagination</span><h4>Keyset thay OFFSET lớn</h4><p>Phân trang theo khóa sắp xếp ổn định thay vì bỏ qua hàng trăm nghìn dòng bằng OFFSET.</p></article>
+          </div>
+          <div class="code-wrap"><div class="code-head"><span>SQL · Keyset pagination</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">-- Trang kế tiếp sau cặp (created_at, id) cuối trang trước</span>
+<span class="kw">SELECT</span> id, created_at, total
+<span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> (created_at, id) &lt; (<span class="str">$1</span>, <span class="str">$2</span>)
+<span class="kw">ORDER BY</span> created_at <span class="kw">DESC</span>, id <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">50</span>;</code></pre></div>
+          <p>Keyset yêu cầu thứ tự ổn định và cursor phản ánh đúng các cột sắp xếp. Khi dùng nhiều cột, điều kiện cursor phải tuân theo cùng thứ tự và chiều sort; dữ liệu cập nhật trong lúc phân trang vẫn có thể ảnh hưởng kết quả tùy yêu cầu nhất quán.</p>
+          <h3>Index có chi phí</h3>
+          <ul class="clean">
+            <li>Mỗi index chiếm storage và làm tăng chi phí ghi, vacuum và bảo trì.</li>
+            <li>Index có độ chọn lọc thấp không chắc hữu ích; planner có thể chọn sequential scan và đó có thể là quyết định tốt.</li>
+            <li>Index nhiều cột cần thiết kế theo query shape; không tồn tại công thức “cột có cardinality cao luôn đứng đầu” áp dụng cho mọi workload.</li>
+            <li>Sau khi nạp hoặc thay đổi lượng dữ liệu lớn, thống kê planner cần được cập nhật; autovacuum/autoanalyze thường đảm nhiệm việc này, nhưng cần kiểm tra thực tế.</li>
+          </ul>
+        </section>
+
+        <section class="section" id="transactions">
+          <div class="section-head"><div class="section-index">06</div><div><h2>Transaction & xử lý đồng thời</h2><span class="section-kicker">ACID · isolation · row locks · retries</span></div></div>
+          <p class="lead">Transaction gom nhiều thao tác thành một đơn vị logic: hoặc cùng commit, hoặc cùng rollback. Trong hệ thống có nhiều request đồng thời, vấn đề khó không chỉ là “câu SQL có đúng không?” mà còn là “hai luồng chạy cùng lúc thì kết quả có còn đúng không?”.</p>
+          <div class="grid-2">
+            <article class="card"><span class="tag">Atomicity</span><h4>Tính nguyên tử</h4><p>Toàn bộ thay đổi trong transaction thành công hoặc bị hủy.</p></article>
+            <article class="card"><span class="tag">Consistency</span><h4>Tính nhất quán</h4><p>Transaction hợp lệ giữ các invariant/constraint đã định nghĩa.</p></article>
+            <article class="card"><span class="tag">Isolation</span><h4>Tính cô lập</h4><p>Kiểm soát các hiệu ứng khi transaction chạy đồng thời.</p></article>
+            <article class="card"><span class="tag">Durability</span><h4>Tính bền vững</h4><p>Sau commit thành công, thay đổi được bảo vệ theo cấu hình durability của hệ thống.</p></article>
+          </div>
+          <h3>Mẫu transaction</h3>
+          <div class="code-wrap"><div class="code-head"><span>SQL · Commit / rollback</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">BEGIN</span>;
+
+<span class="kw">UPDATE</span> accounts
+<span class="kw">SET</span> balance = balance - <span class="num">100</span>
+<span class="kw">WHERE</span> id = <span class="num">1</span> <span class="kw">AND</span> balance &gt;= <span class="num">100</span>;
+
+<span class="kw">UPDATE</span> accounts
+<span class="kw">SET</span> balance = balance + <span class="num">100</span>
+<span class="kw">WHERE</span> id = <span class="num">2</span>;
+
+<span class="cm">-- Ứng dụng cần kiểm tra số dòng UPDATE và quy tắc nghiệp vụ.</span>
+<span class="kw">COMMIT</span>;</code></pre></div>
+          <p>Đây là minh họa cú pháp, chưa phải một quy trình chuyển tiền hoàn chỉnh. Trong ứng dụng, hãy kiểm tra kết quả mỗi thao tác, đảm bảo nguồn tồn tại, xử lý lỗi, giữ transaction ngắn và chỉ commit khi mọi điều kiện đều đạt. Tránh gọi API bên ngoài trong lúc đang giữ transaction.</p>
+          <h3>Isolation level trong PostgreSQL</h3>
+          <div class="table-wrap"><table><thead><tr><th>Level</th><th>Hành vi tổng quan</th><th>Điều cần thiết kế</th></tr></thead><tbody>
+            <tr><td>READ COMMITTED</td><td>Mặc định; mỗi statement có snapshot mới.</td><td>Hai câu SELECT trong cùng transaction có thể thấy dữ liệu commit mới ở giữa.</td></tr>
+            <tr><td>REPEATABLE READ</td><td>Snapshot ổn định hơn trong transaction; PostgreSQL ngăn các hiện tượng không phù hợp với mức này.</td><td>Transaction có thể gặp lỗi serialization trong một số xung đột; cần retry có giới hạn.</td></tr>
+            <tr><td>SERIALIZABLE</td><td>Phát hiện các lịch thực thi không thể xem như chạy tuần tự.</td><td>Có thể abort transaction; application phải có chiến lược retry toàn transaction.</td></tr>
+          </tbody></table></div>
+          <h3>Khóa hàng và cập nhật có điều kiện</h3>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · Atomic conditional update</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">-- Giảm số lượng nếu còn đủ hàng; một statement là một đơn vị nguyên tử</span>
+<span class="kw">UPDATE</span> inventory
+<span class="kw">SET</span> available = available - <span class="str">$1</span>
+<span class="kw">WHERE</span> sku = <span class="str">$2</span>
+  <span class="kw">AND</span> available &gt;= <span class="str">$1</span>
+<span class="kw">RETURNING</span> sku, available;</code></pre></div>
+          <p>Nếu không có dòng trả về, điều kiện không thỏa hoặc SKU không tồn tại. Constraint <code>CHECK (available &gt;= 0)</code> là lớp bảo vệ bổ sung. Với luồng phức tạp, có thể dùng <code>SELECT ... FOR UPDATE</code> để khóa dòng trước khi quyết định, nhưng phải giữ transaction ngắn và thiết kế thứ tự lấy khóa nhất quán.</p>
+          <h3>Deadlock và retry</h3>
+          <div class="grid-2">
+            <article class="card"><h4>Phòng ngừa</h4><p>Truy cập nhiều hàng theo cùng một thứ tự; tránh transaction dài; không chờ người dùng hoặc network trong transaction; index đúng để giảm thời gian giữ lock.</p></article>
+            <article class="card"><h4>Xử lý</h4><p>Bắt lỗi deadlock/serialization ở application, rollback và retry toàn bộ transaction với số lần giới hạn và backoff có jitter.</p></article>
+          </div>
+          <div class="callout warn"><span class="symbol">!</span><p><strong>Retry phải an toàn.</strong> Không retry mù quáng một thao tác có side effect ngoài database. Dùng idempotency key, unique constraint hoặc transactional outbox khi cần phối hợp thay đổi DB với việc phát sự kiện.</p></div>
+        </section>
+
+        <section class="section" id="operations">
+          <div class="section-head"><div class="section-index">07</div><div><h2>Vận hành PostgreSQL trong production</h2><span class="section-kicker">Reliability · observability · backup · security</span></div></div>
+          <p class="lead">Production không chỉ là database đang “UP”. Hệ thống tốt phải phát hiện suy giảm trước khi người dùng bị ảnh hưởng, phục hồi được sau sự cố, triển khai schema an toàn và giới hạn thiệt hại khi credential hoặc service bị xâm phạm.</p>
+          <h3>1. Backup và phục hồi</h3>
+          <div class="grid-2">
+            <article class="card"><span class="tag">Logical backup</span><h4><code>pg_dump</code> / <code>pg_restore</code></h4><p>Phù hợp backup/restore ở mức database hoặc object; linh hoạt khi di chuyển dữ liệu và nâng cấp phiên bản.</p></article>
+            <article class="card"><span class="tag">Physical backup</span><h4>Base backup + WAL</h4><p>Phù hợp phục hồi instance và point-in-time recovery (PITR) khi cấu hình lưu trữ WAL liên tục phù hợp.</p></article>
+          </div>
+          <div class="code-wrap"><div class="code-head"><span>Shell · Ví dụ thao tác backup</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm"># Logical backup dạng custom archive</span>
+pg_dump -Fc -d "$DATABASE_URL" -f app-db.dump
+
+<span class="cm"># Khôi phục vào database đích đã được tạo</span>
+pg_restore -d "$RESTORE_DATABASE_URL" app-db.dump
+
+<span class="cm"># Kiểm tra backup vật lý (với backup phù hợp)</span>
+pg_verifybackup /path/to/base-backup</code></pre></div>
+          <div class="callout danger"><span class="symbol">!</span><p><strong>Backup chưa được kiểm thử restore thì chưa phải bằng chứng phục hồi.</strong> Định nghĩa RPO (mức mất dữ liệu tối đa chấp nhận) và RTO (thời gian phục hồi mục tiêu); diễn tập restore định kỳ, kiểm tra tính nhất quán và ghi nhận thời gian thực tế.</p></div>
+          <h3>2. Monitoring và observability</h3>
+          <div class="table-wrap"><table><thead><tr><th>Nhóm tín hiệu</th><th>Cần quan sát</th><th>Dấu hiệu cảnh báo</th></tr></thead><tbody>
+            <tr><td>Connections</td><td>Active/idle connections, wait events, pool saturation.</td><td>Hết connection, nhiều session chờ hoặc idle in transaction.</td></tr>
+            <tr><td>Queries</td><td>Latency p95/p99, calls, rows, buffer reads, slow statements.</td><td>Query chậm tăng đột biến hoặc một fingerprint chiếm phần lớn tải.</td></tr>
+            <tr><td>Locks</td><td>Blocked sessions, deadlocks, lock wait duration.</td><td>Blocking chain dài hoặc DDL chờ lock kéo dài.</td></tr>
+            <tr><td>Storage / WAL</td><td>Disk free, WAL generation, archive failures, replication lag.</td><td>Đĩa sắp đầy, WAL archive bị tắc hoặc replica chậm dần.</td></tr>
+            <tr><td>Maintenance</td><td>Autovacuum progress, dead tuples, analyze freshness, transaction age.</td><td>Bloat tăng, vacuum không theo kịp hoặc nguy cơ transaction ID wraparound.</td></tr>
+          </tbody></table></div>
+          <div class="code-wrap"><div class="code-head"><span>SQL · Quan sát session đang chạy</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">SELECT</span>
+    pid,
+    usename,
+    state,
+    wait_event_type,
+    wait_event,
+    now() - query_start <span class="kw">AS</span> query_duration,
+    <span class="fn">left</span>(query, <span class="num">160</span>) <span class="kw">AS</span> query_sample
+<span class="kw">FROM</span> pg_stat_activity
+<span class="kw">WHERE</span> state <span class="kw">IS DISTINCT FROM</span> <span class="str">'idle'</span>
+<span class="kw">ORDER BY</span> query_start <span class="kw">NULLS LAST</span>;</code></pre></div>
+          <p>Cân nhắc extension <code>pg_stat_statements</code> để tổng hợp thống kê theo query fingerprint. Kết hợp metric database với metric ứng dụng và tracing; chỉ nhìn CPU hay tổng query count thường không đủ để tìm nguyên nhân.</p>
+          <h3>3. Connection management</h3>
+          <ul class="clean">
+            <li>Đặt giới hạn connection có tính đến số instance ứng dụng, worker, job và kết nối quản trị.</li>
+            <li>Dùng connection pool khi workload cần tái sử dụng kết nối; đánh giá PgBouncer hoặc pool ở application layer.</li>
+            <li>Không mở transaction lâu hơn cần thiết; tránh giữ connection khi ứng dụng đang chờ thao tác network khác.</li>
+            <li>Kiểm soát timeout phù hợp: connection, statement, lock và idle-in-transaction.</li>
+          </ul>
+          <h3>4. Migration không gây gián đoạn</h3>
+          <p>Đối với bảng lớn, migration cần cân nhắc lock, thời gian chạy, dung lượng đĩa, WAL, replication lag và khả năng rollback. Mẫu expand-and-contract thường an toàn hơn việc đổi schema và code cùng lúc.</p>
+          <div class="steps">
+            <div class="step"><div><strong>Expand</strong><p>Thêm cột/bảng mới theo hướng tương thích ngược; tránh đặt NOT NULL tức thì khi chưa có dữ liệu hợp lệ.</p></div></div>
+            <div class="step"><div><strong>Deploy code tương thích</strong><p>Code mới có thể đọc/ghi cả cấu trúc cũ và mới trong giai đoạn chuyển tiếp.</p></div></div>
+            <div class="step"><div><strong>Backfill có kiểm soát</strong><p>Chia batch, giới hạn tải, theo dõi lock/WAL/replication lag; thiết kế để có thể resume.</p></div></div>
+            <div class="step"><div><strong>Validate và contract</strong><p>Đối soát dữ liệu, chuyển đọc/ghi hoàn toàn, rồi mới loại bỏ cột hoặc logic cũ ở một đợt triển khai riêng.</p></div></div>
+          </div>
+          <div class="callout warn"><span class="symbol">!</span><p><strong><code>CREATE INDEX CONCURRENTLY</code></strong> giúp giảm cản trở ghi trong lúc tạo index, nhưng tốn nhiều công hơn và có giới hạn riêng: không chạy trong transaction block thông thường. Migration tool phải hỗ trợ chế độ chạy phù hợp.</p></div>
+          <h3>5. Bảo mật và kiểm soát truy cập</h3>
+          <div class="grid-2">
+            <article class="card"><h4>Least privilege</h4><p>Ứng dụng dùng role riêng, chỉ có quyền cần thiết trên schema/table/sequence. Không dùng superuser cho runtime.</p></article>
+            <article class="card"><h4>Credential hygiene</h4><p>Không hard-code password trong source; quản lý secret, rotate định kỳ và thu hồi credential khi nghi ngờ bị lộ.</p></article>
+            <article class="card"><h4>Transport & network</h4><p>Bật TLS phù hợp, giới hạn network access, dùng rule truy cập rõ ràng và tránh expose port database công khai không cần thiết.</p></article>
+            <article class="card"><h4>Safe SQL</h4><p>Dùng parameterized query; không nối chuỗi input người dùng vào SQL. Phân quyền migration khác quyền runtime.</p></article>
+          </div>
+          <h3>6. High availability và replication</h3>
+          <p>Streaming replication thường dùng để duy trì standby; synchronous replication có thể tăng mức đảm bảo commit nhưng làm thay đổi latency và availability trade-off. Replication không thay thế backup: thao tác xóa nhầm hoặc dữ liệu sai có thể được sao chép sang replica.</p>
+          <ul class="clean">
+            <li>Định nghĩa failover policy và ai có quyền kích hoạt.</li>
+            <li>Theo dõi replication lag và xác định mức data loss có thể xảy ra khi promote standby.</li>
+            <li>Diễn tập failover/failback, kiểm tra DNS/connection routing và cách ứng dụng khôi phục connection.</li>
+            <li>Giữ backup độc lập với cluster/credential production; kiểm tra khả năng phục hồi khi môi trường chính không còn truy cập được.</li>
+          </ul>
+        </section>
+
+        <section class="section" id="workflow">
+          <div class="section-head"><div class="section-index">08</div><div><h2>Quy trình thực chiến</h2><span class="section-kicker">Checklist trước khi release và trong vận hành</span></div></div>
+          <p class="lead">Dùng checklist này như một điểm kiểm tra khi thiết kế tính năng hoặc chuẩn bị đưa thay đổi database lên production. Đánh dấu trực tiếp để theo dõi tiến độ trên trang hiện tại.</p>
+          <div class="progress-shell">
+            <div class="progress-row"><strong>Tiến độ checklist</strong><span id="checkProgress">0 / 15 hoàn tất</span></div>
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+          <h3>Schema & data integrity</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Đã xác định entity, quan hệ, cardinality và nguồn sự thật cho từng thuộc tính.</span></label>
+            <label class="check"><input type="checkbox"><span>Primary key, foreign key, unique, not null và check constraint phản ánh invariant cần bảo vệ.</span></label>
+            <label class="check"><input type="checkbox"><span>Kiểu dữ liệu, precision, đơn vị, timezone và quy tắc NULL đã được xác định.</span></label>
+            <label class="check"><input type="checkbox"><span>Đã đánh giá index cho foreign key phía tham chiếu và các query path quan trọng.</span></label>
+            <label class="check"><input type="checkbox"><span>Migration có thể chạy lại/tiếp tục an toàn và có chiến lược rollback hoặc forward-fix.</span></label>
+          </div>
+          <h3>Performance & concurrency</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Truy vấn quan trọng đã được đo trên dữ liệu có quy mô và phân bố gần thực tế.</span></label>
+            <label class="check"><input type="checkbox"><span>Đã xem EXPLAIN (ANALYZE, BUFFERS) trong môi trường an toàn và hiểu scan/join/row estimate.</span></label>
+            <label class="check"><input type="checkbox"><span>Index mới có lợi ích đo được và chi phí ghi/storage được chấp nhận.</span></label>
+            <label class="check"><input type="checkbox"><span>Transaction ngắn, có quy tắc isolation/locking và xử lý retry/idempotency khi cần.</span></label>
+            <label class="check"><input type="checkbox"><span>Đã kiểm thử race condition cho các thao tác cập nhật tài nguyên dùng chung.</span></label>
+          </div>
+          <h3>Production readiness</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Backup có lịch chạy, lưu trữ độc lập và đã kiểm thử restore gần đây.</span></label>
+            <label class="check"><input type="checkbox"><span>Đã xác định RPO/RTO, quy trình khôi phục và người chịu trách nhiệm.</span></label>
+            <label class="check"><input type="checkbox"><span>Có dashboard/alert cho connections, latency, locks, disk, WAL, replication lag và autovacuum.</span></label>
+            <label class="check"><input type="checkbox"><span>Role runtime theo least privilege; secret, TLS và network access được quản lý.</span></label>
+            <label class="check"><input type="checkbox"><span>Có runbook cho slow query, connection exhaustion, disk full, failover và restore.</span></label>
+          </div>
+          <div class="callout"><span class="symbol">✓</span><p><strong>Định nghĩa xong một tính năng database:</strong> không chỉ là migration chạy thành công. Cần chứng minh dữ liệu hợp lệ, concurrency đúng, query đạt mục tiêu và có cách phục hồi khi sự cố xảy ra.</p></div>
+        </section>
+
+        <section class="section" id="glossary">
+          <div class="section-head"><div class="section-index">09</div><div><h2>Tra cứu nhanh</h2><span class="section-kicker">Thuật ngữ và tài liệu tham khảo chính thức</span></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Thuật ngữ</th><th>Giải thích ngắn</th></tr></thead><tbody>
+            <tr><td>Cardinality</td><td>Số lượng hoặc quan hệ số lượng giữa các bản ghi; trong query planning còn liên quan số dòng ước tính/trả về.</td></tr>
+            <tr><td>MVCC</td><td>Cơ chế đồng thời đa phiên bản, giúp transaction đọc theo snapshot.</td></tr>
+            <tr><td>WAL</td><td>Write-Ahead Log; nhật ký thay đổi dùng cho durability, recovery và replication.</td></tr>
+            <tr><td>Vacuum</td><td>Quản lý tuple đã lỗi thời trong mô hình MVCC và hỗ trợ tránh transaction ID wraparound.</td></tr>
+            <tr><td>Execution plan</td><td>Cây các bước mà planner/executor sử dụng để thực hiện truy vấn.</td></tr>
+            <tr><td>Idempotency</td><td>Lặp lại cùng một yêu cầu không tạo thêm hiệu ứng ngoài ý muốn.</td></tr>
+            <tr><td>RPO / RTO</td><td>Recovery Point Objective / Recovery Time Objective: mục tiêu mất dữ liệu và thời gian phục hồi.</td></tr>
+            <tr><td>Connection pool</td><td>Tái sử dụng và giới hạn số kết nối database để kiểm soát tài nguyên.</td></tr>
+            <tr><td>Backfill</td><td>Điền hoặc chuyển đổi dữ liệu cũ theo schema/logic mới.</td></tr>
+          </tbody></table></div>
+          <h3>Tài liệu nên đọc tiếp</h3>
+          <p>Các liên kết dưới đây trỏ đến tài liệu chính thức của PostgreSQL. Chọn đúng tài liệu theo phiên bản server đang chạy; trang “current” có thể thay đổi theo phiên bản mới.</p>
+          <div class="grid-2">
+            <article class="card"><span class="tag">FOUNDATION</span><h4>PostgreSQL Tutorial</h4><p>Phần nhập môn về tạo bảng, truy vấn, join, aggregate và transaction.</p><p><a href="https://www.postgresql.org/docs/current/tutorial.html" target="_blank" rel="noopener">Mở PostgreSQL Tutorial ↗</a></p></article>
+            <article class="card"><span class="tag">DATA MODELING</span><h4>Constraints</h4><p>Primary key, foreign key, unique, check và exclusion constraint.</p><p><a href="https://www.postgresql.org/docs/current/ddl-constraints.html" target="_blank" rel="noopener">Mở Constraints ↗</a></p></article>
+            <article class="card"><span class="tag">PERFORMANCE</span><h4>Using EXPLAIN</h4><p>Cách đọc plan, estimated cost, actual rows và execution statistics.</p><p><a href="https://www.postgresql.org/docs/current/using-explain.html" target="_blank" rel="noopener">Mở Using EXPLAIN ↗</a></p></article>
+            <article class="card"><span class="tag">INDEXES</span><h4>Index Types</h4><p>Các loại index, operator class và cách chọn index phù hợp.</p><p><a href="https://www.postgresql.org/docs/current/indexes.html" target="_blank" rel="noopener">Mở Indexes ↗</a></p></article>
+            <article class="card"><span class="tag">CONCURRENCY</span><h4>Transaction Isolation</h4><p>Isolation level và các hiện tượng đồng thời trong PostgreSQL.</p><p><a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">Mở Transaction Isolation ↗</a></p></article>
+            <article class="card"><span class="tag">OPERATIONS</span><h4>Backup & Recovery</h4><p>Logical backup, physical backup và chiến lược phục hồi.</p><p><a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener">Mở Backup and Restore ↗</a></p></article>
+          </div>
+          <div class="grid-2">
+            <article class="card"><h4>Monitoring Database Activity</h4><p>Statistics views, activity monitoring và cách quan sát trạng thái server.</p><p><a href="https://www.postgresql.org/docs/current/monitoring.html" target="_blank" rel="noopener">Mở Monitoring ↗</a></p></article>
+            <article class="card"><h4>Routine Vacuuming</h4><p>Vacuum, analyze, autovacuum và quản lý tuple cũ.</p><p><a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">Mở Routine Vacuuming ↗</a></p></article>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-row"><span>SQL / PostgreSQL Field Guide · Nội dung học tập, không thay thế runbook của hệ thống cụ thể.</span><a class="back-top" href="#top">Lên đầu trang ↑</a></div>
+          <p class="muted">Khi áp dụng vào production, luôn đối chiếu hành vi và cú pháp với phiên bản PostgreSQL, cấu hình triển khai, workload và yêu cầu nghiệp vụ thực tế.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const sidebar = document.getElementById('sidebar');
+      const menuToggle = document.getElementById('menuToggle');
+      menuToggle.addEventListener('click', () => {
+        const opened = sidebar.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(opened));
+      });
+      sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }));
+
+      document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', async () => {
+          const code = button.closest('.code-wrap').querySelector('pre code').innerText;
+          const original = button.textContent;
+          try {
+            await navigator.clipboard.writeText(code);
+            button.textContent = 'Đã copy';
+          } catch (err) {
+            const area = document.createElement('textarea');
+            area.value = code; area.style.position = 'fixed'; area.style.opacity = '0';
+            document.body.appendChild(area); area.select();
+            try { document.execCommand('copy'); button.textContent = 'Đã copy'; }
+            catch (_) { button.textContent = 'Không copy được'; }
+            area.remove();
+          }
+          window.setTimeout(() => button.textContent = original, 1500);
+        });
+      });
+
+      const search = document.getElementById('topicSearch');
+      const topics = [...document.querySelectorAll('#topicIndex .topic-link')];
+      search.addEventListener('input', () => {
+        const term = search.value.trim().toLocaleLowerCase('vi');
+        topics.forEach(topic => {
+          topic.classList.toggle('hidden-by-search', !topic.textContent.toLocaleLowerCase('vi').includes(term));
+        });
+      });
+
+      const checks = [...document.querySelectorAll('.check input')];
+      const progress = document.getElementById('checkProgress');
+      const fill = document.getElementById('progressFill');
+      const updateProgress = () => {
+        const done = checks.filter(check => check.checked).length;
+        progress.textContent = `${done} / ${checks.length} hoàn tất`;
+        fill.style.width = `${checks.length ? done / checks.length * 100 : 0}%`;
+      };
+      checks.forEach(check => check.addEventListener('change', updateProgress));
+      updateProgress();
+
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const navLinks = [...document.querySelectorAll('.nav-link')];
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+          }
+        });
+      }, { rootMargin: '-28% 0px -62% 0px', threshold: 0 });
+      sections.forEach(section => observer.observe(section));
+    })();
+  </script>
+</body>
+</html>

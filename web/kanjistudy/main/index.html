@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#292820">
+  <meta name="description" content="KanjiMichi — lộ trình học Kanji và tiếng Nhật theo Minna no Nihongo.">
+  <title>KanjiMichi — Học Kanji có lộ trình</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Thanh điều hướng">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true" style="background-image:url('assets/genshin/brand-everlasting-dream.jpg');"></div>
+        <div>
+          <strong>KanjiMichi</strong>
+          <span>đường học Kanji</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Đóng menu">×</button>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button class="nav-item active" type="button" data-view="dashboard"><span>⌂</span> Tổng quan</button>
+        <button class="nav-item" type="button" data-view="learn"><span>◉</span> Học Kanji</button>
+        <button class="nav-item" type="button" data-view="search"><span>⌕</span> Tra cứu</button>
+        <button class="nav-item" type="button" data-view="writing"><span>✎</span> Luyện viết</button>
+        <button class="nav-item" type="button" data-view="quiz"><span>✓</span> Kiểm tra</button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="section-label">EIGOBAN · 50 UNIT</div>
+        <button class="lesson-link" type="button" data-course-book="I">
+          <span>Quyển I</span><small>Unit 1–20</small><b>→</b>
+        </button>
+        <button class="lesson-link" type="button" data-lesson="21">
+          <span>Ôn tập</span><small>Unit 21–23</small><b>↻</b>
+        </button>
+        <button class="lesson-link" type="button" data-course-book="II">
+          <span>Quyển II</span><small>Unit 24–50</small><b>→</b>
+        </button>
+
+        <div class="section-label minna-sidebar-label">MINNA NO NIHONGO · 50 BÀI</div>
+        <button class="lesson-link minna-shortcut" type="button" data-minna-current="true">
+          <span>Bài hiện tại</span><small id="minnaCurrentSidebarLabel">Tiếp tục học</small><b>↗</b>
+        </button>
+        <button class="lesson-link minna-shortcut" type="button" data-minna-shortcut="1">
+          <span>Quyển I</span><small>Bài 1–25</small><b>→</b>
+        </button>
+        <button class="lesson-link minna-shortcut" type="button" data-minna-shortcut="26">
+          <span>Quyển II</span><small>Bài 26–50</small><b>→</b>
+        </button>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="streak">
+          <span aria-hidden="true">▣</span>
+          <div><strong>Đã lưu trên máy</strong><small>tiến độ học của bạn</small></div>
+        </div>
+        <button class="nav-item" id="helpButton" type="button"><span>?</span> Trợ giúp</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-btn" id="mobileMenu" type="button" aria-label="Mở menu" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb">
+          <span>Trang chủ</span><i>/</i><strong id="pageLabel">Tổng quan</strong>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Đổi giao diện" title="Đổi giao diện">☼</button>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView" aria-label="Tổng quan">
+        <div class="hero">
+          <div>
+            <div class="eyebrow">MINNA NO NIHONGO KANJI EIGOBAN · 2ND EDITION</div>
+            <h1>Học một chút,<br><em>tiến bộ mỗi ngày.</em></h1>
+            <p>50 unit · Quyển I và II · tiến độ được lưu trên thiết bị này.</p>
+            <button class="primary-btn" id="continueBtn" type="button">Tiếp tục bài học <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true" style="background-image:url('assets/genshin/hero-summertide.jpg');"></div>
+        </div>
+
+        <p class="course-notice" id="courseNotice">Danh sách Kanji theo unit đã sẵn sàng. Nghĩa và cách đọc chưa có trong dữ liệu khóa học.</p>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-learned" data-dashboard-card="learned">
+            <div class="stat-wrap">
+              <div><strong id="learnedCount">0</strong><span>Kanji đã nhớ</span></div>
+              <span class="stat-badge">0%</span>
+            </div>
+            <div class="stat-progress"><span style="width:0%"></span></div>
+          </div>
+          <div class="stat-card stat-time" data-dashboard-card="time">
+            <div class="stat-wrap">
+              <div><strong id="studyTime">0</strong><span>phút học hôm nay</span></div>
+              <span class="stat-badge">→</span>
+            </div>
+            <div class="stat-trend">+0%</div>
+          </div>
+          <div class="stat-card stat-units" data-dashboard-card="units">
+            <div class="stat-wrap">
+              <div><strong id="unitCount">0</strong><span>/ 50 unit đã mở</span></div>
+              <span class="stat-badge">→</span>
+            </div>
+            <div class="stat-trend">→</div>
+          </div>
+        </div>
+
+        <div class="dashboard-rows">
+          <div class="dashboard-row">
+            <div class="panel dashboard-panel dashboard-lesson">
+              <div class="panel-heading">
+                <div><div class="eyebrow">LỘ TRÌNH CỦA BẠN</div><h2>50 unit theo sách</h2></div>
+                <button class="text-btn" type="button" data-view-target="learn">Mở lộ trình →</button>
+              </div>
+              <div class="current-lesson">
+                <div class="lesson-number">I/II</div>
+                <div class="lesson-info">
+                  <span class="tag">DỮ LIỆU NGUỒN</span>
+                  <h3>220 + 316 Kanji mới theo khung</h3>
+                  <p>Unit 21–23 là hoạt động ôn, không thêm Kanji.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel dashboard-panel dashboard-upcoming">
+              <div class="panel-heading">
+                <div><div class="eyebrow">SẮP TẠI ĐẾN HẠN</div><h2>Ôn tập sớm nhất</h2></div>
+              </div>
+              <div class="upcoming-list" id="upcomingList">
+                <div class="upcoming-empty">Chưa có chữ đến hạn ôn tập.</div>
+              </div>
+              <button class="secondary-btn full" id="startReviewCard" type="button">Mở bài ôn tập →</button>
+            </div>
+          </div>
+
+          <div class="dashboard-row">
+            <div class="panel dashboard-panel dashboard-quick">
+              <div class="panel-heading">
+                <div><div class="eyebrow">NHANH CHÁCH</div><h2>Lựa chọn phổ biến</h2></div>
+              </div>
+              <div class="quick-grid" id="quickGrid">
+                <button class="quick-card" data-quick="learn" type="button">
+                  <div class="quick-icon">◉</div>
+                  <div class="quick-info"><strong>Học Kanji</strong><span>Mở lộ trình unit</span></div>
+                  <span class="quick-arrow">→</span>
+                </button>
+                <button class="quick-card" data-quick="search" type="button">
+                  <div class="quick-icon">⌕</div>
+                  <div class="quick-info"><strong>Tra cứu</strong><span>Tìm Kanji, từ vựng</span></div>
+                  <span class="quick-arrow">→</span>
+                </button>
+                <button class="quick-card" data-quick="writing" type="button">
+                  <div class="quick-icon">✎</div>
+                  <div class="quick-info"><strong>Luyện viết</strong><span>Viết nét, nhận diện</span></div>
+                  <span class="quick-arrow">→</span>
+                </button>
+                <button class="quick-card" data-quick="quiz" type="button">
+                  <div class="quick-icon">✓</div>
+                  <div class="quick-info"><strong>Kiểm tra</strong><span>Thi thử, ôn SRS</span></div>
+                  <span class="quick-arrow">→</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel dashboard-panel dashboard-streak">
+              <div class="panel-heading">
+                <div><div class="eyebrow">HOẠT ĐỘNG</div><h2>Gần đây</h2></div>
+              </div>
+              <div class="streak-card" id="streakCard">
+                <div class="streak-now">0 ngày</div>
+                <div class="streak-label">chuỗi học liên tiếp</div>
+              </div>
+              <div class="activity-list" id="activityList">
+                <div class="activity-empty">Chưa có hoạt động học tập.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="learnView" aria-label="Lộ trình học Kanji">
+        <div class="page-intro">
+          <div>
+            <div class="eyebrow">LỘ TRÌNH EIGOBAN</div>
+            <h1>50 unit · 2 quyển</h1>
+            <p>Học Kanji theo thứ tự trong sách; lật thẻ để xem thông tin và tự đánh dấu tiến độ.</p>
+          </div>
+          <div class="overall-progress">
+            <strong id="overallCount">0 / —</strong><span>Kanji đã nhớ</span>
+            <div class="progress-line"><span id="overallBar" style="width:0%"></span></div>
+          </div>
+        </div>
+
+        <h2 class="volume-heading">Quyển I · Unit 1–20</h2>
+        <div class="lesson-cards" id="bookOneUnits"></div>
+        <h2 class="volume-heading">Quyển II · Unit 21–50</h2>
+        <div class="lesson-cards" id="bookTwoUnits"></div>
+
+        <div class="study-box hidden" id="studyBox">
+          <div class="study-head">
+            <div><div class="eyebrow" id="studyLessonLabel"></div><h2 id="studyLessonTitle"></h2></div>
+            <button class="secondary-btn" id="closeStudy" type="button">← Quay lại</button>
+          </div>
+          <div class="study-progress-wrap">
+            <div class="study-progress-label"><span>Tiến độ bài học</span><strong id="cardPosition"></strong></div>
+            <div class="study-progress"><span id="studyProgressBar"></span></div>
+          </div>
+          <div id="studyCard" class="study-cards"></div>
+          <div class="study-actions" id="studyActions">
+            <button class="secondary-btn flip-action" id="flipCard" type="button" aria-pressed="false">Hiện thông tin</button>
+            <div class="study-self-check">
+              <span>Bạn nhớ chữ này không?</span>
+              <button class="review-action" id="markReview" type="button">↻ Cần ôn lại</button>
+              <button class="known-action" id="markKnown" type="button">✓ Đã nhớ</button>
+            </div>
+          </div>
+          <div class="study-controls" id="studyControls">
+            <button class="secondary-btn" id="prevCard" type="button">← Trước</button>
+            <button class="primary-btn" id="nextCard" type="button">Tiếp theo →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="searchView" aria-label="Tra cứu">
+        <div class="page-intro">
+          <div><div class="eyebrow">TỪ ĐIỂN KANJI &amp; TỪ VỰNG</div><h1>Tra cứu nhanh</h1><p>Tìm từ vựng Nhật–Việt và Kanji trong dữ liệu hiện có.</p></div>
+        </div>
+
+        <div class="search-mode-switch">
+          <button class="active" type="button" data-search-mode="text">Tra Kanji</button>
+          <button type="button" data-search-mode="vocabulary">Tra từ vựng</button>
+          <button type="button" data-search-mode="handwriting">Viết tay</button>
+          <button type="button" data-search-mode="translate">Dịch câu &amp; Nhiều Kanji</button>
+        </div>
+
+        <div id="textSearchPanel">
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Tìm Kanji, cách đọc, nghĩa..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+            <button class="search-clear" id="clearSearch" type="button" aria-label="Xóa nội dung tìm kiếm">×</button>
+          </div>
+          <div class="filter-row search-filters">
+            <label>Unit <select id="unitFilter"><option value="">Tất cả</option></select></label>
+            <label>JLPT <select id="jlptFilter"><option value="">Tất cả</option><option value="1">N1</option><option value="2">N2</option><option value="3">N3</option><option value="4">N4</option><option value="5">N5</option></select></label>
+            <label>Số nét <select id="strokeFilter"><option value="">Tất cả</option><option value="1-5">1–5</option><option value="6-10">6–10</option><option value="11-15">11–15</option><option value="16+">16+</option></select></label>
+            <label>Trạng thái <select id="statusFilter"><option value="">Tất cả</option><option value="known">Đã nhớ</option><option value="review">Cần ôn</option><option value="unmarked">Chưa đánh dấu</option></select></label>
+            <label>Sắp xếp <select id="searchSort"><option value="unit">Theo thứ tự bài</option><option value="strokes">Ít nét trước</option><option value="jlpt">JLPT thấp trước</option><option value="kana">Theo chữ</option></select></label>
+            <label class="favorites-only"><input id="favoritesOnly" type="checkbox"> Chỉ yêu thích</label>
+            <button class="secondary-btn" id="clearSearchFilters" type="button">Xóa lọc</button>
+          </div>
+          <p class="search-result-count" id="searchResultCount" aria-live="polite"></p>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div id="vocabularySearchPanel" class="vocabulary-search-panel hidden">
+          <div class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="vocabularySearchInput" type="search" placeholder="Tìm từ tiếng Nhật, cách đọc hoặc nghĩa tiếng Việt…" autocomplete="off">
+            <button class="search-clear" id="clearVocabularySearch" type="button" aria-label="Xóa tìm kiếm từ vựng">×</button>
+          </div>
+          <div class="filter-row search-filters">
+            <label>Quyển <select id="vocabularyBookFilter"><option value="">Cả hai quyển</option><option value="I">Quyển I · Bài 1–25</option><option value="II">Quyển II · Bài 26–50</option></select></label>
+            <label>Bài <select id="vocabularyLessonFilter"><option value="">Tất cả bài</option></select></label>
+            <label class="favorites-only"><input id="vocabularyReadingOnly" type="checkbox"> Có cách đọc</label>
+            <button class="secondary-btn" id="clearVocabularyFilters" type="button">Xóa lọc</button>
+          </div>
+          <p class="search-result-count" id="vocabularyResultCount" aria-live="polite">Đang tải từ vựng…</p>
+          <div class="vocabulary-search-results" id="vocabularySearchResults"></div>
+        </div>
+
+        <div id="handwritingSearchPanel" class="handwriting-panel hidden">
+          <div class="handwriting-intro"><h2>Viết một Kanji vào ô bên dưới</h2><p>Viết theo nét thông thường bằng chuột, ngón tay hoặc bút cảm ứng. Nhận diện chạy ngay trên trình duyệt.</p></div>
+          <div class="handwriting-layout">
+            <div class="writing-grid"><canvas id="searchCanvas" width="320" height="320" aria-label="Ô viết Kanji để tra cứu"></canvas></div>
+            <div class="recognition-results" id="searchCandidates"></div>
+          </div>
+        </div>
+
+        <div id="translateSearchPanel" class="translate-panel hidden" style="padding: 10px 0;">
+          <div class="page-intro"><h2>Dịch câu &amp; Phân tích nhiều Kanji</h2><p>Nhập câu tiếng Nhật, dán văn bản hoặc viết tay từng chữ để bổ sung vào ô dịch và phân tích.</p></div>
+          <div style="display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start;">
+            <div>
+              <div class="search-box" style="display:flex; flex-direction:column; align-items:stretch; padding:12px; background:var(--surface); border:1px solid var(--line); border-radius:12px;">
+                <textarea id="translateInput" rows="5" placeholder="Nhập câu tiếng Nhật hoặc dán nhiều Kanji vào đây (ví: 私は日本語を勉強しています)..." style="width:100%; border:0; background:transparent; font-size:15px; resize:vertical; outline:none; font-family:inherit; color:inherit;"></textarea>
+              </div>
+              <div class="search-filters" style="margin-top: 14px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <button class="primary-btn" id="openGoogleTranslateBtn" type="button">Mở Google Dịch (Nhật → Việt) ↗</button>
+                <button class="secondary-btn" id="localTranslateBtn" type="button">Phân tích Kanji &amp; Tra cứu cục bộ</button>
+              </div>
+            </div>
+            <div style="background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px;">
+              <h3 style="font-size: 14px; margin-bottom: 8px;">Viết tay bổ sung chữ</h3>
+              <div class="writing-canvas-wrap" style="text-align: center;">
+                <div class="writing-grid"><canvas id="translateCanvas" width="240" height="240" aria-label="Ô viết tay bổ sung chữ"></canvas></div>
+                <div class="canvas-actions" style="display: flex; gap: 6px; justify-content: center; margin-top: 8px;">
+                  <button class="secondary-btn" type="button" data-canvas-undo="translateCanvas" style="padding: 4px 8px; font-size: 11px;">Hoàn tác</button>
+                  <button class="secondary-btn" type="button" data-canvas-clear="translateCanvas" style="padding: 4px 8px; font-size: 11px;">Xóa</button>
+                </div>
+                <button class="primary-btn" id="recognizeTranslate" type="button" style="width: 100%; margin-top: 8px; padding: 8px; font-size: 12px;">Nhận diện &amp; Thêm vào ô</button>
+              </div>
+              <div id="translateCandidates" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px;"></div>
+            </div>
+          </div>
+          <div id="translateResultContainer" style="margin-top: 20px;"></div>
+        </div>
+      </section>
+
+      <section class="view" id="writingView" aria-label="Luyện viết Kanji">
+        <div class="page-intro"><div><div class="eyebrow">LUYỆN VIẾT KANJI</div><h1>Học qua từng nét</h1><p>Xem thứ tự nét hoặc luyện viết và tự kiểm tra bằng nhận diện chữ viết tay.</p></div></div>
+        <div class="writing-modes">
+          <button class="active" type="button" data-writing-mode="learn">Học nét</button>
+          <button type="button" data-writing-mode="practice">Luyện viết</button>
+          <button type="button" data-writing-mode="test">Kiểm tra</button>
+        </div>
+        <div class="writing-toolbar">
+          <label>Chọn Kanji <select id="writingKanjiSelect"></select></label>
+          <label id="testPromptTypeWrap" class="hidden">Dạng câu hỏi <select id="testPromptType"><option value="meaning">Nghĩa</option><option value="reading">Cách đọc</option><option value="random">Thử thách ngẫu nhiên</option></select></label>
+          <button class="secondary-btn" id="newWritingQuestion" type="button">Kanji ngẫu nhiên</button>
+        </div>
+
+        <div id="learnWritingPanel" class="writing-mode-panel">
+          <div class="writing-info">
+            <div>
+              <span class="eyebrow">KANJI ĐANG HỌC</span>
+              <div class="writing-target" id="writingTargetDisplay">漢</div>
+              <h2 id="writingMeaning"></h2><p id="writingReadings"></p><p id="writingMeta"></p>
+              <label class="toggle-label"><input type="checkbox" id="showLearnTarget" checked> Hiện mẫu Kanji</label>
+            </div>
+            <div class="stroke-guide" id="strokeGuide">
+              <p>Animation thứ tự nét</p><div class="stroke-stage" id="strokeStage"></div>
+              <div class="stroke-buttons">
+                <button class="secondary-btn" id="strokePrev" type="button">← Nét trước</button>
+                <button class="primary-btn" id="strokePlay" type="button">Phát lại</button>
+                <button class="secondary-btn" id="strokePause" type="button">Tạm dừng</button>
+                <button class="secondary-btn" id="strokeNext" type="button">Nét tiếp →</button>
+              </div>
+              <label>Tốc độ <select id="strokeSpeed"><option value="1200">Chậm</option><option value="700" selected>Vừa</option><option value="350">Nhanh</option></select></label>
+            </div>
+          </div>
+        </div>
+
+        <div id="practiceWritingPanel" class="writing-mode-panel hidden">
+          <p class="muted">Viết Kanji đang chọn. Bật mẫu nếu cần gợi ý; công cụ nhận diện chữ và đếm nét. Thứ tự nét không được chấm tự động.</p>
+          <label class="toggle-label"><input type="checkbox" id="showWritingGuide" checked> Hiện Kanji mẫu</label>
+          <div class="practice-target" id="practiceTarget"></div>
+          <div class="writing-canvas-wrap">
+            <div class="writing-grid"><canvas id="practiceCanvas" width="320" height="320" aria-label="Ô luyện viết Kanji"></canvas></div>
+            <div class="canvas-actions">
+              <button class="secondary-btn" type="button" data-canvas-undo="practiceCanvas">Hoàn tác</button>
+              <button class="secondary-btn" type="button" data-canvas-redo="practiceCanvas">Làm lại nét</button>
+              <button class="secondary-btn" type="button" data-canvas-clear="practiceCanvas">Xóa</button>
+            </div>
+            <button class="primary-btn recognize-button" id="checkPractice" type="button">Kiểm tra nét viết</button>
+            <p class="muted" id="practiceFeedback" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div id="testWritingPanel" class="writing-mode-panel hidden">
+          <p class="muted writing-test-summary" id="writingTestSummary"></p>
+          <div class="test-question"><span class="eyebrow" id="testProgress">CÂU HỎI</span><h2 id="testPrompt">Chọn bắt đầu để nhận câu hỏi.</h2><button class="secondary-btn" id="startWritingTest" type="button">Bắt đầu kiểm tra</button></div>
+          <div class="writing-canvas-wrap">
+            <div class="writing-grid"><canvas id="testCanvas" width="320" height="320" aria-label="Ô trả lời kiểm tra viết Kanji"></canvas></div>
+            <div class="canvas-actions">
+              <button class="secondary-btn" type="button" data-canvas-undo="testCanvas">Hoàn tác</button>
+              <button class="secondary-btn" type="button" data-canvas-redo="testCanvas">Làm lại nét</button>
+              <button class="secondary-btn" type="button" data-canvas-clear="testCanvas">Xóa</button>
+            </div>
+            <button class="primary-btn recognize-button" id="submitWritingTest" type="button">Nộp câu trả lời</button>
+            <button class="secondary-btn" id="showWritingAnswer" type="button">Hiện đáp án</button>
+            <div class="writing-answer-display" id="writingAnswer" lang="ja" hidden></div>
+            <div class="test-feedback" id="testFeedback" aria-live="polite"></div>
+            <button class="secondary-btn hidden" id="nextWritingQuestion" type="button">Câu tiếp theo →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view minna-view" id="minnaView" aria-label="Minna no Nihongo"></section>
+
+      <section class="view" id="quizView" aria-label="Kiểm tra Kanji">
+        <div class="quiz-shell" id="quizStart" style="background-image:url('assets/genshin/quiz-3rd-anniversary.jpg');background-size:cover;background-position:center;">
+          <div class="quiz-orb">✓</div>
+          <div class="eyebrow">ĐÁNH GIÁ KANJI</div>
+          <h1>Chọn bài kiểm tra</h1>
+          <p>Quick Test, ôn SRS, bài tuần, viết, thi thử JLPT và lịch sử.</p>
+          <button class="primary-btn" id="beginQuiz" type="button">Mở danh sách bài kiểm tra →</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Đã lưu tiến độ học tập</div>
+
+  <script src="furigana.js"></script>
+  <script src="vendor/kanjicanvas/kanji-canvas.min.js"></script>
+  <script src="vendor/kanjicanvas/ref-patterns.js"></script>
+  <script src="app.js"></script>
+  <script src="handwriting.js"></script>
+  <script src="assessment.js"></script>
+  <script src="audio-service.js"></script>
+  <script src="minna.js"></script>
+</body>
+</html>

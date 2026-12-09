@@ -1,0 +1,6860 @@
+{
+  "metadata": {
+    "title": "Minna no Nihongo I & II – bộ học bổ trợ tiếng Việt",
+    "version": "1.0.0",
+    "lesson_count": 50,
+    "book_split": {
+      "Minna no Nihongo I": "Bài 1–25",
+      "Minna no Nihongo II": "Bài 26–50"
+    },
+    "content_scope": "Bộ từ vựng chọn lọc bổ trợ theo chủ đề; điểm ngữ pháp trọng tâm theo tiến trình 50 bài; ví dụ và bài tập được tự biên soạn. Không phải bản sao đầy đủ danh mục từ vựng, hội thoại hoặc bài tập có bản quyền của giáo trình. Mỗi bài có 2 nhóm ngữ pháp trọng tâm; một số nhóm gộp nhiều biến thể/mẫu liên quan. Đây chưa phải danh sách đầy đủ 197 điểm ngữ pháp và cũng không phải danh mục từ vựng đầy đủ của sách.",
+    "totals": {
+      "lesson_count": 50,
+      "vocabulary_entries": 300,
+      "grammar_points": 100,
+      "unique_example_sentences": 100,
+      "important_notes": 100,
+      "practice_items": 100,
+      "grammar_to_example_links": 100
+    },
+    "furigana": {
+      "enabled_by_default": false,
+      "toggle_label_vi": "Hiện Furigana",
+      "toggle_scopes": [
+        "toàn website",
+        "từng bài",
+        "từng thẻ từ vựng",
+        "từng ví dụ"
+      ],
+      "storage_key": "minna-learning.showFurigana",
+      "rendering": "Mỗi segment có reading được render bằng ruby khi showFurigana=true; khi false chỉ render text.",
+      "segment_schema": [
+        {
+          "text": "私",
+          "reading": "わたし"
+        },
+        {
+          "text": "は"
+        },
+        {
+          "text": "学生",
+          "reading": "がくせい"
+        },
+        {
+          "text": "です。"
+        }
+      ],
+      "important": "Không tự đoán cách đọc ở frontend. Dùng reading được lưu trong từng segment và bổ sung kiểm duyệt cho các mục thiếu."
+    },
+    "quality_check": {
+      "lesson_numbers_sequential_1_to_50": true,
+      "book_split_correct": true,
+      "example_ids_unique": true,
+      "grammar_example_links_resolve": true,
+      "vocabulary_readings_present": true,
+      "unannotated_kanji_segments_in_examples": [],
+      "dangling_grammar_example_links": [],
+      "missing_vocabulary_readings": []
+    },
+    "sources_for_sequence_verification": [
+      {
+        "name": "OK JLPT – Minna no Nihongo Grammar, 50 lessons",
+        "url": "https://okjlpt.com/en/textbooks/minna2/grammar"
+      },
+      {
+        "name": "VNJPCLUB – Elementary I Grammar, Lessons 1–25",
+        "url": "https://www.vnjpclub.com/en/minna-no-nihongo-grammar-elementary-1-n5/"
+      },
+      {
+        "name": "VNJPCLUB – Elementary II Grammar, Lessons 26–50",
+        "url": "https://www.vnjpclub.com/en/minna-no-nihongo-grammar-elementary-2-n4/"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "lesson": 1,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Giới thiệu bản thân",
+      "vocabulary": [
+        {
+          "id": "L01-V01",
+          "word": "私",
+          "reading": "わたし",
+          "meaning_vi": "tôi"
+        },
+        {
+          "id": "L01-V02",
+          "word": "学生",
+          "reading": "がくせい",
+          "meaning_vi": "học sinh, sinh viên"
+        },
+        {
+          "id": "L01-V03",
+          "word": "先生",
+          "reading": "せんせい",
+          "meaning_vi": "giáo viên"
+        },
+        {
+          "id": "L01-V04",
+          "word": "会社員",
+          "reading": "かいしゃいん",
+          "meaning_vi": "nhân viên công ty"
+        },
+        {
+          "id": "L01-V05",
+          "word": "医者",
+          "reading": "いしゃ",
+          "meaning_vi": "bác sĩ"
+        },
+        {
+          "id": "L01-V06",
+          "word": "日本人",
+          "reading": "にほんじん",
+          "meaning_vi": "người Nhật"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L01-G01",
+          "pattern": "N1 は N2 です",
+          "form": "Danh từ + は + danh từ + です",
+          "explanation_vi": "Giới thiệu hoặc xác định người/vật.",
+          "example_id": "L01-E01"
+        },
+        {
+          "id": "L01-G02",
+          "pattern": "N1 は N2 じゃありません",
+          "form": "Danh từ + は + danh từ + じゃありません",
+          "explanation_vi": "Phủ định danh từ; trang trọng hơn: ではありません。",
+          "example_id": "L01-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L01-E01",
+          "segments": [
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "留学生",
+              "reading": "りゅうがくせい"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "わたしはりゅうがくせいです。",
+          "meaning_vi": "Tôi là du học sinh."
+        },
+        {
+          "id": "L01-E02",
+          "segments": [
+            {
+              "text": "兄",
+              "reading": "あに"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "医者",
+              "reading": "いしゃ"
+            },
+            {
+              "text": "じゃありません。"
+            }
+          ],
+          "kana_full": "あにはいしゃじゃありません。",
+          "meaning_vi": "Anh trai tôi không phải bác sĩ."
+        }
+      ],
+      "important_notes": [
+        "は là trợ từ chủ đề và được đọc là わ.",
+        "じゃありません là dạng giao tiếp; ではありません trang trọng hơn."
+      ],
+      "practice": [
+        {
+          "id": "L01-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi là du học sinh. (vận dụng mẫu N1 は N2 です).",
+          "answer_japanese": "私は留学生です。",
+          "answer_kana": "わたしはりゅうがくせいです。"
+        },
+        {
+          "id": "L01-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu N1 は N2 じゃありません.",
+          "answer_vi": "Phủ định danh từ; trang trọng hơn: ではありません。"
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Đồ vật và sở hữu",
+      "vocabulary": [
+        {
+          "id": "L02-V01",
+          "word": "これ",
+          "reading": "これ",
+          "meaning_vi": "cái này"
+        },
+        {
+          "id": "L02-V02",
+          "word": "それ",
+          "reading": "それ",
+          "meaning_vi": "cái đó"
+        },
+        {
+          "id": "L02-V03",
+          "word": "あれ",
+          "reading": "あれ",
+          "meaning_vi": "cái kia"
+        },
+        {
+          "id": "L02-V04",
+          "word": "辞書",
+          "reading": "じしょ",
+          "meaning_vi": "từ điển"
+        },
+        {
+          "id": "L02-V05",
+          "word": "鉛筆",
+          "reading": "えんぴつ",
+          "meaning_vi": "bút chì"
+        },
+        {
+          "id": "L02-V06",
+          "word": "鞄",
+          "reading": "かばん",
+          "meaning_vi": "cặp, túi"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L02-G01",
+          "pattern": "これ／それ／あれ",
+          "form": "これ gần người nói, それ gần người nghe, あれ xa cả hai",
+          "explanation_vi": "Đại từ chỉ đồ vật khi danh từ không đứng ngay sau.",
+          "example_id": "L02-E01"
+        },
+        {
+          "id": "L02-G02",
+          "pattern": "この／その／あの + N; N1 の N2",
+          "form": "Từ chỉ định + danh từ; danh từ + の + danh từ",
+          "explanation_vi": "Chỉ định danh từ và biểu thị sở hữu/quan hệ.",
+          "example_id": "L02-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L02-E01",
+          "segments": [
+            {
+              "text": "これは"
+            },
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "傘",
+              "reading": "かさ"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "これはわたしのかさです。",
+          "meaning_vi": "Đây là chiếc ô của tôi."
+        },
+        {
+          "id": "L02-E02",
+          "segments": [
+            {
+              "text": "その"
+            },
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "そのほんはにほんごのほんです。",
+          "meaning_vi": "Quyển sách đó là sách tiếng Nhật."
+        }
+      ],
+      "important_notes": [
+        "これ/それ/あれ đứng độc lập; この/その/あの phải đi với danh từ.",
+        "の không chỉ biểu thị sở hữu mà còn nối loại/nguồn gốc."
+      ],
+      "practice": [
+        {
+          "id": "L02-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Đây là chiếc ô của tôi. (vận dụng mẫu これ／それ／あれ).",
+          "answer_japanese": "これは私の傘です。",
+          "answer_kana": "これはわたしのかさです。"
+        },
+        {
+          "id": "L02-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu この／その／あの + N; N1 の N2.",
+          "answer_vi": "Chỉ định danh từ và biểu thị sở hữu/quan hệ."
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Địa điểm và chỉ đường",
+      "vocabulary": [
+        {
+          "id": "L03-V01",
+          "word": "ここ",
+          "reading": "ここ",
+          "meaning_vi": "ở đây"
+        },
+        {
+          "id": "L03-V02",
+          "word": "そこ",
+          "reading": "そこ",
+          "meaning_vi": "ở đó"
+        },
+        {
+          "id": "L03-V03",
+          "word": "あそこ",
+          "reading": "あそこ",
+          "meaning_vi": "ở kia"
+        },
+        {
+          "id": "L03-V04",
+          "word": "受付",
+          "reading": "うけつけ",
+          "meaning_vi": "quầy tiếp tân"
+        },
+        {
+          "id": "L03-V05",
+          "word": "食堂",
+          "reading": "しょくどう",
+          "meaning_vi": "nhà ăn"
+        },
+        {
+          "id": "L03-V06",
+          "word": "図書館",
+          "reading": "としょかん",
+          "meaning_vi": "thư viện"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L03-G01",
+          "pattern": "ここ／そこ／あそこ",
+          "form": "Từ chỉ nơi chốn + は + địa điểm",
+          "explanation_vi": "Chỉ nơi theo vị trí người nói và người nghe.",
+          "example_id": "L03-E01"
+        },
+        {
+          "id": "L03-G02",
+          "pattern": "N は どこ／どちらですか",
+          "form": "Danh từ + は + từ hỏi địa điểm",
+          "explanation_vi": "Hỏi vị trí; どちら lịch sự hơn どこ.",
+          "example_id": "L03-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L03-E01",
+          "segments": [
+            {
+              "text": "受付",
+              "reading": "うけつけ"
+            },
+            {
+              "text": "はあそこです。"
+            }
+          ],
+          "kana_full": "うけつけはあそこです。",
+          "meaning_vi": "Quầy tiếp tân ở đằng kia."
+        },
+        {
+          "id": "L03-E02",
+          "segments": [
+            {
+              "text": "図書館",
+              "reading": "としょかん"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "二階",
+              "reading": "にかい"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "としょかんはにかいです。",
+          "meaning_vi": "Thư viện ở tầng hai."
+        }
+      ],
+      "important_notes": [
+        "こちら/そちら/あちら lịch sự hơn ここ/そこ/あそこ.",
+        "何階／いくら／どこ hỏi tầng/giá/địa điểm."
+      ],
+      "practice": [
+        {
+          "id": "L03-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Quầy tiếp tân ở đằng kia. (vận dụng mẫu ここ／そこ／あそこ).",
+          "answer_japanese": "受付はあそこです。",
+          "answer_kana": "うけつけはあそこです。"
+        },
+        {
+          "id": "L03-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu N は どこ／どちらですか.",
+          "answer_vi": "Hỏi vị trí; どちら lịch sự hơn どこ."
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Thời gian và lịch sinh hoạt",
+      "vocabulary": [
+        {
+          "id": "L04-V01",
+          "word": "今日",
+          "reading": "きょう",
+          "meaning_vi": "hôm nay"
+        },
+        {
+          "id": "L04-V02",
+          "word": "明日",
+          "reading": "あした",
+          "meaning_vi": "ngày mai"
+        },
+        {
+          "id": "L04-V03",
+          "word": "昨日",
+          "reading": "きのう",
+          "meaning_vi": "hôm qua"
+        },
+        {
+          "id": "L04-V04",
+          "word": "午前",
+          "reading": "ごぜん",
+          "meaning_vi": "buổi sáng"
+        },
+        {
+          "id": "L04-V05",
+          "word": "午後",
+          "reading": "ごご",
+          "meaning_vi": "buổi chiều"
+        },
+        {
+          "id": "L04-V06",
+          "word": "毎日",
+          "reading": "まいにち",
+          "meaning_vi": "mỗi ngày"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L04-G01",
+          "pattern": "Thời điểm に Vます",
+          "form": "Giờ cụ thể + に + động từ",
+          "explanation_vi": "Đánh dấu thời điểm hành động xảy ra.",
+          "example_id": "L04-E01"
+        },
+        {
+          "id": "L04-G02",
+          "pattern": "～から～まで",
+          "form": "Mốc bắt đầu + から; kết thúc + まで",
+          "explanation_vi": "Diễn tả khoảng thời gian/phạm vi.",
+          "example_id": "L04-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L04-E01",
+          "segments": [
+            {
+              "text": "授業",
+              "reading": "じゅぎょう"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "八時半",
+              "reading": "はちじはん"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "始",
+              "reading": "はじ"
+            },
+            {
+              "text": "まります。"
+            }
+          ],
+          "kana_full": "じゅぎょうははちじはんにはじまります。",
+          "meaning_vi": "Buổi học bắt đầu lúc 8 giờ rưỡi."
+        },
+        {
+          "id": "L04-E02",
+          "segments": [
+            {
+              "text": "昨日",
+              "reading": "きのう"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "十時",
+              "reading": "じゅうじ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "寝",
+              "reading": "ね"
+            },
+            {
+              "text": "ました。"
+            }
+          ],
+          "kana_full": "きのうはじゅうじにねました。",
+          "meaning_vi": "Hôm qua tôi ngủ lúc 10 giờ."
+        }
+      ],
+      "important_notes": [
+        "Không dùng に sau 今日・明日・毎日 trong mẫu thời điểm cơ bản.",
+        "から và まで có thể dùng riêng lẻ."
+      ],
+      "practice": [
+        {
+          "id": "L04-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Buổi học bắt đầu lúc 8 giờ rưỡi. (vận dụng mẫu Thời điểm に Vます).",
+          "answer_japanese": "授業は八時半に始まります。",
+          "answer_kana": "じゅぎょうははちじはんにはじまります。"
+        },
+        {
+          "id": "L04-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～から～まで.",
+          "answer_vi": "Diễn tả khoảng thời gian/phạm vi."
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Di chuyển và phương tiện",
+      "vocabulary": [
+        {
+          "id": "L05-V01",
+          "word": "行きます",
+          "reading": "いきます",
+          "meaning_vi": "đi"
+        },
+        {
+          "id": "L05-V02",
+          "word": "来ます",
+          "reading": "きます",
+          "meaning_vi": "đến"
+        },
+        {
+          "id": "L05-V03",
+          "word": "帰ります",
+          "reading": "かえります",
+          "meaning_vi": "trở về"
+        },
+        {
+          "id": "L05-V04",
+          "word": "駅",
+          "reading": "えき",
+          "meaning_vi": "nhà ga"
+        },
+        {
+          "id": "L05-V05",
+          "word": "空港",
+          "reading": "くうこう",
+          "meaning_vi": "sân bay"
+        },
+        {
+          "id": "L05-V06",
+          "word": "自転車",
+          "reading": "じてんしゃ",
+          "meaning_vi": "xe đạp"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L05-G01",
+          "pattern": "N へ 行きます／来ます／帰ります",
+          "form": "Địa điểm + へ + động từ di chuyển",
+          "explanation_vi": "Diễn tả hướng hoặc đích đến.",
+          "example_id": "L05-E01"
+        },
+        {
+          "id": "L05-G02",
+          "pattern": "Phương tiện で; người と",
+          "form": "Phương tiện + で; người đi cùng + と",
+          "explanation_vi": "で chỉ phương tiện, と chỉ người cùng thực hiện.",
+          "example_id": "L05-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L05-E01",
+          "segments": [
+            {
+              "text": "週末",
+              "reading": "しゅうまつ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "京都",
+              "reading": "きょうと"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "きます。"
+            }
+          ],
+          "kana_full": "しゅうまつにきょうとへいきます。",
+          "meaning_vi": "Cuối tuần tôi đi Kyoto."
+        },
+        {
+          "id": "L05-E02",
+          "segments": [
+            {
+              "text": "友達",
+              "reading": "ともだち"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "電車",
+              "reading": "でんしゃ"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "学校",
+              "reading": "がっこう"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "きます。"
+            }
+          ],
+          "kana_full": "ともだちとでんしゃでがっこうへいきます。",
+          "meaning_vi": "Tôi đi học bằng tàu điện cùng bạn."
+        }
+      ],
+      "important_notes": [
+        "へ trong cấu trúc chỉ hướng được đọc là え.",
+        "Đi bộ dùng 歩いて; không dùng phương tiện で."
+      ],
+      "practice": [
+        {
+          "id": "L05-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Cuối tuần tôi đi Kyoto. (vận dụng mẫu N へ 行きます／来ます／帰ります).",
+          "answer_japanese": "週末に京都へ行きます。",
+          "answer_kana": "しゅうまつにきょうとへいきます。"
+        },
+        {
+          "id": "L05-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Phương tiện で; người と.",
+          "answer_vi": "で chỉ phương tiện, と chỉ người cùng thực hiện."
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Hành động hằng ngày và lời mời",
+      "vocabulary": [
+        {
+          "id": "L06-V01",
+          "word": "食べます",
+          "reading": "たべます",
+          "meaning_vi": "ăn"
+        },
+        {
+          "id": "L06-V02",
+          "word": "飲みます",
+          "reading": "のみます",
+          "meaning_vi": "uống"
+        },
+        {
+          "id": "L06-V03",
+          "word": "見ます",
+          "reading": "みます",
+          "meaning_vi": "xem"
+        },
+        {
+          "id": "L06-V04",
+          "word": "聞きます",
+          "reading": "ききます",
+          "meaning_vi": "nghe, hỏi"
+        },
+        {
+          "id": "L06-V05",
+          "word": "読みます",
+          "reading": "よみます",
+          "meaning_vi": "đọc"
+        },
+        {
+          "id": "L06-V06",
+          "word": "書きます",
+          "reading": "かきます",
+          "meaning_vi": "viết"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L06-G01",
+          "pattern": "N を Vます; địa điểm で Vます",
+          "form": "Đối tượng + を + tha động từ; nơi hành động + で",
+          "explanation_vi": "を đánh dấu đối tượng; で đánh dấu nơi hành động.",
+          "example_id": "L06-E01"
+        },
+        {
+          "id": "L06-G02",
+          "pattern": "Vませんか／Vましょう",
+          "form": "Vます bỏ ます + ませんか／ましょう",
+          "explanation_vi": "Mời ai đó hoặc đề nghị cùng làm.",
+          "example_id": "L06-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L06-E01",
+          "segments": [
+            {
+              "text": "家",
+              "reading": "いえ"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "勉強",
+              "reading": "べんきょう"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "いえでにほんごをべんきょうします。",
+          "meaning_vi": "Tôi học tiếng Nhật ở nhà."
+        },
+        {
+          "id": "L06-E02",
+          "segments": [
+            {
+              "text": "土曜日",
+              "reading": "どようび"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "映画",
+              "reading": "えいが"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "見",
+              "reading": "み"
+            },
+            {
+              "text": "ましょう。"
+            }
+          ],
+          "kana_full": "どようびにえいがをみましょう。",
+          "meaning_vi": "Thứ Bảy cùng xem phim nhé."
+        }
+      ],
+      "important_notes": [
+        "を được đọc là お khi là trợ từ.",
+        "ませんか mềm hơn lời mời trực tiếp; ましょう mang tính đề nghị/quyết định."
+      ],
+      "practice": [
+        {
+          "id": "L06-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi học tiếng Nhật ở nhà. (vận dụng mẫu N を Vます; địa điểm で Vます).",
+          "answer_japanese": "家で日本語を勉強します。",
+          "answer_kana": "いえでにほんごをべんきょうします。"
+        },
+        {
+          "id": "L06-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vませんか／Vましょう.",
+          "answer_vi": "Mời ai đó hoặc đề nghị cùng làm."
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Công cụ, cho và nhận",
+      "vocabulary": [
+        {
+          "id": "L07-V01",
+          "word": "箸",
+          "reading": "はし",
+          "meaning_vi": "đũa"
+        },
+        {
+          "id": "L07-V02",
+          "word": "手紙",
+          "reading": "てがみ",
+          "meaning_vi": "thư"
+        },
+        {
+          "id": "L07-V03",
+          "word": "写真",
+          "reading": "しゃしん",
+          "meaning_vi": "ảnh"
+        },
+        {
+          "id": "L07-V04",
+          "word": "プレゼント",
+          "reading": "プレゼント",
+          "meaning_vi": "quà tặng"
+        },
+        {
+          "id": "L07-V05",
+          "word": "貸します",
+          "reading": "かします",
+          "meaning_vi": "cho mượn"
+        },
+        {
+          "id": "L07-V06",
+          "word": "借ります",
+          "reading": "かります",
+          "meaning_vi": "mượn"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L07-G01",
+          "pattern": "N で Vます",
+          "form": "Công cụ/ngôn ngữ + で + động từ",
+          "explanation_vi": "Diễn tả công cụ, phương tiện hoặc ngôn ngữ.",
+          "example_id": "L07-E01"
+        },
+        {
+          "id": "L07-G02",
+          "pattern": "あげます／もらいます／くれます",
+          "form": "A は B に N を あげる; B は A に N を もらう; A が私にくれる",
+          "explanation_vi": "Diễn tả hướng trao/nhận từ góc nhìn người cho/nhận.",
+          "example_id": "L07-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L07-E01",
+          "segments": [
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "でメールを"
+            },
+            {
+              "text": "書",
+              "reading": "か"
+            },
+            {
+              "text": "きます。"
+            }
+          ],
+          "kana_full": "にほんごでめーるをかきます。",
+          "meaning_vi": "Tôi viết email bằng tiếng Nhật."
+        },
+        {
+          "id": "L07-E02",
+          "segments": [
+            {
+              "text": "姉",
+              "reading": "あね"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "をくれました。"
+            }
+          ],
+          "kana_full": "あねはわたしにほんをくれました。",
+          "meaning_vi": "Chị gái đã tặng tôi một quyển sách."
+        }
+      ],
+      "important_notes": [
+        "くれる dùng khi lợi ích hướng về người nói/nhóm người nói.",
+        "もう thường đi với thể quá khứ khi hỏi việc đã hoàn thành."
+      ],
+      "practice": [
+        {
+          "id": "L07-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi viết email bằng tiếng Nhật. (vận dụng mẫu N で Vます).",
+          "answer_japanese": "日本語でメールを書きます。",
+          "answer_kana": "にほんごでめーるをかきます。"
+        },
+        {
+          "id": "L07-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu あげます／もらいます／くれます.",
+          "answer_vi": "Diễn tả hướng trao/nhận từ góc nhìn người cho/nhận."
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Miêu tả tính chất",
+      "vocabulary": [
+        {
+          "id": "L08-V01",
+          "word": "きれい",
+          "reading": "きれい",
+          "meaning_vi": "đẹp, sạch"
+        },
+        {
+          "id": "L08-V02",
+          "word": "静か",
+          "reading": "しずか",
+          "meaning_vi": "yên tĩnh"
+        },
+        {
+          "id": "L08-V03",
+          "word": "にぎやか",
+          "reading": "にぎやか",
+          "meaning_vi": "náo nhiệt"
+        },
+        {
+          "id": "L08-V04",
+          "word": "忙しい",
+          "reading": "いそがしい",
+          "meaning_vi": "bận"
+        },
+        {
+          "id": "L08-V05",
+          "word": "暑い",
+          "reading": "あつい",
+          "meaning_vi": "nóng"
+        },
+        {
+          "id": "L08-V06",
+          "word": "寒い",
+          "reading": "さむい",
+          "meaning_vi": "lạnh"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L08-G01",
+          "pattern": "N は い形容詞 です／くないです",
+          "form": "い-adj + です; bỏ い + くないです",
+          "explanation_vi": "Miêu tả đặc điểm và phủ định tính từ い.",
+          "example_id": "L08-E01"
+        },
+        {
+          "id": "L08-G02",
+          "pattern": "N は な形容詞 です／じゃありません",
+          "form": "な-adj + です／じゃありません",
+          "explanation_vi": "Miêu tả và phủ định tính từ な.",
+          "example_id": "L08-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L08-E01",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "店",
+              "reading": "みせ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "安",
+              "reading": "やす"
+            },
+            {
+              "text": "くないです。"
+            }
+          ],
+          "kana_full": "このみせはやすくないです。",
+          "meaning_vi": "Cửa hàng này không rẻ."
+        },
+        {
+          "id": "L08-E02",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "町",
+              "reading": "まち"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "静",
+              "reading": "しず"
+            },
+            {
+              "text": "かです。"
+            }
+          ],
+          "kana_full": "このまちはしずかです。",
+          "meaning_vi": "Thị trấn này yên tĩnh."
+        }
+      ],
+      "important_notes": [
+        "いい có phủ định よくない.",
+        "な-adj chỉ thêm な khi đứng trước danh từ, không thêm trước です."
+      ],
+      "practice": [
+        {
+          "id": "L08-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Cửa hàng này không rẻ. (vận dụng mẫu N は い形容詞 です／くないです).",
+          "answer_japanese": "この店は安くないです。",
+          "answer_kana": "このみせはやすくないです。"
+        },
+        {
+          "id": "L08-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu N は な形容詞 です／じゃありません.",
+          "answer_vi": "Miêu tả và phủ định tính từ な."
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Sở thích, khả năng và lý do",
+      "vocabulary": [
+        {
+          "id": "L09-V01",
+          "word": "好き",
+          "reading": "すき",
+          "meaning_vi": "thích"
+        },
+        {
+          "id": "L09-V02",
+          "word": "嫌い",
+          "reading": "きらい",
+          "meaning_vi": "ghét"
+        },
+        {
+          "id": "L09-V03",
+          "word": "上手",
+          "reading": "じょうず",
+          "meaning_vi": "giỏi"
+        },
+        {
+          "id": "L09-V04",
+          "word": "下手",
+          "reading": "へた",
+          "meaning_vi": "kém"
+        },
+        {
+          "id": "L09-V05",
+          "word": "料理",
+          "reading": "りょうり",
+          "meaning_vi": "món ăn, nấu ăn"
+        },
+        {
+          "id": "L09-V06",
+          "word": "音楽",
+          "reading": "おんがく",
+          "meaning_vi": "âm nhạc"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L09-G01",
+          "pattern": "N が 好き／嫌い／上手／下手 です",
+          "form": "Danh từ + が + tính từ な",
+          "explanation_vi": "Nêu sở thích hoặc mức độ giỏi/kém.",
+          "example_id": "L09-E01"
+        },
+        {
+          "id": "L09-G02",
+          "pattern": "N が わかります／あります; ～から",
+          "form": "N + が + わかります／あります; mệnh đề + から",
+          "explanation_vi": "Nêu điều hiểu/có và nguyên nhân.",
+          "example_id": "L09-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L09-E01",
+          "segments": [
+            {
+              "text": "妹",
+              "reading": "いもうと"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "猫",
+              "reading": "ねこ"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "好き",
+              "reading": "すき"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "いもうとはねこがすきです。",
+          "meaning_vi": "Em gái tôi thích mèo."
+        },
+        {
+          "id": "L09-E02",
+          "segments": [
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "文化",
+              "reading": "ぶんか"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "好き",
+              "reading": "すき"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "にほんのぶんかがすきです。",
+          "meaning_vi": "Tôi thích văn hóa Nhật Bản."
+        }
+      ],
+      "important_notes": [
+        "好き／嫌い／上手／下手 thường đi với が.",
+        "から nêu nguyên nhân; どうして hỏi lý do."
+      ],
+      "practice": [
+        {
+          "id": "L09-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Em gái tôi thích mèo. (vận dụng mẫu N が 好き／嫌い／上手／下手 です).",
+          "answer_japanese": "妹は猫が好きです。",
+          "answer_kana": "いもうとはねこがすきです。"
+        },
+        {
+          "id": "L09-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu N が わかります／あります; ～から.",
+          "answer_vi": "Nêu điều hiểu/có và nguyên nhân."
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Sự tồn tại và vị trí",
+      "vocabulary": [
+        {
+          "id": "L10-V01",
+          "word": "あります",
+          "reading": "あります",
+          "meaning_vi": "có (đồ vật)"
+        },
+        {
+          "id": "L10-V02",
+          "word": "います",
+          "reading": "います",
+          "meaning_vi": "có (người/động vật)"
+        },
+        {
+          "id": "L10-V03",
+          "word": "公園",
+          "reading": "こうえん",
+          "meaning_vi": "công viên"
+        },
+        {
+          "id": "L10-V04",
+          "word": "銀行",
+          "reading": "ぎんこう",
+          "meaning_vi": "ngân hàng"
+        },
+        {
+          "id": "L10-V05",
+          "word": "隣",
+          "reading": "となり",
+          "meaning_vi": "bên cạnh"
+        },
+        {
+          "id": "L10-V06",
+          "word": "近く",
+          "reading": "ちかく",
+          "meaning_vi": "gần"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L10-G01",
+          "pattern": "Địa điểm に N が あります／います",
+          "form": "Địa điểm + に + vật/người + が + あります／います",
+          "explanation_vi": "Nêu sự tồn tại; あります cho vật, います cho người/động vật.",
+          "example_id": "L10-E01"
+        },
+        {
+          "id": "L10-G02",
+          "pattern": "N は địa điểm に あります／います",
+          "form": "Chủ thể + は + địa điểm + に + あります／います",
+          "explanation_vi": "Nêu vị trí của chủ thể đã biết.",
+          "example_id": "L10-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L10-E01",
+          "segments": [
+            {
+              "text": "公園",
+              "reading": "こうえん"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "大",
+              "reading": "おお"
+            },
+            {
+              "text": "きい"
+            },
+            {
+              "text": "木",
+              "reading": "き"
+            },
+            {
+              "text": "があります。"
+            }
+          ],
+          "kana_full": "こうえんにおおきいきがあります。",
+          "meaning_vi": "Trong công viên có cây lớn."
+        },
+        {
+          "id": "L10-E02",
+          "segments": [
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "机",
+              "reading": "つくえ"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "上",
+              "reading": "うえ"
+            },
+            {
+              "text": "にあります。"
+            }
+          ],
+          "kana_full": "ほんはつくえのうえにあります。",
+          "meaning_vi": "Quyển sách ở trên bàn."
+        }
+      ],
+      "important_notes": [
+        "あります dùng cho vật; います dùng cho người/động vật.",
+        "Nơi tồn tại dùng に; nơi hành động diễn ra dùng で."
+      ],
+      "practice": [
+        {
+          "id": "L10-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Trong công viên có cây lớn. (vận dụng mẫu Địa điểm に N が あります／います).",
+          "answer_japanese": "公園に大きい木があります。",
+          "answer_kana": "こうえんにおおきいきがあります。"
+        },
+        {
+          "id": "L10-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu N は địa điểm に あります／います.",
+          "answer_vi": "Nêu vị trí của chủ thể đã biết."
+        }
+      ]
+    },
+    {
+      "lesson": 11,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Số lượng, thời lượng và tần suất",
+      "vocabulary": [
+        {
+          "id": "L11-V01",
+          "word": "一つ",
+          "reading": "ひとつ",
+          "meaning_vi": "một cái"
+        },
+        {
+          "id": "L11-V02",
+          "word": "二つ",
+          "reading": "ふたつ",
+          "meaning_vi": "hai cái"
+        },
+        {
+          "id": "L11-V03",
+          "word": "三つ",
+          "reading": "みっつ",
+          "meaning_vi": "ba cái"
+        },
+        {
+          "id": "L11-V04",
+          "word": "一人",
+          "reading": "ひとり",
+          "meaning_vi": "một người"
+        },
+        {
+          "id": "L11-V05",
+          "word": "二人",
+          "reading": "ふたり",
+          "meaning_vi": "hai người"
+        },
+        {
+          "id": "L11-V06",
+          "word": "時間",
+          "reading": "じかん",
+          "meaning_vi": "thời gian, giờ"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L11-G01",
+          "pattern": "Số lượng + động từ; thời lượng + V",
+          "form": "Số lượng + bộ đếm; thời lượng thường không cần に",
+          "explanation_vi": "Đếm đồ vật/người và thời gian thực hiện.",
+          "example_id": "L11-E01"
+        },
+        {
+          "id": "L11-G02",
+          "pattern": "Khoảng thời gian に số lần",
+          "form": "Khoảng thời gian + に + số lần + V",
+          "explanation_vi": "Diễn tả tần suất.",
+          "example_id": "L11-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L11-E01",
+          "segments": [
+            {
+              "text": "りんごを"
+            },
+            {
+              "text": "三つ",
+              "reading": "みっつ"
+            },
+            {
+              "text": "買",
+              "reading": "か"
+            },
+            {
+              "text": "いました。"
+            }
+          ],
+          "kana_full": "りんごをみっつかいました。",
+          "meaning_vi": "Tôi đã mua ba quả táo."
+        },
+        {
+          "id": "L11-E02",
+          "segments": [
+            {
+              "text": "一週間",
+              "reading": "いっしゅうかん"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "二回",
+              "reading": "にかい"
+            },
+            {
+              "text": "運動",
+              "reading": "うんどう"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "いっしゅうかんににかいうんどうします。",
+          "meaning_vi": "Tôi tập thể dục hai lần một tuần."
+        }
+      ],
+      "important_notes": [
+        "Bộ đếm thay đổi theo loại vật/người.",
+        "ひとり／ふたり là cách đếm người đặc biệt."
+      ],
+      "practice": [
+        {
+          "id": "L11-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi đã mua ba quả táo. (vận dụng mẫu Số lượng + động từ; thời lượng + V).",
+          "answer_japanese": "りんごを三つ買いました。",
+          "answer_kana": "りんごをみっつかいました。"
+        },
+        {
+          "id": "L11-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Khoảng thời gian に số lần.",
+          "answer_vi": "Diễn tả tần suất."
+        }
+      ]
+    },
+    {
+      "lesson": 12,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Quá khứ và so sánh",
+      "vocabulary": [
+        {
+          "id": "L12-V01",
+          "word": "先週",
+          "reading": "せんしゅう",
+          "meaning_vi": "tuần trước"
+        },
+        {
+          "id": "L12-V02",
+          "word": "今週",
+          "reading": "こんしゅう",
+          "meaning_vi": "tuần này"
+        },
+        {
+          "id": "L12-V03",
+          "word": "来週",
+          "reading": "らいしゅう",
+          "meaning_vi": "tuần sau"
+        },
+        {
+          "id": "L12-V04",
+          "word": "去年",
+          "reading": "きょねん",
+          "meaning_vi": "năm ngoái"
+        },
+        {
+          "id": "L12-V05",
+          "word": "今年",
+          "reading": "ことし",
+          "meaning_vi": "năm nay"
+        },
+        {
+          "id": "L12-V06",
+          "word": "一番",
+          "reading": "いちばん",
+          "meaning_vi": "nhất"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L12-G01",
+          "pattern": "N／な-adj でした; い-adj かったです",
+          "form": "Danh từ/な-adj + でした; い-adj bỏ い + かったです",
+          "explanation_vi": "Chuyển danh từ và tính từ sang quá khứ.",
+          "example_id": "L12-E01"
+        },
+        {
+          "id": "L12-G02",
+          "pattern": "A は B より Adj; いちばん",
+          "form": "A は B より + tính từ; nhóm + で + いちばん",
+          "explanation_vi": "So sánh và nêu mức cao nhất.",
+          "example_id": "L12-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L12-E01",
+          "segments": [
+            {
+              "text": "今年",
+              "reading": "ことし"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "夏",
+              "reading": "なつ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "去年",
+              "reading": "きょねん"
+            },
+            {
+              "text": "より"
+            },
+            {
+              "text": "暑",
+              "reading": "あつ"
+            },
+            {
+              "text": "かったです。"
+            }
+          ],
+          "kana_full": "ことしのなつはきょねんよりあつかったです。",
+          "meaning_vi": "Mùa hè năm nay nóng hơn năm ngoái."
+        },
+        {
+          "id": "L12-E02",
+          "segments": [
+            {
+              "text": "一年",
+              "reading": "いちねん"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "春",
+              "reading": "はる"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "一番",
+              "reading": "いちばん"
+            },
+            {
+              "text": "好き",
+              "reading": "すき"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "いちねんではるがいちばんすきです。",
+          "meaning_vi": "Trong năm, tôi thích mùa xuân nhất."
+        }
+      ],
+      "important_notes": [
+        "い-adj quá khứ: 高い→高かった; phủ định quá khứ: 高くなかった.",
+        "より đánh dấu đối tượng được so sánh."
+      ],
+      "practice": [
+        {
+          "id": "L12-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Mùa hè năm nay nóng hơn năm ngoái. (vận dụng mẫu N／な-adj でした; い-adj かったです).",
+          "answer_japanese": "今年の夏は去年より暑かったです。",
+          "answer_kana": "ことしのなつはきょねんよりあつかったです。"
+        },
+        {
+          "id": "L12-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu A は B より Adj; いちばん.",
+          "answer_vi": "So sánh và nêu mức cao nhất."
+        }
+      ]
+    },
+    {
+      "lesson": 13,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Mong muốn và mục đích",
+      "vocabulary": [
+        {
+          "id": "L13-V01",
+          "word": "欲しい",
+          "reading": "ほしい",
+          "meaning_vi": "muốn có"
+        },
+        {
+          "id": "L13-V02",
+          "word": "買います",
+          "reading": "かいます",
+          "meaning_vi": "mua"
+        },
+        {
+          "id": "L13-V03",
+          "word": "遊びます",
+          "reading": "あそびます",
+          "meaning_vi": "chơi"
+        },
+        {
+          "id": "L13-V04",
+          "word": "旅行",
+          "reading": "りょこう",
+          "meaning_vi": "du lịch"
+        },
+        {
+          "id": "L13-V05",
+          "word": "映画",
+          "reading": "えいが",
+          "meaning_vi": "phim"
+        },
+        {
+          "id": "L13-V06",
+          "word": "散歩",
+          "reading": "さんぽ",
+          "meaning_vi": "đi dạo"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L13-G01",
+          "pattern": "N が ほしいです",
+          "form": "Danh từ + が + ほしいです",
+          "explanation_vi": "Diễn tả mong muốn có một vật.",
+          "example_id": "L13-E01"
+        },
+        {
+          "id": "L13-G02",
+          "pattern": "Vます bỏ ます + たい; Vます-stem に行きます",
+          "form": "Vます bỏ ます + たい; địa điểmへ + Vます-stem + に行く",
+          "explanation_vi": "Diễn tả muốn làm và đi đâu để làm gì.",
+          "example_id": "L13-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L13-E01",
+          "segments": [
+            {
+              "text": "休",
+              "reading": "やす"
+            },
+            {
+              "text": "みに"
+            },
+            {
+              "text": "海",
+              "reading": "うみ"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "きたいです。"
+            }
+          ],
+          "kana_full": "やすみにうみへいきたいです。",
+          "meaning_vi": "Tôi muốn đi biển vào kỳ nghỉ."
+        },
+        {
+          "id": "L13-E02",
+          "segments": [
+            {
+              "text": "何",
+              "reading": "なに"
+            },
+            {
+              "text": "がほしいですか。"
+            }
+          ],
+          "kana_full": "なにがほしいですか。",
+          "meaning_vi": "Bạn muốn có gì?"
+        }
+      ],
+      "important_notes": [
+        "ほしい là tính từ い; たい chia tương tự tính từ い.",
+        "たい chủ yếu dùng để nói mong muốn của bản thân."
+      ],
+      "practice": [
+        {
+          "id": "L13-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi muốn đi biển vào kỳ nghỉ. (vận dụng mẫu N が ほしいです).",
+          "answer_japanese": "休みに海へ行きたいです。",
+          "answer_kana": "やすみにうみへいきたいです。"
+        },
+        {
+          "id": "L13-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vます bỏ ます + たい; Vます-stem に行きます.",
+          "answer_vi": "Diễn tả muốn làm và đi đâu để làm gì."
+        }
+      ]
+    },
+    {
+      "lesson": 14,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Thể て, yêu cầu và đề nghị giúp đỡ",
+      "vocabulary": [
+        {
+          "id": "L14-V01",
+          "word": "待ちます",
+          "reading": "まちます",
+          "meaning_vi": "đợi"
+        },
+        {
+          "id": "L14-V02",
+          "word": "立ちます",
+          "reading": "たちます",
+          "meaning_vi": "đứng"
+        },
+        {
+          "id": "L14-V03",
+          "word": "座ります",
+          "reading": "すわります",
+          "meaning_vi": "ngồi"
+        },
+        {
+          "id": "L14-V04",
+          "word": "使います",
+          "reading": "つかいます",
+          "meaning_vi": "sử dụng"
+        },
+        {
+          "id": "L14-V05",
+          "word": "手伝います",
+          "reading": "てつだいます",
+          "meaning_vi": "giúp đỡ"
+        },
+        {
+          "id": "L14-V06",
+          "word": "呼びます",
+          "reading": "よびます",
+          "meaning_vi": "gọi"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L14-G01",
+          "pattern": "Vてください",
+          "form": "Động từ thể て + ください",
+          "explanation_vi": "Yêu cầu/nhờ ai làm gì.",
+          "example_id": "L14-E01"
+        },
+        {
+          "id": "L14-G02",
+          "pattern": "Vています／Vましょうか",
+          "form": "Vて + います; Vます bỏ ます + ましょうか",
+          "explanation_vi": "Diễn tả hành động đang diễn ra và đề nghị giúp đỡ.",
+          "example_id": "L14-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L14-E01",
+          "segments": [
+            {
+              "text": "少",
+              "reading": "すこ"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "待",
+              "reading": "ま"
+            },
+            {
+              "text": "ってください。"
+            }
+          ],
+          "kana_full": "すこしまってください。",
+          "meaning_vi": "Xin hãy đợi một chút."
+        },
+        {
+          "id": "L14-E02",
+          "segments": [
+            {
+              "text": "荷物",
+              "reading": "にもつ"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "持",
+              "reading": "も"
+            },
+            {
+              "text": "ちましょうか。"
+            }
+          ],
+          "kana_full": "にもつをもちましょうか。",
+          "meaning_vi": "Để tôi xách hành lý giúp nhé?"
+        }
+      ],
+      "important_notes": [
+        "Thể て chia theo nhóm động từ.",
+        "ています có thể chỉ hành động đang diễn ra, thói quen hoặc trạng thái."
+      ],
+      "practice": [
+        {
+          "id": "L14-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Xin hãy đợi một chút. (vận dụng mẫu Vてください).",
+          "answer_japanese": "少し待ってください。",
+          "answer_kana": "すこしまってください。"
+        },
+        {
+          "id": "L14-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vています／Vましょうか.",
+          "answer_vi": "Diễn tả hành động đang diễn ra và đề nghị giúp đỡ."
+        }
+      ]
+    },
+    {
+      "lesson": 15,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Xin phép, cấm đoán và trạng thái",
+      "vocabulary": [
+        {
+          "id": "L15-V01",
+          "word": "開けます",
+          "reading": "あけます",
+          "meaning_vi": "mở"
+        },
+        {
+          "id": "L15-V02",
+          "word": "閉めます",
+          "reading": "しめます",
+          "meaning_vi": "đóng"
+        },
+        {
+          "id": "L15-V03",
+          "word": "急ぎます",
+          "reading": "いそぎます",
+          "meaning_vi": "vội"
+        },
+        {
+          "id": "L15-V04",
+          "word": "持ちます",
+          "reading": "もちます",
+          "meaning_vi": "cầm, mang"
+        },
+        {
+          "id": "L15-V05",
+          "word": "話します",
+          "reading": "はなします",
+          "meaning_vi": "nói"
+        },
+        {
+          "id": "L15-V06",
+          "word": "始めます",
+          "reading": "はじめます",
+          "meaning_vi": "bắt đầu"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L15-G01",
+          "pattern": "Vてもいいです",
+          "form": "Vて + もいいです",
+          "explanation_vi": "Xin phép hoặc cho phép.",
+          "example_id": "L15-E01"
+        },
+        {
+          "id": "L15-G02",
+          "pattern": "Vてはいけません; Vています",
+          "form": "Vて + はいけません; Vて + います",
+          "explanation_vi": "Cấm đoán; mô tả trạng thái/nghề nghiệp.",
+          "example_id": "L15-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L15-E01",
+          "segments": [
+            {
+              "text": "ここに"
+            },
+            {
+              "text": "座",
+              "reading": "すわ"
+            },
+            {
+              "text": "ってもいいですか。"
+            }
+          ],
+          "kana_full": "ここにすわってもいいですか。",
+          "meaning_vi": "Tôi ngồi đây được không?"
+        },
+        {
+          "id": "L15-E02",
+          "segments": [
+            {
+              "text": "ここで"
+            },
+            {
+              "text": "写真",
+              "reading": "しゃしん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "撮",
+              "reading": "と"
+            },
+            {
+              "text": "ってはいけません。"
+            }
+          ],
+          "kana_full": "ここでしゃしんをとってはいけません。",
+          "meaning_vi": "Không được chụp ảnh ở đây."
+        }
+      ],
+      "important_notes": [
+        "てもいい là được phép; てはいけない là bị cấm.",
+        "ています không phải lúc nào cũng có nghĩa “đang”."
+      ],
+      "practice": [
+        {
+          "id": "L15-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi ngồi đây được không? (vận dụng mẫu Vてもいいです).",
+          "answer_japanese": "ここに座ってもいいですか。",
+          "answer_kana": "ここにすわってもいいですか。"
+        },
+        {
+          "id": "L15-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vてはいけません; Vています.",
+          "answer_vi": "Cấm đoán; mô tả trạng thái/nghề nghiệp."
+        }
+      ]
+    },
+    {
+      "lesson": 16,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Nối hành động và tính chất",
+      "vocabulary": [
+        {
+          "id": "L16-V01",
+          "word": "払います",
+          "reading": "はらいます",
+          "meaning_vi": "trả tiền"
+        },
+        {
+          "id": "L16-V02",
+          "word": "忘れます",
+          "reading": "わすれます",
+          "meaning_vi": "quên"
+        },
+        {
+          "id": "L16-V03",
+          "word": "覚えます",
+          "reading": "おぼえます",
+          "meaning_vi": "nhớ"
+        },
+        {
+          "id": "L16-V04",
+          "word": "返します",
+          "reading": "かえします",
+          "meaning_vi": "trả lại"
+        },
+        {
+          "id": "L16-V05",
+          "word": "必要",
+          "reading": "ひつよう",
+          "meaning_vi": "cần thiết"
+        },
+        {
+          "id": "L16-V06",
+          "word": "大切",
+          "reading": "たいせつ",
+          "meaning_vi": "quan trọng"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L16-G01",
+          "pattern": "Vて、Vて、それから～",
+          "form": "Động từ thể て nối chuỗi hành động",
+          "explanation_vi": "Nối các hành động theo trình tự.",
+          "example_id": "L16-E01"
+        },
+        {
+          "id": "L16-G02",
+          "pattern": "Vてから; Adjくて／Adjで／Nで",
+          "form": "Vてから + mệnh đề; tính từ/danh từ dạng nối",
+          "explanation_vi": "Diễn tả sau khi làm và nối đặc điểm/lý do.",
+          "example_id": "L16-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L16-E01",
+          "segments": [
+            {
+              "text": "朝ご飯",
+              "reading": "あさごはん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "食べ",
+              "reading": "たべ"
+            },
+            {
+              "text": "て"
+            },
+            {
+              "text": "学校",
+              "reading": "がっこう"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "きます。"
+            }
+          ],
+          "kana_full": "あさごはんをたべてがっこうへいきます。",
+          "meaning_vi": "Tôi ăn sáng rồi đi học."
+        },
+        {
+          "id": "L16-E02",
+          "segments": [
+            {
+              "text": "宿題",
+              "reading": "しゅくだい"
+            },
+            {
+              "text": "をしてからテレビを"
+            },
+            {
+              "text": "見",
+              "reading": "み"
+            },
+            {
+              "text": "ます。"
+            }
+          ],
+          "kana_full": "しゅくだいをしてからてれびをみます。",
+          "meaning_vi": "Sau khi làm bài tập, tôi xem TV."
+        }
+      ],
+      "important_notes": [
+        "てから nhấn mạnh hành động trước đã hoàn tất.",
+        "い-adj nối bằng くて; な-adj/N nối bằng で."
+      ],
+      "practice": [
+        {
+          "id": "L16-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi ăn sáng rồi đi học. (vận dụng mẫu Vて、Vて、それから～).",
+          "answer_japanese": "朝ご飯を食べて学校へ行きます。",
+          "answer_kana": "あさごはんをたべてがっこうへいきます。"
+        },
+        {
+          "id": "L16-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vてから; Adjくて／Adjで／Nで.",
+          "answer_vi": "Diễn tả sau khi làm và nối đặc điểm/lý do."
+        }
+      ]
+    },
+    {
+      "lesson": 17,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Thể ない và nghĩa vụ",
+      "vocabulary": [
+        {
+          "id": "L17-V01",
+          "word": "規則",
+          "reading": "きそく",
+          "meaning_vi": "quy tắc"
+        },
+        {
+          "id": "L17-V02",
+          "word": "守ります",
+          "reading": "まもります",
+          "meaning_vi": "tuân thủ"
+        },
+        {
+          "id": "L17-V03",
+          "word": "禁止",
+          "reading": "きんし",
+          "meaning_vi": "cấm"
+        },
+        {
+          "id": "L17-V04",
+          "word": "大丈夫",
+          "reading": "だいじょうぶ",
+          "meaning_vi": "không sao"
+        },
+        {
+          "id": "L17-V05",
+          "word": "忘れ物",
+          "reading": "わすれもの",
+          "meaning_vi": "đồ bỏ quên"
+        },
+        {
+          "id": "L17-V06",
+          "word": "連絡します",
+          "reading": "れんらくします",
+          "meaning_vi": "liên lạc"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L17-G01",
+          "pattern": "Vないでください",
+          "form": "Vない + でください",
+          "explanation_vi": "Yêu cầu ai đừng làm gì.",
+          "example_id": "L17-E01"
+        },
+        {
+          "id": "L17-G02",
+          "pattern": "Vなければなりません／Vなくてもいいです",
+          "form": "Vない bỏ い + ければなりません／くてもいい",
+          "explanation_vi": "Diễn tả nghĩa vụ và không cần thiết.",
+          "example_id": "L17-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L17-E01",
+          "segments": [
+            {
+              "text": "薬",
+              "reading": "くすり"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "飲",
+              "reading": "の"
+            },
+            {
+              "text": "まなければなりません。"
+            }
+          ],
+          "kana_full": "くすりをのまなければなりません。",
+          "meaning_vi": "Tôi phải uống thuốc."
+        },
+        {
+          "id": "L17-E02",
+          "segments": [
+            {
+              "text": "今日",
+              "reading": "きょう"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "残",
+              "reading": "のこ"
+            },
+            {
+              "text": "らなくてもいいです。"
+            }
+          ],
+          "kana_full": "きょうはのこらなくてもいいです。",
+          "meaning_vi": "Hôm nay bạn không cần ở lại."
+        }
+      ],
+      "important_notes": [
+        "行かない→行かなければ; 行かない→行かなくても.",
+        "Động từ nhóm 1 có biến âm hàng あ; う→わ."
+      ],
+      "practice": [
+        {
+          "id": "L17-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi phải uống thuốc. (vận dụng mẫu Vないでください).",
+          "answer_japanese": "薬を飲まなければなりません。",
+          "answer_kana": "くすりをのまなければなりません。"
+        },
+        {
+          "id": "L17-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vなければなりません／Vなくてもいいです.",
+          "answer_vi": "Diễn tả nghĩa vụ và không cần thiết."
+        }
+      ]
+    },
+    {
+      "lesson": 18,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Thể từ điển, khả năng và sở thích",
+      "vocabulary": [
+        {
+          "id": "L18-V01",
+          "word": "辞書形",
+          "reading": "じしょけい",
+          "meaning_vi": "thể từ điển"
+        },
+        {
+          "id": "L18-V02",
+          "word": "趣味",
+          "reading": "しゅみ",
+          "meaning_vi": "sở thích"
+        },
+        {
+          "id": "L18-V03",
+          "word": "泳ぎます",
+          "reading": "およぎます",
+          "meaning_vi": "bơi"
+        },
+        {
+          "id": "L18-V04",
+          "word": "集めます",
+          "reading": "あつめます",
+          "meaning_vi": "sưu tầm"
+        },
+        {
+          "id": "L18-V05",
+          "word": "運転",
+          "reading": "うんてん",
+          "meaning_vi": "lái xe"
+        },
+        {
+          "id": "L18-V06",
+          "word": "前",
+          "reading": "まえ",
+          "meaning_vi": "trước"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L18-G01",
+          "pattern": "Vることができます",
+          "form": "Động từ thể từ điển + ことができます",
+          "explanation_vi": "Diễn tả khả năng.",
+          "example_id": "L18-E01"
+        },
+        {
+          "id": "L18-G02",
+          "pattern": "趣味は Vることです; Vる前に",
+          "form": "N + は + Vること; Vる前に",
+          "explanation_vi": "Nêu sở thích và hành động trước một việc khác.",
+          "example_id": "L18-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L18-E01",
+          "segments": [
+            {
+              "text": "寝",
+              "reading": "ね"
+            },
+            {
+              "text": "る"
+            },
+            {
+              "text": "前",
+              "reading": "まえ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "歯",
+              "reading": "は"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "磨",
+              "reading": "みが"
+            },
+            {
+              "text": "きます。"
+            }
+          ],
+          "kana_full": "ねるまえにはをみがきます。",
+          "meaning_vi": "Tôi đánh răng trước khi ngủ."
+        },
+        {
+          "id": "L18-E02",
+          "segments": [
+            {
+              "text": "弟",
+              "reading": "おとうと"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "車",
+              "reading": "くるま"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "運転",
+              "reading": "うんてん"
+            },
+            {
+              "text": "することができます。"
+            }
+          ],
+          "kana_full": "おとうとはくるまをうんてんすることができます。",
+          "meaning_vi": "Em trai tôi có thể lái xe."
+        }
+      ],
+      "important_notes": [
+        "こと danh từ hóa động từ.",
+        "Vる前に dùng thể từ điển; Nの前に dùng の."
+      ],
+      "practice": [
+        {
+          "id": "L18-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi đánh răng trước khi ngủ. (vận dụng mẫu Vることができます).",
+          "answer_japanese": "寝る前に歯を磨きます。",
+          "answer_kana": "ねるまえにはをみがきます。"
+        },
+        {
+          "id": "L18-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu 趣味は Vることです; Vる前に.",
+          "answer_vi": "Nêu sở thích và hành động trước một việc khác."
+        }
+      ]
+    },
+    {
+      "lesson": 19,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Kinh nghiệm, liệt kê và biến đổi",
+      "vocabulary": [
+        {
+          "id": "L19-V01",
+          "word": "経験",
+          "reading": "けいけん",
+          "meaning_vi": "kinh nghiệm"
+        },
+        {
+          "id": "L19-V02",
+          "word": "休み",
+          "reading": "やすみ",
+          "meaning_vi": "ngày nghỉ"
+        },
+        {
+          "id": "L19-V03",
+          "word": "掃除",
+          "reading": "そうじ",
+          "meaning_vi": "dọn dẹp"
+        },
+        {
+          "id": "L19-V04",
+          "word": "洗濯",
+          "reading": "せんたく",
+          "meaning_vi": "giặt giũ"
+        },
+        {
+          "id": "L19-V05",
+          "word": "料理します",
+          "reading": "りょうりします",
+          "meaning_vi": "nấu ăn"
+        },
+        {
+          "id": "L19-V06",
+          "word": "なります",
+          "reading": "なります",
+          "meaning_vi": "trở thành"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L19-G01",
+          "pattern": "Vたことがあります",
+          "form": "Vた + ことがあります",
+          "explanation_vi": "Diễn tả kinh nghiệm đã từng.",
+          "example_id": "L19-E01"
+        },
+        {
+          "id": "L19-G02",
+          "pattern": "Vたり Vたりします; Adjく／に なります",
+          "form": "Vた + り; tính từ + なる",
+          "explanation_vi": "Liệt kê hành động tiêu biểu và diễn tả thay đổi.",
+          "example_id": "L19-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L19-E01",
+          "segments": [
+            {
+              "text": "北海道",
+              "reading": "ほっかいどう"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "ったことがあります。"
+            }
+          ],
+          "kana_full": "ほっかいどうへいったことがあります。",
+          "meaning_vi": "Tôi từng đi Hokkaido."
+        },
+        {
+          "id": "L19-E02",
+          "segments": [
+            {
+              "text": "だんだん"
+            },
+            {
+              "text": "暖",
+              "reading": "あたた"
+            },
+            {
+              "text": "かくなりました。"
+            }
+          ],
+          "kana_full": "だんだんあたたかくなりました。",
+          "meaning_vi": "Trời dần ấm lên."
+        }
+      ],
+      "important_notes": [
+        "Vたことがあります nói về trải nghiệm; không dùng Vましたことがあります.",
+        "たり～たり nêu các hành động tiêu biểu, không nhất thiết đầy đủ."
+      ],
+      "practice": [
+        {
+          "id": "L19-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi từng đi Hokkaido. (vận dụng mẫu Vたことがあります).",
+          "answer_japanese": "北海道へ行ったことがあります。",
+          "answer_kana": "ほっかいどうへいったことがあります。"
+        },
+        {
+          "id": "L19-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vたり Vたりします; Adjく／に なります.",
+          "answer_vi": "Liệt kê hành động tiêu biểu và diễn tả thay đổi."
+        }
+      ]
+    },
+    {
+      "lesson": 20,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Thể thông thường",
+      "vocabulary": [
+        {
+          "id": "L20-V01",
+          "word": "普通形",
+          "reading": "ふつうけい",
+          "meaning_vi": "thể thông thường"
+        },
+        {
+          "id": "L20-V02",
+          "word": "丁寧",
+          "reading": "ていねい",
+          "meaning_vi": "lịch sự"
+        },
+        {
+          "id": "L20-V03",
+          "word": "本当",
+          "reading": "ほんとう",
+          "meaning_vi": "thật"
+        },
+        {
+          "id": "L20-V04",
+          "word": "多分",
+          "reading": "たぶん",
+          "meaning_vi": "có lẽ"
+        },
+        {
+          "id": "L20-V05",
+          "word": "もちろん",
+          "reading": "もちろん",
+          "meaning_vi": "tất nhiên"
+        },
+        {
+          "id": "L20-V06",
+          "word": "会話",
+          "reading": "かいわ",
+          "meaning_vi": "hội thoại"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L20-G01",
+          "pattern": "普通形",
+          "form": "Động từ/tính từ/danh từ ở dạng thường",
+          "explanation_vi": "Dùng trong hội thoại thân mật và làm nền cho mẫu câu phụ.",
+          "example_id": "L20-E01"
+        },
+        {
+          "id": "L20-G02",
+          "pattern": "普通形 trong hội thoại",
+          "form": "Thể thường + trợ từ/ngữ điệu phù hợp",
+          "explanation_vi": "Dùng với người thân/bạn bè; không tùy tiện trong tình huống trang trọng.",
+          "example_id": "L20-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L20-E01",
+          "segments": [
+            {
+              "text": "明日",
+              "reading": "あした"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "雨",
+              "reading": "あめ"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "降",
+              "reading": "ふ"
+            },
+            {
+              "text": "る。"
+            }
+          ],
+          "kana_full": "あしたはあめがふる。",
+          "meaning_vi": "Ngày mai trời sẽ mưa."
+        },
+        {
+          "id": "L20-E02",
+          "segments": [
+            {
+              "text": "昨日",
+              "reading": "きのう"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "学校",
+              "reading": "がっこう"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "かなかった。"
+            }
+          ],
+          "kana_full": "きのうはがっこうへいかなかった。",
+          "meaning_vi": "Hôm qua tôi đã không đi học."
+        }
+      ],
+      "important_notes": [
+        "Không dùng だ sau tính từ い.",
+        "Thể thường chỉ phù hợp với quan hệ và ngữ cảnh thân mật."
+      ],
+      "practice": [
+        {
+          "id": "L20-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Ngày mai trời sẽ mưa. (vận dụng mẫu 普通形).",
+          "answer_japanese": "明日は雨が降る。",
+          "answer_kana": "あしたはあめがふる。"
+        },
+        {
+          "id": "L20-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu 普通形 trong hội thoại.",
+          "answer_vi": "Dùng với người thân/bạn bè; không tùy tiện trong tình huống trang trọng."
+        }
+      ]
+    },
+    {
+      "lesson": 21,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Ý kiến và trích dẫn",
+      "vocabulary": [
+        {
+          "id": "L21-V01",
+          "word": "思います",
+          "reading": "おもいます",
+          "meaning_vi": "nghĩ"
+        },
+        {
+          "id": "L21-V02",
+          "word": "言います",
+          "reading": "いいます",
+          "meaning_vi": "nói"
+        },
+        {
+          "id": "L21-V03",
+          "word": "意見",
+          "reading": "いけん",
+          "meaning_vi": "ý kiến"
+        },
+        {
+          "id": "L21-V04",
+          "word": "賛成",
+          "reading": "さんせい",
+          "meaning_vi": "tán thành"
+        },
+        {
+          "id": "L21-V05",
+          "word": "反対",
+          "reading": "はんたい",
+          "meaning_vi": "phản đối"
+        },
+        {
+          "id": "L21-V06",
+          "word": "ニュース",
+          "reading": "ニュース",
+          "meaning_vi": "tin tức"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L21-G01",
+          "pattern": "普通形 + と思います",
+          "form": "Mệnh đề thể thường + と + 思います",
+          "explanation_vi": "Nêu ý kiến/suy nghĩ.",
+          "example_id": "L21-E01"
+        },
+        {
+          "id": "L21-G02",
+          "pattern": "普通形 + と言います",
+          "form": "Mệnh đề được trích + と + 言います",
+          "explanation_vi": "Thuật lại lời nói.",
+          "example_id": "L21-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L21-E01",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "町",
+              "reading": "まち"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "住",
+              "reading": "す"
+            },
+            {
+              "text": "みやすいと"
+            },
+            {
+              "text": "思",
+              "reading": "おも"
+            },
+            {
+              "text": "います。"
+            }
+          ],
+          "kana_full": "このまちはすみやすいとおもいます。",
+          "meaning_vi": "Tôi nghĩ thị trấn này dễ sống."
+        },
+        {
+          "id": "L21-E02",
+          "segments": [
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "明日",
+              "reading": "あした"
+            },
+            {
+              "text": "テストがあると"
+            },
+            {
+              "text": "言",
+              "reading": "い"
+            },
+            {
+              "text": "いました。"
+            }
+          ],
+          "kana_full": "せんせいはあしたてすとがあるといいました。",
+          "meaning_vi": "Thầy/cô nói ngày mai có bài kiểm tra."
+        }
+      ],
+      "important_notes": [
+        "と思います nêu ý kiến; と言います thuật lại lời nói.",
+        "な-adj và danh từ ở dạng khẳng định thường cần だ trước と."
+      ],
+      "practice": [
+        {
+          "id": "L21-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi nghĩ thị trấn này dễ sống. (vận dụng mẫu 普通形 + と思います).",
+          "answer_japanese": "この町は住みやすいと思います。",
+          "answer_kana": "このまちはすみやすいとおもいます。"
+        },
+        {
+          "id": "L21-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu 普通形 + と言います.",
+          "answer_vi": "Thuật lại lời nói."
+        }
+      ]
+    },
+    {
+      "lesson": 22,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Mệnh đề bổ nghĩa danh từ",
+      "vocabulary": [
+        {
+          "id": "L22-V01",
+          "word": "会社",
+          "reading": "かいしゃ",
+          "meaning_vi": "công ty"
+        },
+        {
+          "id": "L22-V02",
+          "word": "働く",
+          "reading": "はたらく",
+          "meaning_vi": "làm việc"
+        },
+        {
+          "id": "L22-V03",
+          "word": "作る",
+          "reading": "つくる",
+          "meaning_vi": "làm, tạo ra"
+        },
+        {
+          "id": "L22-V04",
+          "word": "住む",
+          "reading": "すむ",
+          "meaning_vi": "sống, cư trú"
+        },
+        {
+          "id": "L22-V05",
+          "word": "人",
+          "reading": "ひと",
+          "meaning_vi": "người"
+        },
+        {
+          "id": "L22-V06",
+          "word": "物",
+          "reading": "もの",
+          "meaning_vi": "đồ vật"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L22-G01",
+          "pattern": "普通形 + N",
+          "form": "Mệnh đề thể thường + danh từ",
+          "explanation_vi": "Dùng mệnh đề bổ nghĩa danh từ.",
+          "example_id": "L22-E01"
+        },
+        {
+          "id": "L22-G02",
+          "pattern": "が trong mệnh đề bổ nghĩa",
+          "form": "Giữ trợ từ theo vai trò bên trong mệnh đề",
+          "explanation_vi": "Danh từ được bổ nghĩa có thể là chủ ngữ/tân ngữ/địa điểm.",
+          "example_id": "L22-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L22-E01",
+          "segments": [
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "昨日",
+              "reading": "きのう"
+            },
+            {
+              "text": "買",
+              "reading": "か"
+            },
+            {
+              "text": "った"
+            },
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "面白",
+              "reading": "おもしろ"
+            },
+            {
+              "text": "いです。"
+            }
+          ],
+          "kana_full": "わたしがきのうかったほんはおもしろいです。",
+          "meaning_vi": "Quyển sách tôi mua hôm qua rất thú vị."
+        },
+        {
+          "id": "L22-E02",
+          "segments": [
+            {
+              "text": "駅",
+              "reading": "えき"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "会",
+              "reading": "あ"
+            },
+            {
+              "text": "った"
+            },
+            {
+              "text": "人",
+              "reading": "ひと"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "えきであったひとはせんせいです。",
+          "meaning_vi": "Người tôi gặp ở ga là giáo viên."
+        }
+      ],
+      "important_notes": [
+        "Mệnh đề bổ nghĩa đứng ngay trước danh từ.",
+        "Bên trong mệnh đề thường dùng が để đánh dấu chủ ngữ."
+      ],
+      "practice": [
+        {
+          "id": "L22-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Quyển sách tôi mua hôm qua rất thú vị. (vận dụng mẫu 普通形 + N).",
+          "answer_japanese": "私が昨日買った本は面白いです。",
+          "answer_kana": "わたしがきのうかったほんはおもしろいです。"
+        },
+        {
+          "id": "L22-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu が trong mệnh đề bổ nghĩa.",
+          "answer_vi": "Danh từ được bổ nghĩa có thể là chủ ngữ/tân ngữ/địa điểm."
+        }
+      ]
+    },
+    {
+      "lesson": 23,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Khi và điều kiện と",
+      "vocabulary": [
+        {
+          "id": "L23-V01",
+          "word": "時",
+          "reading": "とき",
+          "meaning_vi": "khi, lúc"
+        },
+        {
+          "id": "L23-V02",
+          "word": "出発",
+          "reading": "しゅっぱつ",
+          "meaning_vi": "khởi hành"
+        },
+        {
+          "id": "L23-V03",
+          "word": "到着",
+          "reading": "とうちゃく",
+          "meaning_vi": "đến nơi"
+        },
+        {
+          "id": "L23-V04",
+          "word": "曲がります",
+          "reading": "まがります",
+          "meaning_vi": "rẽ"
+        },
+        {
+          "id": "L23-V05",
+          "word": "渡ります",
+          "reading": "わたります",
+          "meaning_vi": "băng qua"
+        },
+        {
+          "id": "L23-V06",
+          "word": "交差点",
+          "reading": "こうさてん",
+          "meaning_vi": "ngã tư"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L23-G01",
+          "pattern": "Vる／Vない／Vた + とき",
+          "form": "Thể từ điển/phủ định/quá khứ + とき",
+          "explanation_vi": "Diễn tả thời điểm hành động/sự việc xảy ra.",
+          "example_id": "L23-E01"
+        },
+        {
+          "id": "L23-G02",
+          "pattern": "～と、～",
+          "form": "Điều kiện/hành động + と + kết quả tự nhiên",
+          "explanation_vi": "Diễn tả quy luật/kết quả tự nhiên; tránh mệnh lệnh ở vế sau.",
+          "example_id": "L23-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L23-E01",
+          "segments": [
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "くとき、パスポートが"
+            },
+            {
+              "text": "必要",
+              "reading": "ひつよう"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "にほんへいくとき、ぱすぽーとがひつようです。",
+          "meaning_vi": "Khi đi Nhật, cần hộ chiếu."
+        },
+        {
+          "id": "L23-E02",
+          "segments": [
+            {
+              "text": "このボタンを"
+            },
+            {
+              "text": "押",
+              "reading": "お"
+            },
+            {
+              "text": "すと、ドアが"
+            },
+            {
+              "text": "開",
+              "reading": "あ"
+            },
+            {
+              "text": "きます。"
+            }
+          ],
+          "kana_full": "このぼたんをおすと、どあがあきます。",
+          "meaning_vi": "Ấn nút này thì cửa mở."
+        }
+      ],
+      "important_notes": [
+        "Vるとき và Vたとき khác nhau về thời điểm.",
+        "と điều kiện không thường kết hợp với ý chí/mệnh lệnh ở vế sau."
+      ],
+      "practice": [
+        {
+          "id": "L23-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Khi đi Nhật, cần hộ chiếu. (vận dụng mẫu Vる／Vない／Vた + とき).",
+          "answer_japanese": "日本へ行くとき、パスポートが必要です。",
+          "answer_kana": "にほんへいくとき、ぱすぽーとがひつようです。"
+        },
+        {
+          "id": "L23-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～と、～.",
+          "answer_vi": "Diễn tả quy luật/kết quả tự nhiên; tránh mệnh lệnh ở vế sau."
+        }
+      ]
+    },
+    {
+      "lesson": 24,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Cho và nhận hành động",
+      "vocabulary": [
+        {
+          "id": "L24-V01",
+          "word": "くれます",
+          "reading": "くれます",
+          "meaning_vi": "cho (về phía tôi)"
+        },
+        {
+          "id": "L24-V02",
+          "word": "送ります",
+          "reading": "おくります",
+          "meaning_vi": "gửi"
+        },
+        {
+          "id": "L24-V03",
+          "word": "紹介",
+          "reading": "しょうかい",
+          "meaning_vi": "giới thiệu"
+        },
+        {
+          "id": "L24-V04",
+          "word": "親切",
+          "reading": "しんせつ",
+          "meaning_vi": "tốt bụng"
+        },
+        {
+          "id": "L24-V05",
+          "word": "手伝い",
+          "reading": "てつだい",
+          "meaning_vi": "sự giúp đỡ"
+        },
+        {
+          "id": "L24-V06",
+          "word": "お祝い",
+          "reading": "おいわい",
+          "meaning_vi": "quà/chúc mừng"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L24-G01",
+          "pattern": "N が N を くれます",
+          "form": "Người cho + が + người nhận + を + くれます",
+          "explanation_vi": "Ai đó cho người nói/nhóm người nói.",
+          "example_id": "L24-E01"
+        },
+        {
+          "id": "L24-G02",
+          "pattern": "Vてあげます／てもらいます／てくれます",
+          "form": "Vて + あげる／もらう／くれる",
+          "explanation_vi": "Cho, nhận hoặc được giúp làm một hành động.",
+          "example_id": "L24-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L24-E01",
+          "segments": [
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "辞書",
+              "reading": "じしょ"
+            },
+            {
+              "text": "をくださいました。"
+            }
+          ],
+          "kana_full": "せんせいがわたしにじしょをくださいました。",
+          "meaning_vi": "Thầy/cô đã tặng tôi từ điển."
+        },
+        {
+          "id": "L24-E02",
+          "segments": [
+            {
+              "text": "友達",
+              "reading": "ともだち"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "駅",
+              "reading": "えき"
+            },
+            {
+              "text": "まで"
+            },
+            {
+              "text": "送",
+              "reading": "おく"
+            },
+            {
+              "text": "ってもらいました。"
+            }
+          ],
+          "kana_full": "ともだちにえきまでおくってもらいました。",
+          "meaning_vi": "Tôi được bạn đưa đến ga."
+        }
+      ],
+      "important_notes": [
+        "てもらう nhìn từ phía người nhận giúp đỡ.",
+        "てくれる nhìn hành động từ phía người nhận là tôi/nhóm tôi."
+      ],
+      "practice": [
+        {
+          "id": "L24-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Thầy/cô đã tặng tôi từ điển. (vận dụng mẫu N が N を くれます).",
+          "answer_japanese": "先生が私に辞書をくださいました。",
+          "answer_kana": "せんせいがわたしにじしょをくださいました。"
+        },
+        {
+          "id": "L24-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vてあげます／てもらいます／てくれます.",
+          "answer_vi": "Cho, nhận hoặc được giúp làm một hành động."
+        }
+      ]
+    },
+    {
+      "lesson": 25,
+      "book": "Minna no Nihongo I",
+      "approx_jlpt": "N5",
+      "title_vi": "Điều kiện たら và nhượng bộ",
+      "vocabulary": [
+        {
+          "id": "L25-V01",
+          "word": "もし",
+          "reading": "もし",
+          "meaning_vi": "nếu"
+        },
+        {
+          "id": "L25-V02",
+          "word": "雨",
+          "reading": "あめ",
+          "meaning_vi": "mưa"
+        },
+        {
+          "id": "L25-V03",
+          "word": "晴れ",
+          "reading": "はれ",
+          "meaning_vi": "trời nắng"
+        },
+        {
+          "id": "L25-V04",
+          "word": "準備",
+          "reading": "じゅんび",
+          "meaning_vi": "chuẩn bị"
+        },
+        {
+          "id": "L25-V05",
+          "word": "予定",
+          "reading": "よてい",
+          "meaning_vi": "dự định"
+        },
+        {
+          "id": "L25-V06",
+          "word": "時間",
+          "reading": "じかん",
+          "meaning_vi": "thời gian"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L25-G01",
+          "pattern": "Vたら／Aかったら／Nだったら",
+          "form": "Thể quá khứ + ら",
+          "explanation_vi": "Diễn tả điều kiện nếu/khi.",
+          "example_id": "L25-E01"
+        },
+        {
+          "id": "L25-G02",
+          "pattern": "～ても／～でも",
+          "form": "Vて + も; い-adj くても; な-adj/N でも",
+          "explanation_vi": "Diễn tả nhượng bộ dù... vẫn...",
+          "example_id": "L25-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L25-E01",
+          "segments": [
+            {
+              "text": "時間",
+              "reading": "じかん"
+            },
+            {
+              "text": "があったら、"
+            },
+            {
+              "text": "一緒",
+              "reading": "いっしょ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "勉強",
+              "reading": "べんきょう"
+            },
+            {
+              "text": "しましょう。"
+            }
+          ],
+          "kana_full": "じかんがあったら、いっしょにべんきょうしましょう。",
+          "meaning_vi": "Nếu có thời gian, chúng ta cùng học nhé."
+        },
+        {
+          "id": "L25-E02",
+          "segments": [
+            {
+              "text": "忙",
+              "reading": "いそが"
+            },
+            {
+              "text": "しくても、"
+            },
+            {
+              "text": "毎日",
+              "reading": "まいにち"
+            },
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "勉強",
+              "reading": "べんきょう"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "いそがしくても、まいにちにほんごをべんきょうします。",
+          "meaning_vi": "Dù bận, tôi vẫn học tiếng Nhật mỗi ngày."
+        }
+      ],
+      "important_notes": [
+        "たら linh hoạt, có thể đi với yêu cầu và ý định.",
+        "ても／でも diễn tả nhượng bộ, không phải xin phép."
+      ],
+      "practice": [
+        {
+          "id": "L25-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Nếu có thời gian, chúng ta cùng học nhé. (vận dụng mẫu Vたら／Aかったら／Nだったら).",
+          "answer_japanese": "時間があったら、一緒に勉強しましょう。",
+          "answer_kana": "じかんがあったら、いっしょにべんきょうしましょう。"
+        },
+        {
+          "id": "L25-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～ても／～でも.",
+          "answer_vi": "Diễn tả nhượng bộ dù... vẫn..."
+        }
+      ]
+    },
+    {
+      "lesson": 26,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Giải thích và nhờ vả lịch sự",
+      "vocabulary": [
+        {
+          "id": "L26-V01",
+          "word": "理由",
+          "reading": "りゆう",
+          "meaning_vi": "lý do"
+        },
+        {
+          "id": "L26-V02",
+          "word": "相談",
+          "reading": "そうだん",
+          "meaning_vi": "trao đổi, tư vấn"
+        },
+        {
+          "id": "L26-V03",
+          "word": "説明",
+          "reading": "せつめい",
+          "meaning_vi": "giải thích"
+        },
+        {
+          "id": "L26-V04",
+          "word": "困ります",
+          "reading": "こまります",
+          "meaning_vi": "gặp khó khăn"
+        },
+        {
+          "id": "L26-V05",
+          "word": "方法",
+          "reading": "ほうほう",
+          "meaning_vi": "phương pháp"
+        },
+        {
+          "id": "L26-V06",
+          "word": "案内",
+          "reading": "あんない",
+          "meaning_vi": "hướng dẫn"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L26-G01",
+          "pattern": "～んです／～んですか",
+          "form": "普通形 + んです; N/な-adj + な + んです",
+          "explanation_vi": "Giải thích bối cảnh, lý do hoặc hỏi thêm.",
+          "example_id": "L26-E01"
+        },
+        {
+          "id": "L26-G02",
+          "pattern": "～んですが、Vていただけませんか／～たらいいですか",
+          "form": "Mệnh đề + んですが + lời nhờ; từ hỏi + たらいい",
+          "explanation_vi": "Mở lời mềm khi nhờ giúp/hỏi lời khuyên.",
+          "example_id": "L26-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L26-E01",
+          "segments": [
+            {
+              "text": "どうして"
+            },
+            {
+              "text": "遅",
+              "reading": "おく"
+            },
+            {
+              "text": "れたんですか。"
+            }
+          ],
+          "kana_full": "どうしておくれたんですか。",
+          "meaning_vi": "Tại sao bạn đến muộn vậy?"
+        },
+        {
+          "id": "L26-E02",
+          "segments": [
+            {
+              "text": "道",
+              "reading": "みち"
+            },
+            {
+              "text": "がわからないんですが、"
+            },
+            {
+              "text": "教",
+              "reading": "おし"
+            },
+            {
+              "text": "えていただけませんか。"
+            }
+          ],
+          "kana_full": "みちがわからないんですが、おしえていただけませんか。",
+          "meaning_vi": "Tôi không biết đường, anh/chị chỉ giúp được không?"
+        }
+      ],
+      "important_notes": [
+        "んです thường gắn với bối cảnh cần giải thích.",
+        "N/な-adj hiện tại khẳng định dùng な trước んです."
+      ],
+      "practice": [
+        {
+          "id": "L26-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tại sao bạn đến muộn vậy? (vận dụng mẫu ～んです／～んですか).",
+          "answer_japanese": "どうして遅れたんですか。",
+          "answer_kana": "どうしておくれたんですか。"
+        },
+        {
+          "id": "L26-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～んですが、Vていただけませんか／～たらいいですか.",
+          "answer_vi": "Mở lời mềm khi nhờ giúp/hỏi lời khuyên."
+        }
+      ]
+    },
+    {
+      "lesson": 27,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Khả năng và tri giác",
+      "vocabulary": [
+        {
+          "id": "L27-V01",
+          "word": "できます",
+          "reading": "できます",
+          "meaning_vi": "có thể"
+        },
+        {
+          "id": "L27-V02",
+          "word": "泳げます",
+          "reading": "およげます",
+          "meaning_vi": "có thể bơi"
+        },
+        {
+          "id": "L27-V03",
+          "word": "見えます",
+          "reading": "みえます",
+          "meaning_vi": "nhìn thấy"
+        },
+        {
+          "id": "L27-V04",
+          "word": "聞こえます",
+          "reading": "きこえます",
+          "meaning_vi": "nghe thấy"
+        },
+        {
+          "id": "L27-V05",
+          "word": "特技",
+          "reading": "とくぎ",
+          "meaning_vi": "sở trường"
+        },
+        {
+          "id": "L27-V06",
+          "word": "しか",
+          "reading": "しか",
+          "meaning_vi": "chỉ (đi với phủ định)"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L27-G01",
+          "pattern": "可能形",
+          "form": "Nhóm 1: hàng え + る; nhóm 2: bỏ る + られる; できる／来られる",
+          "explanation_vi": "Diễn tả khả năng.",
+          "example_id": "L27-E01"
+        },
+        {
+          "id": "L27-G02",
+          "pattern": "見えます／聞こえます; ～しか～ません",
+          "form": "N が 見えます/聞こえます; しか + phủ định",
+          "explanation_vi": "Tri giác tự nhiên và giới hạn “chỉ có”.",
+          "example_id": "L27-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L27-E01",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "店",
+              "reading": "みせ"
+            },
+            {
+              "text": "ではカードが"
+            },
+            {
+              "text": "使",
+              "reading": "つか"
+            },
+            {
+              "text": "えます。"
+            }
+          ],
+          "kana_full": "このみせではかーどがつかえます。",
+          "meaning_vi": "Ở cửa hàng này có thể dùng thẻ."
+        },
+        {
+          "id": "L27-E02",
+          "segments": [
+            {
+              "text": "窓",
+              "reading": "まど"
+            },
+            {
+              "text": "から"
+            },
+            {
+              "text": "海",
+              "reading": "うみ"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "見",
+              "reading": "み"
+            },
+            {
+              "text": "えます。"
+            }
+          ],
+          "kana_full": "まどからうみがみえます。",
+          "meaning_vi": "Từ cửa sổ có thể nhìn thấy biển."
+        }
+      ],
+      "important_notes": [
+        "Đối tượng trong câu khả năng thường dùng が.",
+        "見える là tự nhìn thấy; 見られる là có thể xem/được phép xem."
+      ],
+      "practice": [
+        {
+          "id": "L27-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Ở cửa hàng này có thể dùng thẻ. (vận dụng mẫu 可能形).",
+          "answer_japanese": "この店ではカードが使えます。",
+          "answer_kana": "このみせではかーどがつかえます。"
+        },
+        {
+          "id": "L27-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu 見えます／聞こえます; ～しか～ません.",
+          "answer_vi": "Tri giác tự nhiên và giới hạn “chỉ có”."
+        }
+      ]
+    },
+    {
+      "lesson": 28,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Hành động đồng thời và lý do liệt kê",
+      "vocabulary": [
+        {
+          "id": "L28-V01",
+          "word": "ながら",
+          "reading": "ながら",
+          "meaning_vi": "vừa...vừa..."
+        },
+        {
+          "id": "L28-V02",
+          "word": "習慣",
+          "reading": "しゅうかん",
+          "meaning_vi": "thói quen"
+        },
+        {
+          "id": "L28-V03",
+          "word": "運動",
+          "reading": "うんどう",
+          "meaning_vi": "vận động"
+        },
+        {
+          "id": "L28-V04",
+          "word": "働きます",
+          "reading": "はたらきます",
+          "meaning_vi": "làm việc"
+        },
+        {
+          "id": "L28-V05",
+          "word": "休憩",
+          "reading": "きゅうけい",
+          "meaning_vi": "nghỉ giải lao"
+        },
+        {
+          "id": "L28-V06",
+          "word": "理由",
+          "reading": "りゆう",
+          "meaning_vi": "lý do"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L28-G01",
+          "pattern": "Vます-stem + ながら",
+          "form": "Động từ bỏ ます + ながら + động từ chính",
+          "explanation_vi": "Hai hành động cùng chủ thể diễn ra đồng thời.",
+          "example_id": "L28-E01"
+        },
+        {
+          "id": "L28-G02",
+          "pattern": "～し、～し; Vています (thói quen)",
+          "form": "Mệnh đề thể thường + し; Vて + います",
+          "explanation_vi": "Liệt kê lý do/đặc điểm; mô tả thói quen.",
+          "example_id": "L28-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L28-E01",
+          "segments": [
+            {
+              "text": "音楽",
+              "reading": "おんがく"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "聞",
+              "reading": "き"
+            },
+            {
+              "text": "きながら"
+            },
+            {
+              "text": "料理",
+              "reading": "りょうり"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "おんがくをききながらりょうりします。",
+          "meaning_vi": "Tôi vừa nghe nhạc vừa nấu ăn."
+        },
+        {
+          "id": "L28-E02",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "町",
+              "reading": "まち"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "静",
+              "reading": "しず"
+            },
+            {
+              "text": "かだし、"
+            },
+            {
+              "text": "便利",
+              "reading": "べんり"
+            },
+            {
+              "text": "だし、"
+            },
+            {
+              "text": "住",
+              "reading": "す"
+            },
+            {
+              "text": "みやすいです。"
+            }
+          ],
+          "kana_full": "このまちはしずかだし、べんりだし、すみやすいです。",
+          "meaning_vi": "Thị trấn này yên tĩnh, tiện lợi và dễ sống."
+        }
+      ],
+      "important_notes": [
+        "ながら yêu cầu hai hành động cùng chủ thể.",
+        "～し liệt kê lý do/đặc điểm và có thể hàm ý còn lý do khác."
+      ],
+      "practice": [
+        {
+          "id": "L28-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi vừa nghe nhạc vừa nấu ăn. (vận dụng mẫu Vます-stem + ながら).",
+          "answer_japanese": "音楽を聞きながら料理します。",
+          "answer_kana": "おんがくをききながらりょうりします。"
+        },
+        {
+          "id": "L28-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～し、～し; Vています (thói quen).",
+          "answer_vi": "Liệt kê lý do/đặc điểm; mô tả thói quen."
+        }
+      ]
+    },
+    {
+      "lesson": 29,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Tự động từ và trạng thái kết quả",
+      "vocabulary": [
+        {
+          "id": "L29-V01",
+          "word": "閉まります",
+          "reading": "しまります",
+          "meaning_vi": "đóng (tự động từ)"
+        },
+        {
+          "id": "L29-V02",
+          "word": "開きます",
+          "reading": "あきます",
+          "meaning_vi": "mở (tự động từ)"
+        },
+        {
+          "id": "L29-V03",
+          "word": "壊れます",
+          "reading": "こわれます",
+          "meaning_vi": "bị hỏng"
+        },
+        {
+          "id": "L29-V04",
+          "word": "落とします",
+          "reading": "おとします",
+          "meaning_vi": "đánh rơi"
+        },
+        {
+          "id": "L29-V05",
+          "word": "残念",
+          "reading": "ざんねん",
+          "meaning_vi": "đáng tiếc"
+        },
+        {
+          "id": "L29-V06",
+          "word": "全部",
+          "reading": "ぜんぶ",
+          "meaning_vi": "toàn bộ"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L29-G01",
+          "pattern": "N が Vています (tự động từ)",
+          "form": "Tự động từ thể て + います",
+          "explanation_vi": "Mô tả trạng thái kết quả.",
+          "example_id": "L29-E01"
+        },
+        {
+          "id": "L29-G02",
+          "pattern": "Vてしまいます",
+          "form": "Vて + しまいます",
+          "explanation_vi": "Diễn tả hoàn tất hoặc việc ngoài ý muốn/đáng tiếc.",
+          "example_id": "L29-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L29-E01",
+          "segments": [
+            {
+              "text": "ドアが"
+            },
+            {
+              "text": "開",
+              "reading": "あ"
+            },
+            {
+              "text": "いています。"
+            }
+          ],
+          "kana_full": "どあがあいています。",
+          "meaning_vi": "Cửa đang mở."
+        },
+        {
+          "id": "L29-E02",
+          "segments": [
+            {
+              "text": "財布",
+              "reading": "さいふ"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "忘",
+              "reading": "わす"
+            },
+            {
+              "text": "れてしまいました。"
+            }
+          ],
+          "kana_full": "さいふをわすれてしまいました。",
+          "meaning_vi": "Tôi lỡ quên ví mất rồi."
+        }
+      ],
+      "important_notes": [
+        "Phân biệt tự động từ 開く và tha động từ 開ける.",
+        "てしまう có thể chỉ hoàn tất, không nhất thiết tiêu cực."
+      ],
+      "practice": [
+        {
+          "id": "L29-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Cửa đang mở. (vận dụng mẫu N が Vています (tự động từ)).",
+          "answer_japanese": "ドアが開いています。",
+          "answer_kana": "どあがあいています。"
+        },
+        {
+          "id": "L29-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vてしまいます.",
+          "answer_vi": "Diễn tả hoàn tất hoặc việc ngoài ý muốn/đáng tiếc."
+        }
+      ]
+    },
+    {
+      "lesson": 30,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Trạng thái được chuẩn bị và chuẩn bị trước",
+      "vocabulary": [
+        {
+          "id": "L30-V01",
+          "word": "予約",
+          "reading": "よやく",
+          "meaning_vi": "đặt trước"
+        },
+        {
+          "id": "L30-V02",
+          "word": "準備",
+          "reading": "じゅんび",
+          "meaning_vi": "chuẩn bị"
+        },
+        {
+          "id": "L30-V03",
+          "word": "壁",
+          "reading": "かべ",
+          "meaning_vi": "tường"
+        },
+        {
+          "id": "L30-V04",
+          "word": "貼ります",
+          "reading": "はります",
+          "meaning_vi": "dán"
+        },
+        {
+          "id": "L30-V05",
+          "word": "並べます",
+          "reading": "ならべます",
+          "meaning_vi": "xếp thành hàng"
+        },
+        {
+          "id": "L30-V06",
+          "word": "そのまま",
+          "reading": "そのまま",
+          "meaning_vi": "nguyên trạng"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L30-G01",
+          "pattern": "N が Vてあります／N は Vてあります",
+          "form": "Tha động từ thể て + あります",
+          "explanation_vi": "Trạng thái đã được chủ ý tạo ra.",
+          "example_id": "L30-E01"
+        },
+        {
+          "id": "L30-G02",
+          "pattern": "Vておきます",
+          "form": "Vて + おきます",
+          "explanation_vi": "Chuẩn bị trước hoặc giữ nguyên trạng thái.",
+          "example_id": "L30-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L30-E01",
+          "segments": [
+            {
+              "text": "会議室",
+              "reading": "かいぎしつ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "資料",
+              "reading": "しりょう"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "置",
+              "reading": "お"
+            },
+            {
+              "text": "いてあります。"
+            }
+          ],
+          "kana_full": "かいぎしつにしりょうがおいてあります。",
+          "meaning_vi": "Tài liệu đã được đặt sẵn trong phòng họp."
+        },
+        {
+          "id": "L30-E02",
+          "segments": [
+            {
+              "text": "旅行",
+              "reading": "りょこう"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "前",
+              "reading": "まえ"
+            },
+            {
+              "text": "にホテルを"
+            },
+            {
+              "text": "予約",
+              "reading": "よやく"
+            },
+            {
+              "text": "しておきます。"
+            }
+          ],
+          "kana_full": "りょこうのまえにほてるをよやくしておきます。",
+          "meaning_vi": "Tôi sẽ đặt khách sạn trước chuyến đi."
+        }
+      ],
+      "important_notes": [
+        "てあります thường dùng với tha động từ và trạng thái có chủ ý.",
+        "ておく diễn tả chuẩn bị trước hoặc giữ nguyên trạng thái."
+      ],
+      "practice": [
+        {
+          "id": "L30-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tài liệu đã được đặt sẵn trong phòng họp. (vận dụng mẫu N が Vてあります／N は Vてあります).",
+          "answer_japanese": "会議室に資料が置いてあります。",
+          "answer_kana": "かいぎしつにしりょうがおいてあります。"
+        },
+        {
+          "id": "L30-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vておきます.",
+          "answer_vi": "Chuẩn bị trước hoặc giữ nguyên trạng thái."
+        }
+      ]
+    },
+    {
+      "lesson": 31,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Dự định và kế hoạch",
+      "vocabulary": [
+        {
+          "id": "L31-V01",
+          "word": "計画",
+          "reading": "けいかく",
+          "meaning_vi": "kế hoạch"
+        },
+        {
+          "id": "L31-V02",
+          "word": "将来",
+          "reading": "しょうらい",
+          "meaning_vi": "tương lai"
+        },
+        {
+          "id": "L31-V03",
+          "word": "留学",
+          "reading": "りゅうがく",
+          "meaning_vi": "du học"
+        },
+        {
+          "id": "L31-V04",
+          "word": "参加",
+          "reading": "さんか",
+          "meaning_vi": "tham gia"
+        },
+        {
+          "id": "L31-V05",
+          "word": "決めます",
+          "reading": "きめます",
+          "meaning_vi": "quyết định"
+        },
+        {
+          "id": "L31-V06",
+          "word": "つもり",
+          "reading": "つもり",
+          "meaning_vi": "dự định"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L31-G01",
+          "pattern": "意向形 + と思っています",
+          "form": "Động từ thể ý chí + と思っています",
+          "explanation_vi": "Ý định đã suy nghĩ từ trước.",
+          "example_id": "L31-E01"
+        },
+        {
+          "id": "L31-G02",
+          "pattern": "Vる／Vない つもりです; 予定です",
+          "form": "V từ điển/phủ định + つもり; N/V + 予定",
+          "explanation_vi": "Dự định cá nhân hoặc kế hoạch đã lên lịch.",
+          "example_id": "L31-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L31-E01",
+          "segments": [
+            {
+              "text": "来年",
+              "reading": "らいねん"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "留学",
+              "reading": "りゅうがく"
+            },
+            {
+              "text": "しようと"
+            },
+            {
+              "text": "思",
+              "reading": "おも"
+            },
+            {
+              "text": "っています。"
+            }
+          ],
+          "kana_full": "らいねん、にほんへりゅうがくしようとおもっています。",
+          "meaning_vi": "Năm sau tôi dự định đi du học Nhật."
+        },
+        {
+          "id": "L31-E02",
+          "segments": [
+            {
+              "text": "週末",
+              "reading": "しゅうまつ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "出",
+              "reading": "で"
+            },
+            {
+              "text": "かけないつもりです。"
+            }
+          ],
+          "kana_full": "しゅうまつはでかけないつもりです。",
+          "meaning_vi": "Cuối tuần tôi định không ra ngoài."
+        }
+      ],
+      "important_notes": [
+        "意向形 + と思っています diễn tả ý định đã có từ trước.",
+        "予定 khách quan/lịch trình hơn つもり."
+      ],
+      "practice": [
+        {
+          "id": "L31-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Năm sau tôi dự định đi du học Nhật. (vận dụng mẫu 意向形 + と思っています).",
+          "answer_japanese": "来年、日本へ留学しようと思っています。",
+          "answer_kana": "らいねん、にほんへりゅうがくしようとおもっています。"
+        },
+        {
+          "id": "L31-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vる／Vない つもりです; 予定です.",
+          "answer_vi": "Dự định cá nhân hoặc kế hoạch đã lên lịch."
+        }
+      ]
+    },
+    {
+      "lesson": 32,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Lời khuyên và suy đoán",
+      "vocabulary": [
+        {
+          "id": "L32-V01",
+          "word": "熱",
+          "reading": "ねつ",
+          "meaning_vi": "sốt, nhiệt"
+        },
+        {
+          "id": "L32-V02",
+          "word": "薬",
+          "reading": "くすり",
+          "meaning_vi": "thuốc"
+        },
+        {
+          "id": "L32-V03",
+          "word": "病院",
+          "reading": "びょういん",
+          "meaning_vi": "bệnh viện"
+        },
+        {
+          "id": "L32-V04",
+          "word": "休む",
+          "reading": "やすむ",
+          "meaning_vi": "nghỉ"
+        },
+        {
+          "id": "L32-V05",
+          "word": "無理",
+          "reading": "むり",
+          "meaning_vi": "quá sức"
+        },
+        {
+          "id": "L32-V06",
+          "word": "心配",
+          "reading": "しんぱい",
+          "meaning_vi": "lo lắng"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L32-G01",
+          "pattern": "Vた／Vない ほうがいいです",
+          "form": "Vた／Vない + ほうがいい",
+          "explanation_vi": "Đưa lời khuyên nên/không nên.",
+          "example_id": "L32-E01"
+        },
+        {
+          "id": "L32-G02",
+          "pattern": "～でしょう／～かもしれません",
+          "form": "Thể thường + でしょう／かもしれません",
+          "explanation_vi": "Dự đoán với mức độ chắc chắn khác nhau.",
+          "example_id": "L32-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L32-E01",
+          "segments": [
+            {
+              "text": "疲",
+              "reading": "つか"
+            },
+            {
+              "text": "れたときは"
+            },
+            {
+              "text": "早",
+              "reading": "はや"
+            },
+            {
+              "text": "く"
+            },
+            {
+              "text": "寝",
+              "reading": "ね"
+            },
+            {
+              "text": "たほうがいいです。"
+            }
+          ],
+          "kana_full": "つかれたときははやくねたほうがいいです。",
+          "meaning_vi": "Khi mệt, bạn nên ngủ sớm."
+        },
+        {
+          "id": "L32-E02",
+          "segments": [
+            {
+              "text": "明日",
+              "reading": "あした"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "雪",
+              "reading": "ゆき"
+            },
+            {
+              "text": "かもしれません。"
+            }
+          ],
+          "kana_full": "あしたはゆきかもしれません。",
+          "meaning_vi": "Ngày mai có thể có tuyết."
+        }
+      ],
+      "important_notes": [
+        "ほうがいい là lời khuyên; dùng dạng た cho khuyên nên làm.",
+        "かもしれません thường ít chắc chắn hơn でしょう."
+      ],
+      "practice": [
+        {
+          "id": "L32-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Khi mệt, bạn nên ngủ sớm. (vận dụng mẫu Vた／Vない ほうがいいです).",
+          "answer_japanese": "疲れたときは早く寝たほうがいいです。",
+          "answer_kana": "つかれたときははやくねたほうがいいです。"
+        },
+        {
+          "id": "L32-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～でしょう／～かもしれません.",
+          "answer_vi": "Dự đoán với mức độ chắc chắn khác nhau."
+        }
+      ]
+    },
+    {
+      "lesson": 33,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Mệnh lệnh, cấm đoán và truyền đạt",
+      "vocabulary": [
+        {
+          "id": "L33-V01",
+          "word": "注意",
+          "reading": "ちゅうい",
+          "meaning_vi": "chú ý"
+        },
+        {
+          "id": "L33-V02",
+          "word": "危険",
+          "reading": "きけん",
+          "meaning_vi": "nguy hiểm"
+        },
+        {
+          "id": "L33-V03",
+          "word": "入口",
+          "reading": "いりぐち",
+          "meaning_vi": "lối vào"
+        },
+        {
+          "id": "L33-V04",
+          "word": "出口",
+          "reading": "でぐち",
+          "meaning_vi": "lối ra"
+        },
+        {
+          "id": "L33-V05",
+          "word": "意味",
+          "reading": "いみ",
+          "meaning_vi": "ý nghĩa"
+        },
+        {
+          "id": "L33-V06",
+          "word": "伝えます",
+          "reading": "つたえます",
+          "meaning_vi": "truyền đạt"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L33-G01",
+          "pattern": "命令形／禁止形",
+          "form": "Động từ thể mệnh lệnh; từ điển + な để cấm",
+          "explanation_vi": "Mệnh lệnh/cấm đoán, thường thấy trong cảnh báo.",
+          "example_id": "L33-E01"
+        },
+        {
+          "id": "L33-G02",
+          "pattern": "～と書いてあります／～という意味です",
+          "form": "Từ/câu + と + 書いてある／という意味",
+          "explanation_vi": "Nêu nội dung được viết hoặc giải thích ý nghĩa.",
+          "example_id": "L33-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L33-E01",
+          "segments": [
+            {
+              "text": "危",
+              "reading": "あぶ"
+            },
+            {
+              "text": "ない！"
+            },
+            {
+              "text": "止",
+              "reading": "と"
+            },
+            {
+              "text": "まれ！"
+            }
+          ],
+          "kana_full": "あぶない！とまれ！",
+          "meaning_vi": "Nguy hiểm! Dừng lại!"
+        },
+        {
+          "id": "L33-E02",
+          "segments": [
+            {
+              "text": "入口",
+              "reading": "いりぐち"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "禁煙",
+              "reading": "きんえん"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "書",
+              "reading": "か"
+            },
+            {
+              "text": "いてあります。"
+            }
+          ],
+          "kana_full": "いりぐちにきんえんとかいてあります。",
+          "meaning_vi": "Ở lối vào có ghi “cấm hút thuốc”."
+        }
+      ],
+      "important_notes": [
+        "Mệnh lệnh thô không phù hợp với mọi quan hệ xã hội.",
+        "Biển báo có thể dùng thể cấm hoặc mệnh lệnh."
+      ],
+      "practice": [
+        {
+          "id": "L33-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Nguy hiểm! Dừng lại! (vận dụng mẫu 命令形／禁止形).",
+          "answer_japanese": "危ない！止まれ！",
+          "answer_kana": "あぶない！とまれ！"
+        },
+        {
+          "id": "L33-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～と書いてあります／～という意味です.",
+          "answer_vi": "Nêu nội dung được viết hoặc giải thích ý nghĩa."
+        }
+      ]
+    },
+    {
+      "lesson": 34,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Làm theo hướng dẫn và trình tự",
+      "vocabulary": [
+        {
+          "id": "L34-V01",
+          "word": "説明書",
+          "reading": "せつめいしょ",
+          "meaning_vi": "hướng dẫn sử dụng"
+        },
+        {
+          "id": "L34-V02",
+          "word": "順番",
+          "reading": "じゅんばん",
+          "meaning_vi": "thứ tự"
+        },
+        {
+          "id": "L34-V03",
+          "word": "押します",
+          "reading": "おします",
+          "meaning_vi": "ấn"
+        },
+        {
+          "id": "L34-V04",
+          "word": "引きます",
+          "reading": "ひきます",
+          "meaning_vi": "kéo"
+        },
+        {
+          "id": "L34-V05",
+          "word": "電源",
+          "reading": "でんげん",
+          "meaning_vi": "nguồn điện"
+        },
+        {
+          "id": "L34-V06",
+          "word": "用意",
+          "reading": "ようい",
+          "meaning_vi": "chuẩn bị"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L34-G01",
+          "pattern": "Vた／Nの とおりに",
+          "form": "Vた + とおりに; N + のとおりに",
+          "explanation_vi": "Làm theo đúng hướng dẫn/mẫu.",
+          "example_id": "L34-E01"
+        },
+        {
+          "id": "L34-G02",
+          "pattern": "Vた／Nの あとで; Vて／Vないで",
+          "form": "Sau khi + Vた/Nの + あとで; Vて／Vないで",
+          "explanation_vi": "Diễn tả trình tự và cách thức.",
+          "example_id": "L34-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L34-E01",
+          "segments": [
+            {
+              "text": "説明書",
+              "reading": "せつめいしょ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "書",
+              "reading": "か"
+            },
+            {
+              "text": "いてあるとおりに"
+            },
+            {
+              "text": "組",
+              "reading": "く"
+            },
+            {
+              "text": "み"
+            },
+            {
+              "text": "立",
+              "reading": "た"
+            },
+            {
+              "text": "てます。"
+            }
+          ],
+          "kana_full": "せつめいしょにかいてあるとおりにくみたてます。",
+          "meaning_vi": "Tôi lắp ráp theo đúng hướng dẫn."
+        },
+        {
+          "id": "L34-E02",
+          "segments": [
+            {
+              "text": "食事",
+              "reading": "しょくじ"
+            },
+            {
+              "text": "のあとで"
+            },
+            {
+              "text": "散歩",
+              "reading": "さんぽ"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "しょくじのあとでさんぽします。",
+          "meaning_vi": "Sau bữa ăn tôi đi dạo."
+        }
+      ],
+      "important_notes": [
+        "Vたあとで dùng thể た, không dùng ます.",
+        "ないで diễn tả làm việc khác mà không thực hiện hành động này."
+      ],
+      "practice": [
+        {
+          "id": "L34-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi lắp ráp theo đúng hướng dẫn. (vận dụng mẫu Vた／Nの とおりに).",
+          "answer_japanese": "説明書に書いてあるとおりに組み立てます。",
+          "answer_kana": "せつめいしょにかいてあるとおりにくみたてます。"
+        },
+        {
+          "id": "L34-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vた／Nの あとで; Vて／Vないで.",
+          "answer_vi": "Diễn tả trình tự và cách thức."
+        }
+      ]
+    },
+    {
+      "lesson": 35,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Điều kiện ば và なら",
+      "vocabulary": [
+        {
+          "id": "L35-V01",
+          "word": "条件",
+          "reading": "じょうけん",
+          "meaning_vi": "điều kiện"
+        },
+        {
+          "id": "L35-V02",
+          "word": "場合",
+          "reading": "ばあい",
+          "meaning_vi": "trường hợp"
+        },
+        {
+          "id": "L35-V03",
+          "word": "自由",
+          "reading": "じゆう",
+          "meaning_vi": "tự do"
+        },
+        {
+          "id": "L35-V04",
+          "word": "便利",
+          "reading": "べんり",
+          "meaning_vi": "tiện lợi"
+        },
+        {
+          "id": "L35-V05",
+          "word": "もしも",
+          "reading": "もしも",
+          "meaning_vi": "giả sử"
+        },
+        {
+          "id": "L35-V06",
+          "word": "選びます",
+          "reading": "えらびます",
+          "meaning_vi": "chọn"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L35-G01",
+          "pattern": "Vば／い-adj ければ／N・な-adj なら",
+          "form": "Dạng điều kiện ば; danh từ/な-adj + なら",
+          "explanation_vi": "Diễn tả điều kiện giả định.",
+          "example_id": "L35-E01"
+        },
+        {
+          "id": "L35-G02",
+          "pattern": "疑問詞 + Vばいいですか／Nなら",
+          "form": "Từ hỏi + Vばいいですか; Nなら + gợi ý",
+          "explanation_vi": "Hỏi nên làm gì hoặc gợi ý theo chủ đề.",
+          "example_id": "L35-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L35-E01",
+          "segments": [
+            {
+              "text": "安",
+              "reading": "やす"
+            },
+            {
+              "text": "ければ、このパソコンを"
+            },
+            {
+              "text": "買",
+              "reading": "か"
+            },
+            {
+              "text": "います。"
+            }
+          ],
+          "kana_full": "やすければ、このぱそこんをかいます。",
+          "meaning_vi": "Nếu rẻ thì tôi sẽ mua máy tính này."
+        },
+        {
+          "id": "L35-E02",
+          "segments": [
+            {
+              "text": "日本料理",
+              "reading": "にほんりょうり"
+            },
+            {
+              "text": "なら、この"
+            },
+            {
+              "text": "店",
+              "reading": "みせ"
+            },
+            {
+              "text": "がいいです。"
+            }
+          ],
+          "kana_full": "にほんりょうりなら、このみせがいいです。",
+          "meaning_vi": "Nếu là món Nhật thì quán này tốt."
+        }
+      ],
+      "important_notes": [
+        "と／たら／ば không thay thế nhau hoàn toàn.",
+        "なら thường tiếp nhận chủ đề/điều kiện vừa được nêu."
+      ],
+      "practice": [
+        {
+          "id": "L35-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Nếu rẻ thì tôi sẽ mua máy tính này. (vận dụng mẫu Vば／い-adj ければ／N・な-adj なら).",
+          "answer_japanese": "安ければ、このパソコンを買います。",
+          "answer_kana": "やすければ、このぱそこんをかいます。"
+        },
+        {
+          "id": "L35-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu 疑問詞 + Vばいいですか／Nなら.",
+          "answer_vi": "Hỏi nên làm gì hoặc gợi ý theo chủ đề."
+        }
+      ]
+    },
+    {
+      "lesson": 36,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Mục tiêu, thay đổi và thói quen",
+      "vocabulary": [
+        {
+          "id": "L36-V01",
+          "word": "続けます",
+          "reading": "つづけます",
+          "meaning_vi": "tiếp tục"
+        },
+        {
+          "id": "L36-V02",
+          "word": "練習",
+          "reading": "れんしゅう",
+          "meaning_vi": "luyện tập"
+        },
+        {
+          "id": "L36-V03",
+          "word": "上達",
+          "reading": "じょうたつ",
+          "meaning_vi": "tiến bộ"
+        },
+        {
+          "id": "L36-V04",
+          "word": "健康",
+          "reading": "けんこう",
+          "meaning_vi": "sức khỏe"
+        },
+        {
+          "id": "L36-V05",
+          "word": "目標",
+          "reading": "もくひょう",
+          "meaning_vi": "mục tiêu"
+        },
+        {
+          "id": "L36-V06",
+          "word": "毎週",
+          "reading": "まいしゅう",
+          "meaning_vi": "mỗi tuần"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L36-G01",
+          "pattern": "Vる／Vない ように",
+          "form": "V từ điển/phủ định + ように",
+          "explanation_vi": "Nêu mục tiêu hoặc điều cần làm để đạt kết quả.",
+          "example_id": "L36-E01"
+        },
+        {
+          "id": "L36-G02",
+          "pattern": "Vるようになる／Vるようにする",
+          "form": "V từ điển + ようになる／ようにする",
+          "explanation_vi": "Diễn tả thay đổi khả năng/thói quen và nỗ lực duy trì.",
+          "example_id": "L36-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L36-E01",
+          "segments": [
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "新聞",
+              "reading": "しんぶん"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "読",
+              "reading": "よ"
+            },
+            {
+              "text": "めるようになりました。"
+            }
+          ],
+          "kana_full": "にほんごのしんぶんがよめるようになりました。",
+          "meaning_vi": "Tôi đã có thể đọc báo tiếng Nhật."
+        },
+        {
+          "id": "L36-E02",
+          "segments": [
+            {
+              "text": "健康",
+              "reading": "けんこう"
+            },
+            {
+              "text": "のために"
+            },
+            {
+              "text": "早",
+              "reading": "はや"
+            },
+            {
+              "text": "く"
+            },
+            {
+              "text": "寝",
+              "reading": "ね"
+            },
+            {
+              "text": "るようにしています。"
+            }
+          ],
+          "kana_full": "けんこうのためにはやくねるようにしています。",
+          "meaning_vi": "Vì sức khỏe, tôi cố gắng ngủ sớm."
+        }
+      ],
+      "important_notes": [
+        "ようになる mô tả thay đổi; ようにする mô tả nỗ lực có chủ ý.",
+        "く／にする biến đổi trạng thái hoặc tính chất."
+      ],
+      "practice": [
+        {
+          "id": "L36-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi đã có thể đọc báo tiếng Nhật. (vận dụng mẫu Vる／Vない ように).",
+          "answer_japanese": "日本語の新聞が読めるようになりました。",
+          "answer_kana": "にほんごのしんぶんがよめるようになりました。"
+        },
+        {
+          "id": "L36-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vるようになる／Vるようにする.",
+          "answer_vi": "Diễn tả thay đổi khả năng/thói quen và nỗ lực duy trì."
+        }
+      ]
+    },
+    {
+      "lesson": 37,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Thể bị động",
+      "vocabulary": [
+        {
+          "id": "L37-V01",
+          "word": "発明",
+          "reading": "はつめい",
+          "meaning_vi": "phát minh"
+        },
+        {
+          "id": "L37-V02",
+          "word": "技術",
+          "reading": "ぎじゅつ",
+          "meaning_vi": "kỹ thuật"
+        },
+        {
+          "id": "L37-V03",
+          "word": "作られます",
+          "reading": "つくられます",
+          "meaning_vi": "được tạo ra"
+        },
+        {
+          "id": "L37-V04",
+          "word": "建物",
+          "reading": "たてもの",
+          "meaning_vi": "tòa nhà"
+        },
+        {
+          "id": "L37-V05",
+          "word": "世界",
+          "reading": "せかい",
+          "meaning_vi": "thế giới"
+        },
+        {
+          "id": "L37-V06",
+          "word": "歴史",
+          "reading": "れきし",
+          "meaning_vi": "lịch sử"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L37-G01",
+          "pattern": "受身形",
+          "form": "Nhóm 1: hàng あ + れる; nhóm 2: bỏ る + られる; される／来られる",
+          "explanation_vi": "Diễn tả chủ thể chịu tác động.",
+          "example_id": "L37-E01"
+        },
+        {
+          "id": "L37-G02",
+          "pattern": "N は N に／Nによって Vられます",
+          "form": "Chủ thể は + tác nhân に／によって",
+          "explanation_vi": "Nêu tác nhân trong câu bị động.",
+          "example_id": "L37-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L37-E01",
+          "segments": [
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "褒",
+              "reading": "ほ"
+            },
+            {
+              "text": "められました。"
+            }
+          ],
+          "kana_full": "わたしはせんせいにほめられました。",
+          "meaning_vi": "Tôi được thầy/cô khen."
+        },
+        {
+          "id": "L37-E02",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "橋",
+              "reading": "はし"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "有名",
+              "reading": "ゆうめい"
+            },
+            {
+              "text": "な"
+            },
+            {
+              "text": "建築家",
+              "reading": "けんちくか"
+            },
+            {
+              "text": "によって"
+            },
+            {
+              "text": "設計",
+              "reading": "せっけい"
+            },
+            {
+              "text": "されました。"
+            }
+          ],
+          "kana_full": "このはしはゆうめいなけんちくかによってせっけいされました。",
+          "meaning_vi": "Cây cầu này được kiến trúc sư nổi tiếng thiết kế."
+        }
+      ],
+      "important_notes": [
+        "Bị động không phải lúc nào cũng mang nghĩa tiêu cực.",
+        "によって thường gặp trong mô tả tác giả/tác nhân tạo ra sản phẩm."
+      ],
+      "practice": [
+        {
+          "id": "L37-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi được thầy/cô khen. (vận dụng mẫu 受身形).",
+          "answer_japanese": "私は先生に褒められました。",
+          "answer_kana": "わたしはせんせいにほめられました。"
+        },
+        {
+          "id": "L37-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu N は N に／Nによって Vられます.",
+          "answer_vi": "Nêu tác nhân trong câu bị động."
+        }
+      ]
+    },
+    {
+      "lesson": 38,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Danh từ hóa bằng の",
+      "vocabulary": [
+        {
+          "id": "L38-V01",
+          "word": "趣味",
+          "reading": "しゅみ",
+          "meaning_vi": "sở thích"
+        },
+        {
+          "id": "L38-V02",
+          "word": "得意",
+          "reading": "とくい",
+          "meaning_vi": "giỏi"
+        },
+        {
+          "id": "L38-V03",
+          "word": "苦手",
+          "reading": "にがて",
+          "meaning_vi": "không giỏi"
+        },
+        {
+          "id": "L38-V04",
+          "word": "歌う",
+          "reading": "うたう",
+          "meaning_vi": "hát"
+        },
+        {
+          "id": "L38-V05",
+          "word": "走る",
+          "reading": "はしる",
+          "meaning_vi": "chạy"
+        },
+        {
+          "id": "L38-V06",
+          "word": "覚える",
+          "reading": "おぼえる",
+          "meaning_vi": "ghi nhớ"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L38-G01",
+          "pattern": "Vる のは／のが Adj です",
+          "form": "Động từ thể từ điển + のは／のが + tính từ",
+          "explanation_vi": "Danh từ hóa hành động làm chủ đề/đối tượng đánh giá.",
+          "example_id": "L38-E01"
+        },
+        {
+          "id": "L38-G02",
+          "pattern": "Vる／Vた + のを忘れました／知っていますか",
+          "form": "Động từ thể thường + の + を + động từ",
+          "explanation_vi": "Danh từ hóa mệnh đề làm tân ngữ.",
+          "example_id": "L38-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L38-E01",
+          "segments": [
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "朝",
+              "reading": "あさ"
+            },
+            {
+              "text": "早",
+              "reading": "はや"
+            },
+            {
+              "text": "く"
+            },
+            {
+              "text": "起",
+              "reading": "お"
+            },
+            {
+              "text": "きるのが"
+            },
+            {
+              "text": "苦手",
+              "reading": "にがて"
+            },
+            {
+              "text": "です。"
+            }
+          ],
+          "kana_full": "わたしはあさはやくおきるのがにがてです。",
+          "meaning_vi": "Tôi không giỏi dậy sớm."
+        },
+        {
+          "id": "L38-E02",
+          "segments": [
+            {
+              "text": "彼",
+              "reading": "かれ"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "結婚",
+              "reading": "けっこん"
+            },
+            {
+              "text": "したのを"
+            },
+            {
+              "text": "知",
+              "reading": "し"
+            },
+            {
+              "text": "っていますか。"
+            }
+          ],
+          "kana_full": "かれがけっこんしたのをしっていますか。",
+          "meaning_vi": "Bạn có biết anh ấy đã kết hôn không?"
+        }
+      ],
+      "important_notes": [
+        "のは thường đưa hành động thành chủ đề; のが thường đánh dấu đối tượng đánh giá.",
+        "Một số ngữ cảnh dùng の và こと thay nhau, nhưng không phải tất cả."
+      ],
+      "practice": [
+        {
+          "id": "L38-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi không giỏi dậy sớm. (vận dụng mẫu Vる のは／のが Adj です).",
+          "answer_japanese": "私は朝早く起きるのが苦手です。",
+          "answer_kana": "わたしはあさはやくおきるのがにがてです。"
+        },
+        {
+          "id": "L38-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vる／Vた + のを忘れました／知っていますか.",
+          "answer_vi": "Danh từ hóa mệnh đề làm tân ngữ."
+        }
+      ]
+    },
+    {
+      "lesson": 39,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Nguyên nhân và lý do",
+      "vocabulary": [
+        {
+          "id": "L39-V01",
+          "word": "原因",
+          "reading": "げんいん",
+          "meaning_vi": "nguyên nhân"
+        },
+        {
+          "id": "L39-V02",
+          "word": "事故",
+          "reading": "じこ",
+          "meaning_vi": "tai nạn"
+        },
+        {
+          "id": "L39-V03",
+          "word": "渋滞",
+          "reading": "じゅうたい",
+          "meaning_vi": "tắc đường"
+        },
+        {
+          "id": "L39-V04",
+          "word": "台風",
+          "reading": "たいふう",
+          "meaning_vi": "bão"
+        },
+        {
+          "id": "L39-V05",
+          "word": "疲れます",
+          "reading": "つかれます",
+          "meaning_vi": "mệt"
+        },
+        {
+          "id": "L39-V06",
+          "word": "気分",
+          "reading": "きぶん",
+          "meaning_vi": "tâm trạng"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L39-G01",
+          "pattern": "Vて／Aくて／Nで、～",
+          "form": "Mệnh đề nguyên nhân dạng て／で",
+          "explanation_vi": "Nêu nguyên nhân dẫn đến cảm xúc/kết quả.",
+          "example_id": "L39-E01"
+        },
+        {
+          "id": "L39-G02",
+          "pattern": "～ので",
+          "form": "Thể thường + ので; N/な-adj + なので",
+          "explanation_vi": "Nêu lý do mềm/khách quan hơn から.",
+          "example_id": "L39-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L39-E01",
+          "segments": [
+            {
+              "text": "電車",
+              "reading": "でんしゃ"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "遅",
+              "reading": "おく"
+            },
+            {
+              "text": "れて、"
+            },
+            {
+              "text": "会議",
+              "reading": "かいぎ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "間に合",
+              "reading": "まにあ"
+            },
+            {
+              "text": "いませんでした。"
+            }
+          ],
+          "kana_full": "でんしゃがおくれて、かいぎにまにあいませんでした。",
+          "meaning_vi": "Tàu trễ nên tôi không kịp cuộc họp."
+        },
+        {
+          "id": "L39-E02",
+          "segments": [
+            {
+              "text": "忙",
+              "reading": "いそが"
+            },
+            {
+              "text": "しいので、また"
+            },
+            {
+              "text": "後",
+              "reading": "あと"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "電話",
+              "reading": "でんわ"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "いそがしいので、またあとででんわします。",
+          "meaning_vi": "Vì bận nên lát nữa tôi sẽ gọi lại."
+        }
+      ],
+      "important_notes": [
+        "ので mềm hơn から trong nhiều ngữ cảnh.",
+        "な-adj/danh từ + なので."
+      ],
+      "practice": [
+        {
+          "id": "L39-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tàu trễ nên tôi không kịp cuộc họp. (vận dụng mẫu Vて／Aくて／Nで、～).",
+          "answer_japanese": "電車が遅れて、会議に間に合いませんでした。",
+          "answer_kana": "でんしゃがおくれて、かいぎにまにあいませんでした。"
+        },
+        {
+          "id": "L39-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～ので.",
+          "answer_vi": "Nêu lý do mềm/khách quan hơn から."
+        }
+      ]
+    },
+    {
+      "lesson": 40,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Câu hỏi gián tiếp và thử làm",
+      "vocabulary": [
+        {
+          "id": "L40-V01",
+          "word": "試します",
+          "reading": "ためします",
+          "meaning_vi": "thử"
+        },
+        {
+          "id": "L40-V02",
+          "word": "味",
+          "reading": "あじ",
+          "meaning_vi": "vị"
+        },
+        {
+          "id": "L40-V03",
+          "word": "方法",
+          "reading": "ほうほう",
+          "meaning_vi": "phương pháp"
+        },
+        {
+          "id": "L40-V04",
+          "word": "質問",
+          "reading": "しつもん",
+          "meaning_vi": "câu hỏi"
+        },
+        {
+          "id": "L40-V05",
+          "word": "答え",
+          "reading": "こたえ",
+          "meaning_vi": "câu trả lời"
+        },
+        {
+          "id": "L40-V06",
+          "word": "確かめます",
+          "reading": "たしかめます",
+          "meaning_vi": "xác nhận"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L40-G01",
+          "pattern": "疑問詞 + thể thường + か",
+          "form": "Từ hỏi + mệnh đề thể thường + か",
+          "explanation_vi": "Đưa câu hỏi vào trong câu lớn hơn.",
+          "example_id": "L40-E01"
+        },
+        {
+          "id": "L40-G02",
+          "pattern": "～かどうか; Vてみます",
+          "form": "Thể thường + かどうか; Vて + みる",
+          "explanation_vi": "Nói có/không hoặc thử làm để kiểm chứng.",
+          "example_id": "L40-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L40-E01",
+          "segments": [
+            {
+              "text": "何時",
+              "reading": "なんじ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "始",
+              "reading": "はじ"
+            },
+            {
+              "text": "まるか、"
+            },
+            {
+              "text": "教",
+              "reading": "おし"
+            },
+            {
+              "text": "えてください。"
+            }
+          ],
+          "kana_full": "なんじにはじまるか、おしえてください。",
+          "meaning_vi": "Xin cho tôi biết bắt đầu lúc mấy giờ."
+        },
+        {
+          "id": "L40-E02",
+          "segments": [
+            {
+              "text": "新",
+              "reading": "あたら"
+            },
+            {
+              "text": "しい"
+            },
+            {
+              "text": "料理",
+              "reading": "りょうり"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "食",
+              "reading": "た"
+            },
+            {
+              "text": "べてみます。"
+            }
+          ],
+          "kana_full": "あたらしいりょうりをたべてみます。",
+          "meaning_vi": "Tôi sẽ thử món ăn mới."
+        }
+      ],
+      "important_notes": [
+        "かどうか dùng cho câu hỏi có/không.",
+        "てみる nghĩa là thử làm để xem kết quả."
+      ],
+      "practice": [
+        {
+          "id": "L40-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Xin cho tôi biết bắt đầu lúc mấy giờ. (vận dụng mẫu 疑問詞 + thể thường + か).",
+          "answer_japanese": "何時に始まるか、教えてください。",
+          "answer_kana": "なんじにはじまるか、おしえてください。"
+        },
+        {
+          "id": "L40-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～かどうか; Vてみます.",
+          "answer_vi": "Nói có/không hoặc thử làm để kiểm chứng."
+        }
+      ]
+    },
+    {
+      "lesson": 41,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Kính ngữ cho và nhận",
+      "vocabulary": [
+        {
+          "id": "L41-V01",
+          "word": "いただきます",
+          "reading": "いただきます",
+          "meaning_vi": "nhận (khiêm nhường)"
+        },
+        {
+          "id": "L41-V02",
+          "word": "くださいます",
+          "reading": "くださいます",
+          "meaning_vi": "cho (kính ngữ)"
+        },
+        {
+          "id": "L41-V03",
+          "word": "贈り物",
+          "reading": "おくりもの",
+          "meaning_vi": "quà tặng"
+        },
+        {
+          "id": "L41-V04",
+          "word": "感謝",
+          "reading": "かんしゃ",
+          "meaning_vi": "lòng biết ơn"
+        },
+        {
+          "id": "L41-V05",
+          "word": "世話",
+          "reading": "せわ",
+          "meaning_vi": "sự chăm sóc"
+        },
+        {
+          "id": "L41-V06",
+          "word": "お礼",
+          "reading": "おれい",
+          "meaning_vi": "lời cảm ơn"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L41-G01",
+          "pattern": "いただきます／くださいます／やります",
+          "form": "いただく: nhận khiêm nhường; くださる: cho kính ngữ; やる: cho người dưới/động vật",
+          "explanation_vi": "Cho/nhận với sắc thái tôn kính/khiêm nhường.",
+          "example_id": "L41-E01"
+        },
+        {
+          "id": "L41-G02",
+          "pattern": "Vていただきます／Vてくださいます",
+          "form": "Vて + いただく／くださる",
+          "explanation_vi": "Nhận sự giúp đỡ hoặc người trên làm gì cho mình.",
+          "example_id": "L41-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L41-E01",
+          "segments": [
+            {
+              "text": "部長",
+              "reading": "ぶちょう"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "資料",
+              "reading": "しりょう"
+            },
+            {
+              "text": "をくださいました。"
+            }
+          ],
+          "kana_full": "ぶちょうがしりょうをくださいました。",
+          "meaning_vi": "Trưởng phòng đã đưa tài liệu cho tôi."
+        },
+        {
+          "id": "L41-E02",
+          "segments": [
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "作文",
+              "reading": "さくぶん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "直",
+              "reading": "なお"
+            },
+            {
+              "text": "していただきました。"
+            }
+          ],
+          "kana_full": "せんせいにさくぶんをなおしていただきました。",
+          "meaning_vi": "Tôi được thầy/cô sửa bài văn cho."
+        }
+      ],
+      "important_notes": [
+        "いただく là khiêm nhường của もらう; くださる là kính ngữ của くれる.",
+        "Xác định ai là người cho/nhận trước khi chọn động từ."
+      ],
+      "practice": [
+        {
+          "id": "L41-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Trưởng phòng đã đưa tài liệu cho tôi. (vận dụng mẫu いただきます／くださいます／やります).",
+          "answer_japanese": "部長が資料をくださいました。",
+          "answer_kana": "ぶちょうがしりょうをくださいました。"
+        },
+        {
+          "id": "L41-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vていただきます／Vてくださいます.",
+          "answer_vi": "Nhận sự giúp đỡ hoặc người trên làm gì cho mình."
+        }
+      ]
+    },
+    {
+      "lesson": 42,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Mục đích, công dụng và chi phí",
+      "vocabulary": [
+        {
+          "id": "L42-V01",
+          "word": "目的",
+          "reading": "もくてき",
+          "meaning_vi": "mục đích"
+        },
+        {
+          "id": "L42-V02",
+          "word": "留学",
+          "reading": "りゅうがく",
+          "meaning_vi": "du học"
+        },
+        {
+          "id": "L42-V03",
+          "word": "道具",
+          "reading": "どうぐ",
+          "meaning_vi": "dụng cụ"
+        },
+        {
+          "id": "L42-V04",
+          "word": "材料",
+          "reading": "ざいりょう",
+          "meaning_vi": "nguyên liệu"
+        },
+        {
+          "id": "L42-V05",
+          "word": "料金",
+          "reading": "りょうきん",
+          "meaning_vi": "phí"
+        },
+        {
+          "id": "L42-V06",
+          "word": "時間割",
+          "reading": "じかんわり",
+          "meaning_vi": "thời khóa biểu"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L42-G01",
+          "pattern": "Vる／Nの ために",
+          "form": "V từ điển + ために; N + のために",
+          "explanation_vi": "Nêu mục đích có chủ ý.",
+          "example_id": "L42-E01"
+        },
+        {
+          "id": "L42-G02",
+          "pattern": "Vるのに／Nに 使います・便利です・時間がかかります",
+          "form": "V từ điển + のに; N + に",
+          "explanation_vi": "Nêu công dụng, độ hữu ích, thời gian/chi phí.",
+          "example_id": "L42-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L42-E01",
+          "segments": [
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "働",
+              "reading": "はたら"
+            },
+            {
+              "text": "くために、"
+            },
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "勉強",
+              "reading": "べんきょう"
+            },
+            {
+              "text": "しています。"
+            }
+          ],
+          "kana_full": "にほんではたらくために、にほんごをべんきょうしています。",
+          "meaning_vi": "Tôi học tiếng Nhật để làm việc ở Nhật."
+        },
+        {
+          "id": "L42-E02",
+          "segments": [
+            {
+              "text": "駅",
+              "reading": "えき"
+            },
+            {
+              "text": "まで"
+            },
+            {
+              "text": "歩",
+              "reading": "ある"
+            },
+            {
+              "text": "くのに"
+            },
+            {
+              "text": "十分",
+              "reading": "じゅっぷん"
+            },
+            {
+              "text": "かかります。"
+            }
+          ],
+          "kana_full": "えきまであるくのにじゅっぷんかかります。",
+          "meaning_vi": "Đi bộ đến ga mất 10 phút."
+        }
+      ],
+      "important_notes": [
+        "ために thường nói mục tiêu có chủ ý.",
+        "のに ở đây chỉ công dụng/chi phí, khác のに chỉ tương phản ở Bài 45."
+      ],
+      "practice": [
+        {
+          "id": "L42-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Tôi học tiếng Nhật để làm việc ở Nhật. (vận dụng mẫu Vる／Nの ために).",
+          "answer_japanese": "日本で働くために、日本語を勉強しています。",
+          "answer_kana": "にほんではたらくために、にほんごをべんきょうしています。"
+        },
+        {
+          "id": "L42-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vるのに／Nに 使います・便利です・時間がかかります.",
+          "answer_vi": "Nêu công dụng, độ hữu ích, thời gian/chi phí."
+        }
+      ]
+    },
+    {
+      "lesson": 43,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Dự đoán qua vẻ ngoài",
+      "vocabulary": [
+        {
+          "id": "L43-V01",
+          "word": "曇ります",
+          "reading": "くもります",
+          "meaning_vi": "trời nhiều mây"
+        },
+        {
+          "id": "L43-V02",
+          "word": "晴れます",
+          "reading": "はれます",
+          "meaning_vi": "trời quang"
+        },
+        {
+          "id": "L43-V03",
+          "word": "予報",
+          "reading": "よほう",
+          "meaning_vi": "dự báo"
+        },
+        {
+          "id": "L43-V04",
+          "word": "見た目",
+          "reading": "みため",
+          "meaning_vi": "vẻ ngoài"
+        },
+        {
+          "id": "L43-V05",
+          "word": "元気",
+          "reading": "げんき",
+          "meaning_vi": "khỏe mạnh"
+        },
+        {
+          "id": "L43-V06",
+          "word": "迎え",
+          "reading": "むかえ",
+          "meaning_vi": "đón"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L43-G01",
+          "pattern": "Vます-stem + そうです; Adjそうです",
+          "form": "Động từ bỏ ます + そう; い-adj bỏ い + そう; な-adj + そう",
+          "explanation_vi": "Dự đoán dựa trên vẻ ngoài.",
+          "example_id": "L43-E01"
+        },
+        {
+          "id": "L43-G02",
+          "pattern": "Vてきます",
+          "form": "Vて + きます",
+          "explanation_vi": "Làm việc rồi quay lại hoặc thay đổi tiến về hiện tại.",
+          "example_id": "L43-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L43-E01",
+          "segments": [
+            {
+              "text": "このケーキはおいしそうです。"
+            }
+          ],
+          "kana_full": "このけーきはおいしそうです。",
+          "meaning_vi": "Chiếc bánh này trông ngon."
+        },
+        {
+          "id": "L43-E02",
+          "segments": [
+            {
+              "text": "飲",
+              "reading": "の"
+            },
+            {
+              "text": "み"
+            },
+            {
+              "text": "物",
+              "reading": "もの"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "買",
+              "reading": "か"
+            },
+            {
+              "text": "ってきます。"
+            }
+          ],
+          "kana_full": "のみものをかってきます。",
+          "meaning_vi": "Tôi đi mua đồ uống rồi quay lại."
+        }
+      ],
+      "important_notes": [
+        "そうです (vẻ ngoài) dựa trên quan sát.",
+        "いい→よさそう; ない→なさそう."
+      ],
+      "practice": [
+        {
+          "id": "L43-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Chiếc bánh này trông ngon. (vận dụng mẫu Vます-stem + そうです; Adjそうです).",
+          "answer_japanese": "このケーキはおいしそうです。",
+          "answer_kana": "このけーきはおいしそうです。"
+        },
+        {
+          "id": "L43-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vてきます.",
+          "answer_vi": "Làm việc rồi quay lại hoặc thay đổi tiến về hiện tại."
+        }
+      ]
+    },
+    {
+      "lesson": 44,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Mức độ, dễ/khó và thay đổi",
+      "vocabulary": [
+        {
+          "id": "L44-V01",
+          "word": "簡単",
+          "reading": "かんたん",
+          "meaning_vi": "đơn giản"
+        },
+        {
+          "id": "L44-V02",
+          "word": "複雑",
+          "reading": "ふくざつ",
+          "meaning_vi": "phức tạp"
+        },
+        {
+          "id": "L44-V03",
+          "word": "重い",
+          "reading": "おもい",
+          "meaning_vi": "nặng"
+        },
+        {
+          "id": "L44-V04",
+          "word": "軽い",
+          "reading": "かるい",
+          "meaning_vi": "nhẹ"
+        },
+        {
+          "id": "L44-V05",
+          "word": "使いやすい",
+          "reading": "つかいやすい",
+          "meaning_vi": "dễ sử dụng"
+        },
+        {
+          "id": "L44-V06",
+          "word": "覚えにくい",
+          "reading": "おぼえにくい",
+          "meaning_vi": "khó nhớ"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L44-G01",
+          "pattern": "Vます-stem／Adj + すぎます",
+          "form": "V bỏ ます + すぎる; Adj bỏ い／な + すぎる",
+          "explanation_vi": "Diễn tả vượt quá mức.",
+          "example_id": "L44-E01"
+        },
+        {
+          "id": "L44-G02",
+          "pattern": "Vます-stem + やすい／にくい; Adjく／にする",
+          "form": "Dễ/khó làm; biến đổi thành trạng thái",
+          "explanation_vi": "Đánh giá độ dễ/khó và làm cho vật trở nên như thế nào.",
+          "example_id": "L44-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L44-E01",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "靴",
+              "reading": "くつ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "大",
+              "reading": "おお"
+            },
+            {
+              "text": "きすぎます。"
+            }
+          ],
+          "kana_full": "このくつはおおきすぎます。",
+          "meaning_vi": "Đôi giày này quá to."
+        },
+        {
+          "id": "L44-E02",
+          "segments": [
+            {
+              "text": "この"
+            },
+            {
+              "text": "説明",
+              "reading": "せつめい"
+            },
+            {
+              "text": "はわかりにくいです。"
+            }
+          ],
+          "kana_full": "このせつめいはわかりにくいです。",
+          "meaning_vi": "Lời giải thích này khó hiểu."
+        }
+      ],
+      "important_notes": [
+        "すぎる kết hợp với động từ và tính từ.",
+        "やすい／にくい nói dễ/khó thực hiện, không phải có thể/không thể."
+      ],
+      "practice": [
+        {
+          "id": "L44-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Đôi giày này quá to. (vận dụng mẫu Vます-stem／Adj + すぎます).",
+          "answer_japanese": "この靴は大きすぎます。",
+          "answer_kana": "このくつはおおきすぎます。"
+        },
+        {
+          "id": "L44-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vます-stem + やすい／にくい; Adjく／にする.",
+          "answer_vi": "Đánh giá độ dễ/khó và làm cho vật trở nên như thế nào."
+        }
+      ]
+    },
+    {
+      "lesson": 45,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Trường hợp và nhượng bộ trái kỳ vọng",
+      "vocabulary": [
+        {
+          "id": "L45-V01",
+          "word": "場合",
+          "reading": "ばあい",
+          "meaning_vi": "trường hợp"
+        },
+        {
+          "id": "L45-V02",
+          "word": "事故",
+          "reading": "じこ",
+          "meaning_vi": "tai nạn"
+        },
+        {
+          "id": "L45-V03",
+          "word": "遅刻",
+          "reading": "ちこく",
+          "meaning_vi": "đến muộn"
+        },
+        {
+          "id": "L45-V04",
+          "word": "連絡",
+          "reading": "れんらく",
+          "meaning_vi": "liên lạc"
+        },
+        {
+          "id": "L45-V05",
+          "word": "残念",
+          "reading": "ざんねん",
+          "meaning_vi": "đáng tiếc"
+        },
+        {
+          "id": "L45-V06",
+          "word": "予定変更",
+          "reading": "よていへんこう",
+          "meaning_vi": "thay đổi kế hoạch"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L45-G01",
+          "pattern": "～場合は",
+          "form": "Thể thường + 場合は; Nの + 場合は",
+          "explanation_vi": "Nêu cách xử lý trong một trường hợp.",
+          "example_id": "L45-E01"
+        },
+        {
+          "id": "L45-G02",
+          "pattern": "～のに",
+          "form": "Thể thường + のに; N/な-adj + なのに",
+          "explanation_vi": "Diễn tả kết quả trái kỳ vọng.",
+          "example_id": "L45-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L45-E01",
+          "segments": [
+            {
+              "text": "地震",
+              "reading": "じしん"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "場合",
+              "reading": "ばあい"
+            },
+            {
+              "text": "はエレベーターを"
+            },
+            {
+              "text": "使",
+              "reading": "つか"
+            },
+            {
+              "text": "わないでください。"
+            }
+          ],
+          "kana_full": "じしんのばあいはえれべーたーをつかわないでください。",
+          "meaning_vi": "Trong trường hợp động đất, xin đừng dùng thang máy."
+        },
+        {
+          "id": "L45-E02",
+          "segments": [
+            {
+              "text": "早",
+              "reading": "はや"
+            },
+            {
+              "text": "く"
+            },
+            {
+              "text": "出",
+              "reading": "で"
+            },
+            {
+              "text": "たのに、"
+            },
+            {
+              "text": "遅",
+              "reading": "おく"
+            },
+            {
+              "text": "れました。"
+            }
+          ],
+          "kana_full": "はやくでたのに、おくれました。",
+          "meaning_vi": "Dù xuất phát sớm nhưng tôi vẫn đến muộn."
+        }
+      ],
+      "important_notes": [
+        "場合は thường nêu cách xử lý theo tình huống.",
+        "のに chỉ kết quả trái kỳ vọng; ので chỉ nguyên nhân."
+      ],
+      "practice": [
+        {
+          "id": "L45-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Trong trường hợp động đất, xin đừng dùng thang máy. (vận dụng mẫu ～場合は).",
+          "answer_japanese": "地震の場合はエレベーターを使わないでください。",
+          "answer_kana": "じしんのばあいはえれべーたーをつかわないでください。"
+        },
+        {
+          "id": "L45-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～のに.",
+          "answer_vi": "Diễn tả kết quả trái kỳ vọng."
+        }
+      ]
+    },
+    {
+      "lesson": 46,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Các giai đoạn của hành động",
+      "vocabulary": [
+        {
+          "id": "L46-V01",
+          "word": "ところ",
+          "reading": "ところ",
+          "meaning_vi": "thời điểm"
+        },
+        {
+          "id": "L46-V02",
+          "word": "たった今",
+          "reading": "たったいま",
+          "meaning_vi": "vừa mới"
+        },
+        {
+          "id": "L46-V03",
+          "word": "これから",
+          "reading": "これから",
+          "meaning_vi": "từ bây giờ"
+        },
+        {
+          "id": "L46-V04",
+          "word": "間に合います",
+          "reading": "まにあいます",
+          "meaning_vi": "kịp giờ"
+        },
+        {
+          "id": "L46-V05",
+          "word": "締め切り",
+          "reading": "しめきり",
+          "meaning_vi": "hạn chót"
+        },
+        {
+          "id": "L46-V06",
+          "word": "確か",
+          "reading": "たしか",
+          "meaning_vi": "chắc là"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L46-G01",
+          "pattern": "Vる／Vている／Vた ところです",
+          "form": "V từ điển／ている／た + ところ",
+          "explanation_vi": "Diễn tả sắp làm, đang làm, vừa làm xong.",
+          "example_id": "L46-E01"
+        },
+        {
+          "id": "L46-G02",
+          "pattern": "Vたばかりです; ～はずです",
+          "form": "Vた + ばかり; thể thường + はず",
+          "explanation_vi": "Vừa mới (theo cảm nhận); suy luận có căn cứ.",
+          "example_id": "L46-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L46-E01",
+          "segments": [
+            {
+              "text": "今",
+              "reading": "いま"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "昼ご飯",
+              "reading": "ひるごはん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "食",
+              "reading": "た"
+            },
+            {
+              "text": "べているところです。"
+            }
+          ],
+          "kana_full": "いま、ひるごはんをたべているところです。",
+          "meaning_vi": "Bây giờ tôi đang ăn trưa."
+        },
+        {
+          "id": "L46-E02",
+          "segments": [
+            {
+              "text": "電車",
+              "reading": "でんしゃ"
+            },
+            {
+              "text": "はもう"
+            },
+            {
+              "text": "着",
+              "reading": "つ"
+            },
+            {
+              "text": "いたはずです。"
+            }
+          ],
+          "kana_full": "でんしゃはもうついたはずです。",
+          "meaning_vi": "Tàu chắc đã đến rồi."
+        }
+      ],
+      "important_notes": [
+        "Vるところ: sắp; Vているところ: đang; Vたところ: vừa xong.",
+        "たばかり phụ thuộc cảm nhận “vừa mới” của người nói."
+      ],
+      "practice": [
+        {
+          "id": "L46-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Bây giờ tôi đang ăn trưa. (vận dụng mẫu Vる／Vている／Vた ところです).",
+          "answer_japanese": "今、昼ご飯を食べているところです。",
+          "answer_kana": "いま、ひるごはんをたべているところです。"
+        },
+        {
+          "id": "L46-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Vたばかりです; ～はずです.",
+          "answer_vi": "Vừa mới (theo cảm nhận); suy luận có căn cứ."
+        }
+      ]
+    },
+    {
+      "lesson": 47,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Tin truyền đạt và suy luận",
+      "vocabulary": [
+        {
+          "id": "L47-V01",
+          "word": "によると",
+          "reading": "によると",
+          "meaning_vi": "theo như"
+        },
+        {
+          "id": "L47-V02",
+          "word": "報道",
+          "reading": "ほうどう",
+          "meaning_vi": "tin tức"
+        },
+        {
+          "id": "L47-V03",
+          "word": "情報",
+          "reading": "じょうほう",
+          "meaning_vi": "thông tin"
+        },
+        {
+          "id": "L47-V04",
+          "word": "予想",
+          "reading": "よそう",
+          "meaning_vi": "dự đoán"
+        },
+        {
+          "id": "L47-V05",
+          "word": "様子",
+          "reading": "ようす",
+          "meaning_vi": "tình hình"
+        },
+        {
+          "id": "L47-V06",
+          "word": "うわさ",
+          "reading": "うわさ",
+          "meaning_vi": "tin đồn"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L47-G01",
+          "pattern": "普通形 + そうです (truyền đạt)",
+          "form": "Mệnh đề thể thường + そうです; N/な-adj + だそう",
+          "explanation_vi": "Thuật lại thông tin nghe được.",
+          "example_id": "L47-E01"
+        },
+        {
+          "id": "L47-G02",
+          "pattern": "～によると; ～ようです",
+          "form": "Nguồn + によると; thể thường + ようです",
+          "explanation_vi": "Nêu nguồn hoặc suy luận từ dấu hiệu.",
+          "example_id": "L47-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L47-E01",
+          "segments": [
+            {
+              "text": "天気予報",
+              "reading": "てんきよほう"
+            },
+            {
+              "text": "によると"
+            },
+            {
+              "text": "明日",
+              "reading": "あした"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "雨",
+              "reading": "あめ"
+            },
+            {
+              "text": "だそうです。"
+            }
+          ],
+          "kana_full": "てんきよほうによるとあしたはあめだそうです。",
+          "meaning_vi": "Theo dự báo thời tiết, nghe nói ngày mai trời mưa."
+        },
+        {
+          "id": "L47-E02",
+          "segments": [
+            {
+              "text": "誰",
+              "reading": "だれ"
+            },
+            {
+              "text": "か"
+            },
+            {
+              "text": "来",
+              "reading": "き"
+            },
+            {
+              "text": "たようです。"
+            }
+          ],
+          "kana_full": "だれかきたようです。",
+          "meaning_vi": "Hình như có ai đó đã đến."
+        }
+      ],
+      "important_notes": [
+        "そうです truyền đạt cần một nguồn tin; によると nêu nguồn.",
+        "Phân biệt そう (nghe nói) với そう (trông có vẻ) ở Bài 43."
+      ],
+      "practice": [
+        {
+          "id": "L47-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Theo dự báo thời tiết, nghe nói ngày mai trời mưa. (vận dụng mẫu 普通形 + そうです (truyền đạt)).",
+          "answer_japanese": "天気予報によると明日は雨だそうです。",
+          "answer_kana": "てんきよほうによるとあしたはあめだそうです。"
+        },
+        {
+          "id": "L47-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu ～によると; ～ようです.",
+          "answer_vi": "Nêu nguồn hoặc suy luận từ dấu hiệu."
+        }
+      ]
+    },
+    {
+      "lesson": 48,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Thể sai khiến",
+      "vocabulary": [
+        {
+          "id": "L48-V01",
+          "word": "自由時間",
+          "reading": "じゆうじかん",
+          "meaning_vi": "thời gian rảnh"
+        },
+        {
+          "id": "L48-V02",
+          "word": "許可",
+          "reading": "きょか",
+          "meaning_vi": "sự cho phép"
+        },
+        {
+          "id": "L48-V03",
+          "word": "叱ります",
+          "reading": "しかります",
+          "meaning_vi": "mắng"
+        },
+        {
+          "id": "L48-V04",
+          "word": "褒めます",
+          "reading": "ほめます",
+          "meaning_vi": "khen"
+        },
+        {
+          "id": "L48-V05",
+          "word": "育てます",
+          "reading": "そだてます",
+          "meaning_vi": "nuôi dạy"
+        },
+        {
+          "id": "L48-V06",
+          "word": "経験",
+          "reading": "けいけん",
+          "meaning_vi": "kinh nghiệm"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L48-G01",
+          "pattern": "使役形",
+          "form": "Nhóm 1: hàng あ + せる; nhóm 2: bỏ る + させる; させる／来させる",
+          "explanation_vi": "Bắt/cho phép ai làm gì.",
+          "example_id": "L48-E01"
+        },
+        {
+          "id": "L48-G02",
+          "pattern": "使役形 + ていただけませんか",
+          "form": "使役形 + ていただけませんか",
+          "explanation_vi": "Xin phép hoặc nhờ người có thẩm quyền cho mình làm gì.",
+          "example_id": "L48-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L48-E01",
+          "segments": [
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "学生",
+              "reading": "がくせい"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "作文",
+              "reading": "さくぶん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "書",
+              "reading": "か"
+            },
+            {
+              "text": "かせました。"
+            }
+          ],
+          "kana_full": "せんせいはがくせいにさくぶんをかかせました。",
+          "meaning_vi": "Giáo viên bắt/cho sinh viên viết bài văn."
+        },
+        {
+          "id": "L48-E02",
+          "segments": [
+            {
+              "text": "少",
+              "reading": "すこ"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "休",
+              "reading": "やす"
+            },
+            {
+              "text": "ませていただけませんか。"
+            }
+          ],
+          "kana_full": "すこしやすませていただけませんか。",
+          "meaning_vi": "Anh/chị có thể cho phép tôi nghỉ một lát không?"
+        }
+      ],
+      "important_notes": [
+        "Sai khiến có thể là ép buộc hoặc cho phép tùy ngữ cảnh.",
+        "Người bị sai khiến thường đi với に hoặc を tùy loại động từ."
+      ],
+      "practice": [
+        {
+          "id": "L48-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Giáo viên bắt/cho sinh viên viết bài văn. (vận dụng mẫu 使役形).",
+          "answer_japanese": "先生は学生に作文を書かせました。",
+          "answer_kana": "せんせいはがくせいにさくぶんをかかせました。"
+        },
+        {
+          "id": "L48-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu 使役形 + ていただけませんか.",
+          "answer_vi": "Xin phép hoặc nhờ người có thẩm quyền cho mình làm gì."
+        }
+      ]
+    },
+    {
+      "lesson": 49,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Kính ngữ tôn kính",
+      "vocabulary": [
+        {
+          "id": "L49-V01",
+          "word": "社長",
+          "reading": "しゃちょう",
+          "meaning_vi": "giám đốc"
+        },
+        {
+          "id": "L49-V02",
+          "word": "部長",
+          "reading": "ぶちょう",
+          "meaning_vi": "trưởng phòng"
+        },
+        {
+          "id": "L49-V03",
+          "word": "課長",
+          "reading": "かちょう",
+          "meaning_vi": "trưởng ban"
+        },
+        {
+          "id": "L49-V04",
+          "word": "いらっしゃいます",
+          "reading": "いらっしゃいます",
+          "meaning_vi": "đến/ở/đi (kính ngữ)"
+        },
+        {
+          "id": "L49-V05",
+          "word": "おっしゃいます",
+          "reading": "おっしゃいます",
+          "meaning_vi": "nói (kính ngữ)"
+        },
+        {
+          "id": "L49-V06",
+          "word": "ご覧になります",
+          "reading": "ごらんになります",
+          "meaning_vi": "xem (kính ngữ)"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L49-G01",
+          "pattern": "尊敬語: お／ご～になります",
+          "form": "お + Vます-stem + になります; ご + từ Hán Nhật + になります",
+          "explanation_vi": "Nâng hành động của người cần tôn kính.",
+          "example_id": "L49-E01"
+        },
+        {
+          "id": "L49-G02",
+          "pattern": "Động từ kính ngữ đặc biệt",
+          "form": "いらっしゃる、召し上がる、おっしゃる、ご覧になる、なさる",
+          "explanation_vi": "Dùng động từ đặc biệt để tôn kính hành động người khác.",
+          "example_id": "L49-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L49-E01",
+          "segments": [
+            {
+              "text": "社長",
+              "reading": "しゃちょう"
+            },
+            {
+              "text": "はもうお"
+            },
+            {
+              "text": "帰",
+              "reading": "かえ"
+            },
+            {
+              "text": "りになりました。"
+            }
+          ],
+          "kana_full": "しゃちょうはもうおかえりになりました。",
+          "meaning_vi": "Giám đốc đã về rồi."
+        },
+        {
+          "id": "L49-E02",
+          "segments": [
+            {
+              "text": "先生",
+              "reading": "せんせい"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "何",
+              "reading": "なに"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "召し上が",
+              "reading": "めしあが"
+            },
+            {
+              "text": "りますか。"
+            }
+          ],
+          "kana_full": "せんせいはなにをめしあがりますか。",
+          "meaning_vi": "Thầy/cô dùng món gì ạ?"
+        }
+      ],
+      "important_notes": [
+        "Kính ngữ tôn hành động của người khác.",
+        "Một số động từ có kính ngữ riêng, không chỉ thêm お／ご."
+      ],
+      "practice": [
+        {
+          "id": "L49-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Giám đốc đã về rồi. (vận dụng mẫu 尊敬語: お／ご～になります).",
+          "answer_japanese": "社長はもうお帰りになりました。",
+          "answer_kana": "しゃちょうはもうおかえりになりました。"
+        },
+        {
+          "id": "L49-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Động từ kính ngữ đặc biệt.",
+          "answer_vi": "Dùng động từ đặc biệt để tôn kính hành động người khác."
+        }
+      ]
+    },
+    {
+      "lesson": 50,
+      "book": "Minna no Nihongo II",
+      "approx_jlpt": "N4",
+      "title_vi": "Khiêm nhường ngữ",
+      "vocabulary": [
+        {
+          "id": "L50-V01",
+          "word": "申します",
+          "reading": "もうします",
+          "meaning_vi": "tên là/nói (khiêm nhường)"
+        },
+        {
+          "id": "L50-V02",
+          "word": "参ります",
+          "reading": "まいります",
+          "meaning_vi": "đi/đến (khiêm nhường)"
+        },
+        {
+          "id": "L50-V03",
+          "word": "拝見します",
+          "reading": "はいけんします",
+          "meaning_vi": "xem (khiêm nhường)"
+        },
+        {
+          "id": "L50-V04",
+          "word": "存じます",
+          "reading": "ぞんじます",
+          "meaning_vi": "biết (khiêm nhường)"
+        },
+        {
+          "id": "L50-V05",
+          "word": "伺います",
+          "reading": "うかがいます",
+          "meaning_vi": "hỏi/thăm/đến (khiêm nhường)"
+        },
+        {
+          "id": "L50-V06",
+          "word": "お目にかかります",
+          "reading": "おめにかかります",
+          "meaning_vi": "gặp (khiêm nhường)"
+        }
+      ],
+      "grammar": [
+        {
+          "id": "L50-G01",
+          "pattern": "お／ご～します",
+          "form": "お + Vます-stem + します; ご + từ Hán Nhật + します",
+          "explanation_vi": "Hạ hành động của bản thân để thể hiện kính trọng.",
+          "example_id": "L50-E01"
+        },
+        {
+          "id": "L50-G02",
+          "pattern": "Động từ khiêm nhường đặc biệt; ～でございます",
+          "form": "参る、申す、いたす、拝見する、伺う; N + でございます",
+          "explanation_vi": "Dùng khiêm nhường ngữ và cách nói trang trọng.",
+          "example_id": "L50-E02"
+        }
+      ],
+      "examples": [
+        {
+          "id": "L50-E01",
+          "segments": [
+            {
+              "text": "荷物",
+              "reading": "にもつ"
+            },
+            {
+              "text": "をお"
+            },
+            {
+              "text": "持",
+              "reading": "も"
+            },
+            {
+              "text": "ちします。"
+            }
+          ],
+          "kana_full": "にもつをおもちします。",
+          "meaning_vi": "Để tôi mang hành lý giúp ạ."
+        },
+        {
+          "id": "L50-E02",
+          "segments": [
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "山田",
+              "reading": "やまだ"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "申",
+              "reading": "もう"
+            },
+            {
+              "text": "します。"
+            }
+          ],
+          "kana_full": "わたしはやまだともうします。",
+          "meaning_vi": "Tôi tên là Yamada (khiêm nhường)."
+        }
+      ],
+      "important_notes": [
+        "Khiêm nhường ngữ hạ hành động của bản thân.",
+        "申します dùng tự giới thiệu; おっしゃいます dùng cho người được tôn kính."
+      ],
+      "practice": [
+        {
+          "id": "L50-P01",
+          "type": "translation",
+          "question_vi": "Dịch sang tiếng Nhật: Để tôi mang hành lý giúp ạ. (vận dụng mẫu お／ご～します).",
+          "answer_japanese": "荷物をお持ちします。",
+          "answer_kana": "にもつをおもちします。"
+        },
+        {
+          "id": "L50-P02",
+          "type": "explain_pattern",
+          "question_vi": "Giải thích cách dùng mẫu Động từ khiêm nhường đặc biệt; ～でございます.",
+          "answer_vi": "Dùng khiêm nhường ngữ và cách nói trang trọng."
+        }
+      ]
+    }
+  ],
+  "integration_spec": {
+    "purpose": "Single handoff file for an AI coding agent: curriculum data plus implementation requirements for importing and displaying the 50 lessons.",
+    "content_scope_and_limitations": [
+      "This is a curated supplementary learning dataset aligned to the Minna no Nihongo I & II 50-lesson sequence.",
+      "Vocabulary is selected by topic and is not claimed to be the complete official vocabulary list of either textbook.",
+      "Each lesson contains two grouped grammar focus points; some entries group related forms. This is not a complete reproduction of every grammar explanation in the textbooks.",
+      "Japanese examples, Vietnamese explanations, notes, and exercises in this dataset are independently written. Do not replace or expand them with copyrighted textbook dialogues or exercises.",
+      "JLPT labels are approximate learning guidance, not official certification of every word or grammar point."
+    ],
+    "recommended_lesson_page_sections": [
+      {
+        "order": 1,
+        "key": "vocabulary",
+        "label_vi": "Từ vựng",
+        "fields": [
+          "word",
+          "reading",
+          "meaning_vi"
+        ]
+      },
+      {
+        "order": 2,
+        "key": "grammar",
+        "label_vi": "Ngữ pháp",
+        "fields": [
+          "pattern",
+          "form",
+          "explanation_vi",
+          "example_id"
+        ]
+      },
+      {
+        "order": 3,
+        "key": "examples",
+        "label_vi": "Ví dụ",
+        "fields": [
+          "segments",
+          "kana_full",
+          "meaning_vi"
+        ]
+      },
+      {
+        "order": 4,
+        "key": "important_notes",
+        "label_vi": "Lưu ý",
+        "fields": [
+          "string"
+        ]
+      },
+      {
+        "order": 5,
+        "key": "practice",
+        "label_vi": "Luyện tập",
+        "fields": [
+          "type",
+          "question_vi",
+          "answer_japanese",
+          "answer_kana",
+          "answer_vi"
+        ]
+      }
+    ],
+    "furigana_requirements": {
+      "default_state": false,
+      "toggle_label_vi": "Hiện Furigana",
+      "persistence_key": "minna-learning.showFurigana",
+      "toggle_scope": "A single global preference should control vocabulary readings and Japanese example readings. A local per-card override is optional, but must not overwrite the global preference.",
+      "data_contract": {
+        "vocabulary": "Each vocabulary record has word and reading fields. Display reading above Kanji only while Furigana is enabled.",
+        "examples": "Each Japanese example uses ordered segments. A segment has text and may have reading. Render readings only for segments with reading.",
+        "kana_full": "Use as a fallback reading/support field for study or answer reveal; do not display it as ruby for the entire sentence."
+      },
+      "rendering_behavior": [
+        "When enabled, render a segment with reading as semantic ruby markup: <ruby><rb>漢字</rb><rt>かんじ</rt></ruby>.",
+        "When disabled, render only the original segment text; do not show rt, parentheses, placeholders, or extra blank space.",
+        "Preserve exact segment order, punctuation, spacing, and line wrapping.",
+        "Do not run automatic Kanji-to-kana conversion at render time. Trust supplied readings and flag missing readings for editorial review.",
+        "Do not inject the JSON content with dangerouslySetInnerHTML; render each segment as a normal framework node."
+      ],
+      "responsive_and_accessibility": [
+        "Furigana must remain legible on desktop, tablet, and phone.",
+        "Use ruby-position: over where supported and a smaller rt font that remains readable.",
+        "The toggle must be keyboard accessible and have a visible label and focus state."
+      ]
+    },
+    "data_model_guidance": {
+      "lesson": "Use lesson as the stable unit number (1–50); book identifies Minna no Nihongo I or II.",
+      "vocabulary": "Use vocabulary.id as a stable item identifier and keep word, reading, meaning_vi.",
+      "grammar": "Use grammar.id as a stable item identifier. Resolve example_id against examples.id; do not duplicate example content in storage unless required by the existing schema.",
+      "examples": "Use examples.id as stable identifier. Preserve segments and kana_full exactly.",
+      "practice": "Use practice.id as stable identifier. Keep answers separable from prompts so the UI can hide/reveal answers.",
+      "progress": "If the website already has user progress, flashcards, quiz, or SRS tables, integrate with them rather than creating parallel systems."
+    },
+    "acceptance_criteria": [
+      "The import contains exactly 50 lessons numbered 1 through 50.",
+      "The book split is Lessons 1–25 = Minna no Nihongo I and Lessons 26–50 = Minna no Nihongo II.",
+      "Every lesson has vocabulary, grammar, examples, important_notes, and practice arrays.",
+      "All grammar example_id references resolve to an example in the same lesson.",
+      "The Furigana toggle defaults to OFF, updates vocabulary and examples, and persists after refresh.",
+      "When Furigana is OFF, all visible Japanese text remains unchanged except that readings are hidden.",
+      "No automatic readings or fabricated JLPT labels are added during import.",
+      "Import is idempotent and does not create duplicate records when run again.",
+      "Existing website features and design system remain intact."
+    ],
+    "implementation_workflow": [
+      "Inspect the repository, framework, routes, database, current lesson pages, and existing preference/state patterns.",
+      "Validate this JSON before changing code; report any schema or reference mismatch.",
+      "Map the JSON to the current database model; propose a migration only if needed.",
+      "Implement an idempotent import or seed process.",
+      "Implement the lesson display and Furigana toggle by reusing existing UI components.",
+      "Test all 50 lessons, vocabulary readings, example segment rendering, toggle persistence, and responsive behavior.",
+      "Run the project typecheck, lint, tests, and production build; report actual results and remaining limitations."
+    ],
+    "reference_react_typescript_implementation": "import React, { useEffect, useState } from \"react\";\n\ntype FuriganaSegment = { text: string; reading?: string };\n\ntype FuriganaTextProps = {\n  segments: FuriganaSegment[];\n  showFurigana: boolean;\n  className?: string;\n};\n\nconst KANJI_RE = /[㐀-鿿々〆ヵヶ]/;\n\nexport function FuriganaText({ segments, showFurigana, className }: FuriganaTextProps) {\n  return (\n    <span className={className ?? \"furigana-text\"}>\n      {segments.map((segment, index) => {\n        const canShow = showFurigana && Boolean(segment.reading) && KANJI_RE.test(segment.text);\n        return canShow ? (\n          <ruby key={index}>\n            <rb>{segment.text}</rb>\n            <rp>(</rp>\n            <rt>{segment.reading}</rt>\n            <rp>)</rp>\n          </ruby>\n        ) : (\n          <React.Fragment key={index}>{segment.text}</React.Fragment>\n        );\n      })}\n    </span>\n  );\n}\n\nconst STORAGE_KEY = \"minna-learning.showFurigana\";\n\nexport function useFuriganaPreference() {\n  const [showFurigana, setShowFurigana] = useState(false);\n\n  useEffect(() => {\n    try {\n      setShowFurigana(window.localStorage.getItem(STORAGE_KEY) === \"true\");\n    } catch {\n      // Storage may be unavailable; keep the accessible default (off).\n    }\n  }, []);\n\n  const update = (value: boolean) => {\n    setShowFurigana(value);\n    try {\n      window.localStorage.setItem(STORAGE_KEY, String(value));\n    } catch {\n      // The toggle still works for the current session if storage is unavailable.\n    }\n  };\n\n  return { showFurigana, setShowFurigana: update };\n}\n\nexport function FuriganaToggle() {\n  const { showFurigana, setShowFurigana } = useFuriganaPreference();\n  return (\n    <label className=\"furigana-toggle\">\n      <input\n        type=\"checkbox\"\n        checked={showFurigana}\n        onChange={(event) => setShowFurigana(event.target.checked)}\n      />\n      Hiện Furigana\n    </label>\n  );\n}\n\n/* Suggested CSS (merge into the existing design system):\n.furigana-text ruby { ruby-position: over; }\n.furigana-text rt { font-size: 0.55em; line-height: 1; user-select: none; }\n.furigana-toggle { display: inline-flex; align-items: center; gap: .5rem; }\n*/\n"
+  }
+}

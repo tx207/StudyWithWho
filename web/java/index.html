@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Giáo trình Java Core và Java Backend Web bằng tiếng Việt: Spring Boot, REST API, SQL, JPA, Security, Testing và triển khai.">
+<title>Java Core & Backend Web — Giáo trình tự học</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--surface-2:#f0f4fa;--text:#172033;--muted:#68758a;--line:#e1e7f0;--primary:#4263eb;--primary-dark:#2949c7;--primary-soft:#edf1ff;--accent:#0e9f8a;--code:#111827;--code-text:#e5e7eb;--shadow:0 12px 32px rgba(26,42,76,.08);--sidebar:280px;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}.app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:#101a33;color:#d9e2f2;padding:24px 16px;overflow:auto;z-index:20;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 22px;border-bottom:1px solid #2a3550}.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7b9cff,#4263eb);display:grid;place-items:center;color:white;font-weight:900;font-size:20px;box-shadow:0 7px 18px #4263eb55}.brand strong{display:block;font-size:16px;letter-spacing:.2px}.brand small{color:#96a5c2;font-size:11px}.side-label{padding:22px 12px 8px;color:#71809f;text-transform:uppercase;letter-spacing:1.3px;font-size:10px;font-weight:800}.nav{display:grid;gap:4px}.nav a{display:flex;align-items:center;gap:11px;color:#aebbd2;padding:9px 12px;border-radius:10px;font-size:13px;transition:.18s}.nav a:hover,.nav a.active{background:#243455;color:white;text-decoration:none}.nav .num{font-size:10px;color:#7186b4;width:18px}.side-bottom{margin-top:auto;padding:20px 10px 4px}.progress-card{background:#1d2b49;border:1px solid #2d3c5c;padding:14px;border-radius:13px}.progress-row{display:flex;justify-content:space-between;font-size:12px;color:#dce5f5;margin-bottom:9px}.progress-track{height:7px;background:#344362;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#61d6bc,#88e0c8);border-radius:20px;transition:width .25s}.progress-card small{display:block;color:#91a2c2;margin-top:9px;font-size:10px}.main{margin-left:var(--sidebar);min-height:100vh}.topbar{position:sticky;top:0;height:66px;background:#ffffffeb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:15;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;gap:18px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--text)}.top-actions{display:flex;align-items:center;gap:10px}.search-wrap{position:relative}.search-wrap input{width:min(310px,36vw);padding:9px 13px 9px 36px;border:1px solid var(--line);border-radius:10px;background:#f8faff;outline:none;font-size:12px}.search-wrap input:focus{border-color:#91a5ff;box-shadow:0 0 0 3px #4263eb18}.search-icon{position:absolute;left:12px;top:8px;color:#8a96a9}.menu-btn{display:none;border:0;background:var(--surface-2);border-radius:9px;padding:8px 10px;cursor:pointer}.content{max-width:1180px;margin:auto;padding:42px 5vw 90px}.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#14234a 0%,#2848a0 62%,#4263eb 100%);border-radius:24px;padding:42px 44px;color:white;box-shadow:var(--shadow);margin-bottom:30px}.hero:after{content:"J";position:absolute;right:45px;top:-68px;font-size:310px;font-weight:900;color:#ffffff0d;line-height:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#ffffff18;border:1px solid #ffffff2b;padding:5px 10px;border-radius:30px;font-size:10px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.12;letter-spacing:-1.5px;margin:18px 0 12px;max-width:660px}.hero p{max-width:660px;color:#d6e0ff;font-size:15px;margin:0 0 24px}.hero-meta{display:flex;gap:18px;flex-wrap:wrap;color:#dce5ff;font-size:11px}.hero-meta span{display:flex;align-items:center;gap:6px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:10px;padding:10px 15px;background:var(--primary);color:white;font-weight:700;font-size:12px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;justify-content:center}.btn:hover{background:var(--primary-dark)}.btn.light{background:#fff;color:#233d98}.btn.ghost{background:#ffffff18;color:white;border:1px solid #ffffff35}.btn.secondary{background:var(--surface-2);color:var(--text)}.btn.small{padding:6px 9px;font-size:10px;border-radius:7px}.hero .btn{position:relative;z-index:1}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:34px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:0 3px 12px #243b6507}.stat strong{display:block;font-size:23px;letter-spacing:-.7px}.stat span{color:var(--muted);font-size:11px}.section{margin-top:46px;scroll-margin-top:85px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}.section-kicker{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--primary);font-weight:850}.section h2{font-size:25px;letter-spacing:-.6px;line-height:1.2;margin:5px 0 7px}.section-intro{color:var(--muted);font-size:13px;max-width:760px;margin:0}.pill{font-size:10px;background:var(--primary-soft);color:var(--primary-dark);padding:5px 9px;border-radius:30px;font-weight:800;white-space:nowrap}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 4px 16px #20345a06}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.concept{padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}.concept .icon{width:34px;height:34px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);border-radius:10px;font-weight:900;margin-bottom:12px}.concept h3,.card h3{font-size:15px;margin:0 0 7px}.concept p,.card p{font-size:12px;color:var(--muted);margin:0}.roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.road-step{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px;position:relative}.road-step .step{width:25px;height:25px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-weight:900;font-size:11px;display:grid;place-items:center;margin-bottom:12px}.road-step h3{font-size:12px;margin:0 0 5px}.road-step p{font-size:10px;color:var(--muted);margin:0}.road-step:after{content:"→";position:absolute;right:-11px;top:25px;color:#aab4c5;z-index:1}.road-step:last-child:after{display:none}.lesson-list{display:grid;gap:9px}.lesson-item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}.lesson-item input{margin-top:4px;accent-color:var(--primary);width:16px;height:16px;flex:0 0 auto}.lesson-item strong{display:block;font-size:12px}.lesson-item small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.lesson-item.done{background:#f2fbf8;border-color:#c9eee3}.lesson-item.done strong{text-decoration:line-through;color:#5c8b7b}.callout{padding:14px 16px;border-radius:11px;background:#eff8ff;border-left:3px solid #4b91e2;color:#365b83;font-size:12px;margin:15px 0}.callout.warn{background:#fff8e9;border-color:#e8a63c;color:#805916}.callout.success{background:#eefaf5;border-color:#34b58d;color:#276b56}.codebox{background:var(--code);border-radius:13px;overflow:hidden;margin:13px 0 16px;color:var(--code-text);border:1px solid #263044}.code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#1b2434;border-bottom:1px solid #303b50;color:#9ba9bf;font-size:10px}.codebox pre{margin:0;padding:16px;overflow:auto;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}.codebox code{font-family:inherit}.inline-code,code.inline{font-family:ui-monospace,Consolas,monospace;background:#eef1f7;color:#34456d;padding:2px 5px;border-radius:5px;font-size:.92em}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:13px 0}.data-table{width:100%;border-collapse:collapse;background:white;font-size:11px;min-width:540px}.data-table th{background:#f3f6fb;color:#56647a;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px}.data-table th,.data-table td{padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}.data-table tr:last-child td{border-bottom:0}.data-table td{color:#566176}.data-table td strong{color:var(--text)}.tag{display:inline-block;background:#edf1f8;color:#58657b;padding:3px 7px;border-radius:5px;font-size:9px;margin:2px}.flow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0}.flow span{padding:8px 11px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:10px;font-weight:700}.flow i{font-style:normal;color:#9aa5b6}.details-list{display:grid;gap:9px}.details-list details{background:#fff;border:1px solid var(--line);border-radius:11px;padding:0 14px}.details-list summary{padding:12px 0;cursor:pointer;list-style:none;font-size:12px;font-weight:750;display:flex;justify-content:space-between;gap:10px}.details-list summary:after{content:"＋";color:var(--primary)}.details-list details[open] summary:after{content:"−"}.details-list details p,.details-list details div{font-size:11px;color:var(--muted);padding:0 0 13px;margin:0}.quiz{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}.quiz h3{font-size:13px;margin:0 0 12px}.quiz label{display:flex;align-items:flex-start;gap:8px;font-size:11px;color:#596579;padding:7px 9px;border-radius:8px;cursor:pointer}.quiz label:hover{background:#f5f7fb}.quiz input{accent-color:var(--primary);margin-top:2px}.quiz-feedback{font-size:11px;margin-top:9px;font-weight:700;min-height:18px}.footer{border-top:1px solid var(--line);padding:24px 0;margin-top:60px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.empty-search{display:none;padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:14px}.note{font-size:10px;color:var(--muted)}.two-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:15px}.topic-chip{display:inline-flex;padding:5px 8px;border:1px solid var(--line);border-radius:8px;font-size:10px;color:#536078;margin:3px 3px 3px 0}.highlight{color:var(--primary);font-weight:800}.hidden-by-search{display:none!important}
+@media(max-width:1050px){.roadmap{grid-template-columns:repeat(3,1fr)}.road-step:nth-child(3):after{display:none}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){:root{--sidebar:0px}.sidebar{width:280px;transform:translateX(-100%);transition:transform .22s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.menu-btn{display:inline-flex}.topbar{padding:0 18px}.content{padding:25px 18px 60px}.hero{padding:30px 24px;border-radius:18px}.hero:after{right:-10px;font-size:220px}.stats{grid-template-columns:repeat(2,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}.road-step:nth-child(2n):after{display:none}.road-step:nth-child(3):after{display:block}.grid-2,.grid-3,.two-col{grid-template-columns:1fr}.section h2{font-size:22px}.section-head{align-items:flex-start;flex-direction:column}.crumb{display:none}.search-wrap input{width:min(54vw,260px)}}
+@media(max-width:420px){.hero h1{font-size:30px}.hero-meta{gap:9px}.roadmap{grid-template-columns:1fr 1fr}.road-step{padding:12px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">J</div><div><strong>Java Core + Backend</strong><small>FULL-STACK BACKEND LEARNING PATH</small></div></div>
+  <div class="side-label">Java Core · Nền tảng</div>
+  <nav class="nav" id="mainNav">
+    <a href="#overview" class="active"><span class="num">00</span>Tổng quan</a>
+    <a href="#roadmap"><span class="num">01</span>Lộ trình học</a>
+    <a href="#setup"><span class="num">02</span>Java Platform & môi trường</a>
+    <a href="#fundamentals"><span class="num">03</span>Java Fundamentals</a>
+    <a href="#control-flow"><span class="num">04</span>Control Flow & Array</a>
+    <a href="#oop"><span class="num">05</span>Lập trình hướng đối tượng</a>
+    <a href="#string"><span class="num">06</span>String</a>
+    <a href="#exception"><span class="num">07</span>Exception Handling</a>
+    <a href="#collections"><span class="num">08</span>Collections Framework</a>
+    <a href="#generics"><span class="num">09</span>Generics</a>
+    <a href="#java8"><span class="num">10</span>Java 8+ & Stream API</a>
+    <a href="#thread"><span class="num">11</span>Multithreading</a>
+    <a href="#io"><span class="num">12</span>Java I/O & NIO</a>
+    <a href="#jvm"><span class="num">13</span>JVM & Memory</a>
+    <a href="#practice"><span class="num">14</span>Ôn tập Java Core</a>
+    <div class="side-label">Java Backend · Web</div>
+    <a href="#backend-roadmap"><span class="num">15</span>Lộ trình Backend</a>
+    <a href="#http-rest"><span class="num">16</span>HTTP & REST</a>
+    <a href="#spring-boot"><span class="num">17</span>Spring Boot & DI</a>
+    <a href="#api-design"><span class="num">18</span>Thiết kế REST API</a>
+    <a href="#database"><span class="num">19</span>SQL & Database</a>
+    <a href="#jpa"><span class="num">20</span>JPA & Hibernate</a>
+    <a href="#security"><span class="num">21</span>Security & JWT</a>
+    <a href="#testing"><span class="num">22</span>Testing</a>
+    <a href="#production"><span class="num">23</span>Production & DevOps</a>
+    <a href="#backend-project"><span class="num">24</span>Backend Project</a>
+    <a href="#backend-practice"><span class="num">25</span>Ôn tập Backend</a>
+  </nav>
+  <div class="side-bottom"><div class="progress-card"><div class="progress-row"><strong>Tiến độ học</strong><span id="progressText">0%</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressCount">0 / 24 mục đã hoàn thành</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="menu-btn" id="menuBtn" aria-label="Mở menu">☰</button><div class="crumb">HỌC LẬP TRÌNH / <b>JAVA CORE & BACKEND WEB</b></div></div><div class="top-actions"><div class="search-wrap"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Tìm Java, Spring, REST, SQL..." aria-label="Tìm nội dung"></div><button class="btn small secondary" id="resetProgress">Đặt lại tiến độ</button></div></header>
+<div class="content" id="pageContent">
+<section class="hero" id="overview" data-search="tổng quan java core học lộ trình nền tảng">
+  <div class="eyebrow">✦ Giáo trình tự học · Java Developer Path</div>
+  <h1>Từ Java Core<br>đến Backend Web.</h1>
+  <p>Học nền tảng ngôn ngữ Java, sau đó xây dựng backend thực tế với Spring Boot, REST API, SQL, JPA, bảo mật, kiểm thử và triển khai. Có ví dụ code, checklist, câu hỏi và dự án tổng hợp.</p>
+  <div class="hero-meta"><span>◷ 60–90 giờ học gợi ý</span><span>▤ 25 chủ đề chính</span><span>⌘ Code mẫu & thực hành</span></div>
+  <div class="hero-actions"><a class="btn light" href="#roadmap">Bắt đầu Java Core →</a><a class="btn ghost" href="#backend-roadmap">Học Backend Web</a></div>
+</section>
+<div class="stats">
+  <div class="stat"><strong>25</strong><span>Chủ đề Java & Backend</span></div><div class="stat"><strong>80+</strong><span>Ví dụ và đoạn code</span></div><div class="stat"><strong>30+</strong><span>Câu hỏi ôn tập</span></div><div class="stat"><strong>100%</strong><span>Chạy offline trên trình duyệt</span></div>
+</div>
+<section class="section" id="roadmap" data-search="lộ trình roadmap thứ tự học java basic oop advanced java 8 multithreading io">
+ <div class="section-head"><div><div class="section-kicker">Learning path</div><h2>Lộ trình học Java Core</h2><p class="section-intro">Đi theo thứ tự từ nền tảng đến nâng cao. Không cần học thuộc code; hãy hiểu khái niệm, tự viết lại ví dụ và thử thay đổi dữ liệu.</p></div><span class="pill">5 giai đoạn</span></div>
+ <div class="roadmap">
+  <div class="road-step"><div class="step">01</div><h3>Java Basic</h3><p>Biến, kiểu dữ liệu, toán tử, điều kiện, vòng lặp, mảng, method.</p></div>
+  <div class="road-step"><div class="step">02</div><h3>OOP</h3><p>Class, Object, constructor, đóng gói, kế thừa, đa hình, trừu tượng.</p></div>
+  <div class="road-step"><div class="step">03</div><h3>Java Advanced</h3><p>String, Exception, Collections, Generics, equals/hashCode.</p></div>
+  <div class="road-step"><div class="step">04</div><h3>Java 8+</h3><p>Lambda, Functional Interface, Stream API, Optional.</p></div>
+  <div class="road-step"><div class="step">05</div><h3>Concurrency & I/O</h3><p>Thread, ExecutorService, đồng bộ, File I/O, JVM.</p></div>
+ </div>
+ <div class="callout"><strong>Cách học hiệu quả:</strong> mỗi chủ đề nên có 3 vòng: (1) đọc hiểu khái niệm, (2) tự gõ lại ví dụ mà không nhìn tài liệu, (3) làm bài tập nhỏ và giải thích được vì sao code chạy như vậy.</div>
+ <div class="card"><h3>Checklist theo dõi tiến độ</h3><p style="margin-bottom:13px">Các mục được lưu trên trình duyệt này bằng localStorage. Bạn có thể quay lại và tiếp tục học trên cùng thiết bị/trình duyệt.</p>
+ <div class="lesson-list" id="checklist">
+  <label class="lesson-item"><input type="checkbox" data-progress="setup"><span><strong>Hiểu JDK, JRE, JVM và cài đặt JDK</strong><small>Biết biên dịch và chạy chương trình Java đầu tiên.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="fundamentals"><span><strong>Nắm Java Fundamentals</strong><small>Biến, kiểu dữ liệu, toán tử, ép kiểu và phạm vi biến.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="control-flow"><span><strong>Sử dụng điều kiện, vòng lặp, mảng và method</strong><small>Viết được chương trình xử lý dữ liệu cơ bản.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="oop"><span><strong>Hiểu và áp dụng OOP</strong><small>Thiết kế class, interface và quan hệ kế thừa.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="string"><span><strong>Phân biệt các kiểu xử lý String</strong><small>Hiểu tính bất biến và String Pool.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="exception"><span><strong>Xử lý Exception đúng cách</strong><small>Phân biệt checked, unchecked và tự tạo exception.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="collections"><span><strong>Chọn đúng Collection</strong><small>List, Set, Map, Queue và độ phức tạp cơ bản.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="generics"><span><strong>Hiểu Generics và type safety</strong><small>Generic class, method, wildcard và type erasure.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="java8"><span><strong>Viết Lambda và Stream API</strong><small>Filter, map, collect, reduce và Optional.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="thread"><span><strong>Nắm nền tảng đa luồng</strong><small>Thread, race condition, synchronized và ExecutorService.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="io"><span><strong>Đọc ghi file với I/O và NIO</strong><small>Biết dùng try-with-resources, Path và Files.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="jvm"><span><strong>Hiểu JVM, memory và GC</strong><small>Phân biệt stack, heap và garbage collection.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="practice"><span><strong>Hoàn thành bài tập và tự kiểm tra</strong><small>Giải thích được các câu hỏi phỏng vấn nền tảng.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="project"><span><strong>Hoàn thành mini project</strong><small>Áp dụng OOP, Collections, Exception và I/O.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-http"><span><strong>Hiểu HTTP và REST</strong><small>Request/response, method, status code, header, JSON và idempotency.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-spring"><span><strong>Xây dựng ứng dụng Spring Boot</strong><small>IoC, Dependency Injection, Bean, Controller, Service và Repository.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-api"><span><strong>Thiết kế REST API</strong><small>DTO, validation, pagination, exception handler và API contract.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-sql"><span><strong>Nắm SQL và database</strong><small>JOIN, index, transaction, constraint và thiết kế quan hệ.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-jpa"><span><strong>Sử dụng JPA và Hibernate</strong><small>Entity, relationship, repository, lazy loading và N+1.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-security"><span><strong>Bảo mật backend</strong><small>Authentication, authorization, password hashing, JWT, CORS và CSRF.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-testing"><span><strong>Viết unit và integration test</strong><small>JUnit, Mockito, MockMvc và kiểm thử persistence.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-production"><span><strong>Chuẩn bị production</strong><small>Config, logging, Docker, health check, CI/CD và monitoring.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-project"><span><strong>Hoàn thành dự án REST API</strong><small>Xây dựng, kiểm thử và triển khai backend có database và xác thực.</small></span></label>
+  <label class="lesson-item"><input type="checkbox" data-progress="backend-review"><span><strong>Ôn tập kiến thức Backend</strong><small>Giải thích được kiến trúc, luồng request và các quyết định thiết kế.</small></span></label>
+ </div></div>
+</section>
+<section class="section" id="setup" data-search="jdk jre jvm java platform cài đặt compile bytecode javac java virtual machine">
+ <div class="section-head"><div><div class="section-kicker">02 · Environment</div><h2>Java Platform: JDK, JRE và JVM</h2><p class="section-intro">Hiểu cách Java được biên dịch và thực thi trước khi đi sâu vào cú pháp.</p></div><span class="pill">Nền tảng</span></div>
+ <div class="grid-3">
+  <div class="concept"><div class="icon">JDK</div><h3>Java Development Kit</h3><p>Bộ công cụ dành cho phát triển Java, gồm compiler <code class="inline">javac</code>, công cụ hỗ trợ và runtime để chạy ứng dụng.</p></div>
+  <div class="concept"><div class="icon">JRE</div><h3>Java Runtime Environment</h3><p>Môi trường chạy ứng dụng Java: JVM cùng các thư viện cần thiết. Đây là cách phân biệt mang tính khái niệm; các bản JDK hiện đại thường không phát hành JRE riêng như trước.</p></div>
+  <div class="concept"><div class="icon">JVM</div><h3>Java Virtual Machine</h3><p>Máy ảo thực thi bytecode, quản lý bộ nhớ, nạp class và hỗ trợ garbage collection.</p></div>
+ </div>
+ <div class="flow"><span>Source code <code>.java</code></span><i>→ javac →</i><span>Bytecode <code>.class</code></span><i>→ JVM →</i><span>Chương trình chạy</span></div>
+ <h3 style="font-size:14px;margin:22px 0 8px">Chương trình Java đầu tiên</h3>
+ <div class="codebox"><div class="code-head"><span>HelloWorld.java</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, Java Core!");
+    }
+}</code></pre></div>
+ <div class="codebox"><div class="code-head"><span>Terminal</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>javac HelloWorld.java
+java HelloWorld</code></pre></div>
+ <div class="callout warn"><strong>Lưu ý:</strong> tên file phải trùng với tên <code class="inline">public class</code>. Lệnh <code class="inline">java</code> chạy class name, không thêm đuôi <code class="inline">.class</code>.</div>
+</section>
+<section class="section" id="fundamentals" data-search="java fundamentals biến variable primitive reference data type toán tử operator casting scope final kiểu dữ liệu">
+ <div class="section-head"><div><div class="section-kicker">03 · Language basics</div><h2>Java Fundamentals</h2><p class="section-intro">Các khối cấu tạo của chương trình Java: biến, kiểu dữ liệu, toán tử, ép kiểu và quy tắc đặt tên.</p></div><span class="pill">Cơ bản</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Kiểu dữ liệu nguyên thủy (Primitive)</h3><p>Java có 8 primitive type. Chúng lưu giá trị trực tiếp, không phải object.</p>
+   <div class="table-wrap"><table class="data-table"><tr><th>Kiểu</th><th>Kích thước</th><th>Ví dụ</th></tr><tr><td><strong>byte</strong></td><td>8 bit</td><td>-128 đến 127</td></tr><tr><td><strong>short</strong></td><td>16 bit</td><td>32767 là max</td></tr><tr><td><strong>int</strong></td><td>32 bit</td><td>42</td></tr><tr><td><strong>long</strong></td><td>64 bit</td><td>42L</td></tr><tr><td><strong>float</strong></td><td>32 bit</td><td>3.14f</td></tr><tr><td><strong>double</strong></td><td>64 bit</td><td>3.14</td></tr><tr><td><strong>char</strong></td><td>16 bit</td><td>'A'</td></tr><tr><td><strong>boolean</strong></td><td>phụ thuộc JVM</td><td>true / false</td></tr></table></div>
+  </div>
+  <div class="card"><h3>Reference type</h3><p>Biến reference lưu tham chiếu đến object, ví dụ String, array, class, interface và enum.</p>
+   <div class="codebox"><div class="code-head"><span>Primitive vs Reference</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>int age = 20;
+double price = 19.5;
+
+String name = "Lan";
+int[] scores = {8, 9, 10};
+
+final int MAX_RETRY = 3;</code></pre></div>
+   <p><strong>final</strong> ngăn gán lại biến. Với reference, final không làm object trở nên bất biến; nó chỉ ngăn biến trỏ sang object khác.</p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Toán tử và ép kiểu</h3>
+  <div class="grid-3"><div><strong style="font-size:12px">Số học</strong><p><code class="inline">+ - * / %</code></p></div><div><strong style="font-size:12px">So sánh</strong><p><code class="inline">== != &gt; &lt; &gt;= &lt;=</code></p></div><div><strong style="font-size:12px">Logic</strong><p><code class="inline">&& || !</code></p></div></div>
+  <div class="codebox"><div class="code-head"><span>Type casting</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>int count = 10;
+double wider = count;       // widening: tự động
+
+double score = 9.75;
+int roundedDown = (int) score; // narrowing: cần ép kiểu, mất phần thập phân
+
+String text = String.valueOf(count);
+int parsed = Integer.parseInt("123");</code></pre></div>
+  <div class="callout">Biến local (khai báo trong method) phải được gán giá trị trước khi đọc. Field của object và static field có giá trị mặc định như <code class="inline">0</code>, <code class="inline">false</code> hoặc <code class="inline">null</code>.</div>
+ </div>
+</section>
+<section class="section" id="control-flow" data-search="control flow if else switch for while do while break continue array method function varargs enhanced for">
+ <div class="section-head"><div><div class="section-kicker">04 · Program flow</div><h2>Control Flow, Array và Method</h2><p class="section-intro">Điều khiển thứ tự thực thi, lặp qua dữ liệu và chia chương trình thành các phương thức có thể tái sử dụng.</p></div><span class="pill">Cơ bản</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Câu lệnh điều kiện</h3><div class="codebox"><div class="code-head"><span>if / else if / else</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>int score = 85;
+if (score >= 90) {
+    System.out.println("Excellent");
+} else if (score >= 70) {
+    System.out.println("Good");
+} else {
+    System.out.println("Keep practicing");
+}</code></pre></div><p><code class="inline">switch</code> phù hợp khi chọn giữa nhiều nhánh theo một giá trị. Switch expression hiện đại có thể trả về kết quả bằng <code class="inline">-&gt;</code>.</p></div>
+  <div class="card"><h3>Vòng lặp</h3><div class="codebox"><div class="code-head"><span>for / while / enhanced for</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>for (int i = 0; i < 3; i++) {
+    System.out.println(i);
+}
+
+int n = 3;
+while (n > 0) {
+    n--;
+}
+
+String[] names = {"An", "Binh"};
+for (String name : names) {
+    System.out.println(name);
+}</code></pre></div><p><code class="inline">break</code> kết thúc vòng lặp; <code class="inline">continue</code> bỏ qua phần còn lại của lượt hiện tại.</p></div>
+ </div>
+ <div class="grid-2" style="margin-top:15px">
+  <div class="card"><h3>Array — Mảng</h3><p>Mảng có kích thước cố định, các phần tử cùng kiểu và truy cập bằng chỉ số bắt đầu từ 0.</p><div class="codebox"><div class="code-head"><span>Array</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>int[] numbers = {4, 7, 2};
+System.out.println(numbers[0]); // 4
+System.out.println(numbers.length); // 3
+
+int[][] matrix = {
+    {1, 2},
+    {3, 4}
+};</code></pre></div></div>
+  <div class="card"><h3>Method — Phương thức</h3><p>Method đóng gói một hành vi. Chú ý kiểu trả về, tên, tham số, overload và phạm vi truy cập.</p><div class="codebox"><div class="code-head"><span>Method</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>static int add(int a, int b) {
+    return a + b;
+}
+
+static void printName(String name) {
+    System.out.println(name);
+}
+
+int total = add(5, 7);</code></pre></div></div>
+ </div>
+</section>
+<section class="section" id="oop" data-search="oop object oriented programming class object constructor encapsulation inheritance polymorphism abstraction interface abstract class override overload access modifier static this super">
+ <div class="section-head"><div><div class="section-kicker">05 · Object-oriented programming</div><h2>Lập trình hướng đối tượng (OOP)</h2><p class="section-intro">OOP mô hình hóa chương trình bằng các object có trạng thái (field) và hành vi (method).</p></div><span class="pill">Trọng tâm</span></div>
+ <div class="grid-2">
+  <div class="concept"><div class="icon">01</div><h3>Encapsulation — Đóng gói</h3><p>Ẩn trạng thái nội bộ, kiểm soát truy cập qua method. Thường dùng field private và method public có kiểm tra dữ liệu.</p></div>
+  <div class="concept"><div class="icon">02</div><h3>Inheritance — Kế thừa</h3><p>Class con kế thừa thành viên có thể truy cập của class cha bằng <code class="inline">extends</code>. Java chỉ cho kế thừa đơn class.</p></div>
+  <div class="concept"><div class="icon">03</div><h3>Polymorphism — Đa hình</h3><p>Cùng một kiểu tham chiếu có thể trỏ đến object khác nhau; method được override sẽ được chọn theo kiểu object thực tế.</p></div>
+  <div class="concept"><div class="icon">04</div><h3>Abstraction — Trừu tượng</h3><p>Chỉ đưa ra hành vi cần thiết và ẩn chi tiết triển khai bằng abstract class hoặc interface.</p></div>
+ </div>
+ <h3 style="font-size:14px;margin:22px 0 8px">Ví dụ: Encapsulation và Polymorphism</h3>
+ <div class="codebox"><div class="code-head"><span>AnimalDemo.java</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>class Animal {
+    public void makeSound() {
+        System.out.println("Some sound");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    public void makeSound() {
+        System.out.println("Woof!");
+    }
+}
+
+class BankAccount {
+    private double balance;
+
+    public void deposit(double amount) {
+        if (amount > 0) balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+public class AnimalDemo {
+    public static void main(String[] args) {
+        Animal animal = new Dog();
+        animal.makeSound(); // Woof!
+
+        BankAccount account = new BankAccount();
+        account.deposit(500);
+        System.out.println(account.getBalance());
+    }
+}</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Khái niệm</th><th>Abstract class</th><th>Interface</th></tr><tr><td><strong>Mục đích thường gặp</strong></td><td>Chia sẻ trạng thái và code nền tảng giữa các class liên quan.</td><td>Định nghĩa contract/hành vi mà nhiều class có thể thực hiện.</td></tr><tr><td><strong>Kế thừa</strong></td><td>Một class chỉ extends một class.</td><td>Một class có thể implements nhiều interface.</td></tr><tr><td><strong>Thành phần</strong></td><td>Có constructor, field, method thường và abstract.</td><td>Có abstract method; hỗ trợ default, static và private method theo phiên bản Java.</td></tr><tr><td><strong>Field</strong></td><td>Có thể là instance field thông thường.</td><td>Field mặc định là public static final.</td></tr></table></div>
+ <div class="callout"><strong>Phân biệt Overloading và Overriding:</strong> Overloading là nhiều method cùng tên nhưng khác danh sách tham số (thường được quyết định lúc compile). Overriding là class con cung cấp cách triển khai mới cho method kế thừa (dynamic dispatch lúc runtime).</div>
+ <div class="card"><h3>Access modifiers</h3><div class="table-wrap"><table class="data-table"><tr><th>Modifier</th><th>Cùng class</th><th>Cùng package</th><th>Subclass khác package</th><th>Nơi khác</th></tr><tr><td><strong>private</strong></td><td>✓</td><td>—</td><td>—</td><td>—</td></tr><tr><td><strong>default</strong></td><td>✓</td><td>✓</td><td>—*</td><td>—</td></tr><tr><td><strong>protected</strong></td><td>✓</td><td>✓</td><td>✓*</td><td>—</td></tr><tr><td><strong>public</strong></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></table></div><p class="note">* Quyền truy cập protected ở subclass khác package có quy tắc riêng: truy cập qua quan hệ kế thừa, không phải truy cập tùy ý qua mọi object.</p></div>
+</section>
+<section class="section" id="string" data-search="string stringbuilder stringbuffer immutable string pool equals == intern concat format text block">
+ <div class="section-head"><div><div class="section-kicker">06 · Text handling</div><h2>String, StringBuilder và StringBuffer</h2><p class="section-intro">String là object bất biến (immutable). Hiểu cách so sánh và nối chuỗi giúp tránh lỗi logic và lãng phí object.</p></div><span class="pill">Quan trọng</span></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Loại</th><th>Đặc điểm</th><th>Khi dùng</th></tr><tr><td><strong>String</strong></td><td>Immutable; thao tác tạo nội dung mới thay vì sửa object cũ.</td><td>Chuỗi thông thường, giá trị không cần chỉnh sửa liên tục.</td></tr><tr><td><strong>StringBuilder</strong></td><td>Mutable, không đồng bộ (not thread-safe), thường nhanh hơn khi nối nhiều lần.</td><td>Xây dựng chuỗi trong một luồng.</td></tr><tr><td><strong>StringBuffer</strong></td><td>Mutable, các method chính được đồng bộ hóa.</td><td>Khi thực sự cần một mutable string buffer có đồng bộ nội tại.</td></tr></table></div>
+ <div class="codebox"><div class="code-head"><span>So sánh == và equals()</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>String a = new String("Java");
+String b = new String("Java");
+
+System.out.println(a == b);      // false: khác object
+System.out.println(a.equals(b)); // true: cùng nội dung
+
+StringBuilder builder = new StringBuilder();
+builder.append("Java").append(" Core");
+String result = builder.toString();</code></pre></div>
+ <div class="callout warn"><strong>Ghi nhớ:</strong> dùng <code class="inline">equals()</code> để so sánh nội dung object. <code class="inline">==</code> so sánh giá trị primitive, nhưng với reference thì so sánh hai biến có trỏ tới cùng object hay không.</div>
+ <div class="card"><h3>String Pool</h3><p>Java có cơ chế dùng chung một số String literal trong String Pool để tiết kiệm bộ nhớ. Không nên dựa vào việc intern để thay thế so sánh bằng <code class="inline">equals()</code>.</p><div class="codebox"><div class="code-head"><span>String Pool minh họa</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>String x = "core";
+String y = "core";
+String z = new String("core");
+
+System.out.println(x == y);      // true: cùng literal trong pool
+System.out.println(x == z);      // false: object mới
+System.out.println(x.equals(z)); // true</code></pre></div></div>
+</section>
+<section class="section" id="exception" data-search="exception handling try catch finally throw throws checked unchecked custom exception try with resources error runtimeexception">
+ <div class="section-head"><div><div class="section-kicker">07 · Error handling</div><h2>Exception Handling</h2><p class="section-intro">Cơ chế xử lý tình huống bất thường để ứng dụng phản hồi rõ ràng thay vì kết thúc ngoài dự kiến.</p></div><span class="pill">Quan trọng</span></div>
+ <div class="flow"><span>Throwable</span><i>→</i><span>Error</span><i>và</i><span>Exception</span><i>→</i><span>RuntimeException</span></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Nhóm</th><th>Đặc điểm</th><th>Ví dụ</th></tr><tr><td><strong>Checked Exception</strong></td><td>Compiler yêu cầu catch hoặc khai báo throws.</td><td>IOException, SQLException</td></tr><tr><td><strong>Unchecked Exception</strong></td><td>RuntimeException và các subclass; compiler không bắt buộc xử lý.</td><td>NullPointerException, IllegalArgumentException</td></tr><tr><td><strong>Error</strong></td><td>Sự cố nghiêm trọng ở cấp runtime/JVM; thường không nên cố xử lý như lỗi nghiệp vụ.</td><td>OutOfMemoryError, StackOverflowError</td></tr></table></div>
+ <div class="codebox"><div class="code-head"><span>try-catch-finally và throw</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>static int divide(int a, int b) {
+    if (b == 0) {
+        throw new IllegalArgumentException("b must not be zero");
+    }
+    return a / b;
+}
+
+public static void main(String[] args) {
+    try {
+        System.out.println(divide(10, 0));
+    } catch (IllegalArgumentException ex) {
+        System.out.println("Invalid input: " + ex.getMessage());
+    } finally {
+        System.out.println("Finished");
+    }
+}</code></pre></div>
+ <div class="grid-2">
+  <div class="card"><h3>throw và throws</h3><p><code class="inline">throw</code> dùng để chủ động ném một exception tại vị trí cụ thể. <code class="inline">throws</code> khai báo exception mà method có thể chuyển cho caller xử lý.</p></div>
+  <div class="card"><h3>try-with-resources</h3><p>Tự động đóng resource triển khai <code class="inline">AutoCloseable</code> như file stream, reader, connection. Ưu tiên cách này thay vì tự đóng trong finally.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>try-with-resources</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>try (BufferedReader reader = Files.newBufferedReader(path)) {
+    String line;
+    while ((line = reader.readLine()) != null) {
+        System.out.println(line);
+    }
+} catch (IOException e) {
+    System.err.println("Cannot read file: " + e.getMessage());
+}</code></pre></div>
+ <div class="callout">Không nên catch exception rồi bỏ trống. Hãy xử lý được lỗi, bổ sung ngữ cảnh, hoặc ném tiếp một exception phù hợp; tránh dùng exception để điều khiển luồng bình thường.</div>
+</section>
+<section class="section" id="collections" data-search="collections framework list set map queue arraylist linkedlist hashset treeset hashmap treemap priorityqueue deque comparable comparator hashcode equals big o">
+ <div class="section-head"><div><div class="section-kicker">08 · Data structures</div><h2>Collections Framework</h2><p class="section-intro">Các cấu trúc dữ liệu chuẩn trong Java để lưu trữ, truy xuất, sắp xếp và xử lý tập hợp object.</p></div><span class="pill">Rất quan trọng</span></div>
+ <div class="flow"><span>Iterable</span><i>→</i><span>Collection</span><i>→</i><span>List / Set / Queue</span><span style="margin-left:10px">Map (nhánh riêng)</span></div>
+ <div class="grid-3">
+  <div class="concept"><div class="icon">List</div><h3>List</h3><p>Có thứ tự, truy cập theo index, cho phép phần tử trùng lặp. Ví dụ: ArrayList, LinkedList.</p></div>
+  <div class="concept"><div class="icon">Set</div><h3>Set</h3><p>Không lưu phần tử trùng theo equals/hashCode. Ví dụ: HashSet, LinkedHashSet, TreeSet.</p></div>
+  <div class="concept"><div class="icon">Map</div><h3>Map</h3><p>Lưu cặp key-value; key là duy nhất theo quy tắc equality. Ví dụ: HashMap, LinkedHashMap, TreeMap.</p></div>
+  <div class="concept"><div class="icon">Queue</div><h3>Queue</h3><p>Hàng đợi; thường xử lý theo FIFO. Ví dụ: ArrayDeque, LinkedList, PriorityQueue.</p></div>
+  <div class="concept"><div class="icon">Deque</div><h3>Deque</h3><p>Thêm/xóa ở cả hai đầu, có thể dùng làm queue hoặc stack. Ví dụ: ArrayDeque.</p></div>
+  <div class="concept"><div class="icon">Sort</div><h3>Ordering</h3><p>Comparable định nghĩa thứ tự tự nhiên; Comparator định nghĩa quy tắc so sánh bên ngoài class.</p></div>
+ </div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Implementation</th><th>Điểm nổi bật</th><th>Trường hợp sử dụng</th></tr><tr><td><strong>ArrayList</strong></td><td>Mảng động; truy cập index nhanh O(1) trung bình; thêm cuối amortized O(1).</td><td>Đọc theo index, duyệt nhiều, thêm cuối thường xuyên.</td></tr><tr><td><strong>LinkedList</strong></td><td>Danh sách liên kết đôi; truy cập theo index O(n), thêm/xóa tại node đã có reference O(1).</td><td>Trường hợp cần thao tác ở đầu/cuối; thường cân nhắc ArrayDeque cho queue/deque.</td></tr><tr><td><strong>HashSet</strong></td><td>Dựa trên hash table; add/contains/remove thường O(1) trung bình.</td><td>Kiểm tra tồn tại, loại phần tử trùng.</td></tr><tr><td><strong>TreeSet</strong></td><td>Cấu trúc cây cân bằng; giữ thứ tự sắp xếp, thao tác O(log n).</td><td>Cần tập hợp duy nhất luôn có thứ tự.</td></tr><tr><td><strong>HashMap</strong></td><td>Tra cứu key-value thường O(1) trung bình; không đảm bảo thứ tự.</td><td>Tra cứu theo key, đếm tần suất, lập chỉ mục dữ liệu.</td></tr><tr><td><strong>TreeMap</strong></td><td>Key được sắp xếp; thao tác cơ bản O(log n).</td><td>Cần duyệt key theo thứ tự hoặc truy vấn theo khoảng.</td></tr><tr><td><strong>PriorityQueue</strong></td><td>Lấy phần tử ưu tiên cao nhất/thấp nhất theo comparator; peek O(1), offer/poll O(log n).</td><td>Lập lịch, xử lý top-k, hàng đợi ưu tiên.</td></tr></table></div>
+ <h3 style="font-size:14px;margin:22px 0 8px">Ví dụ: List, Set và Map</h3>
+ <div class="codebox"><div class="code-head"><span>CollectionsDemo.java</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("An");
+names.add("Binh");
+names.add("An"); // List cho phép trùng
+
+Set&lt;String&gt; uniqueNames = new HashSet&lt;&gt;(names);
+
+Map&lt;String, Integer&gt; scores = new HashMap&lt;&gt;();
+scores.put("An", 9);
+scores.put("Binh", 8);
+
+System.out.println(names.get(0));
+System.out.println(uniqueNames.contains("An"));
+System.out.println(scores.getOrDefault("Lan", 0));</code></pre></div>
+ <div class="callout warn"><strong>Quy tắc equals() và hashCode():</strong> nếu hai object bằng nhau theo <code class="inline">equals()</code>, chúng phải có cùng <code class="inline">hashCode()</code>. Khi dùng object làm key của HashMap hoặc phần tử HashSet, hãy cài đặt nhất quán cả hai method và tránh thay đổi field tham gia equality sau khi đưa object vào collection.</div>
+ <div class="details-list"><details><summary>HashMap hoạt động khái quát như thế nào?</summary><div>HashMap dùng hash của key để xác định bucket. Khi có va chạm hash, cấu trúc xử lý nhiều entry trong cùng bucket. equals() được dùng để xác định key có trùng nhau hay không. Chi tiết nội bộ có thể thay đổi theo phiên bản JDK.</div></details><details><summary>HashSet loại phần tử trùng bằng cách nào?</summary><div>HashSet dựa trên cơ chế của HashMap: phần tử được dùng làm key. hashCode() hỗ trợ xác định bucket, equals() xác định hai phần tử có bằng nhau không.</div></details><details><summary>Khi nào dùng Comparator thay vì Comparable?</summary><div>Dùng Comparable khi class có một thứ tự tự nhiên hợp lý. Dùng Comparator khi cần nhiều cách sắp xếp khác nhau hoặc không thể sửa class gốc.</div></details></div>
+</section>
+<section class="section" id="generics" data-search="generics generic class method type parameter wildcard extends super bounded type parameter type erasure">
+ <div class="section-head"><div><div class="section-kicker">09 · Type safety</div><h2>Generics</h2><p class="section-intro">Generics cho phép viết class và method làm việc với nhiều kiểu dữ liệu mà vẫn giữ được kiểm tra kiểu tại compile time.</p></div><span class="pill">Trung cấp</span></div>
+ <div class="codebox"><div class="code-head"><span>Generic class</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>class Box&lt;T&gt; {
+    private T value;
+
+    public void set(T value) {
+        this.value = value;
+    }
+
+    public T get() {
+        return value;
+    }
+}
+
+Box&lt;String&gt; textBox = new Box&lt;&gt;();
+textBox.set("Java");
+String text = textBox.get();</code></pre></div>
+ <div class="grid-2">
+  <div class="card"><h3>Generic method</h3><p>Method có thể khai báo type parameter riêng, độc lập với generic type của class.</p><div class="codebox"><div class="code-head"><span>Generic method</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>static &lt;T&gt; void print(T value) {
+    System.out.println(value);
+}
+
+print("Hello");
+print(100);</code></pre></div></div>
+  <div class="card"><h3>Bounded type parameter</h3><p>Giới hạn kiểu mà T được phép nhận.</p><div class="codebox"><div class="code-head"><span>Upper bound</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>static &lt;T extends Number&gt;
+double toDouble(T value) {
+    return value.doubleValue();
+}</code></pre></div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Wildcard: ? extends và ? super</h3><p>Quy tắc nhớ thường dùng là PECS: Producer Extends, Consumer Super.</p><div class="table-wrap"><table class="data-table"><tr><th>Cú pháp</th><th>Ý nghĩa</th><th>Gợi ý</th></tr><tr><td><strong>List&lt;? extends Number&gt;</strong></td><td>Danh sách của Number hoặc subtype của Number.</td><td>Đọc như Number an toàn; không thêm Number cụ thể (ngoại trừ null).</td></tr><tr><td><strong>List&lt;? super Integer&gt;</strong></td><td>Danh sách của Integer hoặc supertype của Integer.</td><td>Có thể thêm Integer; khi đọc thường chỉ chắc chắn là Object.</td></tr><tr><td><strong>List&lt;?&gt;</strong></td><td>Danh sách của một kiểu chưa biết.</td><td>Dùng khi không cần biết chính xác kiểu phần tử.</td></tr></table></div></div>
+ <div class="callout">Java generics chủ yếu được triển khai bằng type erasure: thông tin type parameter phần lớn được xóa hoặc thay bằng bound ở runtime. Vì vậy không thể viết <code class="inline">new T()</code> hoặc <code class="inline">new List&lt;String&gt;[10]</code> theo cách thông thường.</div>
+</section>
+<section class="section" id="java8" data-search="java 8 lambda expression functional interface stream api filter map flatmap collect reduce optional method reference predicate function consumer supplier">
+ <div class="section-head"><div><div class="section-kicker">10 · Modern Java</div><h2>Java 8+: Lambda, Stream API và Optional</h2><p class="section-intro">Java 8 bổ sung phong cách lập trình hàm giúp biểu đạt thao tác trên dữ liệu ngắn gọn và dễ kết hợp.</p></div><span class="pill">Rất quan trọng</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Functional Interface</h3><p>Interface có đúng một abstract method. Có thể dùng với lambda. Annotation <code class="inline">@FunctionalInterface</code> giúp compiler kiểm tra ý định.</p><div class="topic-chip">Predicate&lt;T&gt;</div><div class="topic-chip">Function&lt;T,R&gt;</div><div class="topic-chip">Consumer&lt;T&gt;</div><div class="topic-chip">Supplier&lt;T&gt;</div></div>
+  <div class="card"><h3>Lambda Expression</h3><p>Cách viết ngắn gọn một implementation cho functional interface.</p><div class="codebox"><div class="code-head"><span>Lambda</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>// Anonymous class (ý tưởng)
+Runnable oldStyle = new Runnable() {
+    public void run() {
+        System.out.println("Run");
+    }
+};
+
+// Lambda
+Runnable task = () -> System.out.println("Run");</code></pre></div></div>
+ </div>
+ <h3 style="font-size:14px;margin:22px 0 8px">Stream pipeline</h3>
+ <div class="flow"><span>Source</span><i>→</i><span>Intermediate operations</span><i>→</i><span>Terminal operation</span></div>
+ <div class="codebox"><div class="code-head"><span>Filter, map, sorted, collect</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>List&lt;String&gt; names = List.of("An", "Binh", "Anh", "Cuong");
+
+List&lt;String&gt; result = names.stream()
+    .filter(name -&gt; name.startsWith("A"))
+    .map(String::toUpperCase)
+    .sorted()
+    .toList(); // Java 16+; Java 8–15 thường dùng Collectors.toList()
+
+System.out.println(result);</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Operation</th><th>Loại</th><th>Ý nghĩa</th></tr><tr><td><strong>filter()</strong></td><td>Intermediate</td><td>Giữ phần tử thỏa điều kiện.</td></tr><tr><td><strong>map()</strong></td><td>Intermediate</td><td>Biến đổi mỗi phần tử sang giá trị khác.</td></tr><tr><td><strong>flatMap()</strong></td><td>Intermediate</td><td>Biến mỗi phần tử thành stream rồi làm phẳng.</td></tr><tr><td><strong>sorted()</strong></td><td>Intermediate</td><td>Sắp xếp phần tử.</td></tr><tr><td><strong>distinct()</strong></td><td>Intermediate</td><td>Loại phần tử trùng theo equality.</td></tr><tr><td><strong>forEach()</strong></td><td>Terminal</td><td>Thực hiện hành động với từng phần tử.</td></tr><tr><td><strong>collect()</strong></td><td>Terminal</td><td>Thu kết quả về collection hoặc cấu trúc khác.</td></tr><tr><td><strong>reduce()</strong></td><td>Terminal</td><td>Gộp các phần tử thành một kết quả.</td></tr><tr><td><strong>count()</strong></td><td>Terminal</td><td>Đếm số phần tử.</td></tr></table></div>
+ <div class="card"><h3>Optional</h3><p>Container có thể có hoặc không có giá trị; giúp API biểu đạt rõ khả năng vắng mặt thay vì trả null trong một số trường hợp.</p><div class="codebox"><div class="code-head"><span>Optional</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>Optional&lt;String&gt; maybeName = Optional.ofNullable(findName());
+
+String displayName = maybeName
+    .map(String::trim)
+    .filter(name -&gt; !name.isEmpty())
+    .orElse("Guest");</code></pre></div></div>
+ <div class="callout warn"><strong>Lưu ý về phiên bản:</strong> Lambda, Stream API và Optional có từ Java 8. Một số method ví dụ ở trên được bổ sung ở Java mới hơn (chẳng hạn <code class="inline">Stream.toList()</code> từ Java 16). Khi học Java 8, dùng <code class="inline">collect(Collectors.toList())</code>.</div>
+</section>
+<section class="section" id="thread" data-search="multithreading concurrency thread runnable callable synchronization synchronized volatile atomic executorservice race condition deadlock future completablefuture">
+ <div class="section-head"><div><div class="section-kicker">11 · Concurrency</div><h2>Multithreading & Concurrency</h2><p class="section-intro">Đa luồng cho phép nhiều tác vụ tiến triển đồng thời. Đi kèm là các vấn đề chia sẻ trạng thái, đồng bộ và an toàn luồng.</p></div><span class="pill">Nâng cao</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Thread và Runnable</h3><p>Runnable mô tả tác vụ. Thread đại diện một luồng thực thi. Trong ứng dụng thực tế, thường giao tác vụ cho ExecutorService thay vì tự tạo Thread liên tục.</p><div class="codebox"><div class="code-head"><span>Runnable</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>Runnable task = () -&gt; {
+    System.out.println("Running in: "
+        + Thread.currentThread().getName());
+};
+
+Thread thread = new Thread(task);
+thread.start(); // khởi chạy luồng mới</code></pre></div></div>
+  <div class="card"><h3>ExecutorService</h3><p>Quản lý thread pool, nhận task và quản lý vòng đời thực thi.</p><div class="codebox"><div class="code-head"><span>Thread pool</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>ExecutorService pool = Executors.newFixedThreadPool(2);
+try {
+    Future&lt;?&gt; future = pool.submit(() -&gt;
+        System.out.println("Task running")
+    );
+    future.get(); // đợi task hoàn tất
+} finally {
+    pool.shutdown();
+}</code></pre></div></div>
+ </div>
+ <h3 style="font-size:14px;margin:22px 0 8px">Các khái niệm phải nắm</h3>
+ <div class="table-wrap"><table class="data-table"><tr><th>Khái niệm</th><th>Giải thích</th><th>Cách tiếp cận</th></tr><tr><td><strong>Race condition</strong></td><td>Kết quả phụ thuộc vào thứ tự xen kẽ không kiểm soát của các luồng.</td><td>Tránh chia sẻ mutable state; dùng cấu trúc concurrent hoặc đồng bộ đúng cách.</td></tr><tr><td><strong>synchronized</strong></td><td>Đảm bảo mutual exclusion và các bảo đảm visibility liên quan trên cùng monitor.</td><td>Giới hạn vùng critical section; tránh lock lồng phức tạp.</td></tr><tr><td><strong>volatile</strong></td><td>Đảm bảo visibility và ordering nhất định cho biến giữa các luồng; không làm phép đọc-sửa-ghi thành atomic.</td><td>Dùng cho trạng thái đơn giản khi phù hợp; không thay thế lock cho counter++.</td></tr><tr><td><strong>Atomic classes</strong></td><td>Cung cấp thao tác atomic cho một số biến thông qua cơ chế lock-free/VarHandle tùy triển khai.</td><td>Ví dụ AtomicInteger cho bộ đếm độc lập.</td></tr><tr><td><strong>Deadlock</strong></td><td>Các luồng chờ tài nguyên của nhau và không thể tiếp tục.</td><td>Thứ tự lấy lock nhất quán, giảm lock, đặt timeout khi phù hợp.</td></tr><tr><td><strong>Future</strong></td><td>Đại diện kết quả của tác vụ bất đồng bộ sẽ có trong tương lai.</td><td>Dùng get, kiểm tra trạng thái hoặc cân nhắc CompletableFuture.</td></tr></table></div>
+ <div class="callout warn"><strong>Điểm rất dễ nhầm:</strong> <code class="inline">count++</code> không phải thao tác atomic. <code class="inline">volatile int count</code> không tự giải quyết race condition khi nhiều thread cùng tăng biến.</div>
+ <div class="details-list"><details><summary>Các trạng thái cơ bản của Thread</summary><div>NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING và TERMINATED. RUNNABLE trong Java bao gồm luồng đang chạy hoặc sẵn sàng được scheduler cấp CPU.</div></details><details><summary>start() khác run() như thế nào?</summary><div>Gọi start() yêu cầu JVM khởi chạy một luồng mới rồi luồng đó thực thi run(). Gọi run() trực tiếp chỉ là lời gọi method bình thường trên luồng hiện tại.</div></details></div>
+</section>
+<section class="section" id="io" data-search="java io inputstream outputstream reader writer file nio path files buffer serialization deserialization objectinputstream">
+ <div class="section-head"><div><div class="section-kicker">12 · Input / Output</div><h2>Java I/O và NIO</h2><p class="section-intro">Đọc ghi dữ liệu từ file, bộ nhớ hoặc luồng dữ liệu. Cần phân biệt byte stream và character stream.</p></div><span class="pill">Nâng cao</span></div>
+ <div class="grid-2">
+  <div class="concept"><div class="icon">Byte</div><h3>InputStream / OutputStream</h3><p>Làm việc với dữ liệu dạng byte, phù hợp với ảnh, file nhị phân hoặc dữ liệu thô.</p></div>
+  <div class="concept"><div class="icon">Text</div><h3>Reader / Writer</h3><p>Làm việc với ký tự và văn bản. Cần chú ý charset, thường ưu tiên UTF-8 rõ ràng.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>Đọc và ghi text với NIO</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>Path path = Path.of("notes.txt");
+
+// Ghi nội dung UTF-8
+Files.writeString(path, "Hello Java I/O", StandardCharsets.UTF_8);
+
+// Đọc nội dung UTF-8
+String content = Files.readString(path, StandardCharsets.UTF_8);
+System.out.println(content);</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>API</th><th>Công dụng</th><th>Ghi chú</th></tr><tr><td><strong>File</strong></td><td>API file truyền thống.</td><td>Vẫn gặp trong code cũ; có một số hạn chế trong xử lý lỗi.</td></tr><tr><td><strong>Path</strong></td><td>Biểu diễn đường dẫn file/thư mục.</td><td>NIO; linh hoạt hơn khi thao tác path.</td></tr><tr><td><strong>Files</strong></td><td>Utility để đọc, ghi, copy, move, kiểm tra file.</td><td>Nhiều method tiện lợi trong java.nio.file.</td></tr><tr><td><strong>BufferedReader</strong></td><td>Đọc text hiệu quả theo buffer.</td><td>Có readLine() để đọc từng dòng.</td></tr><tr><td><strong>Object streams</strong></td><td>Đọc/ghi object Java có hỗ trợ Serializable.</td><td>Không deserialize dữ liệu không tin cậy; cân nhắc format an toàn hơn.</td></tr></table></div>
+ <div class="callout warn"><strong>Serialization:</strong> Java serialization có thể hữu ích khi hiểu hệ thống cũ, nhưng không nên deserialize dữ liệu từ nguồn không đáng tin cậy. Trong hệ thống mới, thường cân nhắc JSON hoặc định dạng dữ liệu có schema phù hợp.</div>
+</section>
+<section class="section" id="jvm" data-search="jvm memory heap stack metaspace garbage collection gc classloader jit bytecode memory leak">
+ <div class="section-head"><div><div class="section-kicker">13 · Runtime internals</div><h2>JVM, Memory và Garbage Collection</h2><p class="section-intro">Nắm cách runtime quản lý object, call stack, class và thu hồi bộ nhớ để hiểu sâu hơn hiệu năng Java.</p></div><span class="pill">Nâng cao</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Stack</h3><p>Mỗi thread có stack riêng. Lưu stack frame của method đang gọi, local variable và dữ liệu phục vụ lời gọi hàm. Stack frame được thu hồi khi method kết thúc.</p></div>
+  <div class="card"><h3>Heap</h3><p>Vùng nhớ runtime dùng cho object và array. Nhiều thread có thể tham chiếu cùng object trên heap, vì vậy cần chú ý thread safety.</p></div>
+  <div class="card"><h3>Metaspace</h3><p>Lưu metadata của class trong vùng native memory (từ Java 8 thay PermGen). Không phải nơi lưu object thông thường.</p></div>
+  <div class="card"><h3>Garbage Collection</h3><p>JVM tự động thu hồi heap memory của object không còn reachable từ GC roots. GC không thay thế việc quản lý resource như file hoặc socket.</p></div>
+ </div>
+ <div class="flow"><span>GC Roots</span><i>→</i><span>Reachable objects được giữ lại</span><i>·</i><span>Unreachable objects có thể được thu hồi</span></div>
+ <div class="details-list"><details><summary>Garbage Collector hoạt động như thế nào ở mức khái quát?</summary><div>GC xác định object còn reachable từ các điểm gốc (GC roots) như tham chiếu trong stack của thread đang hoạt động, static reference và một số reference nội bộ JVM. Object không còn reachable đủ điều kiện để thu hồi. Thuật toán và các collector cụ thể phụ thuộc JVM và cấu hình.</div></details><details><summary>Memory leak có xảy ra trong Java không?</summary><div>Có. Dù GC tự thu hồi object không còn reachable, ứng dụng vẫn có thể giữ reference không còn cần thiết (ví dụ collection static tăng mãi, listener không được gỡ, cache không giới hạn). Khi đó object vẫn reachable và không được GC thu hồi.</div></details><details><summary>JIT compiler là gì?</summary><div>Just-In-Time compiler có thể biên dịch các đoạn bytecode thường được thực thi thành mã máy tối ưu trong lúc chương trình chạy, giúp cải thiện hiệu năng sau giai đoạn warm-up.</div></details></div>
+ <div class="callout">Không cần ghi nhớ mọi thuật toán GC ngay từ đầu. Trước hết hãy hiểu reachability, stack/heap, object lifecycle và nguyên nhân khiến một object vẫn còn được tham chiếu.</div>
+</section>
+<section class="section" id="backend-roadmap" data-search="backend web java backend roadmap lộ trình server side spring boot rest api sql database jpa security deployment">
+ <div class="section-head"><div><div class="section-kicker">15 · Backend learning path</div><h2>Lộ trình Java Backend Web</h2><p class="section-intro">Backend nhận request từ client, xử lý nghiệp vụ, truy cập dữ liệu và trả response. Hãy học nền tảng web trước, sau đó dùng Spring để tổ chức ứng dụng có thể bảo trì và triển khai.</p></div><span class="pill">Từ nền tảng đến dự án</span></div>
+ <div class="roadmap">
+  <div class="road-step"><div class="step">01</div><h3>Web fundamentals</h3><p>Client/server, HTTP, DNS, JSON, REST và API contract.</p></div>
+  <div class="road-step"><div class="step">02</div><h3>Spring Boot</h3><p>IoC, DI, Bean, Controller, Service, cấu hình và Maven.</p></div>
+  <div class="road-step"><div class="step">03</div><h3>Data layer</h3><p>SQL, mô hình quan hệ, transaction, JPA và Hibernate.</p></div>
+  <div class="road-step"><div class="step">04</div><h3>Security & quality</h3><p>Validation, exception, authentication, authorization và testing.</p></div>
+  <div class="road-step"><div class="step">05</div><h3>Production</h3><p>Docker, cấu hình môi trường, logging, monitoring và CI/CD.</p></div>
+ </div>
+ <div class="callout success"><strong>Đầu ra mong đợi:</strong> tự thiết kế và triển khai được một REST API có phân tầng, kết nối database, validate đầu vào, xử lý lỗi nhất quán, bảo vệ endpoint và có test tự động.</div>
+ <div class="grid-2">
+  <div class="card"><h3>Kiến trúc phổ biến</h3><div class="flow"><span>Client</span><i>→</i><span>Controller</span><i>→</i><span>Service</span><i>→</i><span>Repository</span><i>→</i><span>Database</span></div><p>Controller tiếp nhận HTTP; Service chứa nghiệp vụ; Repository giao tiếp persistence; Database lưu dữ liệu. Không nên đặt toàn bộ nghiệp vụ trong Controller.</p></div>
+  <div class="card"><h3>Công cụ thường dùng</h3><p><span class="tag">JDK</span><span class="tag">Maven / Gradle</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL / MySQL</span><span class="tag">Git</span><span class="tag">Postman / curl</span><span class="tag">JUnit</span><span class="tag">Docker</span></p><p style="margin-top:10px">IDE như IntelliJ IDEA hoặc VS Code giúp viết code; Git quản lý phiên bản; Postman/curl kiểm tra API; Docker đóng gói môi trường chạy.</p></div>
+ </div>
+</section>
+<section class="section" id="http-rest" data-search="http rest api request response method get post put patch delete status code header body url query parameter path parameter json stateless idempotent cors">
+ <div class="section-head"><div><div class="section-kicker">16 · Web fundamentals</div><h2>HTTP, Client–Server và REST</h2><p class="section-intro">HTTP là giao thức giao tiếp phổ biến giữa client và server. REST là phong cách thiết kế API dựa trên resource và các quy ước HTTP.</p></div><span class="pill">Nền tảng Web</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Luồng request / response</h3><div class="flow"><span>Browser / App</span><i>→ HTTP request →</i><span>Backend</span><i>→</i><span>Database</span></div><div class="flow"><span>Database result</span><i>→</i><span>Backend</span><i>→ HTTP response →</i><span>Client</span></div><p>Client không nên truy cập trực tiếp database. Backend kiểm tra quyền, xác thực dữ liệu, thực hiện nghiệp vụ rồi trả kết quả phù hợp.</p></div>
+  <div class="card"><h3>Cấu trúc HTTP message</h3><p><strong>Request:</strong> method + path + headers + body (nếu có). <strong>Response:</strong> status code + headers + body. JSON là định dạng trao đổi phổ biến, nhưng HTTP không bị giới hạn ở JSON.</p><div class="codebox"><div class="code-head"><span>HTTP request minh họa</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>POST /api/v1/students HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+Authorization: Bearer &lt;access-token&gt;
+
+{
+  "name": "An Nguyen",
+  "email": "an@example.com"
+}</code></pre></div></div>
+ </div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Method</th><th>Mục đích thường dùng</th><th>Idempotent?</th></tr><tr><td><strong>GET</strong></td><td>Đọc resource hoặc collection; không nên tạo side effect nghiệp vụ.</td><td>Có</td></tr><tr><td><strong>POST</strong></td><td>Tạo resource hoặc thực hiện một hành động.</td><td>Không mặc định</td></tr><tr><td><strong>PUT</strong></td><td>Thay thế toàn bộ biểu diễn resource theo semantics API.</td><td>Có</td></tr><tr><td><strong>PATCH</strong></td><td>Cập nhật một phần resource.</td><td>Tùy cách thiết kế</td></tr><tr><td><strong>DELETE</strong></td><td>Xóa resource.</td><td>Có theo semantics HTTP</td></tr></table></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Status</th><th>Ý nghĩa</th><th>Trường hợp thường gặp</th></tr><tr><td><strong>200 OK</strong></td><td>Request thành công.</td><td>GET hoặc cập nhật trả về body.</td></tr><tr><td><strong>201 Created</strong></td><td>Đã tạo resource.</td><td>POST thành công; có thể kèm Location.</td></tr><tr><td><strong>204 No Content</strong></td><td>Thành công, không có body.</td><td>DELETE hoặc update không trả nội dung.</td></tr><tr><td><strong>400 Bad Request</strong></td><td>Request không hợp lệ.</td><td>JSON sai định dạng, validation thất bại.</td></tr><tr><td><strong>401 Unauthorized</strong></td><td>Chưa xác thực hoặc credentials không hợp lệ.</td><td>Thiếu/expired token.</td></tr><tr><td><strong>403 Forbidden</strong></td><td>Đã xác thực nhưng không đủ quyền.</td><td>User không có role/permission cần thiết.</td></tr><tr><td><strong>404 Not Found</strong></td><td>Không tìm thấy resource.</td><td>ID không tồn tại.</td></tr><tr><td><strong>409 Conflict</strong></td><td>Xung đột với trạng thái hiện tại.</td><td>Email trùng hoặc optimistic locking conflict.</td></tr><tr><td><strong>500 Internal Server Error</strong></td><td>Lỗi ngoài dự kiến ở server.</td><td>Lỗi chưa được xử lý; không trả stack trace cho client.</td></tr></table></div>
+ <div class="callout"><strong>REST cần nhất quán:</strong> dùng danh từ cho resource (ví dụ <code class="inline">/students</code>), phân biệt path parameter và query parameter, version API khi cần, và thống nhất status code cùng cấu trúc response.</div>
+</section>
+<section class="section" id="spring-boot" data-search="spring boot spring framework ioc inversion of control dependency injection di bean applicationcontext component scan controller service repository configuration maven gradle starter auto configuration">
+ <div class="section-head"><div><div class="section-kicker">17 · Framework</div><h2>Spring Framework và Spring Boot</h2><p class="section-intro">Spring cung cấp IoC container, Dependency Injection và hệ sinh thái cho ứng dụng Java. Spring Boot giúp khởi tạo và cấu hình ứng dụng nhanh hơn với auto-configuration và starter dependencies.</p></div><span class="pill">Trọng tâm Backend Java</span></div>
+ <div class="grid-3">
+  <div class="concept"><div class="icon">IoC</div><h3>Inversion of Control</h3><p>Quyền tạo và quản lý object dependency được chuyển cho Spring container thay vì tự new mọi dependency trong business class.</p></div>
+  <div class="concept"><div class="icon">DI</div><h3>Dependency Injection</h3><p>Dependency được truyền vào component, phổ biến nhất là constructor injection. Cách này giúp code dễ test và giảm coupling.</p></div>
+  <div class="concept"><div class="icon">Bean</div><h3>Spring Bean</h3><p>Object do Spring IoC container khởi tạo và quản lý lifecycle. Có thể đăng ký qua annotation hoặc @Bean trong configuration.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>Application.java · Điểm khởi động</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}</code></pre></div>
+ <div class="codebox"><div class="code-head"><span>Constructor injection</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>@Service
+public class StudentService {
+    private final StudentRepository repository;
+
+    public StudentService(StudentRepository repository) {
+        this.repository = repository;
+    }
+
+    public long countStudents() {
+        return repository.count();
+    }
+}</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Annotation</th><th>Vai trò</th></tr><tr><td><strong>@SpringBootApplication</strong></td><td>Đánh dấu class chính, kết hợp cấu hình, component scan và auto-configuration.</td></tr><tr><td><strong>@RestController</strong></td><td>Controller xử lý HTTP và trả response body (thường là JSON).</td></tr><tr><td><strong>@Service</strong></td><td>Đánh dấu lớp chứa nghiệp vụ ứng dụng.</td></tr><tr><td><strong>@Repository</strong></td><td>Đánh dấu lớp truy cập dữ liệu; hỗ trợ exception translation của Spring.</td></tr><tr><td><strong>@Component</strong></td><td>Component tổng quát được đăng ký trong container.</td></tr><tr><td><strong>@Configuration / @Bean</strong></td><td>Khai báo cấu hình và bean thủ công.</td></tr><tr><td><strong>@ConfigurationProperties</strong></td><td>Bind nhóm cấu hình có cấu trúc từ file config hoặc environment.</td></tr></table></div>
+ <div class="callout warn"><strong>Thực hành tốt:</strong> ưu tiên constructor injection, field <code class="inline">final</code> cho dependency bắt buộc; tránh lạm dụng <code class="inline">@Autowired</code> trên field vì khó viết unit test và làm dependency ít tường minh.</div>
+ <div class="details-list"><details><summary>Spring Boot khác Spring Framework ở điểm nào?</summary><div>Spring Framework cung cấp nền tảng cốt lõi như IoC, DI, MVC và transaction abstraction. Spring Boot bổ sung cách cấu hình theo convention, starter dependencies, embedded server và các tiện ích vận hành để giảm công sức khởi tạo ứng dụng.</div></details><details><summary>Bean scope là gì?</summary><div>Scope quyết định phạm vi và cách tái sử dụng bean. Singleton là mặc định trong Spring container; prototype tạo instance mới khi được yêu cầu. Web application còn có request/session scope. Singleton bean không đồng nghĩa mọi field của nó tự thread-safe.</div></details><details><summary>Maven và Gradle dùng để làm gì?</summary><div>Đây là build tool để quản lý dependency, biên dịch, chạy test, đóng gói JAR/WAR và tự động hóa build. Chọn một công cụ và hiểu dependency scope, lifecycle/task cơ bản.</div></details></div>
+</section>
+<section class="section" id="api-design" data-search="rest api design controller dto data transfer object request response validation valid notblank min exception handler controlleradvice pagination sorting versioning openapi swagger">
+ <div class="section-head"><div><div class="section-kicker">18 · API design</div><h2>Thiết kế REST API, DTO và Validation</h2><p class="section-intro">API tốt có contract rõ ràng, tách dữ liệu public khỏi entity persistence, validate input ở biên hệ thống và trả lỗi nhất quán.</p></div><span class="pill">Thiết kế ứng dụng</span></div>
+ <div class="two-col">
+  <div class="card"><h3>Ví dụ endpoint cho Student</h3><div class="table-wrap"><table class="data-table"><tr><th>Method</th><th>Endpoint</th><th>Mục đích</th></tr><tr><td>GET</td><td>/api/v1/students</td><td>Danh sách, hỗ trợ page/size/sort.</td></tr><tr><td>GET</td><td>/api/v1/students/{id}</td><td>Chi tiết theo ID.</td></tr><tr><td>POST</td><td>/api/v1/students</td><td>Tạo mới.</td></tr><tr><td>PUT</td><td>/api/v1/students/{id}</td><td>Cập nhật toàn bộ.</td></tr><tr><td>DELETE</td><td>/api/v1/students/{id}</td><td>Xóa.</td></tr></table></div></div>
+  <div class="card"><h3>Vì sao dùng DTO?</h3><p>DTO (Data Transfer Object) xác định dữ liệu đi vào/đi ra API. DTO giúp không expose mọi field entity, kiểm soát dữ liệu nhạy cảm, giảm phụ thuộc giữa API contract và schema database, đồng thời áp dụng validation riêng.</p><p style="margin-top:10px">Không trả password hash, internal flags hay toàn bộ entity graph trực tiếp ra response.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>CreateStudentRequest.java</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>public record CreateStudentRequest(
+    @NotBlank @Size(max = 100) String name,
+    @NotBlank @Email String email,
+    @Min(18) @Max(100) int age
+) {}</code></pre></div>
+ <div class="codebox"><div class="code-head"><span>Controller nhận DTO</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>@RestController
+@RequestMapping("/api/v1/students")
+public class StudentController {
+    private final StudentService service;
+
+    public StudentController(StudentService service) {
+        this.service = service;
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;StudentResponse&gt; create(
+            @Valid @RequestBody CreateStudentRequest request) {
+        StudentResponse created = service.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
+}</code></pre></div>
+ <div class="card"><h3>Phân trang và sắp xếp</h3><p>Không trả hàng chục nghìn bản ghi trong một response. Cung cấp các tham số như <code class="inline">page</code>, <code class="inline">size</code>, <code class="inline">sort</code>; giới hạn size tối đa và kiểm tra field sort hợp lệ.</p><div class="codebox"><div class="code-head"><span>Spring Data Pageable</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>@GetMapping
+public Page&lt;StudentResponse&gt; findAll(Pageable pageable) {
+    return service.findAll(pageable);
+}
+
+// Ví dụ gọi:
+// GET /api/v1/students?page=0&amp;size=20&amp;sort=name,asc</code></pre></div></div>
+ <div class="callout"><strong>Validation ở nhiều lớp:</strong> validate định dạng và giới hạn ở request DTO; kiểm tra quy tắc nghiệp vụ trong Service; database vẫn cần constraint để bảo vệ tính toàn vẹn trước race condition và nhiều client.</div>
+ <div class="details-list"><details><summary>Global exception handler dùng để làm gì?</summary><div>Dùng @RestControllerAdvice và @ExceptionHandler để chuyển exception thành response có format thống nhất, status code phù hợp và thông tin đủ cho client xử lý. Log chi tiết nội bộ ở server; không trả stack trace hay secret về client.</div></details><details><summary>OpenAPI / Swagger có ích gì?</summary><div>OpenAPI mô tả endpoint, schema, tham số, response và security scheme. Tài liệu này hỗ trợ frontend tích hợp, kiểm thử thủ công và sinh client; nên được giữ đồng bộ với API thực tế.</div></details></div>
+</section>
+<section class="section" id="database" data-search="database sql relational database postgres mysql table primary key foreign key join index transaction acid normalization query explain ddl dml constraint">
+ <div class="section-head"><div><div class="section-kicker">19 · Persistence fundamentals</div><h2>SQL và thiết kế cơ sở dữ liệu</h2><p class="section-intro">Phần lớn backend nghiệp vụ cần lưu dữ liệu bền vững. Hãy hiểu mô hình quan hệ và SQL trước khi dùng ORM.</p></div><span class="pill">Database</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Quan hệ và constraint</h3><p><strong>Primary key</strong> định danh bản ghi. <strong>Foreign key</strong> bảo đảm tham chiếu. <strong>Unique</strong> ngăn giá trị trùng. <strong>Not null</strong> bắt buộc có dữ liệu. Constraint ở DB là lớp bảo vệ cuối cùng cho tính toàn vẹn.</p></div>
+  <div class="card"><h3>Thiết kế bảng</h3><p>Chọn kiểu dữ liệu hợp lý, đặt tên nhất quán, xác định khóa và cardinality (one-to-one, one-to-many, many-to-many). Chuẩn hóa để giảm dư thừa; denormalize chỉ khi có lý do hiệu năng rõ ràng.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>DDL · Tạo bảng minh họa</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>CREATE TABLE students (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    age INTEGER NOT NULL CHECK (age &gt;= 18)
+);
+
+CREATE INDEX idx_students_name ON students(name);</code></pre></div>
+ <div class="codebox"><div class="code-head"><span>DML · Truy vấn có tham số</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>SELECT id, name, email
+FROM students
+WHERE age &gt;= ?
+ORDER BY name ASC
+LIMIT 20;</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Chủ đề</th><th>Cần hiểu</th></tr><tr><td><strong>SELECT / INSERT / UPDATE / DELETE</strong></td><td>Đọc và thay đổi dữ liệu; luôn kiểm tra điều kiện WHERE khi update/delete.</td></tr><tr><td><strong>JOIN</strong></td><td>INNER, LEFT và các dạng join để kết hợp dữ liệu từ nhiều bảng.</td></tr><tr><td><strong>Index</strong></td><td>Tăng tốc một số truy vấn đọc nhưng tốn storage và chi phí khi ghi; chọn theo query pattern.</td></tr><tr><td><strong>Transaction</strong></td><td>Nhóm nhiều thao tác thành một đơn vị commit hoặc rollback.</td></tr><tr><td><strong>Normalization</strong></td><td>Giảm dư thừa và bất thường khi insert/update/delete.</td></tr><tr><td><strong>EXPLAIN</strong></td><td>Đọc execution plan để xem database thực hiện query và sử dụng index ra sao.</td></tr></table></div>
+ <div class="card"><h3>ACID trong transaction</h3><p><strong>Atomicity:</strong> hoặc tất cả cùng thành công hoặc cùng rollback. <strong>Consistency:</strong> giữ các constraint/invariant. <strong>Isolation:</strong> kiểm soát tương tác giữa transaction đồng thời. <strong>Durability:</strong> dữ liệu đã commit được bảo toàn theo cam kết của DB.</p></div>
+ <div class="callout warn"><strong>SQL Injection:</strong> không nối chuỗi input người dùng vào câu SQL. Dùng prepared statement hoặc parameter binding của ORM/JDBC. Không xem validate ở frontend là biện pháp bảo vệ database.</div>
+</section>
+<section class="section" id="jpa" data-search="jpa hibernate orm entity entitymanager spring data repository one to one one to many many to many lazy eager n plus one fetch join cascade orphan removal transaction optimistic pessimistic locking">
+ <div class="section-head"><div><div class="section-kicker">20 · ORM</div><h2>JPA, Hibernate và Spring Data JPA</h2><p class="section-intro">ORM ánh xạ object Java với bảng quan hệ. JPA là đặc tả persistence; Hibernate là một implementation phổ biến; Spring Data JPA giúp giảm code repository.</p></div><span class="pill">Data access layer</span></div>
+ <div class="grid-3">
+  <div class="concept"><div class="icon">JPA</div><h3>Entity</h3><p>Class được ánh xạ tới bảng. Field, ID, relationship và lifecycle cần được thiết kế có chủ đích.</p></div>
+  <div class="concept"><div class="icon">ORM</div><h3>Hibernate</h3><p>Persistence provider quản lý entity state, SQL generation, dirty checking, fetching và caching.</p></div>
+  <div class="concept"><div class="icon">Repo</div><h3>Spring Data</h3><p>Tạo implementation repository dựa trên interface, query method hoặc @Query.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>Entity và Repository</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 100)
+    private String name;
+
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    protected Student() {} // JPA cần constructor phù hợp
+
+    public Student(String name, String email) {
+        this.name = name;
+        this.email = email;
+    }
+}
+
+public interface StudentRepository
+        extends JpaRepository&lt;Student, Long&gt; {
+    Optional&lt;Student&gt; findByEmail(String email);
+}</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Mapping</th><th>Ý nghĩa</th><th>Ví dụ</th></tr><tr><td><strong>@OneToOne</strong></td><td>Một entity liên kết một entity.</td><td>User — Profile.</td></tr><tr><td><strong>@OneToMany</strong></td><td>Một entity liên kết nhiều entity.</td><td>Order — OrderItems.</td></tr><tr><td><strong>@ManyToOne</strong></td><td>Nhiều entity tham chiếu một entity.</td><td>Nhiều Order thuộc một Customer.</td></tr><tr><td><strong>@ManyToMany</strong></td><td>Nhiều-nhiều, thường cần join table.</td><td>Student — Course.</td></tr></table></div>
+ <div class="details-list"><details><summary>Lazy loading và eager loading</summary><div>Lazy loading trì hoãn tải association đến khi được truy cập; eager loading tải sớm hơn. Không nên đổi tất cả sang EAGER để “sửa lỗi”. Hãy thiết kế query/fetch plan phù hợp với use case, trả DTO và kiểm soát transaction boundary.</div></details><details><summary>N+1 query là gì?</summary><div>Một query tải danh sách cha, sau đó phát sinh thêm một query cho từng bản ghi con khi truy cập association. Giải pháp có thể gồm fetch join, EntityGraph, projection hoặc batch fetching; cần đo query thực tế.</div></details><details><summary>Cascade và orphan removal khác nhau ra sao?</summary><div>Cascade truyền một số thao tác persistence từ entity cha sang entity con. orphanRemoval có thể xóa entity con khi nó bị loại khỏi association sở hữu. Chỉ bật khi lifecycle của child thực sự phụ thuộc parent.</div></details><details><summary>Optimistic và pessimistic locking</summary><div>Optimistic locking thường dùng @Version để phát hiện cập nhật xung đột. Pessimistic locking yêu cầu database lock hàng phù hợp. Chọn theo mức độ cạnh tranh và yêu cầu nghiệp vụ, không khóa rộng hơn cần thiết.</div></details></div>
+ <div class="callout"><strong>Transaction trong Spring:</strong> <code class="inline">@Transactional</code> thường đặt ở Service boundary để gom nhiều thao tác dữ liệu thành một transaction. Hiểu propagation, isolation, rollback rule và lưu ý self-invocation/proxy behavior khi debug.</div>
+</section>
+<section class="section" id="security" data-search="spring security authentication authorization authn authz jwt json web token password bcrypt hash role permission cors csrf session cookie oauth2 oidc secure backend">
+ <div class="section-head"><div><div class="section-kicker">21 · Application security</div><h2>Security: Authentication, Authorization và JWT</h2><p class="section-intro">Security không chỉ là đăng nhập. Backend cần xác minh danh tính, kiểm tra quyền trên từng tài nguyên, bảo vệ dữ liệu và giảm bề mặt tấn công.</p></div><span class="pill">Bắt buộc khi làm sản phẩm</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Authentication (AuthN)</h3><p>Trả lời câu hỏi “Bạn là ai?”. Ví dụ: đăng nhập bằng username/password, session cookie hoặc access token được xác minh hợp lệ.</p></div>
+  <div class="card"><h3>Authorization (AuthZ)</h3><p>Trả lời câu hỏi “Bạn được phép làm gì?”. Ví dụ: role ADMIN có thể quản lý user; owner chỉ được xem đơn hàng thuộc về mình.</p></div>
+ </div>
+ <div class="flow"><span>Credentials</span><i>→</i><span>Authentication</span><i>→</i><span>Principal / identity</span><i>→</i><span>Authorization rules</span><i>→</i><span>Resource</span></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Khái niệm</th><th>Vai trò</th><th>Lưu ý</th></tr><tr><td><strong>Password hashing</strong></td><td>Lưu password dưới dạng salted, adaptive hash.</td><td>Dùng encoder phù hợp như BCrypt/Argon2; không lưu plaintext, không tự dùng SHA-256 đơn lẻ cho password.</td></tr><tr><td><strong>Session</strong></td><td>Server giữ trạng thái đăng nhập; client gửi session cookie.</td><td>Cần cookie flags Secure, HttpOnly, SameSite và chiến lược CSRF phù hợp.</td></tr><tr><td><strong>JWT</strong></td><td>Token có claims được ký để server xác minh tính toàn vẹn.</td><td>JWT thường được ký, không mặc định mã hóa. Không nhét password/secret vào claims; kiểm tra signature, issuer, audience, expiry.</td></tr><tr><td><strong>Role / Permission</strong></td><td>Quy định hành động được phép.</td><td>Không chỉ ẩn nút ở frontend; backend phải kiểm tra quyền ở server.</td></tr><tr><td><strong>CORS</strong></td><td>Browser policy kiểm soát frontend origin gọi API.</td><td>Không phải cơ chế authentication; không dùng wildcard tùy tiện với credentials.</td></tr><tr><td><strong>CSRF</strong></td><td>Bảo vệ các request dùng browser credentials tự động gửi kèm.</td><td>Đánh giá theo kiểu authentication và cách lưu credential; không tắt tùy tiện.</td></tr></table></div>
+ <div class="codebox"><div class="code-head"><span>SecurityFilterChain · Minh họa phân quyền endpoint</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>@Bean
+SecurityFilterChain securityFilterChain(HttpSecurity http)
+        throws Exception {
+    return http
+        .authorizeHttpRequests(auth -&gt; auth
+            .requestMatchers("/api/public/**").permitAll()
+            .requestMatchers("/api/admin/**").hasRole("ADMIN")
+            .anyRequest().authenticated()
+        )
+        .build();
+}</code></pre></div>
+ <div class="callout warn"><strong>Lưu ý:</strong> Đây chỉ là minh họa authorization rules, không phải cấu hình đầy đủ cho mọi ứng dụng. Cấu hình CSRF, session/stateless, authentication provider, JWT validation, CORS và exception handling cần dựa vào mô hình bảo mật thực tế. Không tự tạo thuật toán token hoặc password hashing.</div>
+</section>
+<section class="section" id="testing" data-search="testing unit test integration test junit 5 mockito spring boot test mockmvc repository test testcontainers test pyramid test coverage">
+ <div class="section-head"><div><div class="section-kicker">22 · Quality assurance</div><h2>Testing: JUnit, Mockito và Spring Test</h2><p class="section-intro">Test tự động giúp kiểm tra hành vi, ngăn hồi quy và làm rõ contract. Một backend tốt cần nhiều cấp độ test, không chỉ test bằng cách gọi API thủ công.</p></div><span class="pill">Chất lượng phần mềm</span></div>
+ <div class="grid-3">
+  <div class="concept"><div class="icon">Unit</div><h3>Unit test</h3><p>Test một class hoặc một đơn vị logic nhỏ, cô lập dependency bằng fake/mock khi phù hợp.</p></div>
+  <div class="concept"><div class="icon">API</div><h3>Integration test</h3><p>Kiểm tra nhiều thành phần phối hợp, ví dụ Controller + Service + database hoặc repository + DB.</p></div>
+  <div class="concept"><div class="icon">E2E</div><h3>End-to-end test</h3><p>Kiểm tra luồng chính từ HTTP request đến kết quả cuối trên môi trường gần thực tế.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>JUnit 5 · Unit test ví dụ</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>class PriceCalculatorTest {
+    @Test
+    void appliesDiscountToEligibleOrder() {
+        PriceCalculator calculator = new PriceCalculator();
+
+        BigDecimal result = calculator.total(
+            new BigDecimal("100.00"), new BigDecimal("0.10")
+        );
+
+        assertEquals(new BigDecimal("90.0000"), result);
+    }
+}</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Tool / Annotation</th><th>Dùng cho</th></tr><tr><td><strong>JUnit 5</strong></td><td>Test lifecycle, assertions, parameterized test.</td></tr><tr><td><strong>Mockito</strong></td><td>Mock/stub dependency và kiểm tra interaction khi phù hợp.</td></tr><tr><td><strong>@SpringBootTest</strong></td><td>Load application context để integration test.</td></tr><tr><td><strong>@WebMvcTest</strong></td><td>Slice test tầng MVC/Controller.</td></tr><tr><td><strong>MockMvc</strong></td><td>Gửi request mô phỏng qua Spring MVC mà không cần server thực.</td></tr><tr><td><strong>@DataJpaTest</strong></td><td>Kiểm thử repository và persistence slice.</td></tr><tr><td><strong>Testcontainers</strong></td><td>Chạy dependency thực tế trong container cho integration test.</td></tr></table></div>
+ <div class="callout"><strong>Nguyên tắc:</strong> kiểm tra cả happy path, input không hợp lệ, không tìm thấy dữ liệu, không đủ quyền, xung đột dữ liệu và lỗi dependency. Test nên độc lập, có tên mô tả hành vi, không phụ thuộc thứ tự chạy.</div>
+</section>
+<section class="section" id="production" data-search="production deployment devops docker ci cd configuration profile environment variables secret management logging monitoring metrics actuator health check resilience timeout retry rate limit cache observability">
+ <div class="section-head"><div><div class="section-kicker">23 · Operations</div><h2>Production, Docker và vận hành</h2><p class="section-intro">Ứng dụng chạy được trên máy cá nhân chưa đồng nghĩa sẵn sàng production. Cần cấu hình theo môi trường, quản lý secret, theo dõi sức khỏe và kiểm soát lỗi vận hành.</p></div><span class="pill">Deploy & operate</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Configuration theo môi trường</h3><p>Dùng cấu hình tách biệt cho local, test, staging và production. Spring Profiles có thể bật nhóm cấu hình; environment variables hoặc secret manager cung cấp thông tin nhạy cảm. Không commit password, API key, private key vào Git.</p></div>
+  <div class="card"><h3>Logging và observability</h3><p>Log có cấu trúc, mức độ phù hợp và correlation/request ID. Metrics theo dõi latency, throughput, error rate và resource. Distributed tracing giúp lần theo request qua nhiều service.</p></div>
+  <div class="card"><h3>Reliability</h3><p>Đặt timeout cho network call; retry chỉ với lỗi tạm thời và thao tác phù hợp; dùng backoff/jitter; cân nhắc circuit breaker và idempotency cho các luồng có thể gửi lặp.</p></div>
+  <div class="card"><h3>Health check</h3><p>Liveness cho biết process còn sống; readiness cho biết instance có sẵn sàng nhận traffic. Không nên để health endpoint công khai lộ thông tin nội bộ nhạy cảm.</p></div>
+ </div>
+ <div class="codebox"><div class="code-head"><span>application.yml · Không ghi secret trực tiếp</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics</code></pre></div>
+ <div class="codebox"><div class="code-head"><span>Dockerfile · Minh họa multi-stage build</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>FROM maven:3-eclipse-temurin-17 AS build
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn -q -DskipTests package
+
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]</code></pre></div>
+ <div class="table-wrap"><table class="data-table"><tr><th>Khái niệm</th><th>Mục tiêu</th></tr><tr><td><strong>Docker image / container</strong></td><td>Đóng gói ứng dụng và runtime theo cách nhất quán giữa các môi trường.</td></tr><tr><td><strong>CI</strong></td><td>Tự động build, lint, test và kiểm tra khi có thay đổi code.</td></tr><tr><td><strong>CD</strong></td><td>Tự động hoặc bán tự động phát hành artifact tới môi trường triển khai.</td></tr><tr><td><strong>Migration</strong></td><td>Quản lý thay đổi schema DB có version, ví dụ Flyway hoặc Liquibase.</td></tr><tr><td><strong>Monitoring</strong></td><td>Quan sát health, latency, error rate, JVM, database pool và tài nguyên.</td></tr></table></div>
+ <div class="callout warn"><strong>Không expose Actuator tràn lan:</strong> chỉ mở các endpoint vận hành cần thiết, giới hạn network access và bảo vệ endpoint có thể tiết lộ cấu hình, environment hoặc thông tin nội bộ.</div>
+</section>
+<section class="section" id="backend-project" data-search="backend project capstone project student management api spring boot postgres rest crud authentication authorization jwt dto validation jpa docker testing requirements">
+ <div class="section-head"><div><div class="section-kicker">24 · Capstone project</div><h2>Dự án tổng hợp: Student Management REST API</h2><p class="section-intro">Xây dựng backend quản lý sinh viên để kết nối các phần Spring Boot, REST, database, security, validation, test và deploy.</p></div><span class="pill">Dự án thực hành</span></div>
+ <div class="grid-2">
+  <div class="card"><h3>Stack đề xuất</h3><p><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Web</span><span class="tag">Spring Data JPA</span><span class="tag">PostgreSQL</span><span class="tag">Spring Security</span><span class="tag">JUnit / Mockito</span><span class="tag">Docker</span><span class="tag">Flyway</span></p><p style="margin-top:10px">Khởi đầu với CRUD và database; bổ sung authentication, authorization, test và deployment theo từng giai đoạn.</p></div>
+  <div class="card"><h3>Cấu trúc package tham khảo</h3><div class="codebox"><div class="code-head"><span>src/main/java/com/example/app</span><button class="btn small ghost copy-btn">Sao chép code</button></div><pre><code>config/
+controller/
+service/
+repository/
+domain/       // entity
+ dto/         // request / response
+exception/
+security/
+mapper/
+Application.java</code></pre></div></div>
+ </div>
+ <div class="card"><h3>Yêu cầu chức năng</h3><ol style="font-size:12px;color:var(--muted);padding-left:19px;line-height:2"><li>Quản lý Student: tạo, đọc, cập nhật, xóa; có ID, name, email, age, createdAt.</li><li>Email phải duy nhất; validate name, email, age cả ở API và database.</li><li>Danh sách có phân trang, sắp xếp và lọc theo tên hoặc email.</li><li>Phân quyền: ADMIN quản lý dữ liệu; USER chỉ được truy cập các chức năng được cấp.</li><li>Không trả password hash hoặc field nội bộ trong response DTO.</li><li>Dùng migration để version schema; transaction cho nghiệp vụ nhiều bước.</li><li>Viết unit test cho service, web test cho controller và integration test cho repository/API.</li><li>Đóng gói Docker, cấu hình DB qua environment variables và có health check.</li></ol></div>
+ <div class="card"><h3>Definition of Done</h3><div class="lesson-list"><label class="lesson-item"><input type="checkbox"><span><strong>API contract và status code nhất quán</strong><small>Có request/response DTO và tài liệu endpoint.</small></span></label><label class="lesson-item"><input type="checkbox"><span><strong>Validation và error response hoàn chỉnh</strong><small>Lỗi client không làm lộ stack trace nội bộ.</small></span></label><label class="lesson-item"><input type="checkbox"><span><strong>Security kiểm tra ở backend</strong><small>Authentication, authorization và quản lý credential an toàn.</small></span></label><label class="lesson-item"><input type="checkbox"><span><strong>Test chạy tự động thành công</strong><small>Cover happy path và các trường hợp lỗi quan trọng.</small></span></label><label class="lesson-item"><input type="checkbox"><span><strong>Chạy được từ README</strong><small>Có hướng dẫn cấu hình, migration, test và khởi chạy.</small></span></label></div></div>
+ <div class="callout success"><strong>Mở rộng sau khi hoàn thành:</strong> thêm course/enrollment, upload file, email notification, cache, audit log, rate limiting và API versioning. Chỉ thêm khi phần CRUD, transaction, security và test đã ổn định.</div>
+</section>
+<section class="section" id="backend-practice" data-search="backend practice quiz câu hỏi phỏng vấn spring boot rest http sql jpa hibernate security testing docker interview">
+ <div class="section-head"><div><div class="section-kicker">25 · Review & interview</div><h2>Ôn tập và câu hỏi phỏng vấn Backend</h2><p class="section-intro">Tự trả lời trước khi chọn đáp án. Phần chấm điểm hiện tổng hợp cả câu hỏi Java Core và Backend trong giáo trình.</p></div><span class="pill">Kiểm tra kiến thức</span></div>
+ <div class="quiz" data-answer="b"><h3>1. Dependency Injection trong Spring có mục đích chính nào?</h3><label><input type="radio" name="bq1" value="a"> a) Tự động tạo mọi bảng trong database</label><label><input type="radio" name="bq1" value="b"> b) Cung cấp dependency từ container để giảm coupling và dễ test</label><label><input type="radio" name="bq1" value="c"> c) Mã hóa mọi HTTP request</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="c"><h3>2. HTTP status code nào phù hợp khi tạo resource thành công?</h3><label><input type="radio" name="bq2" value="a"> a) 500</label><label><input type="radio" name="bq2" value="b"> b) 404</label><label><input type="radio" name="bq2" value="c"> c) 201</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="a"><h3>3. Tại sao không nên trả JPA Entity trực tiếp cho client?</h3><label><input type="radio" name="bq3" value="a"> a) Có thể lộ field nội bộ và làm API phụ thuộc schema persistence</label><label><input type="radio" name="bq3" value="b"> b) Entity không thể được serialize trong Java</label><label><input type="radio" name="bq3" value="c"> c) REST chỉ chấp nhận String</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="b"><h3>4. N+1 query thường mô tả vấn đề nào?</h3><label><input type="radio" name="bq4" value="a"> a) Một request tạo ra N server instance</label><label><input type="radio" name="bq4" value="b"> b) Một query ban đầu và thêm query lặp theo từng record liên quan</label><label><input type="radio" name="bq4" value="c"> c) Có nhiều primary key trong một bảng</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="c"><h3>5. Authentication khác Authorization như thế nào?</h3><label><input type="radio" name="bq5" value="a"> a) Không có khác biệt</label><label><input type="radio" name="bq5" value="b"> b) Authentication là phân trang; Authorization là truy vấn DB</label><label><input type="radio" name="bq5" value="c"> c) Authentication xác minh danh tính; Authorization quyết định quyền truy cập</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="a"><h3>6. Nơi phù hợp để đặt quy tắc nghiệp vụ trong kiến trúc phân tầng là?</h3><label><input type="radio" name="bq6" value="a"> a) Service layer</label><label><input type="radio" name="bq6" value="b"> b) CSS của frontend</label><label><input type="radio" name="bq6" value="c"> c) Class main chứa toàn bộ logic</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="b"><h3>7. Biện pháp cơ bản để tránh SQL Injection là?</h3><label><input type="radio" name="bq7" value="a"> a) Chỉ validate input ở giao diện</label><label><input type="radio" name="bq7" value="b"> b) Dùng parameterized query / parameter binding</label><label><input type="radio" name="bq7" value="c"> c) Nối chuỗi SQL rồi xóa dấu nháy</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="c"><h3>8. JWT thông thường đảm bảo điều gì khi được ký và xác minh đúng?</h3><label><input type="radio" name="bq8" value="a"> a) Payload mặc định được mã hóa bí mật</label><label><input type="radio" name="bq8" value="b"> b) Token không thể hết hạn</label><label><input type="radio" name="bq8" value="c"> c) Tính toàn vẹn và nguồn ký theo cơ chế xác minh, không mặc định che giấu payload</label><div class="quiz-feedback"></div></div>
+ <button class="btn" id="checkBackendQuiz">Chấm điểm Backend</button><button class="btn secondary" id="resetBackendQuiz">Làm lại</button><span id="backendQuizScore" class="note" style="margin-left:10px"></span>
+ <div class="section" style="margin-top:28px"><div class="section-head"><div><div class="section-kicker">Backend interview bank</div><h2 style="font-size:20px">Câu hỏi nên giải thích được</h2></div></div>
+  <div class="details-list">
+   <details><summary>1. @Controller và @RestController khác nhau thế nào?</summary><div>@RestController kết hợp @Controller và @ResponseBody, nên giá trị trả về được ghi vào response body (ví dụ JSON qua message converter). @Controller thường dùng cho MVC view hoặc cần @ResponseBody ở method cụ thể.</div></details>
+   <details><summary>2. Vì sao nên dùng constructor injection?</summary><div>Dependency được thể hiện rõ, có thể gán final, object dễ tạo trong unit test và tránh trạng thái thiếu dependency do field injection.</div></details>
+   <details><summary>3. @Transactional hoạt động ra sao?</summary><div>Spring thường áp dụng transaction thông qua proxy/AOP xung quanh method được intercept. Cần hiểu propagation, isolation, rollback rules và giới hạn self-invocation; method gọi nội bộ trong cùng object có thể không đi qua proxy.</div></details>
+   <details><summary>4. LazyInitializationException là gì?</summary><div>Thường xảy ra khi truy cập association lazy sau khi persistence context/session đã đóng. Giải pháp là xác định rõ transaction boundary và fetch plan, hoặc map sang DTO trong transaction; không nên bật eager cho toàn bộ quan hệ.</div></details>
+   <details><summary>5. Khi nào dùng 401 và khi nào dùng 403?</summary><div>401 khi request chưa được xác thực hoặc credential không hợp lệ; 403 khi danh tính đã được xác thực nhưng không có quyền thực hiện thao tác.</div></details>
+   <details><summary>6. Làm sao thiết kế API có thể retry an toàn?</summary><div>Hiểu idempotency của method và nghiệp vụ. Với thao tác tạo có thể được gửi lặp, thiết kế idempotency key, unique constraint hoặc cơ chế lưu kết quả xử lý để tránh tạo trùng.</div></details>
+   <details><summary>7. Index có phải lúc nào cũng làm database nhanh hơn?</summary><div>Không. Index cải thiện một số truy vấn đọc nhưng tiêu tốn dung lượng và làm tăng chi phí ghi/cập nhật. Chọn index theo query pattern và xác nhận bằng execution plan.</div></details>
+   <details><summary>8. Unit test và integration test khác nhau thế nào?</summary><div>Unit test cô lập đơn vị nhỏ và thường mock dependency; integration test kiểm tra tương tác giữa nhiều thành phần như Spring context, repository và database. Cần cả hai loại ở mức phù hợp.</div></details>
+   <details><summary>9. Vì sao không nên lưu secret trong application.yml đã commit?</summary><div>Secret có thể bị lộ qua repository history, fork hoặc log. Dùng environment/secret manager, xoay vòng secret khi nghi ngờ bị lộ và giới hạn quyền truy cập.</div></details>
+   <details><summary>10. Production readiness gồm những gì?</summary><div>Tối thiểu cần cấu hình an toàn, database migration, logging/metrics, health checks, timeout, backup/restore phù hợp, kiểm thử, quy trình release/rollback và hướng dẫn vận hành.</div></details>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="practice" data-search="practice bài tập quiz câu hỏi phỏng vấn interview luyện tập java core project mini project">
+ <div class="section-head"><div><div class="section-kicker">14 · Review & practice</div><h2>Ôn tập, câu hỏi phỏng vấn và bài tập</h2><p class="section-intro">Dùng các câu hỏi dưới đây để kiểm tra khả năng giải thích. Chọn đáp án rồi xem phản hồi ngay.</p></div><span class="pill">Thực hành</span></div>
+ <div class="quiz" data-answer="b"><h3>1. Với hai String object khác nhau nhưng có cùng nội dung, biểu thức nào thường trả về true?</h3><label><input type="radio" name="q1" value="a"> a) a == b</label><label><input type="radio" name="q1" value="b"> b) a.equals(b)</label><label><input type="radio" name="q1" value="c"> c) a = b</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="c"><h3>2. Collection nào không cho phép phần tử trùng lặp?</h3><label><input type="radio" name="q2" value="a"> a) ArrayList</label><label><input type="radio" name="q2" value="b"> b) LinkedList</label><label><input type="radio" name="q2" value="c"> c) Set</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="a"><h3>3. Từ khóa nào dùng để một class triển khai interface?</h3><label><input type="radio" name="q3" value="a"> a) implements</label><label><input type="radio" name="q3" value="b"> b) extends</label><label><input type="radio" name="q3" value="c"> c) inherits</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="b"><h3>4. Phát biểu nào đúng về volatile?</h3><label><input type="radio" name="q4" value="a"> a) Làm mọi phép toán trên biến trở thành atomic</label><label><input type="radio" name="q4" value="b"> b) Hỗ trợ visibility nhưng không làm count++ thành atomic</label><label><input type="radio" name="q4" value="c"> c) Thay thế hoàn toàn synchronized</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="c"><h3>5. Intermediate operation của Stream có đặc điểm nào?</h3><label><input type="radio" name="q5" value="a"> a) Luôn thực thi ngay khi gọi</label><label><input type="radio" name="q5" value="b"> b) Chỉ dùng để in kết quả</label><label><input type="radio" name="q5" value="c"> c) Thường lazy và tạo pipeline cho terminal operation</label><div class="quiz-feedback"></div></div>
+ <div class="quiz" data-answer="a"><h3>6. Đâu là cách khởi chạy một thread mới?</h3><label><input type="radio" name="q6" value="a"> a) Gọi start() trên Thread</label><label><input type="radio" name="q6" value="b"> b) Gọi trực tiếp run() trên Thread</label><label><input type="radio" name="q6" value="c"> c) Tạo một object Runnable là đủ để chạy</label><div class="quiz-feedback"></div></div>
+ <button class="btn" id="checkQuiz">Chấm điểm Java Core</button><button class="btn secondary" id="resetQuiz">Làm lại</button><span id="quizScore" class="note" style="margin-left:10px"></span>
+ <div class="section" style="margin-top:32px"><div class="section-head"><div><div class="section-kicker">Interview bank</div><h2 style="font-size:20px">Câu hỏi Java Core thường gặp</h2><p class="section-intro">Hãy thử tự trả lời trước khi mở phần gợi ý.</p></div></div>
+  <div class="details-list">
+   <details><summary>1. JVM, JRE và JDK khác nhau như thế nào?</summary><div>JVM thực thi bytecode và quản lý runtime. JRE là khái niệm môi trường để chạy Java gồm JVM và thư viện runtime. JDK dành cho phát triển, bổ sung compiler và các công cụ. Với JDK hiện đại, runtime thường được đóng gói trong JDK.</div></details>
+   <details><summary>2. == và equals() khác nhau như thế nào?</summary><div>== so sánh giá trị primitive hoặc identity của reference. equals() là method để định nghĩa equality logic của object; class có thể override để so sánh nội dung.</div></details>
+   <details><summary>3. Abstract class và interface khác nhau thế nào?</summary><div>Abstract class phù hợp để chia sẻ trạng thái và implementation giữa các class có quan hệ. Interface mô tả contract, cho phép class triển khai nhiều interface. Chọn dựa trên ý nghĩa thiết kế, không chỉ dựa vào cú pháp.</div></details>
+   <details><summary>4. ArrayList và LinkedList khác nhau thế nào?</summary><div>ArrayList dùng mảng động, truy cập theo index nhanh. LinkedList dùng danh sách liên kết đôi, truy cập theo index chậm hơn; thao tác thêm/xóa tại node đã định vị có thể O(1). Với nhu cầu queue/deque, ArrayDeque thường là lựa chọn phù hợp hơn.</div></details>
+   <details><summary>5. HashMap hoạt động thế nào? Vai trò hashCode và equals?</summary><div>hashCode giúp xác định bucket; equals phân biệt key khi có va chạm hoặc cùng bucket. Key nên bất biến theo các field tham gia equality trong thời gian nằm trong map.</div></details>
+   <details><summary>6. Checked Exception và Unchecked Exception khác nhau thế nào?</summary><div>Checked exception phải được catch hoặc khai báo throws theo yêu cầu compiler. Unchecked exception là RuntimeException và subclass, không bắt buộc khai báo hoặc catch.</div></details>
+   <details><summary>7. Overloading và Overriding khác nhau thế nào?</summary><div>Overloading: cùng tên method, khác tham số. Overriding: subclass thay thế cách triển khai method instance kế thừa, tuân theo quy tắc chữ ký và access.</div></details>
+   <details><summary>8. Stream API có làm thay đổi collection nguồn không?</summary><div>Thông thường các operation của Stream không sửa collection nguồn; chúng tạo pipeline xử lý. Tuy nhiên lambda có side effect vẫn có thể sửa trạng thái bên ngoài, nên nên ưu tiên thao tác không side effect.</div></details>
+   <details><summary>9. synchronized và volatile khác nhau thế nào?</summary><div>synchronized cung cấp mutual exclusion cùng visibility/order bảo đảm khi vào/ra cùng monitor. volatile đảm bảo visibility và ordering cho biến, nhưng không bảo vệ chuỗi thao tác compound như count++.</div></details>
+   <details><summary>10. Garbage Collection có giải phóng mọi tài nguyên không?</summary><div>Không. GC quản lý memory của object. File, socket, database connection cần được đóng rõ ràng, ưu tiên try-with-resources.</div></details>
+  </div>
+ </div>
+ <div class="section" style="margin-top:32px"><div class="section-head"><div><div class="section-kicker">Mini project</div><h2 style="font-size:20px">Bài tập tổng hợp: Quản lý danh sách sinh viên</h2><p class="section-intro">Tạo console application nhỏ để kết nối kiến thức của nhiều chương.</p></div></div>
+  <div class="card"><h3>Yêu cầu chức năng</h3><ol style="font-size:12px;color:var(--muted);padding-left:19px;line-height:2"><li>Tạo class <code class="inline">Student</code> gồm id, name, age, score; đóng gói field bằng private.</li><li>Tạo class <code class="inline">StudentManager</code> lưu danh sách bằng <code class="inline">ArrayList&lt;Student&gt;</code>.</li><li>Thêm, sửa, xóa, tìm sinh viên theo id; xử lý id trùng bằng exception phù hợp.</li><li>Sắp xếp theo điểm bằng Comparator; lọc sinh viên đạt điều kiện bằng Stream API.</li><li>Đọc/ghi danh sách ra file theo định dạng đơn giản (ví dụ CSV) bằng NIO.</li><li>Viết test thủ công cho trường hợp hợp lệ, dữ liệu sai và danh sách rỗng.</li></ol><div class="callout success"><strong>Tiêu chí hoàn thành:</strong> code chia class hợp lý, không truy cập trực tiếp field, xử lý lỗi rõ ràng, không lặp code và có README mô tả cách chạy.</div></div>
+ </div>
+</section>
+<div class="footer"><span>Java Core & Backend Learning · Tài liệu tự học tiếng Việt</span><span>Nội dung mang tính giáo dục · Kiểm tra cấu hình theo phiên bản framework trước khi triển khai</span></div>
+<div class="empty-search" id="emptySearch">Không tìm thấy nội dung phù hợp. Thử từ khóa khác nhé.</div>
+</div>
+</main>
+</div>
+<script>
+(function(){
+ const sidebar=document.getElementById('sidebar');
+ const menuBtn=document.getElementById('menuBtn');
+ menuBtn.addEventListener('click',()=>sidebar.classList.toggle('open'));
+ document.querySelectorAll('#mainNav a').forEach(link=>link.addEventListener('click',()=>{document.querySelectorAll('#mainNav a').forEach(a=>a.classList.remove('active'));link.classList.add('active');sidebar.classList.remove('open')}));
+ // Persist learning checklist locally.
+ const boxes=[...document.querySelectorAll('[data-progress]')];
+ const key='java-core-learning-progress-v1';
+ let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){saved={}}
+ function updateProgress(){let done=0;boxes.forEach(box=>{const checked=!!saved[box.dataset.progress];box.checked=checked;box.closest('.lesson-item').classList.toggle('done',checked);if(checked)done++});const pct=Math.round(done/boxes.length*100);document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('progressCount').textContent=done+' / '+boxes.length+' mục đã hoàn thành'}
+ boxes.forEach(box=>box.addEventListener('change',()=>{saved[box.dataset.progress]=box.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}updateProgress()}));updateProgress();
+ document.getElementById('resetProgress').addEventListener('click',()=>{if(confirm('Bạn có chắc muốn xóa toàn bộ tiến độ học trên trình duyệt này?')){saved={};try{localStorage.removeItem(key)}catch(e){}updateProgress()}});
+ // Copy code snippets.
+ document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.closest('.codebox').querySelector('code').innerText;try{await navigator.clipboard.writeText(code);const old=btn.textContent;btn.textContent='Đã sao chép ✓';setTimeout(()=>btn.textContent=old,1400)}catch(e){const old=btn.textContent;btn.textContent='Không thể sao chép';setTimeout(()=>btn.textContent=old,1400)}}));
+ // Search sections without hiding the header/navigation.
+ const search=document.getElementById('searchInput');
+ search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase('vi');const sections=[...document.querySelectorAll('#pageContent > section, #pageContent > .stats, #pageContent > .footer')];let shown=0;sections.forEach(el=>{if(!q){el.classList.remove('hidden-by-search');shown++;return}const hay=(el.innerText+' '+(el.dataset.search||'')).toLocaleLowerCase('vi');const match=hay.includes(q);el.classList.toggle('hidden-by-search',!match);if(match)shown++});document.getElementById('emptySearch').style.display=shown===0?'block':'none'});
+ // Quiz scoring.
+ document.getElementById('checkQuiz').addEventListener('click',()=>{let score=0,total=0;document.querySelectorAll('#practice .quiz').forEach(quiz=>{total++;const selected=quiz.querySelector('input:checked');const feedback=quiz.querySelector('.quiz-feedback');if(selected&&selected.value===quiz.dataset.answer){score++;feedback.textContent='✓ Chính xác';feedback.style.color='#13845f'}else{feedback.textContent='Chưa đúng. Đáp án đúng: '+quiz.dataset.answer.toUpperCase();feedback.style.color='#bd6b24'}});document.getElementById('quizScore').textContent='Kết quả Java Core: '+score+'/'+total+' câu đúng'});
+ document.getElementById('resetQuiz').addEventListener('click',()=>{document.querySelectorAll('#practice .quiz').forEach(quiz=>{quiz.querySelectorAll('input').forEach(i=>i.checked=false);quiz.querySelector('.quiz-feedback').textContent=''});document.getElementById('quizScore').textContent=''});
+ // Backend-only quiz controls, separate from the original Java Core quiz.
+ const backendQuizzes=[...document.querySelectorAll('#backend-practice .quiz')];
+ document.getElementById('checkBackendQuiz').addEventListener('click',()=>{
+   let score=0;
+   backendQuizzes.forEach(quiz=>{
+     const selected=quiz.querySelector('input:checked');
+     const feedback=quiz.querySelector('.quiz-feedback');
+     if(selected && selected.value===quiz.dataset.answer){score++;feedback.textContent='✓ Chính xác';feedback.style.color='#13845f'}
+     else{feedback.textContent='Chưa đúng. Đáp án đúng: '+quiz.dataset.answer.toUpperCase();feedback.style.color='#bd6b24'}
+   });
+   document.getElementById('backendQuizScore').textContent='Kết quả Backend: '+score+'/'+backendQuizzes.length+' câu đúng';
+ });
+ document.getElementById('resetBackendQuiz').addEventListener('click',()=>{
+   backendQuizzes.forEach(quiz=>{quiz.querySelectorAll('input').forEach(input=>input.checked=false);const feedback=quiz.querySelector('.quiz-feedback');feedback.textContent='';feedback.style.color=''});
+   document.getElementById('backendQuizScore').textContent='';
+ });
+ // Highlight current section while scrolling.
+ const navLinks=[...document.querySelectorAll('#mainNav a')];const observed=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-20% 0px -68% 0px'});observed.forEach(section=>observer.observe(section))}
+})();
+</script>
+</body>
+</html>

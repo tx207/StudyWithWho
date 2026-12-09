@@ -1,0 +1,6775 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "totalPassages": 17,
+    "totalAudios": 12,
+    "totalQuestions": 162,
+    "lastUpdated": "2026-11-30T13:55:44.631Z",
+    "modules": [
+      "vocabulary",
+      "grammar",
+      "particle",
+      "reading",
+      "listening"
+    ],
+    "levels": [
+      "N5",
+      "N4",
+      "N3",
+      "N2",
+      "N1"
+    ]
+  },
+  "passages": [
+    {
+      "id": "GP-N5-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N5",
+      "title": "日本の四季と私の週末",
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "春",
+              "reading": "はる"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "一番",
+              "reading": "いちばん"
+            },
+            {
+              "text": "好",
+              "reading": "す"
+            },
+            {
+              "text": "きです。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "先週",
+              "reading": "せんしゅう"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "日曜日",
+              "reading": "にちようび"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "友達",
+              "reading": "ともだち"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "公園",
+              "reading": "こうえん"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "花見",
+              "reading": "はなみ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "【 1 】。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "公園",
+              "reading": "こうえん"
+            },
+            {
+              "text": "には"
+            },
+            {
+              "text": "桜",
+              "reading": "さくら"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "木",
+              "reading": "き"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "たくさん"
+            },
+            {
+              "text": "【 2 】。"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "segments": [
+            {
+              "text": "とても"
+            },
+            {
+              "text": "きれいでした"
+            },
+            {
+              "text": "【 3 】、"
+            },
+            {
+              "text": "人",
+              "reading": "ひと"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "多",
+              "reading": "おお"
+            },
+            {
+              "text": "かったです。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GP-N4-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N4",
+      "title": "アルバイトの経験",
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "来",
+              "reading": "き"
+            },
+            {
+              "text": "てから、"
+            },
+            {
+              "text": "コンビニで"
+            },
+            {
+              "text": "アルバイトを"
+            },
+            {
+              "text": "始",
+              "reading": "はじ"
+            },
+            {
+              "text": "めました。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "最初",
+              "reading": "さいしょ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "うまく"
+            },
+            {
+              "text": "話",
+              "reading": "はな"
+            },
+            {
+              "text": "せなくて"
+            },
+            {
+              "text": "【 1 】。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "でも、"
+            },
+            {
+              "text": "店長",
+              "reading": "てんちょう"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "親切",
+              "reading": "しんせつ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "教",
+              "reading": "おし"
+            },
+            {
+              "text": "えて"
+            },
+            {
+              "text": "【 2 】"
+            },
+            {
+              "text": "ので、"
+            },
+            {
+              "text": "少",
+              "reading": "すこ"
+            },
+            {
+              "text": "しずつ"
+            },
+            {
+              "text": "慣",
+              "reading": "な"
+            },
+            {
+              "text": "れてきました。"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "segments": [
+            {
+              "text": "今",
+              "reading": "いま"
+            },
+            {
+              "text": "では"
+            },
+            {
+              "text": "一人",
+              "reading": "ひとり"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "レジも"
+            },
+            {
+              "text": "できるよう"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "【 3 】。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GP-N3-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N3",
+      "title": "読書習慣の減少",
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "最近",
+              "reading": "さいきん"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "若者",
+              "reading": "わかもの"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "間",
+              "reading": "あいだ"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "読",
+              "reading": "よ"
+            },
+            {
+              "text": "む"
+            },
+            {
+              "text": "時間",
+              "reading": "じかん"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "減",
+              "reading": "へ"
+            },
+            {
+              "text": "っている"
+            },
+            {
+              "text": "【 1 】"
+            },
+            {
+              "text": "。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "スマートフォンの"
+            },
+            {
+              "text": "普及",
+              "reading": "ふきゅう"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "【 2 】、"
+            },
+            {
+              "text": "動画",
+              "reading": "どうが"
+            },
+            {
+              "text": "やSNSに"
+            },
+            {
+              "text": "時間",
+              "reading": "じかん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "使",
+              "reading": "つか"
+            },
+            {
+              "text": "う"
+            },
+            {
+              "text": "人",
+              "reading": "ひと"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "増",
+              "reading": "ふ"
+            },
+            {
+              "text": "えたからだ。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "しかし、"
+            },
+            {
+              "text": "文章",
+              "reading": "ぶんしょう"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "じっくり"
+            },
+            {
+              "text": "読",
+              "reading": "よ"
+            },
+            {
+              "text": "む"
+            },
+            {
+              "text": "ことには"
+            },
+            {
+              "text": "思考力",
+              "reading": "しこうりょく"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "鍛",
+              "reading": "きた"
+            },
+            {
+              "text": "える"
+            },
+            {
+              "text": "効果",
+              "reading": "こうか"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "ある"
+            },
+            {
+              "text": "【 3 】。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GP-N2-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N2",
+      "title": "テレワークの課題",
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "在宅勤務",
+              "reading": "ざいたくきんむ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "通勤時間",
+              "reading": "つうきんじかん"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "省",
+              "reading": "はぶ"
+            },
+            {
+              "text": "ける"
+            },
+            {
+              "text": "【 1 】、"
+            },
+            {
+              "text": "仕事",
+              "reading": "しごと"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "生活",
+              "reading": "せいかつ"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "切",
+              "reading": "き"
+            },
+            {
+              "text": "り"
+            },
+            {
+              "text": "替",
+              "reading": "か"
+            },
+            {
+              "text": "えが"
+            },
+            {
+              "text": "難",
+              "reading": "むずか"
+            },
+            {
+              "text": "しいという"
+            },
+            {
+              "text": "側面",
+              "reading": "そくめん"
+            },
+            {
+              "text": "もある。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "生産性",
+              "reading": "せいさんせい"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "高",
+              "reading": "たか"
+            },
+            {
+              "text": "める"
+            },
+            {
+              "text": "【 2 】、"
+            },
+            {
+              "text": "社内",
+              "reading": "しゃない"
+            },
+            {
+              "text": "コミュニケーションの"
+            },
+            {
+              "text": "工夫",
+              "reading": "くふう"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "求",
+              "reading": "もと"
+            },
+            {
+              "text": "められている。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GP-N1-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N1",
+      "title": "伝統工芸の継承",
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "長年",
+              "reading": "ながねん"
+            },
+            {
+              "text": "培",
+              "reading": "つちか"
+            },
+            {
+              "text": "われてきた"
+            },
+            {
+              "text": "伝統工芸",
+              "reading": "でんとうこうげい"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "技術",
+              "reading": "ぎじゅつ"
+            },
+            {
+              "text": "は、"
+            },
+            {
+              "text": "後継者不足",
+              "reading": "こうけいしゃぶそく"
+            },
+            {
+              "text": "【 1 】"
+            },
+            {
+              "text": "危機",
+              "reading": "きき"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "瀕",
+              "reading": "ひん"
+            },
+            {
+              "text": "している。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "単",
+              "reading": "たん"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "形",
+              "reading": "かたち"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "模倣",
+              "reading": "もほう"
+            },
+            {
+              "text": "する"
+            },
+            {
+              "text": "【 2 】、"
+            },
+            {
+              "text": "現代",
+              "reading": "げんだい"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "生活様式",
+              "reading": "せいかつようしき"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "合",
+              "reading": "あ"
+            },
+            {
+              "text": "わせた"
+            },
+            {
+              "text": "再解釈",
+              "reading": "さいかいしゃく"
+            },
+            {
+              "text": "こそが"
+            },
+            {
+              "text": "継承",
+              "reading": "けいしょう"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "鍵",
+              "reading": "かぎ"
+            },
+            {
+              "text": "となる。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PP-N5-01",
+      "module": "particle",
+      "questionType": "P07",
+      "jlptLevel": "N5",
+      "title": "休日の過ごし方",
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "わたし"
+            },
+            {
+              "text": "【は】"
+            },
+            {
+              "text": "毎週",
+              "reading": "まいしゅう"
+            },
+            {
+              "text": "土曜日",
+              "reading": "どようび"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "友達",
+              "reading": "ともだち"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "喫茶店",
+              "reading": "きっさてん"
+            },
+            {
+              "text": "【で】"
+            },
+            {
+              "text": "コーヒー"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "飲",
+              "reading": "の"
+            },
+            {
+              "text": "みます。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "そのあと、"
+            },
+            {
+              "text": "駅",
+              "reading": "えき"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "近",
+              "reading": "ちか"
+            },
+            {
+              "text": "くにある"
+            },
+            {
+              "text": "本屋",
+              "reading": "ほんや"
+            },
+            {
+              "text": "へ"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "きます。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "そこには"
+            },
+            {
+              "text": "日本語",
+              "reading": "にほんご"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "雑誌",
+              "reading": "ざっし"
+            },
+            {
+              "text": "【や】"
+            },
+            {
+              "text": "漫画",
+              "reading": "まんが"
+            },
+            {
+              "text": "など"
+            },
+            {
+              "text": "【が】"
+            },
+            {
+              "text": "たくさん"
+            },
+            {
+              "text": "あります。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R01-N5",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N5",
+      "title": "図書館のお知らせ",
+      "keyVocabulary": [
+        {
+          "word": "図書館",
+          "reading": "としょかん",
+          "meaning_vi": "thư viện"
+        },
+        {
+          "word": "休み",
+          "reading": "やすみ",
+          "meaning_vi": "ngày nghỉ"
+        },
+        {
+          "word": "返す",
+          "reading": "かえす",
+          "meaning_vi": "trả lại"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "さくら"
+            },
+            {
+              "text": "図書館",
+              "reading": "としょかん"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "毎週",
+              "reading": "まいしゅう"
+            },
+            {
+              "text": "月曜日",
+              "reading": "げつようび"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "休",
+              "reading": "やす"
+            },
+            {
+              "text": "みです。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "火曜日",
+              "reading": "かようび"
+            },
+            {
+              "text": "から"
+            },
+            {
+              "text": "日曜日",
+              "reading": "にちようび"
+            },
+            {
+              "text": "まで、"
+            },
+            {
+              "text": "午前",
+              "reading": "ごぜん"
+            },
+            {
+              "text": "9"
+            },
+            {
+              "text": "時",
+              "reading": "じ"
+            },
+            {
+              "text": "から"
+            },
+            {
+              "text": "午後",
+              "reading": "ごご"
+            },
+            {
+              "text": "6"
+            },
+            {
+              "text": "時",
+              "reading": "じ"
+            },
+            {
+              "text": "まで"
+            },
+            {
+              "text": "開",
+              "reading": "あ"
+            },
+            {
+              "text": "いています。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "本",
+              "reading": "ほん"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "一人",
+              "reading": "ひとり"
+            },
+            {
+              "text": "5"
+            },
+            {
+              "text": "冊",
+              "reading": "さつ"
+            },
+            {
+              "text": "まで、2"
+            },
+            {
+              "text": "週間",
+              "reading": "しゅうかん"
+            },
+            {
+              "text": "借",
+              "reading": "か"
+            },
+            {
+              "text": "りることができます。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R01-N4",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N4",
+      "title": "山田さんへのメモ",
+      "keyVocabulary": [
+        {
+          "word": "会議室",
+          "reading": "かいぎしつ",
+          "meaning_vi": "phòng họp"
+        },
+        {
+          "word": "変更",
+          "reading": "へんこう",
+          "meaning_vi": "thay đổi"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "山田",
+              "reading": "やまだ"
+            },
+            {
+              "text": "さんへ。"
+            },
+            {
+              "text": "午後",
+              "reading": "ごご"
+            },
+            {
+              "text": "3"
+            },
+            {
+              "text": "時",
+              "reading": "じ"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "会議",
+              "reading": "かいぎ"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "2"
+            },
+            {
+              "text": "階",
+              "reading": "かい"
+            },
+            {
+              "text": "から"
+            },
+            {
+              "text": "4"
+            },
+            {
+              "text": "階",
+              "reading": "かい"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "会議室",
+              "reading": "かいぎしつ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "変",
+              "reading": "か"
+            },
+            {
+              "text": "わりました。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "資料",
+              "reading": "しりょう"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "机",
+              "reading": "つくえ"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "上",
+              "reading": "うえ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "置",
+              "reading": "お"
+            },
+            {
+              "text": "いてありますので、"
+            },
+            {
+              "text": "持",
+              "reading": "も"
+            },
+            {
+              "text": "って"
+            },
+            {
+              "text": "来",
+              "reading": "き"
+            },
+            {
+              "text": "てください。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R01-N3",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N3",
+      "title": "朝型の生活",
+      "keyVocabulary": [
+        {
+          "word": "集中力",
+          "reading": "しゅうちゅうりょく",
+          "meaning_vi": "sự tập trung"
+        },
+        {
+          "word": "習慣",
+          "reading": "しゅうかん",
+          "meaning_vi": "thói quen"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "夜遅",
+              "reading": "よるおそ"
+            },
+            {
+              "text": "くまで"
+            },
+            {
+              "text": "起",
+              "reading": "お"
+            },
+            {
+              "text": "きて"
+            },
+            {
+              "text": "勉強",
+              "reading": "べんきょう"
+            },
+            {
+              "text": "するより、"
+            },
+            {
+              "text": "朝早",
+              "reading": "あさはや"
+            },
+            {
+              "text": "く"
+            },
+            {
+              "text": "起",
+              "reading": "お"
+            },
+            {
+              "text": "きたほうが"
+            },
+            {
+              "text": "頭",
+              "reading": "あたま"
+            },
+            {
+              "text": "がすっきりして"
+            },
+            {
+              "text": "集中",
+              "reading": "しゅうちゅう"
+            },
+            {
+              "text": "できるという。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "実際",
+              "reading": "じっさい"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "私",
+              "reading": "わたし"
+            },
+            {
+              "text": "も1"
+            },
+            {
+              "text": "ヶ月前",
+              "reading": "かげつまえ"
+            },
+            {
+              "text": "から6"
+            },
+            {
+              "text": "時",
+              "reading": "じ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "起",
+              "reading": "お"
+            },
+            {
+              "text": "きるようにしたら、"
+            },
+            {
+              "text": "単語",
+              "reading": "たんご"
+            },
+            {
+              "text": "がずっと"
+            },
+            {
+              "text": "覚",
+              "reading": "おぼ"
+            },
+            {
+              "text": "えやすくなった。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R01-N2",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N2",
+      "title": "失敗からの学び",
+      "keyVocabulary": [
+        {
+          "word": "試行錯誤",
+          "reading": "しこうさくご",
+          "meaning_vi": "thử và sai"
+        },
+        {
+          "word": "避ける",
+          "reading": "さける",
+          "meaning_vi": "tránh né"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "失敗",
+              "reading": "しっぱい"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "恐",
+              "reading": "おそ"
+            },
+            {
+              "text": "れて"
+            },
+            {
+              "text": "行動",
+              "reading": "こうどう"
+            },
+            {
+              "text": "しないことこそが、"
+            },
+            {
+              "text": "最大",
+              "reading": "さいだい"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "リスクである。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "なぜなら、"
+            },
+            {
+              "text": "経験",
+              "reading": "けいけん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "通",
+              "reading": "とお"
+            },
+            {
+              "text": "じて"
+            },
+            {
+              "text": "問題点",
+              "reading": "もんだいてん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "見",
+              "reading": "み"
+            },
+            {
+              "text": "つけ、"
+            },
+            {
+              "text": "改善",
+              "reading": "かいぜん"
+            },
+            {
+              "text": "していくことでしか"
+            },
+            {
+              "text": "成長",
+              "reading": "せいちょう"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "望",
+              "reading": "のぞ"
+            },
+            {
+              "text": "めないからだ。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R01-N1",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N1",
+      "title": "言葉の余白",
+      "keyVocabulary": [
+        {
+          "word": "余白",
+          "reading": "よはく",
+          "meaning_vi": "khoảng trống, dư địa"
+        },
+        {
+          "word": "明確",
+          "reading": "めいかく",
+          "meaning_vi": "rõ ràng, minh bạch"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "すべてを"
+            },
+            {
+              "text": "言語化",
+              "reading": "げんごか"
+            },
+            {
+              "text": "して"
+            },
+            {
+              "text": "説明",
+              "reading": "せつめい"
+            },
+            {
+              "text": "しつくすことが、必ずしも"
+            },
+            {
+              "text": "良",
+              "reading": "よ"
+            },
+            {
+              "text": "い"
+            },
+            {
+              "text": "伝達",
+              "reading": "でんたつ"
+            },
+            {
+              "text": "とは"
+            },
+            {
+              "text": "限",
+              "reading": "かぎ"
+            },
+            {
+              "text": "らない。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "あえて"
+            },
+            {
+              "text": "語",
+              "reading": "かた"
+            },
+            {
+              "text": "らない"
+            },
+            {
+              "text": "余白",
+              "reading": "よはく"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "残",
+              "reading": "のこ"
+            },
+            {
+              "text": "すことで、"
+            },
+            {
+              "text": "受",
+              "reading": "う"
+            },
+            {
+              "text": "け"
+            },
+            {
+              "text": "手",
+              "reading": "て"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "想像力",
+              "reading": "そうぞうりょく"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "働",
+              "reading": "はたら"
+            },
+            {
+              "text": "き、"
+            },
+            {
+              "text": "深",
+              "reading": "ふか"
+            },
+            {
+              "text": "い"
+            },
+            {
+              "text": "共感",
+              "reading": "きょうかん"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "生",
+              "reading": "う"
+            },
+            {
+              "text": "まれることもある。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R02-N4",
+      "module": "reading",
+      "questionType": "R02",
+      "jlptLevel": "N4",
+      "title": "日本のゴミの分別",
+      "keyVocabulary": [
+        {
+          "word": "分別",
+          "reading": "ぶんべつ",
+          "meaning_vi": "phân loại"
+        },
+        {
+          "word": "資源ゴミ",
+          "reading": "しげんごみ",
+          "meaning_vi": "rác tái chế"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "日本",
+              "reading": "にほん"
+            },
+            {
+              "text": "では、"
+            },
+            {
+              "text": "町",
+              "reading": "まち"
+            },
+            {
+              "text": "によってゴミの"
+            },
+            {
+              "text": "出",
+              "reading": "だ"
+            },
+            {
+              "text": "し"
+            },
+            {
+              "text": "方",
+              "reading": "かた"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "決",
+              "reading": "き"
+            },
+            {
+              "text": "まっています。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "燃",
+              "reading": "も"
+            },
+            {
+              "text": "えるゴミは"
+            },
+            {
+              "text": "週",
+              "reading": "しゅう"
+            },
+            {
+              "text": "に2"
+            },
+            {
+              "text": "回",
+              "reading": "かい"
+            },
+            {
+              "text": "、ペットボトルなどの"
+            },
+            {
+              "text": "資源",
+              "reading": "しげん"
+            },
+            {
+              "text": "ゴミは"
+            },
+            {
+              "text": "週",
+              "reading": "しゅう"
+            },
+            {
+              "text": "に1"
+            },
+            {
+              "text": "回",
+              "reading": "かい"
+            },
+            {
+              "text": "出",
+              "reading": "だ"
+            },
+            {
+              "text": "します。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "ただし、"
+            },
+            {
+              "text": "朝",
+              "reading": "あさ"
+            },
+            {
+              "text": "8"
+            },
+            {
+              "text": "時",
+              "reading": "じ"
+            },
+            {
+              "text": "までに"
+            },
+            {
+              "text": "決",
+              "reading": "き"
+            },
+            {
+              "text": "められた"
+            },
+            {
+              "text": "場所",
+              "reading": "ばしょ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "出",
+              "reading": "だ"
+            },
+            {
+              "text": "さなければなりません。"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "segments": [
+            {
+              "text": "時間",
+              "reading": "じかん"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "遅",
+              "reading": "おく"
+            },
+            {
+              "text": "れると"
+            },
+            {
+              "text": "収集車",
+              "reading": "しゅうしゅうしゃ"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "持",
+              "reading": "も"
+            },
+            {
+              "text": "って"
+            },
+            {
+              "text": "行",
+              "reading": "い"
+            },
+            {
+              "text": "ってくれないので、"
+            },
+            {
+              "text": "注意",
+              "reading": "ちゅうい"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "必要",
+              "reading": "ひつよう"
+            },
+            {
+              "text": "です。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R03-N3",
+      "module": "reading",
+      "questionType": "R03",
+      "jlptLevel": "N3",
+      "title": "街の小さなパン屋さん",
+      "keyVocabulary": [
+        {
+          "word": "常連客",
+          "reading": "じょうれんきゃく",
+          "meaning_vi": "khách quen"
+        },
+        {
+          "word": "焼きたて",
+          "reading": "やきたて",
+          "meaning_vi": "vừa mới nướng"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "駅の近くの"
+            },
+            {
+              "text": "小",
+              "reading": "ちい"
+            },
+            {
+              "text": "さなパン"
+            },
+            {
+              "text": "屋",
+              "reading": "や"
+            },
+            {
+              "text": "は、"
+            },
+            {
+              "text": "毎朝",
+              "reading": "まいあさ"
+            },
+            {
+              "text": "6"
+            },
+            {
+              "text": "時",
+              "reading": "じ"
+            },
+            {
+              "text": "に"
+            },
+            {
+              "text": "開",
+              "reading": "あ"
+            },
+            {
+              "text": "く。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "店主",
+              "reading": "てんしゅ"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "佐藤",
+              "reading": "さとう"
+            },
+            {
+              "text": "さんは30"
+            },
+            {
+              "text": "年間",
+              "reading": "ねんかん"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "一人でパンを"
+            },
+            {
+              "text": "焼",
+              "reading": "や"
+            },
+            {
+              "text": "き"
+            },
+            {
+              "text": "続",
+              "reading": "つづ"
+            },
+            {
+              "text": "けてきた。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "大型",
+              "reading": "おおがた"
+            },
+            {
+              "text": "スーパーができてから"
+            },
+            {
+              "text": "客",
+              "reading": "きゃく"
+            },
+            {
+              "text": "が"
+            },
+            {
+              "text": "一時",
+              "reading": "いちじ"
+            },
+            {
+              "text": "減",
+              "reading": "へ"
+            },
+            {
+              "text": "ったが、"
+            },
+            {
+              "text": "佐藤",
+              "reading": "さとう"
+            },
+            {
+              "text": "さんは"
+            },
+            {
+              "text": "毎日",
+              "reading": "まいにち"
+            },
+            {
+              "text": "焼",
+              "reading": "や"
+            },
+            {
+              "text": "きたてのパンを"
+            },
+            {
+              "text": "出",
+              "reading": "だ"
+            },
+            {
+              "text": "すことにこだわり"
+            },
+            {
+              "text": "続",
+              "reading": "つづ"
+            },
+            {
+              "text": "けた。"
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "segments": [
+            {
+              "text": "その"
+            },
+            {
+              "text": "結果",
+              "reading": "けっか"
+            },
+            {
+              "text": "、今では"
+            },
+            {
+              "text": "地元",
+              "reading": "じもと"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "常連客",
+              "reading": "じょうれんきゃく"
+            },
+            {
+              "text": "だけでなく、"
+            },
+            {
+              "text": "遠",
+              "reading": "とお"
+            },
+            {
+              "text": "くから"
+            },
+            {
+              "text": "訪",
+              "reading": "おとず"
+            },
+            {
+              "text": "れる"
+            },
+            {
+              "text": "人",
+              "reading": "ひと"
+            },
+            {
+              "text": "も"
+            },
+            {
+              "text": "増",
+              "reading": "ふ"
+            },
+            {
+              "text": "えている。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R04-N2",
+      "module": "reading",
+      "questionType": "R04",
+      "jlptLevel": "N2",
+      "title": "電子書籍と紙の本についての二つの意見",
+      "keyVocabulary": [
+        {
+          "word": "電子書籍",
+          "reading": "でんししょせき",
+          "meaning_vi": "sách điện tử"
+        },
+        {
+          "word": "携帯性",
+          "reading": "けいたいせい",
+          "meaning_vi": "tính cơ động, dễ mang theo"
+        }
+      ],
+      "documents": [
+        {
+          "id": "docA",
+          "label": "文章 A",
+          "title": "電子書籍の利点",
+          "sentences": [
+            {
+              "id": "a1",
+              "segments": [
+                {
+                  "text": "電子書籍",
+                  "reading": "でんししょせき"
+                },
+                {
+                  "text": "の"
+                },
+                {
+                  "text": "最大",
+                  "reading": "さいだい"
+                },
+                {
+                  "text": "の"
+                },
+                {
+                  "text": "魅力",
+                  "reading": "みりょく"
+                },
+                {
+                  "text": "は、"
+                },
+                {
+                  "text": "何百冊",
+                  "reading": "なんびゃくさつ"
+                },
+                {
+                  "text": "もの本を端末一台で"
+                },
+                {
+                  "text": "持",
+                  "reading": "も"
+                },
+                {
+                  "text": "ち"
+                },
+                {
+                  "text": "運",
+                  "reading": "はこ"
+                },
+                {
+                  "text": "べる点にある。"
+                }
+              ]
+            },
+            {
+              "id": "a2",
+              "segments": [
+                {
+                  "text": "しかし、"
+                },
+                {
+                  "text": "長文",
+                  "reading": "ちょうぶん"
+                },
+                {
+                  "text": "を"
+                },
+                {
+                  "text": "読",
+                  "reading": "よ"
+                },
+                {
+                  "text": "むと"
+                },
+                {
+                  "text": "目",
+                  "reading": "め"
+                },
+                {
+                  "text": "が"
+                },
+                {
+                  "text": "疲",
+                  "reading": "つか"
+                },
+                {
+                  "text": "れやすいという"
+                },
+                {
+                  "text": "課題",
+                  "reading": "かだい"
+                },
+                {
+                  "text": "も"
+                },
+                {
+                  "text": "否定",
+                  "reading": "ひてい"
+                },
+                {
+                  "text": "できない。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "docB",
+          "label": "文章 B",
+          "title": "紙の本の価値",
+          "sentences": [
+            {
+              "id": "b1",
+              "segments": [
+                {
+                  "text": "紙",
+                  "reading": "かみ"
+                },
+                {
+                  "text": "の本はページをめくる"
+                },
+                {
+                  "text": "感覚",
+                  "reading": "かんかく"
+                },
+                {
+                  "text": "があり、"
+                },
+                {
+                  "text": "内容",
+                  "reading": "ないよう"
+                },
+                {
+                  "text": "が"
+                },
+                {
+                  "text": "記憶",
+                  "reading": "きおく"
+                },
+                {
+                  "text": "に"
+                },
+                {
+                  "text": "残",
+                  "reading": "のこ"
+                },
+                {
+                  "text": "りやすいと言われる。"
+                }
+              ]
+            },
+            {
+              "id": "b2",
+              "segments": [
+                {
+                  "text": "ただし、"
+                },
+                {
+                  "text": "場所",
+                  "reading": "ばしょ"
+                },
+                {
+                  "text": "をとるため、"
+                },
+                {
+                  "text": "保管",
+                  "reading": "ほかん"
+                },
+                {
+                  "text": "スペースに"
+                },
+                {
+                  "text": "困",
+                  "reading": "こま"
+                },
+                {
+                  "text": "ることも多い。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R05-N2",
+      "module": "reading",
+      "questionType": "R05",
+      "jlptLevel": "N2",
+      "title": "都市の緑化と人々の暮らし",
+      "keyVocabulary": [
+        {
+          "word": "ヒートアイランド現象",
+          "reading": "ひーとあいらんどげんしょう",
+          "meaning_vi": "hiệu ứng đảo nhiệt"
+        },
+        {
+          "word": "心理的",
+          "reading": "しんりてき",
+          "meaning_vi": "thuộc về tâm lý"
+        }
+      ],
+      "sentences": [
+        {
+          "id": "s1",
+          "segments": [
+            {
+              "text": "近年",
+              "reading": "きんねん"
+            },
+            {
+              "text": "、"
+            },
+            {
+              "text": "都市部",
+              "reading": "としぶ"
+            },
+            {
+              "text": "ではビルの"
+            },
+            {
+              "text": "屋上",
+              "reading": "おくじょう"
+            },
+            {
+              "text": "や"
+            },
+            {
+              "text": "壁面",
+              "reading": "へきめん"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "緑化",
+              "reading": "りょっか"
+            },
+            {
+              "text": "する"
+            },
+            {
+              "text": "取",
+              "reading": "と"
+            },
+            {
+              "text": "り"
+            },
+            {
+              "text": "組",
+              "reading": "く"
+            },
+            {
+              "text": "みが"
+            },
+            {
+              "text": "広",
+              "reading": "ひろ"
+            },
+            {
+              "text": "がっている。"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "segments": [
+            {
+              "text": "植物",
+              "reading": "しょくぶつ"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "増",
+              "reading": "ふ"
+            },
+            {
+              "text": "やすことは、"
+            },
+            {
+              "text": "夏",
+              "reading": "なつ"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "気温上昇",
+              "reading": "きおんじょうしょう"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "抑",
+              "reading": "おさ"
+            },
+            {
+              "text": "えるだけでなく、そこで"
+            },
+            {
+              "text": "働",
+              "reading": "はたら"
+            },
+            {
+              "text": "く"
+            },
+            {
+              "text": "人々",
+              "reading": "ひとびと"
+            },
+            {
+              "text": "のストレスを"
+            },
+            {
+              "text": "軽減",
+              "reading": "けいげん"
+            },
+            {
+              "text": "する"
+            },
+            {
+              "text": "効果",
+              "reading": "こうか"
+            },
+            {
+              "text": "もある。"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "segments": [
+            {
+              "text": "つまり、"
+            },
+            {
+              "text": "都市緑化",
+              "reading": "としりょっか"
+            },
+            {
+              "text": "は"
+            },
+            {
+              "text": "環境面",
+              "reading": "かんきょうめん"
+            },
+            {
+              "text": "と"
+            },
+            {
+              "text": "心理面",
+              "reading": "しんりめん"
+            },
+            {
+              "text": "の"
+            },
+            {
+              "text": "両方",
+              "reading": "りょうほう"
+            },
+            {
+              "text": "で"
+            },
+            {
+              "text": "重要",
+              "reading": "じゅうよう"
+            },
+            {
+              "text": "な"
+            },
+            {
+              "text": "役割",
+              "reading": "やくわり"
+            },
+            {
+              "text": "を"
+            },
+            {
+              "text": "果",
+              "reading": "は"
+            },
+            {
+              "text": "たしている。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R06-N5",
+      "module": "reading",
+      "questionType": "R06",
+      "jlptLevel": "N5",
+      "title": "日本語教室のご案内 (Bảng thông báo)",
+      "keyVocabulary": [
+        {
+          "word": "初級",
+          "reading": "しょきゅう",
+          "meaning_vi": "sơ cấp"
+        },
+        {
+          "word": "無料",
+          "reading": "むりょう",
+          "meaning_vi": "miễn phí"
+        }
+      ],
+      "documents": [
+        {
+          "id": "notice1",
+          "label": "Thông báo khóa học",
+          "title": "国際センター 日本語クラス",
+          "sentences": [
+            {
+              "id": "n1",
+              "segments": [
+                {
+                  "text": "【Aクラス (初級)】毎週 火曜日 10:00〜11:30 ・ 費用: 無料"
+                }
+              ]
+            },
+            {
+              "id": "n2",
+              "segments": [
+                {
+                  "text": "【Bクラス (中級)】毎週 木曜日 18:30〜20:00 ・ 費用: 1,000円"
+                }
+              ]
+            },
+            {
+              "id": "n3",
+              "segments": [
+                {
+                  "text": "【Cクラス (会話)】毎週 土曜日 14:00〜15:30 ・ 費用: 500円"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RP-R06-N3",
+      "module": "reading",
+      "questionType": "R06",
+      "jlptLevel": "N3",
+      "title": "スポーツジム入会キャンペーン",
+      "keyVocabulary": [
+        {
+          "word": "入会金",
+          "reading": "にゅうかいきん",
+          "meaning_vi": "phí nhập hội"
+        },
+        {
+          "word": "対象",
+          "reading": "たいしょう",
+          "meaning_vi": "đối tượng áp dụng"
+        }
+      ],
+      "documents": [
+        {
+          "id": "gym1",
+          "label": "Tờ rơi ưu đãi",
+          "title": "ヘルシージム 春のキャンペーン",
+          "sentences": [
+            {
+              "id": "g1",
+              "segments": [
+                {
+                  "text": "期間: 4月1日〜4月30日まで。入会金5,000円が無料になります。"
+                }
+              ]
+            },
+            {
+              "id": "g2",
+              "segments": [
+                {
+                  "text": "学生プラン: 月額4,000円 (学生証の提示が必要)。"
+                }
+              ]
+            },
+            {
+              "id": "g3",
+              "segments": [
+                {
+                  "text": "一般プラン: 月額6,500円 (全時間帯利用可能)。"
+                }
+              ]
+            },
+            {
+              "id": "g4",
+              "segments": [
+                {
+                  "text": "※シニア割引(65歳以上): 一般プランから毎月1,500円引き。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "audios": [
+    {
+      "id": "AU-L01-N5",
+      "jlptLevel": "N5",
+      "questionType": "L01",
+      "title": "教室の片付け",
+      "durationSec": 18,
+      "situation": "Tại lớp học, giáo viên đang dặn học sinh việc cần làm trước khi về.",
+      "lines": [
+        {
+          "speaker": "先生 (Giáo viên)",
+          "text": "みなさん、今日の授業はこれで終わります。帰る前に、机の上の辞書を棚に戻してください。窓は私が閉めますから、そのままでいいですよ。",
+          "reading": "みなさん、きょうのじゅぎょうはこれでおわります。かえるまえに、つくえのうえのじしょをたなにもどしてください。まどはわたしがしめますから、そのままでいいですよ。",
+          "meaning_vi": "Các em, buổi học hôm nay kết thúc ở đây. Trước khi về, hãy cất từ điển trên bàn lên giá nhé. Cửa sổ để thầy/cô đóng nên cứ để nguyên vậy."
+        },
+        {
+          "speaker": "学生 (Học sinh)",
+          "text": "はい、わかりました。",
+          "reading": "はい、わかりました。",
+          "meaning_vi": "Vâng, em hiểu rồi ạ."
+        }
+      ]
+    },
+    {
+      "id": "AU-L01-N4",
+      "jlptLevel": "N4",
+      "questionType": "L01",
+      "title": "駅での待ち合わせ",
+      "durationSec": 20,
+      "situation": "Hai người bạn gọi điện hẹn gặp nhau ở nhà ga.",
+      "lines": [
+        {
+          "speaker": "男 (Nam)",
+          "text": "もしもし、木村さん？今、駅の北口に着いたよ。",
+          "reading": "もしもし、きむらさん？いま、えきのきたぐちについたよ。",
+          "meaning_vi": "Alo, Kimura à? Bây giờ mình đến cửa Bắc nhà ga rồi."
+        },
+        {
+          "speaker": "女 (Nữ)",
+          "text": "ごめん、電車が遅れててあと10分かかるの。北口の本屋の前で待っていてくれる？",
+          "reading": "ごめん、でんしゃがおくれててあと10ぷんかかるの。きたぐちのほんやのまえでまっていてくれる？",
+          "meaning_vi": "Xin lỗi nhé, tàu bị trễ nên mất 10 phút nữa. Cậu đứng đợi trước hiệu sách ở cửa Bắc giúp mình nhé?"
+        },
+        {
+          "speaker": "男 (Nam)",
+          "text": "わかった。本屋の前だね。",
+          "reading": "わかった。ほんやのまえだね。",
+          "meaning_vi": "Hiểu rồi. Trước hiệu sách chứ gì."
+        }
+      ]
+    },
+    {
+      "id": "AU-L02-N5",
+      "jlptLevel": "N5",
+      "questionType": "L02",
+      "title": "誕生日のプレゼント",
+      "durationSec": 18,
+      "situation": "Nam và nữ nói chuyện về món quà sinh nhật.",
+      "lines": [
+        {
+          "speaker": "女 (Nữ)",
+          "text": "林さん、お誕生日おめでとうございます。",
+          "reading": "はやしさん、おたんじょうびおめでとうございます。",
+          "meaning_vi": "Anh Hayashi, chúc mừng sinh nhật anh."
+        },
+        {
+          "speaker": "男 (Nam)",
+          "text": "ありがとうございます。あ、このネクタイ、すてきですね。",
+          "reading": "ありがとうございます。あ、このねくたい、すてきですね。",
+          "meaning_vi": "Cảm ơn chị. Ôi, chiếc cà vạt này đẹp quá."
+        },
+        {
+          "speaker": "女 (Nữ)",
+          "text": "それは母がくれました。青いシャツに合うと思いました。",
+          "reading": "それはははがくれました。あおいしゃつにあうとおもいました。",
+          "meaning_vi": "Cái đó mẹ tôi tặng đấy. Tôi nghĩ hợp với áo sơ mi xanh."
+        }
+      ]
+    },
+    {
+      "id": "AU-L02-N3",
+      "jlptLevel": "N3",
+      "questionType": "L02",
+      "title": "アルバイトの面接時間",
+      "durationSec": 22,
+      "situation": "Nhân viên cửa hàng gọi điện báo lịch phỏng vấn.",
+      "lines": [
+        {
+          "speaker": "店員 (Nhân viên)",
+          "text": "来週の火曜日、午後2時に面接をお願いしたいのですが、ご都合はいかがですか。",
+          "reading": "らいしゅうのかようび、ごご2じにめんせつをおねがいしたいのですが、ごつごうはいかがですか。",
+          "meaning_vi": "Chúng tôi muốn mời bạn phỏng vấn lúc 2 giờ chiều thứ Ba tuần tới, bạn có tiện không?"
+        },
+        {
+          "speaker": "女 (Nữ)",
+          "text": "すみません、火曜日の午後は大学の授業がありまして。水曜日の午後なら空いています。",
+          "reading": "すみません、かようびのごごはだいがくのじゅぎょうがありまして。すいようびのごごならあいています。",
+          "meaning_vi": "Xin lỗi, chiều thứ Ba em có tiết ở trường đại học ạ. Chiều thứ Tư thì em rảnh."
+        },
+        {
+          "speaker": "店員 (Nhân viên)",
+          "text": "わかりました。では水曜日の同じ時間にお待ちしています。",
+          "reading": "わかりました。ではすいようびのおなじじかんにおまちしています。",
+          "meaning_vi": "Tôi hiểu rồi. Vậy hẹn bạn vào cùng giờ đó ngày thứ Tư nhé."
+        }
+      ]
+    },
+    {
+      "id": "AU-L03-N3",
+      "jlptLevel": "N3",
+      "questionType": "L03",
+      "title": "睡眠と効率",
+      "durationSec": 22,
+      "situation": "Đoạn phát biểu ngắn trên radio về giấc ngủ.",
+      "lines": [
+        {
+          "speaker": "スピーカー (Diễn giả)",
+          "text": "忙しいと睡眠時間を削って仕事をする人がいますが、実は逆効果です。短い睡眠が続くと集中力が落ち、結局作業に時間がかかってしまいます。しっかり寝ることが仕事の質を高める近道なのです。",
+          "reading": "いそがしいとすいみんじかんをけずってしごとをするひとがいますが、じつはぎゃくこうかです。みじかいすいみんがつづくとしゅうちゅうりょくがおち、けっきょくさぎょうにじかんがかかってしまいます。しっかりねることがしごとのしつをたかめるちかみちなのです。",
+          "meaning_vi": "Khi bận nhiều người cắt bớt giờ ngủ để làm việc, nhưng thực ra lại phản tác dụng. Thiếu ngủ liên tục làm giảm tập trung, cuối cùng tốn thời gian hơn. Ngủ đủ mới là đường tắt nâng cao chất lượng công việc."
+        }
+      ]
+    },
+    {
+      "id": "AU-L03-N2",
+      "jlptLevel": "N2",
+      "questionType": "L03",
+      "title": "地域図書館の取り組み",
+      "durationSec": 24,
+      "situation": "Bản tin nói về hoạt động mới của thư viện địa phương.",
+      "lines": [
+        {
+          "speaker": "アナウンサー (Phát thanh viên)",
+          "text": "最近、若者の読書離れが指摘される中、ある市の図書館では平日の夜9時まで開館時間を延長し、仕事帰りの社会人も気軽に立ち寄れるカフェスペースを併設しました。その結果、利用者数は去年の1.5倍に増えたということです。",
+          "reading": "さいきん、わかもののどくしょばなれがしてきされるなか、あるしのとしょかんではへいじつのよる9じまでかいかんじかんをえんちょうし、しごとがえりのしゃかいじんもきがるにたちよれるかふぇすぺーすをへいせつしました。そのけっか、りようしゃすうはきょねんの1.5ばいにふえたということです。",
+          "meaning_vi": "Gần đây trước thực trạng giới trẻ ít đọc sách, một thư viện thành phố đã kéo dài giờ mở cửa đến 9h tối ngày thường và mở thêm không gian cà phê cho người đi làm ghé qua. Kết quả lượng người dùng tăng gấp 1.5 lần năm ngoái."
+        }
+      ]
+    },
+    {
+      "id": "AU-L04-N5",
+      "jlptLevel": "N5",
+      "questionType": "L04",
+      "title": "席を譲るとき",
+      "durationSec": 12,
+      "situation": "Trên tàu điện đông người, bạn muốn nhường ghế cho một cụ già.",
+      "lines": [
+        {
+          "speaker": "アナウンス (Tình huống)",
+          "text": "電車の中で、お年寄りに席を譲りたいです。何と言いますか。",
+          "reading": "でんしゃのなかで、おとしよりにせきをゆずりたいです。なんといいますか。",
+          "meaning_vi": "Trên tàu điện, bạn muốn nhường chỗ cho người lớn tuổi. Bạn nói gì?"
+        }
+      ]
+    },
+    {
+      "id": "AU-L04-N4",
+      "jlptLevel": "N4",
+      "questionType": "L04",
+      "title": "傘を借りたいとき",
+      "durationSec": 12,
+      "situation": "Trời bất ngờ đổ mưa ở công ty, bạn muốn mượn ô của đồng nghiệp.",
+      "lines": [
+        {
+          "speaker": "アナウンス (Tình huống)",
+          "text": "会社を出るとき雨が降っています。同僚に傘を借りたいです。何と言いますか。",
+          "reading": "かいしゃをでるときあめがふっています。どうりょうにかさをかりたいです。なんといいますか。",
+          "meaning_vi": "Lúc rời công ty thì trời mưa. Bạn muốn mượn ô của đồng nghiệp. Bạn nói thế nào?"
+        }
+      ]
+    },
+    {
+      "id": "AU-L05-N5",
+      "jlptLevel": "N5",
+      "questionType": "L05",
+      "title": "Phản hồi nhanh N5",
+      "durationSec": 10,
+      "situation": "Nghe một câu hỏi ngắn và chọn câu trả lời tự nhiên nhất.",
+      "lines": [
+        {
+          "speaker": "女 (Nữ)",
+          "text": "すみません、いま何時ですか。",
+          "reading": "すみません、いまなんじですか。",
+          "meaning_vi": "Xin lỗi, bây giờ là mấy giờ rồi ạ?"
+        }
+      ]
+    },
+    {
+      "id": "AU-L05-N3",
+      "jlptLevel": "N3",
+      "questionType": "L05",
+      "title": "Phản hồi nhanh N3",
+      "durationSec": 10,
+      "situation": "Nghe lời cảm ơn/hỏi và chọn cách phản hồi tự nhiên.",
+      "lines": [
+        {
+          "speaker": "男 (Nam)",
+          "text": "あ、課長、明日の会議の資料、もうお送りしましょうか。",
+          "reading": "あ、かちょう、あしたのかいぎのしりょう、もうおおくりしましょうか。",
+          "meaning_vi": "À, trưởng phòng ơi, tài liệu họp ngày mai tôi gửi luôn cho ngài nhé?"
+        }
+      ]
+    },
+    {
+      "id": "AU-L05-N1",
+      "jlptLevel": "N1",
+      "questionType": "L05",
+      "title": "Phản hồi nhanh N1",
+      "durationSec": 10,
+      "situation": "Nghe phát biểu trong môi trường công sở và chọn phản hồi chuẩn xác.",
+      "lines": [
+        {
+          "speaker": "女 (Nữ)",
+          "text": "今回の企画、スケジュールに無理があると言わざるを得ないですね。",
+          "reading": "こんかいのきかく、すけじゅーるにむりがあるといわざるをえないですね。",
+          "meaning_vi": "Dự án lần này buộc phải nói rằng lịch trình hơi quá sức đấy nhỉ."
+        }
+      ]
+    },
+    {
+      "id": "AU-L06-N2",
+      "jlptLevel": "N2",
+      "questionType": "L06",
+      "title": "社員研修コースの選択 (Tích hợp)",
+      "durationSec": 28,
+      "situation": "Hai nhân viên đang trao đổi để chọn 1 trong 3 khóa đào tạo kỹ năng của công ty.",
+      "lines": [
+        {
+          "speaker": "司会 (Điều phối)",
+          "text": "今年の社員研修は、A「プレゼン基礎」、B「データ分析」、C「ビジネス英語」の三つから選べます。",
+          "reading": "ことしのしゃいんけんしゅうは、Aぷれぜんきそ、Bでーたぶんせき、Cびじねすえいごのみっつからえらべます。",
+          "meaning_vi": "Khóa đào tạo năm nay chọn 1 trong 3: A Thuyết trình cơ bản, B Phân tích dữ liệu, C Tiếng Anh thương mại."
+        },
+        {
+          "speaker": "男 (Nam)",
+          "text": "僕は海外の取引先が増えているから、英語を学び直したいな。",
+          "reading": "ぼくはかいがいのとりひきさきがふえているから、えいごをまなびなおしたいな。",
+          "meaning_vi": "Tôi thấy đối tác nước ngoài đang tăng nên muốn học lại tiếng Anh."
+        },
+        {
+          "speaker": "女 (Nữ)",
+          "text": "私は来月から企画部で数字を扱う仕事が増えるから、Bのデータ分析にしようと思う。",
+          "reading": "わたしはらいげつからきかくぶですうじをあつかうしごとがふえるから、Bのでーたぶんせきにしようとおもう。",
+          "meaning_vi": "Từ tháng sau tôi sang phòng kế hoạch làm việc nhiều với số liệu nên định chọn B Phân tích dữ liệu."
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "V01-N5-01",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 毎日【新聞】を読みます。",
+      "targetWord": "新聞",
+      "segments": [
+        {
+          "text": "毎日",
+          "reading": "まいにち"
+        },
+        {
+          "text": "【新聞】"
+        },
+        {
+          "text": "を"
+        },
+        {
+          "text": "読",
+          "reading": "よ"
+        },
+        {
+          "text": "みます。"
+        }
+      ],
+      "options": [
+        "しんぶん",
+        "しんぷん",
+        "じんぶん",
+        "しんもん"
+      ],
+      "answer": "しんぶん",
+      "explanation": "新聞 đọc là しんぶん (tân văn = báo chí). 聞 đứng sau ん biến âm thành ぶん.",
+      "relatedVocab": [
+        {
+          "word": "新聞",
+          "reading": "しんぶん",
+          "meaning_vi": "báo"
+        },
+        {
+          "word": "毎日",
+          "reading": "まいにち",
+          "meaning_vi": "mỗi ngày"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N5-02",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 駅まで【歩】いて行きます。",
+      "targetWord": "歩",
+      "options": [
+        "ある",
+        "はし",
+        "とま",
+        "のぼ"
+      ],
+      "answer": "ある",
+      "explanation": "歩く (あるく) nghĩa là đi bộ; dạng thể て là 歩いて (あるいて).",
+      "relatedVocab": [
+        {
+          "word": "歩く",
+          "reading": "あるく",
+          "meaning_vi": "đi bộ"
+        },
+        {
+          "word": "駅",
+          "reading": "えき",
+          "meaning_vi": "nhà ga"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N5-03",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 今日はとても【元気】です。",
+      "targetWord": "元気",
+      "options": [
+        "げんき",
+        "けんき",
+        "げんぎ",
+        "がんき"
+      ],
+      "answer": "げんき",
+      "explanation": "元気 đọc là げんき (nguyên khí = khỏe mạnh, tràn đầy năng lượng).",
+      "relatedVocab": [
+        {
+          "word": "元気",
+          "reading": "げんき",
+          "meaning_vi": "khỏe mạnh"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N5-04",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 【電気】を消してください。",
+      "targetWord": "電気",
+      "options": [
+        "でんき",
+        "てんき",
+        "でんぎ",
+        "だんき"
+      ],
+      "answer": "でんき",
+      "explanation": "電気 là でんき (điện). Chú ý phân biệt với 天気 (てんき - thời tiết).",
+      "relatedVocab": [
+        {
+          "word": "電気",
+          "reading": "でんき",
+          "meaning_vi": "điện, đèn điện"
+        },
+        {
+          "word": "天気",
+          "reading": "てんき",
+          "meaning_vi": "thời tiết"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N4-01",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 友達に【住所】を教えました。",
+      "targetWord": "住所",
+      "options": [
+        "じゅうしょ",
+        "じゅしょ",
+        "ちゅうしょ",
+        "じゅうじょ"
+      ],
+      "answer": "じゅうしょ",
+      "explanation": "住所 đọc là じゅうしょ (trú sở = địa chỉ), chú ý trường âm じゅう và âm ngắn しょ.",
+      "relatedVocab": [
+        {
+          "word": "住所",
+          "reading": "じゅうしょ",
+          "meaning_vi": "địa chỉ"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N4-02",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 会議の【準備】ができました。",
+      "targetWord": "準備",
+      "options": [
+        "じゅんび",
+        "しゅんび",
+        "じゅんぴ",
+        "しゅうび"
+      ],
+      "answer": "じゅんび",
+      "explanation": "準備 đọc là じゅんび (chuẩn bị).",
+      "relatedVocab": [
+        {
+          "word": "準備",
+          "reading": "じゅんび",
+          "meaning_vi": "chuẩn bị"
+        },
+        {
+          "word": "会議",
+          "reading": "かいぎ",
+          "meaning_vi": "cuộc họp"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N4-03",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 部屋を【片付】けました。",
+      "targetWord": "片付",
+      "options": [
+        "かたづ",
+        "かたつ",
+        "へんづ",
+        "かたず"
+      ],
+      "answer": "かたづ",
+      "explanation": "片付ける đọc là かたづける (dọn dẹp), dùng âm づ chứ không phải ず.",
+      "relatedVocab": [
+        {
+          "word": "片付ける",
+          "reading": "かたづける",
+          "meaning_vi": "dọn dẹp"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N4-04",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 弟は【将来】医者になりたいと言っています。",
+      "targetWord": "将来",
+      "options": [
+        "しょうらい",
+        "しょうき",
+        "そうらい",
+        "じょうらい"
+      ],
+      "answer": "しょうらい",
+      "explanation": "将来 đọc là しょうらい (tương lai).",
+      "relatedVocab": [
+        {
+          "word": "将来",
+          "reading": "しょうらい",
+          "meaning_vi": "tương lai"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N3-01",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 自然な【笑顔】がすてきですね。",
+      "targetWord": "笑顔",
+      "options": [
+        "えがお",
+        "しょうがん",
+        "わらいがお",
+        "えかお"
+      ],
+      "answer": "えがお",
+      "explanation": "笑顔 đọc là えがお (nụ cười; 笑 đọc kun là え + 顔 biến âm がお).",
+      "relatedVocab": [
+        {
+          "word": "笑顔",
+          "reading": "えがお",
+          "meaning_vi": "khuôn mặt tươi cười"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N3-02",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: この問題について【議論】しましょう。",
+      "targetWord": "議論",
+      "options": [
+        "ぎろん",
+        "きろん",
+        "ぎおん",
+        "ぎょろん"
+      ],
+      "answer": "ぎろん",
+      "explanation": "議論 đọc là ぎろん (nghị luận = thảo luận, tranh luận).",
+      "relatedVocab": [
+        {
+          "word": "議論",
+          "reading": "ぎろん",
+          "meaning_vi": "thảo luận, tranh luận"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N3-03",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 天気が【回復】してきました。",
+      "targetWord": "回復",
+      "options": [
+        "かいふく",
+        "かいぶく",
+        "えふく",
+        "がいふく"
+      ],
+      "answer": "かいふく",
+      "explanation": "回復 đọc là かいふく (hồi phục).",
+      "relatedVocab": [
+        {
+          "word": "回復",
+          "reading": "かいふく",
+          "meaning_vi": "hồi phục"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N3-04",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: バスが【混雑】しています。",
+      "targetWord": "混雑",
+      "options": [
+        "こんざつ",
+        "こんさつ",
+        "ごんざつ",
+        "こんぞう"
+      ],
+      "answer": "こんざつ",
+      "explanation": "混雑 đọc là こんざつ (hỗn tạp = đông đúc, tắc nghẽn).",
+      "relatedVocab": [
+        {
+          "word": "混雑",
+          "reading": "こんざつ",
+          "meaning_vi": "đông đúc, ùn tắc"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N2-01",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 政府は新しい政策を【実施】した。",
+      "targetWord": "実施",
+      "options": [
+        "じっし",
+        "じつし",
+        "じっせ",
+        "しっし"
+      ],
+      "answer": "じっし",
+      "explanation": "実施 đọc là じっし (thực thi); âm じつ biến thành xúc âm じっ trước し.",
+      "relatedVocab": [
+        {
+          "word": "実施",
+          "reading": "じっし",
+          "meaning_vi": "thực hiện, thi hành"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N2-02",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 【慎重】に計画を進める必要がある。",
+      "targetWord": "慎重",
+      "options": [
+        "しんちょう",
+        "しんじゅう",
+        "じんちょう",
+        "しんおも"
+      ],
+      "answer": "しんちょう",
+      "explanation": "慎重 đọc là しんちょう (thận trọng).",
+      "relatedVocab": [
+        {
+          "word": "慎重",
+          "reading": "しんちょう",
+          "meaning_vi": "thận trọng"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N2-03",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 予算を【削減】することになった。",
+      "targetWord": "削減",
+      "options": [
+        "さくげん",
+        "しょうげん",
+        "さくけん",
+        "けずげん"
+      ],
+      "answer": "さくげん",
+      "explanation": "削減 đọc là さくげん (tước giảm = cắt giảm).",
+      "relatedVocab": [
+        {
+          "word": "削減",
+          "reading": "さくげん",
+          "meaning_vi": "cắt giảm"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N2-04",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 彼の説明は【矛盾】している。",
+      "targetWord": "矛盾",
+      "options": [
+        "むじゅん",
+        "ぼうじゅん",
+        "むしゅん",
+        "もじゅん"
+      ],
+      "answer": "むじゅん",
+      "explanation": "矛盾 đọc là むじゅん (mâu thuẫn).",
+      "relatedVocab": [
+        {
+          "word": "矛盾",
+          "reading": "むじゅん",
+          "meaning_vi": "mâu thuẫn"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N1-01",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 事態の悪化を【懸念】している。",
+      "targetWord": "懸念",
+      "options": [
+        "けねん",
+        "けんねん",
+        "きねん",
+        "ぎねん"
+      ],
+      "answer": "けねん",
+      "explanation": "懸念 đọc là けねん (huyền niệm = lo ngại, bận tâm).",
+      "relatedVocab": [
+        {
+          "word": "懸念",
+          "reading": "けねん",
+          "meaning_vi": "lo ngại, quan ngại"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N1-02",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 事実を【隠蔽】することは許されない。",
+      "targetWord": "隠蔽",
+      "options": [
+        "いんぺい",
+        "いんへい",
+        "おんぺい",
+        "かくぺい"
+      ],
+      "answer": "いんぺい",
+      "explanation": "隠蔽 đọc là いんぺい (ẩn tế = che giấu, bưng bít).",
+      "relatedVocab": [
+        {
+          "word": "隠蔽",
+          "reading": "いんぺい",
+          "meaning_vi": "che giấu, bưng bít"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N1-03",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 彼女は困難な状況を【克服】した。",
+      "targetWord": "克服",
+      "options": [
+        "こくふく",
+        "こくぶく",
+        "かつふく",
+        "ごくふく"
+      ],
+      "answer": "こくふく",
+      "explanation": "克服 đọc là こくふく (khắc phục).",
+      "relatedVocab": [
+        {
+          "word": "克服",
+          "reading": "こくふく",
+          "meaning_vi": "khắc phục, vượt qua"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V01-N1-04",
+      "module": "vocabulary",
+      "questionType": "V01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 証拠が【曖昧】で判断できない。",
+      "targetWord": "曖昧",
+      "options": [
+        "あいまい",
+        "あんまい",
+        "あいまつ",
+        "えんまい"
+      ],
+      "answer": "あいまい",
+      "explanation": "曖昧 đọc là あいまい (ái muội = mơ hồ, mập mờ).",
+      "relatedVocab": [
+        {
+          "word": "曖昧",
+          "reading": "あいまい",
+          "meaning_vi": "mơ hồ, không rõ ràng"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "kanji_reading"
+      ]
+    },
+    {
+      "id": "V02-N5-01",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: きのう新しい【くつ】を買いました。",
+      "options": [
+        "靴",
+        "鞄",
+        "傘",
+        "帽子"
+      ],
+      "answer": "靴",
+      "explanation": "くつ là 靴 (giày). 鞄 (かばん - cặp), 傘 (かさ - ô), 帽子 (ぼうし - mũ).",
+      "relatedVocab": [
+        {
+          "word": "靴",
+          "reading": "くつ",
+          "meaning_vi": "giày"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N5-02",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 来週の【げつようび】にテストがあります。",
+      "options": [
+        "月曜日",
+        "火曜日",
+        "水曜日",
+        "木曜日"
+      ],
+      "answer": "月曜日",
+      "explanation": "げつようび là 月曜日 (thứ Hai).",
+      "relatedVocab": [
+        {
+          "word": "月曜日",
+          "reading": "げつようび",
+          "meaning_vi": "thứ Hai"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N5-03",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 兄は【ぎんこう】で働いています。",
+      "options": [
+        "銀行",
+        "学校",
+        "病院",
+        "郵便局"
+      ],
+      "answer": "銀行",
+      "explanation": "ぎんこう là 銀行 (ngân hàng).",
+      "relatedVocab": [
+        {
+          "word": "銀行",
+          "reading": "ぎんこう",
+          "meaning_vi": "ngân hàng"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N4-01",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 荷物を【おく】りました。",
+      "options": [
+        "送",
+        "届",
+        "渡",
+        "運"
+      ],
+      "answer": "送",
+      "explanation": "おくる là 送る (gửi đi). 届ける (とどける), 渡す (わたす), 運ぶ (はこぶ).",
+      "relatedVocab": [
+        {
+          "word": "送る",
+          "reading": "おくる",
+          "meaning_vi": "gửi"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N4-02",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: この道は夜になると【きけん】です。",
+      "options": [
+        "危険",
+        "安全",
+        "安心",
+        "不便"
+      ],
+      "answer": "危険",
+      "explanation": "きけん là 危険 (nguy hiểm).",
+      "relatedVocab": [
+        {
+          "word": "危険",
+          "reading": "きけん",
+          "meaning_vi": "nguy hiểm"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N3-01",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 日本の文化に【きょうみ】があります。",
+      "options": [
+        "興味",
+        "意味",
+        "趣味",
+        "気持"
+      ],
+      "answer": "興味",
+      "explanation": "きょうみ là 興味 (hứng thú). Chú ý 趣味 là しゅみ (sở thích).",
+      "relatedVocab": [
+        {
+          "word": "興味",
+          "reading": "きょうみ",
+          "meaning_vi": "hứng thú"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N3-02",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 仕事が【いそが】しくて休めません。",
+      "options": [
+        "忙",
+        "忘",
+        "怒",
+        "悲"
+      ],
+      "answer": "忙",
+      "explanation": "いそがしい là 忙しい (bận rộn). 忘れる (わすれる - quên), 怒る (おこる - giận), 悲しい (かなしい - buồn).",
+      "relatedVocab": [
+        {
+          "word": "忙しい",
+          "reading": "いそがしい",
+          "meaning_vi": "bận rộn"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N2-01",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 新しい製品の【かいはつ】に成功した。",
+      "options": [
+        "開発",
+        "開拓",
+        "発見",
+        "発明"
+      ],
+      "answer": "開発",
+      "explanation": "かいはつ là 開発 (khai phát = phát triển sản phẩm/công nghệ).",
+      "relatedVocab": [
+        {
+          "word": "開発",
+          "reading": "かいはつ",
+          "meaning_vi": "phát triển, nghiên cứu phát triển"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V02-N2-02",
+      "module": "vocabulary",
+      "questionType": "V02",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 相手の意見を【そんちょう】するべきだ。",
+      "options": [
+        "尊重",
+        "尊敬",
+        "貴重",
+        "重要"
+      ],
+      "answer": "尊重",
+      "explanation": "そんちょう là 尊重 (tôn trọng ý kiến/quyền lợi). 尊敬 (そんけい) dùng để kính trọng người.",
+      "relatedVocab": [
+        {
+          "word": "尊重",
+          "reading": "そんちょう",
+          "meaning_vi": "tôn trọng"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "orthography"
+      ]
+    },
+    {
+      "id": "V03-N2-01",
+      "module": "vocabulary",
+      "questionType": "V03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp điền vào chỗ trống: この薬は子どもには（　　）効果が強すぎる。",
+      "options": [
+        "少々",
+        "大変",
+        "大",
+        "小"
+      ],
+      "answer": "少々",
+      "explanation": "少々 (しょうしょう) nghĩa là \"một chút, hơi\" đứng bổ nghĩa cho mức độ. Các lựa chọn khác không hợp cấu trúc/ý nghĩa ở vị trí này.",
+      "relatedVocab": [
+        {
+          "word": "少々",
+          "reading": "しょうしょう",
+          "meaning_vi": "một chút, hơi"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "word_formation"
+      ]
+    },
+    {
+      "id": "V03-N2-02",
+      "module": "vocabulary",
+      "questionType": "V03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn tiền tố/hậu tố đúng tạo thành từ hợp nghĩa: 駅の周辺は（　　）開発が進んでいる。",
+      "options": [
+        "再",
+        "未",
+        "無",
+        "不"
+      ],
+      "answer": "再",
+      "explanation": "再開発 (さいかいはつ = tái phát triển / quy hoạch lại khu vực) là từ ghép chuẩn JLPT N2.",
+      "relatedVocab": [
+        {
+          "word": "再開発",
+          "reading": "さいかいはつ",
+          "meaning_vi": "tái phát triển"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "word_formation"
+      ]
+    },
+    {
+      "id": "V03-N2-03",
+      "module": "vocabulary",
+      "questionType": "V03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn hậu tố đúng: この店の料理は見た（　　）がきれいだ。",
+      "options": [
+        "目",
+        "手",
+        "風",
+        "気"
+      ],
+      "answer": "目",
+      "explanation": "見た目 (みため) là danh từ ghép nghĩa là \"vẻ bề ngoài\".",
+      "relatedVocab": [
+        {
+          "word": "見た目",
+          "reading": "みため",
+          "meaning_vi": "vẻ bề ngoài"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "word_formation"
+      ]
+    },
+    {
+      "id": "V03-N2-04",
+      "module": "vocabulary",
+      "questionType": "V03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn tiền tố đúng: この書類は（　　）公開の情報なので、外に出さないでください。",
+      "options": [
+        "非",
+        "不",
+        "無",
+        "反"
+      ],
+      "answer": "非",
+      "explanation": "非公開 (ひこうかい = không công khai, bảo mật) đi với tiền tố 非.",
+      "relatedVocab": [
+        {
+          "word": "非公開",
+          "reading": "ひこうかい",
+          "meaning_vi": "không công khai"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "word_formation"
+      ]
+    },
+    {
+      "id": "V04-N5-01",
+      "module": "vocabulary",
+      "questionType": "V04",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp nhất: テストの（　　）、静かにしてください。",
+      "options": [
+        "あいだ",
+        "まえ",
+        "うえ",
+        "そと"
+      ],
+      "answer": "あいだ",
+      "explanation": "テストのあいだ = trong suốt thời gian làm bài kiểm tra.",
+      "relatedVocab": [
+        {
+          "word": "間",
+          "reading": "あいだ",
+          "meaning_vi": "trong khoảng thời gian"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "context"
+      ]
+    },
+    {
+      "id": "V04-N5-02",
+      "module": "vocabulary",
+      "questionType": "V04",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp nhất: このシャツは少し高いですから、（　　）シャツを見せてください。",
+      "options": [
+        "ほかの",
+        "あつい",
+        "おもい",
+        "ひろい"
+      ],
+      "answer": "ほかの",
+      "explanation": "ほかのシャツ = chiếc áo sơ mi khác.",
+      "relatedVocab": [
+        {
+          "word": "他の",
+          "reading": "ほかの",
+          "meaning_vi": "cái khác"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "context"
+      ]
+    },
+    {
+      "id": "V04-N4-01",
+      "module": "vocabulary",
+      "questionType": "V04",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp nhất: パソコンの（　　）が悪くて、動きません。",
+      "options": [
+        "調子",
+        "気持",
+        "健康",
+        "元気"
+      ],
+      "answer": "調子",
+      "explanation": "調子 (ちょうし) dùng cho cả sức khỏe lẫn tình trạng hoạt động của máy móc (パソコンの調子が悪い).",
+      "relatedVocab": [
+        {
+          "word": "調子",
+          "reading": "ちょうし",
+          "meaning_vi": "tình trạng, phong độ"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "context"
+      ]
+    },
+    {
+      "id": "V04-N3-01",
+      "module": "vocabulary",
+      "questionType": "V04",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp nhất: 雨が急に降ってきたので、木の下で（　　）雨宿りをした。",
+      "options": [
+        "しばらく",
+        "めったに",
+        "かならず",
+        "ちょうど"
+      ],
+      "answer": "しばらく",
+      "explanation": "しばらく = một lúc, một lát (trú mưa dưới gốc cây một lát).",
+      "relatedVocab": [
+        {
+          "word": "しばらく",
+          "reading": "しばらく",
+          "meaning_vi": "một lát, một lúc"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "context"
+      ]
+    },
+    {
+      "id": "V04-N2-01",
+      "module": "vocabulary",
+      "questionType": "V04",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp nhất: 長年の努力がついに（　　）、優勝を果たした。",
+      "options": [
+        "実って",
+        "育って",
+        "咲いて",
+        "伸びて"
+      ],
+      "answer": "実って",
+      "explanation": "努力が実る (どりょくがみのる) là cụm cố định nghĩa là \"nỗ lực đơm hoa kết trái\".",
+      "relatedVocab": [
+        {
+          "word": "実る",
+          "reading": "みのる",
+          "meaning_vi": "đơm trái, thành công"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "context"
+      ]
+    },
+    {
+      "id": "V04-N1-01",
+      "module": "vocabulary",
+      "questionType": "V04",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn từ thích hợp nhất: 調査の結果、当初の予想を（　　）事実が明らかになった。",
+      "options": [
+        "覆す",
+        "揺らす",
+        "脅かす",
+        "遮る"
+      ],
+      "answer": "覆す",
+      "explanation": "予想を覆す (よそうをくつがえす) = đảo ngược dự đoán ban đầu.",
+      "relatedVocab": [
+        {
+          "word": "覆す",
+          "reading": "くつがえす",
+          "meaning_vi": "đảo ngược, lật đổ"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "context"
+      ]
+    },
+    {
+      "id": "V05-N5-01",
+      "module": "vocabulary",
+      "questionType": "V05",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: わたしの部屋は【きたなくない】です。",
+      "options": [
+        "きれいです",
+        "ひろいです",
+        "あたらしいです",
+        "しずかです"
+      ],
+      "answer": "きれいです",
+      "explanation": "きたなくない (không bẩn) tương đương với きれい (sạch sẽ).",
+      "relatedVocab": [
+        {
+          "word": "汚い",
+          "reading": "きたない",
+          "meaning_vi": "bẩn"
+        },
+        {
+          "word": "綺麗",
+          "reading": "きれい",
+          "meaning_vi": "sạch sẽ, đẹp"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "V05-N4-01",
+      "module": "vocabulary",
+      "questionType": "V05",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 会議は【まもなく】始まります。",
+      "options": [
+        "もうすぐ",
+        "さっき",
+        "ときどき",
+        "だんだん"
+      ],
+      "answer": "もうすぐ",
+      "explanation": "まもなく (chẳng mấy chốc) đồng nghĩa với もうすぐ (sắp sửa).",
+      "relatedVocab": [
+        {
+          "word": "まもなく",
+          "reading": "まもなく",
+          "meaning_vi": "chẳng mấy chốc, sắp"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "V05-N3-01",
+      "module": "vocabulary",
+      "questionType": "V05",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 彼の話はいつも【大げさ】だ。",
+      "options": [
+        "実際より大きく言う",
+        "とても短い",
+        "わかりにくい",
+        "うそばかりだ"
+      ],
+      "answer": "実際より大きく言う",
+      "explanation": "大げさ (おおげさ = phóng đại) nghĩa là nói lớn hơn thực tế.",
+      "relatedVocab": [
+        {
+          "word": "大げさ",
+          "reading": "おおげさ",
+          "meaning_vi": "phóng đại, làm quá"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "V05-N2-01",
+      "module": "vocabulary",
+      "questionType": "V05",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 彼女は仕事に対してとても【熱心】だ。",
+      "options": [
+        "まじめに頑張っている",
+        "すぐに飽きてしまう",
+        "あまり興味がない",
+        "自信がない"
+      ],
+      "answer": "まじめに頑張っている",
+      "explanation": "熱心 (ねっしん = nhiệt tình, chuyên tâm) tương đương với cố gắng nghiêm túc.",
+      "relatedVocab": [
+        {
+          "word": "熱心",
+          "reading": "ねっしん",
+          "meaning_vi": "nhiệt tâm, hăng hái"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "V05-N1-01",
+      "module": "vocabulary",
+      "questionType": "V05",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 今回の計画は【無謀】だと言わざるを得ない。",
+      "options": [
+        "深く考えずに危険を冒す",
+        "緻密に計算されている",
+        "時代に合っている",
+        "費用がかかりすぎる"
+      ],
+      "answer": "深く考えずに危険を冒す",
+      "explanation": "無謀 (むぼう = liều lĩnh, thiếu suy xét) đồng nghĩa với hành động mạo hiểm không tính kỹ.",
+      "relatedVocab": [
+        {
+          "word": "無謀",
+          "reading": "むぼう",
+          "meaning_vi": "liều lĩnh, thiếu cân nhắc"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "paraphrase"
+      ]
+    },
+    {
+      "id": "V06-N4-01",
+      "module": "vocabulary",
+      "questionType": "V06",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn câu sử dụng từ「予定 (よてい)」đúng cách nhất:",
+      "options": [
+        "来月、京都へ旅行する予定です。",
+        "きのう、雨が降る予定でした。",
+        "このかばんはとても予定が高いです。",
+        "毎日7時に起きるように予定しています。"
+      ],
+      "answer": "来月、京都へ旅行する予定です。",
+      "explanation": "予定 (kế hoạch, dự định) dùng cho kế hoạch tương lai có chủ đích, không dùng cho thời tiết hay tính chất vật.",
+      "relatedVocab": [
+        {
+          "word": "予定",
+          "reading": "よてい",
+          "meaning_vi": "dự định, kế hoạch"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "usage"
+      ]
+    },
+    {
+      "id": "V06-N3-01",
+      "module": "vocabulary",
+      "questionType": "V06",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn câu sử dụng từ「せっかく」đúng cách nhất:",
+      "options": [
+        "せっかく日本へ来たのだから、富士山を見たい。",
+        "せっかく雨が降ったので、傘を買いました。",
+        "せっかく電車が遅れて、会議に遅刻しました。",
+        "せっかく財布をなくして、とても困っています。"
+      ],
+      "answer": "せっかく日本へ来たのだから、富士山を見たい。",
+      "explanation": "せっかく dùng cho cơ hội quý giá hoặc công sức bỏ ra, không dùng cho sự việc xui xẻo như mất ví hay trễ tàu.",
+      "relatedVocab": [
+        {
+          "word": "せっかく",
+          "reading": "せっかく",
+          "meaning_vi": "mất công, hiếm có dịp"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "usage"
+      ]
+    },
+    {
+      "id": "V06-N2-01",
+      "module": "vocabulary",
+      "questionType": "V06",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn câu sử dụng từ「手頃 (てごろ)」đúng cách nhất:",
+      "options": [
+        "この辺りは家賃が手頃で住みやすい。",
+        "彼の性格はとても手頃だ。",
+        "その問題は手頃に解決できないほど簡単だ。",
+        "手頃な山に登るのは危険が多い。"
+      ],
+      "answer": "この辺りは家賃が手頃で住みやすい。",
+      "explanation": "手頃 (てごろ = vừa tầm, phải chăng về giá cả/kích thước/mức độ) thường dùng như 手頃な値段 / 家賃が手頃.",
+      "relatedVocab": [
+        {
+          "word": "手頃",
+          "reading": "てごろ",
+          "meaning_vi": "vừa phải, phải chăng"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "usage"
+      ]
+    },
+    {
+      "id": "V06-N1-01",
+      "module": "vocabulary",
+      "questionType": "V06",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Chọn câu sử dụng từ「踏まえる (ふまえる)」đúng cách nhất:",
+      "options": [
+        "これまでの経験を踏まえて、新しい方針を決定した。",
+        "階段を踏み外して、足を踏まえてしまった。",
+        "この靴は履きやすくて、地面をしっかり踏まえる。",
+        "約束を踏まえて遅刻するわけにはいかない。"
+      ],
+      "answer": "これまでの経験を踏まえて、新しい方針を決定した。",
+      "explanation": "～を踏まえて (dựa trên, xuất phát từ căn cứ/kinh nghiệm nào đó) là cách dùng chuẩn mực của 踏まえる.",
+      "relatedVocab": [
+        {
+          "word": "踏まえる",
+          "reading": "ふまえる",
+          "meaning_vi": "dựa trên, cân nhắc trên cơ sở"
+        }
+      ],
+      "skillTags": [
+        "vocabulary",
+        "usage"
+      ]
+    },
+    {
+      "id": "G01-N5-01",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "きのうの夜、宿題を（　　）から寝ました。",
+      "options": [
+        "して",
+        "し",
+        "する",
+        "した"
+      ],
+      "answer": "して",
+      "explanation": "Mẫu「Vて + から」diễn tả trình tự hành động: sau khi làm bài tập xong rồi mới ngủ.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N5-02",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "ここに名前を（　　）ください。",
+      "options": [
+        "書いて",
+        "書く",
+        "書きます",
+        "書いた"
+      ],
+      "answer": "書いて",
+      "explanation": "Vて + ください dùng để yêu cầu lịch sự: Xin hãy viết tên vào đây.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N5-03",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "日曜日、友達と映画を（　　）に行きます。",
+      "options": [
+        "見",
+        "見る",
+        "見て",
+        "見た"
+      ],
+      "answer": "見",
+      "explanation": "Vます (bỏ ます) + に行く diễn tả mục đích di chuyển: đi để xem phim.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N4-01",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "日本へ来る前に、少し日本語を勉強して（　　）ほうがいいですよ。",
+      "options": [
+        "おいた",
+        "いた",
+        "みた",
+        "しまった"
+      ],
+      "answer": "おいた",
+      "explanation": "Vておく (để chuẩn bị trước cho một việc sắp tới) + ほうがいい: nên học chuẩn bị trước.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N4-02",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "この漢字は難しくて、何度練習しても覚え（　　）。",
+      "options": [
+        "られません",
+        "ません",
+        "させます",
+        "られます"
+      ],
+      "answer": "られません",
+      "explanation": "覚える (nhóm II) chuyển sang thể khả năng phủ định là 覚えられません (không thể nhớ nổi).",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N4-03",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "雨が降り（　　）から、傘を持って行きましょう。",
+      "options": [
+        "そうだ",
+        "ようだ",
+        "らしい",
+        "みたい"
+      ],
+      "answer": "そうだ",
+      "explanation": "Vます + そうだ diễn tả dấu hiệu sắp xảy ra dựa trên quan sát trực tiếp (\"trông có vẻ sắp mưa\").",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N3-01",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "時間がなかったので、朝ごはんを食べない（　　）会社へ行った。",
+      "options": [
+        "まま",
+        "うちに",
+        "ついでに",
+        "わりに"
+      ],
+      "answer": "まま",
+      "explanation": "Vない + まま diễn tả việc giữ nguyên trạng thái (chưa ăn sáng mà vẫn đi làm).",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N3-02",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "先生に推薦していただいた（　　）、希望の会社に就職できた。",
+      "options": [
+        "おかげで",
+        "せいで",
+        "ために",
+        "ばかりに"
+      ],
+      "answer": "おかげで",
+      "explanation": "～おかげで diễn tả nguyên nhân dẫn đến kết quả tích cực (\"nhờ có...\"). せいで dùng cho kết quả tiêu cực.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N3-03",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "この料理は見た目（　　）違って、食べてみるととてもおいしい。",
+      "options": [
+        "とは",
+        "には",
+        "では",
+        "へは"
+      ],
+      "answer": "とは",
+      "explanation": "N + とは違って / と違って: khác với vẻ bề ngoài.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N2-01",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "台風が近づく（　　）、風と雨が強くなってきた。",
+      "options": [
+        "につれて",
+        "にかわって",
+        "にくらべて",
+        "にとって"
+      ],
+      "answer": "につれて",
+      "explanation": "Vる + につれて: cùng với sự biến đổi của A, B cũng biến đổi theo.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N2-02",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "どんなに忙しくても、家族と話す時間だけは確保する（　　）。",
+      "options": [
+        "ようにしている",
+        "ことになっている",
+        "わけにはいかない",
+        "にすぎない"
+      ],
+      "answer": "ようにしている",
+      "explanation": "Vる + ようにしている: cố gắng duy trì thói quen hàng ngày.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N2-03",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "彼は経験が浅い（　　）、仕事がとても正確だ。",
+      "options": [
+        "わりに",
+        "せいで",
+        "とおりに",
+        "ばかりに"
+      ],
+      "answer": "わりに",
+      "explanation": "～わりに: tuy... nhưng lại... (kết quả vượt mong đợi so với điều kiện).",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N1-01",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "人々の価値観は時代と（　　）変化していくものだ。",
+      "options": [
+        "ともに",
+        "あいまって",
+        "よそに",
+        "はおろか"
+      ],
+      "answer": "ともに",
+      "explanation": "N + とともに: cùng với sự thay đổi của thời đại.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N1-02",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "締め切りが迫っていること（　　）、全員が夜遅くまで作業を続けた。",
+      "options": [
+        "とあって",
+        "にあって",
+        "とばかりに",
+        "ともなると"
+      ],
+      "answer": "とあって",
+      "explanation": "～とあって: vì lý do đặc biệt (hạn chót đang đến gần) nên mọi người làm việc muộn.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G01-N1-03",
+      "module": "grammar",
+      "questionType": "G01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "一度引き受けた以上、最後までやり遂げる（　　）。",
+      "options": [
+        "ほかはない",
+        "にたえない",
+        "どころではない",
+        "までもない"
+      ],
+      "answer": "ほかはない",
+      "explanation": "～ほかはない: không còn cách nào khác ngoài việc phải làm đến cùng.",
+      "skillTags": [
+        "grammar",
+        "sentential_1"
+      ]
+    },
+    {
+      "id": "G02-N5-01",
+      "module": "grammar",
+      "questionType": "G02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nわたしは ＿＿ ＿＿ ★ ＿＿ あります。",
+      "compositionParts": [
+        "が",
+        "日本",
+        "友達",
+        "に"
+      ],
+      "starSlot": 2,
+      "correctSequence": [
+        "日本",
+        "に",
+        "友達",
+        "が"
+      ],
+      "options": [
+        "が",
+        "日本",
+        "友達",
+        "に"
+      ],
+      "answer": "友達",
+      "explanation": "Câu hoàn chỉnh: わたしは【日本】【に】【友達】【が】あります。(Tôi có bạn ở Nhật). Vị trí ★ (thứ 3) là「友達」.",
+      "skillTags": [
+        "grammar",
+        "sentence_composition"
+      ]
+    },
+    {
+      "id": "G02-N5-02",
+      "module": "grammar",
+      "questionType": "G02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nこの ＿＿ ＿＿ ★ ＿＿ とても おいしいです。",
+      "compositionParts": [
+        "ケーキ",
+        "は",
+        "安くて",
+        "店の"
+      ],
+      "starSlot": 2,
+      "correctSequence": [
+        "店の",
+        "ケーキ",
+        "は",
+        "安くて"
+      ],
+      "options": [
+        "ケーキ",
+        "は",
+        "安くて",
+        "店の"
+      ],
+      "answer": "は",
+      "explanation": "Câu hoàn chỉnh: この【店の】【ケーキ】【は】【安くて】とてもおいしいです. Vị trí ★ (thứ 3) là「は」.",
+      "skillTags": [
+        "grammar",
+        "sentence_composition"
+      ]
+    },
+    {
+      "id": "G02-N4-01",
+      "module": "grammar",
+      "questionType": "G02",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\n来週の旅行の ＿＿ ＿＿ ★ ＿＿ 決めましょう。",
+      "compositionParts": [
+        "について",
+        "みんなで",
+        "話し合って",
+        "予定"
+      ],
+      "starSlot": 2,
+      "correctSequence": [
+        "予定",
+        "について",
+        "みんなで",
+        "話し合って"
+      ],
+      "options": [
+        "について",
+        "みんなで",
+        "話し合って",
+        "予定"
+      ],
+      "answer": "みんなで",
+      "explanation": "Câu hoàn chỉnh: 来週の旅行の【予定】【について】【みんなで】【話し合って】決めましょう. ★ là「みんなで」.",
+      "skillTags": [
+        "grammar",
+        "sentence_composition"
+      ]
+    },
+    {
+      "id": "G02-N3-01",
+      "module": "grammar",
+      "questionType": "G02",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\n母が ＿＿ ＿＿ ★ ＿＿ つもりだ。",
+      "compositionParts": [
+        "手紙を",
+        "くれた",
+        "大切に",
+        "読む"
+      ],
+      "starSlot": 2,
+      "correctSequence": [
+        "くれた",
+        "手紙を",
+        "大切に",
+        "読む"
+      ],
+      "options": [
+        "手紙を",
+        "くれた",
+        "大切に",
+        "読む"
+      ],
+      "answer": "大切に",
+      "explanation": "Câu hoàn chỉnh: 母が【くれた】【手紙を】【大切に】【読む】つもりだ. ★ là「大切に」.",
+      "skillTags": [
+        "grammar",
+        "sentence_composition"
+      ]
+    },
+    {
+      "id": "G02-N2-01",
+      "module": "grammar",
+      "questionType": "G02",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\n今回の失敗は ＿＿ ＿＿ ★ ＿＿ 起きないだろう。",
+      "compositionParts": [
+        "気をつければ",
+        "二度と",
+        "原因さえ",
+        "はっきりすれば"
+      ],
+      "starSlot": 2,
+      "correctSequence": [
+        "原因さえ",
+        "はっきりすれば",
+        "気をつければ",
+        "二度と"
+      ],
+      "options": [
+        "気をつければ",
+        "二度と",
+        "原因さえ",
+        "はっきりすれば"
+      ],
+      "answer": "気をつければ",
+      "explanation": "Câu hoàn chỉnh: 今回の失敗は【原因さえ】【はっきりすれば】【気をつければ】【二度と】起きないだろう. ★ là「気をつければ」.",
+      "skillTags": [
+        "grammar",
+        "sentence_composition"
+      ]
+    },
+    {
+      "id": "G02-N1-01",
+      "module": "grammar",
+      "questionType": "G02",
+      "jlptLevel": "N1",
+      "status": "published",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nこの計画は ＿＿ ＿＿ ★ ＿＿ 得ない。",
+      "compositionParts": [
+        "見直しを",
+        "現状を",
+        "余儀なくされ",
+        "踏まえれば"
+      ],
+      "starSlot": 2,
+      "correctSequence": [
+        "現状を",
+        "踏まえれば",
+        "見直しを",
+        "余儀なくされ"
+      ],
+      "options": [
+        "見直しを",
+        "現状を",
+        "余儀なくされ",
+        "踏まえれば"
+      ],
+      "answer": "見直しを",
+      "explanation": "Câu hoàn chỉnh: この計画は【現状を】【踏まえれば】【見直しを】【余儀なくされ】得ない. ★ là「見直しを」.",
+      "skillTags": [
+        "grammar",
+        "sentence_composition"
+      ]
+    },
+    {
+      "id": "G03-N5-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "GP-N5-01",
+      "blankIndex": 1,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "options": [
+        "行きました",
+        "行きます",
+        "行って",
+        "行かない"
+      ],
+      "answer": "行きました",
+      "explanation": "Đoạn văn mở đầu bằng 先週の日曜日 (Chủ nhật tuần trước - quá khứ), nên động từ phải chia ở thì quá khứ 行きました.",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N5-02",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "GP-N5-01",
+      "blankIndex": 2,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "options": [
+        "ありました",
+        "いました",
+        "しました",
+        "なりました"
+      ],
+      "answer": "ありました",
+      "explanation": "桜の木 (cây hoa anh đào) là thực vật không tự di chuyển, dùng あります (ở quá khứ là ありました).",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N5-03",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "GP-N5-01",
+      "blankIndex": 3,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 3 】 trong đoạn văn:",
+      "options": [
+        "が",
+        "から",
+        "ので",
+        "と"
+      ],
+      "answer": "が",
+      "explanation": "Hai vế tương phản nhẹ: \"Hoa rất đẹp NHƯNG người rất đông\" -> liên từ が.",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N4-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "passageId": "GP-N4-01",
+      "blankIndex": 1,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "options": [
+        "困りました",
+        "困ります",
+        "困っていました",
+        "困ってあります"
+      ],
+      "answer": "困りました",
+      "explanation": "最初は...話せなくて困りました (Lúc đầu không nói thạo tiếng Nhật nên đã gặp khó khăn).",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N4-02",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "passageId": "GP-N4-01",
+      "blankIndex": 2,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "options": [
+        "くれた",
+        "あげた",
+        "もらった",
+        "やった"
+      ],
+      "answer": "くれた",
+      "explanation": "Chủ ngữ là 店長 (người khác làm cho mình) nên dùng てくれた.",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N4-03",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "passageId": "GP-N4-01",
+      "blankIndex": 3,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 3 】 trong đoạn văn:",
+      "options": [
+        "なりました",
+        "しました",
+        "いました",
+        "おきました"
+      ],
+      "answer": "なりました",
+      "explanation": "できるようになる (đã trở nên có thể làm được) -> ようになりました.",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N3-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "GP-N3-01",
+      "blankIndex": 1,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "options": [
+        "と言われている",
+        "と言われてみる",
+        "と言っておく",
+        "と言ってしまう"
+      ],
+      "answer": "と言われている",
+      "explanation": "～と言われている diễn tả nhận định chung trong xã hội (\"người ta nói rằng...\").",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N3-02",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "GP-N3-01",
+      "blankIndex": 2,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "options": [
+        "伴って",
+        "対して",
+        "よって",
+        "比べて"
+      ],
+      "answer": "伴って",
+      "explanation": "普及に伴って (cùng với sự phổ cập của smartphone).",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N3-03",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "GP-N3-01",
+      "blankIndex": 3,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 3 】 trong đoạn văn:",
+      "options": [
+        "はずだ",
+        "せいだ",
+        "わけがない",
+        "ばかりだ"
+      ],
+      "answer": "はずだ",
+      "explanation": "～はずだ khẳng định suy luận hợp lý của tác giả: chắc chắn có hiệu quả rèn luyện tư duy.",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N2-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "passageId": "GP-N2-01",
+      "blankIndex": 1,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "options": [
+        "一方で",
+        "おかげで",
+        "したがって",
+        "ところが"
+      ],
+      "answer": "一方で",
+      "explanation": "～一方で nối hai mặt đối lập của cùng một vấn đề (một mặt tiết kiệm thời gian đi lại, mặt khác khó tách bạch công việc-cuộc sống).",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N2-02",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "passageId": "GP-N2-01",
+      "blankIndex": 2,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "options": [
+        "上でも",
+        "どころか",
+        "ものなら",
+        "うちに"
+      ],
+      "answer": "上でも",
+      "explanation": "Vる + 上でも (ngay cả xét trên phương diện nâng cao năng suất).",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N1-01",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N1",
+      "status": "published",
+      "passageId": "GP-N1-01",
+      "blankIndex": 1,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "options": [
+        "ゆえに",
+        "のみならず",
+        "といえども",
+        "ながらも"
+      ],
+      "answer": "ゆえに",
+      "explanation": "N + ゆえに (vì nguyên nhân thiếu người kế thừa -> đang đối mặt nguy cơ).",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G03-N1-02",
+      "module": "grammar",
+      "questionType": "G03",
+      "jlptLevel": "N1",
+      "status": "published",
+      "passageId": "GP-N1-01",
+      "blankIndex": 2,
+      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "options": [
+        "にとどまらず",
+        "にいたっては",
+        "を皮切りに",
+        "かたわら"
+      ],
+      "answer": "にとどまらず",
+      "explanation": "～にとどまらず: không chỉ dừng lại ở việc mô phỏng hình thức mà còn tái diễn giải phù hợp đời sống hiện đại.",
+      "skillTags": [
+        "grammar",
+        "text_grammar"
+      ]
+    },
+    {
+      "id": "G04-N5-01",
+      "module": "grammar",
+      "questionType": "G04",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "で",
+      "prompt": "Chọn trợ từ đúng: 図書館（　　）日本語を勉強します。",
+      "options": [
+        "で",
+        "に",
+        "へ",
+        "を"
+      ],
+      "answer": "で",
+      "explanation": "勉強します là hành động diễn ra tại địa điểm nên dùng trợ từ で (không dùng に vì に chỉ sự tồn tại tĩnh).",
+      "skillTags": [
+        "grammar",
+        "particle"
+      ]
+    },
+    {
+      "id": "G04-N4-01",
+      "module": "grammar",
+      "questionType": "G04",
+      "jlptLevel": "N4",
+      "status": "published",
+      "particleFocus": "までに",
+      "prompt": "Chọn trợ từ đúng: 金曜日（　　）レポートを出してください。",
+      "options": [
+        "までに",
+        "まで",
+        "にで",
+        "へ"
+      ],
+      "answer": "までに",
+      "explanation": "Nộp báo cáo là hành động hoàn tất một lần trước hạn chót, nên dùng までに (deadline), khác với まで (liên tục).",
+      "skillTags": [
+        "grammar",
+        "particle"
+      ]
+    },
+    {
+      "id": "G05-N5-01",
+      "module": "grammar",
+      "questionType": "G05",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chia động từ「待つ (まつ)」sang thể て:",
+      "options": [
+        "待って",
+        "待いて",
+        "待んで",
+        "待して"
+      ],
+      "answer": "待って",
+      "explanation": "Động từ nhóm I kết thúc bằng つ chia thể て là って: 待つ → 待って.",
+      "skillTags": [
+        "grammar",
+        "verb_conjugation"
+      ]
+    },
+    {
+      "id": "G05-N4-01",
+      "module": "grammar",
+      "questionType": "G05",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chia động từ「読む」sang thể bị động sai khiến (使役受身):",
+      "options": [
+        "読ませられる",
+        "読まれる",
+        "読ませる",
+        "読める"
+      ],
+      "answer": "読ませられる",
+      "explanation": "読む → 読ませる (sai khiến) → 読ませられる (bị bắt phải đọc).",
+      "skillTags": [
+        "grammar",
+        "verb_conjugation"
+      ]
+    },
+    {
+      "id": "G06-N5-01",
+      "module": "grammar",
+      "questionType": "G06",
+      "jlptLevel": "N5",
+      "status": "published",
+      "prompt": "Chia tính từ đuôi い「いい (tốt)」sang dạng phủ định quá khứ:",
+      "options": [
+        "よくなかった",
+        "いくなかった",
+        "いいじゃなかった",
+        "よかったです"
+      ],
+      "answer": "よくなかった",
+      "explanation": "いい là tính từ bất quy tắc: gốc biến đổi thành よ- → よくない → よくなかった.",
+      "skillTags": [
+        "grammar",
+        "adjective_conjugation"
+      ]
+    },
+    {
+      "id": "G06-N4-01",
+      "module": "grammar",
+      "questionType": "G06",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chuyển tính từ đuôi な「静かだ」sang trạng từ bổ nghĩa động từ: 部屋が（　　）なりました。",
+      "options": [
+        "静かに",
+        "静かで",
+        "静かく",
+        "静かな"
+      ],
+      "answer": "静かに",
+      "explanation": "Tính từ な + に + なる: 静かになる (trở nên yên tĩnh).",
+      "skillTags": [
+        "grammar",
+        "adjective_conjugation"
+      ]
+    },
+    {
+      "id": "G07-N3-01",
+      "module": "grammar",
+      "questionType": "G07",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Phân biệt「うちに」và「あいだに」: 子どもが寝ている（　　）、掃除をしてしまおう。",
+      "options": [
+        "あいだに",
+        "ながら",
+        "ために",
+        "わりに"
+      ],
+      "answer": "あいだに",
+      "explanation": "～あいだに diễn tả hành động hoàn tất trong lúc trạng thái khác đang diễn ra (\"trong lúc con đang ngủ\").",
+      "skillTags": [
+        "grammar",
+        "grammar_comparison"
+      ]
+    },
+    {
+      "id": "G07-N2-01",
+      "module": "grammar",
+      "questionType": "G07",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Phân biệt「わけがない」và「わけではない」: こんな簡単な漢字が読めない（　　）。",
+      "options": [
+        "わけがない",
+        "わけではない",
+        "わけにはいかない",
+        "わけだ"
+      ],
+      "answer": "わけがない",
+      "explanation": "～わけがない = \"không đời nào có chuyện...\" (phủ định hoàn toàn khả năng). わけではない = \"không hẳn là...\".",
+      "skillTags": [
+        "grammar",
+        "grammar_comparison"
+      ]
+    },
+    {
+      "id": "G08-N4-01",
+      "module": "grammar",
+      "questionType": "G08",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Tìm câu SAI ngữ pháp trong các câu sau:",
+      "options": [
+        "きのう、雨が降ったそうですか。",
+        "明日は雨が降るそうです。",
+        "このケーキはおいしそうですね。",
+        "あそこに人が大勢並んでいます。"
+      ],
+      "answer": "きのう、雨が降ったそうですか。",
+      "explanation": "Mẫu truyền đạt「～そうだ」(nghe nói) không dùng ở dạng câu hỏi「～そうですか」.",
+      "skillTags": [
+        "grammar",
+        "error_correction"
+      ]
+    },
+    {
+      "id": "G08-N3-01",
+      "module": "grammar",
+      "questionType": "G08",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Tìm câu SAI ngữ pháp trong các câu sau:",
+      "options": [
+        "先生、お荷物をお運びしましょうか。",
+        "明日、社長が東京へおいでになります。",
+        "昨日の映画はとても見がいがありました。",
+        "田中先生に辞書をおいただきしました。"
+      ],
+      "answer": "田中先生に辞書をおいただきしました。",
+      "explanation": "いただく bản thân đã là khiêm nhường ngữ của もらう, KHÔNG ghép thêm お～する thành おいただきしました.",
+      "skillTags": [
+        "grammar",
+        "error_correction"
+      ]
+    },
+    {
+      "id": "G09-N4-01",
+      "module": "grammar",
+      "questionType": "G09",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn câu tương đương nghĩa với:「毎日練習すれば、上手になりますよ。」",
+      "options": [
+        "毎日練習しない限り、上手になりませんよ。",
+        "毎日練習したせいで、上手になりましたよ。",
+        "毎日練習したのに、上手になりませんでした。",
+        "毎日練習するどころか、上手になりました。"
+      ],
+      "answer": "毎日練習しない限り、上手になりませんよ。",
+      "explanation": "Nếu luyện mỗi ngày sẽ giỏi = Trừ phi luyện mỗi ngày, nếu không sẽ không giỏi (～ない限り).",
+      "skillTags": [
+        "grammar",
+        "sentence_transformation"
+      ]
+    },
+    {
+      "id": "G09-N2-01",
+      "module": "grammar",
+      "questionType": "G09",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn câu có ý nghĩa tương đương:「その知らせを聞いて、思わず涙が出た。」",
+      "options": [
+        "その知らせを聞いたとたん、涙が出ずにはいられなかった。",
+        "その知らせを聞いても、涙が出るはずがなかった。",
+        "その知らせを聞くたびに、涙を我慢することにした。",
+        "その知らせを聞いたばかりに、泣くのをやめた。"
+      ],
+      "answer": "その知らせを聞いたとたん、涙が出ずにはいられなかった。",
+      "explanation": "思わず涙が出た (bất giác rơi nước mắt) tương đương với ～ずにはいられなかった (không thể kiềm được nước mắt).",
+      "skillTags": [
+        "grammar",
+        "sentence_transformation"
+      ]
+    },
+    {
+      "id": "G10-N4-01",
+      "module": "grammar",
+      "questionType": "G10",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Ngữ cảnh: Bạn muốn mượn bút của tiền bối ở công ty. Câu nào tự nhiên và lịch sự nhất?",
+      "options": [
+        "すみません、ペンをお借りしてもよろしいでしょうか。",
+        "すみません、ペンを貸してください。",
+        "ペンを借りてあげてもいいですか。",
+        "ペンを貸してもらえませんか。"
+      ],
+      "answer": "すみません、ペンをお借りしてもよろしいでしょうか。",
+      "explanation": "Với cấp trên/tiền bối trong công ty, dùng お借りしてもよろしいでしょうか (khiêm nhường + xin phép trang trọng) là phù hợp nhất.",
+      "skillTags": [
+        "grammar",
+        "contextual_grammar"
+      ]
+    },
+    {
+      "id": "G10-N2-01",
+      "module": "grammar",
+      "questionType": "G10",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Ngữ cảnh: Nhân viên trả lời khách hàng khi sản phẩm tạm hết hàng.",
+      "options": [
+        "申し訳ございませんが、ただいま在庫を切らしております。",
+        "すみません、今その商品は売り切れちゃいました。",
+        "残念ですが、店に商品がないことになっています。",
+        "申し訳ないですが、買うことができませんよ。"
+      ],
+      "answer": "申し訳ございませんが、ただいま在庫を切らしております。",
+      "explanation": "Câu kính ngữ thương mại chuẩn mực khi báo hết hàng với khách.",
+      "skillTags": [
+        "grammar",
+        "contextual_grammar"
+      ]
+    },
+    {
+      "id": "G11-N3-01",
+      "module": "grammar",
+      "questionType": "G11",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn kết hợp ngữ pháp đúng: この薬は（　　）、子どもには飲ませないほうがいい。",
+      "options": [
+        "苦いだけでなく、強すぎるため",
+        "苦いうちに、強すぎるから",
+        "苦いわりに、強すぎるせいで",
+        "苦いまま、強すぎると"
+      ],
+      "answer": "苦いだけでなく、強すぎるため",
+      "explanation": "Kết hợp「～だけでなく」(không chỉ đắng) +「～ため」(vì quá mạnh nên...).",
+      "skillTags": [
+        "grammar",
+        "grammar_combination"
+      ]
+    },
+    {
+      "id": "G11-N2-01",
+      "module": "grammar",
+      "questionType": "G11",
+      "jlptLevel": "N2",
+      "status": "published",
+      "prompt": "Chọn kết hợp ngữ pháp đúng: 仕事が忙しい（　　）、健康管理をおろそかに（　　）。",
+      "options": [
+        "からといって ／ するわけにはいかない",
+        "からには ／ しないはずがない",
+        "にもかかわらず ／ することはない",
+        "わりに ／ したにすぎない"
+      ],
+      "answer": "からといって ／ するわけにはいかない",
+      "explanation": "Kết hợp「～からといって～わけにはいかない」: Không thể chỉ vì bận rộn mà lơ là việc quản lý sức khỏe.",
+      "skillTags": [
+        "grammar",
+        "grammar_combination"
+      ]
+    },
+    {
+      "id": "G12-N4-01",
+      "module": "grammar",
+      "questionType": "G12",
+      "jlptLevel": "N4",
+      "status": "published",
+      "prompt": "Chọn dạng điều kiện đúng: 春に（　　）、桜が咲きます。",
+      "options": [
+        "なると",
+        "なるなら",
+        "なっては",
+        "なっても"
+      ],
+      "answer": "なると",
+      "explanation": "Hiện tượng tự nhiên tất yếu (cứ đến mùa xuân thì hoa anh đào nở) dùng điều kiện「と」.",
+      "skillTags": [
+        "grammar",
+        "conditional_grammar"
+      ]
+    },
+    {
+      "id": "G12-N3-01",
+      "module": "grammar",
+      "questionType": "G12",
+      "jlptLevel": "N3",
+      "status": "published",
+      "prompt": "Chọn dạng điều kiện đúng khi đưa lời khuyên dựa trên điều người nghe vừa nói: A「来月京都へ行くんです。」 B「京都へ行く（　　）、清水寺がおすすめですよ。」",
+      "options": [
+        "なら",
+        "と",
+        "ば",
+        "たら"
+      ],
+      "answer": "なら",
+      "explanation": "「なら」dùng để tiếp nhận thông tin/ý định của đối phương (\"Nếu bạn đi Kyoto thì...\") rồi đưa ra lời khuyên.",
+      "skillTags": [
+        "grammar",
+        "conditional_grammar"
+      ]
+    },
+    {
+      "id": "P01-N5-01",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "を",
+      "prompt": "Chọn trợ từ thích hợp: 毎朝、７時にパン（　　）食べます。",
+      "options": [
+        "を",
+        "に",
+        "で",
+        "へ"
+      ],
+      "answer": "を",
+      "explanation": "を đánh dấu tân ngữ trực tiếp của ngoại động từ 食べます (ăn bánh mì).",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N5"
+      ]
+    },
+    {
+      "id": "P01-N5-02",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "も",
+      "prompt": "Chọn trợ từ thích hợp: 田中さんは学生です。ミラーさん（　　）学生です。",
+      "options": [
+        "も",
+        "を",
+        "に",
+        "で"
+      ],
+      "answer": "も",
+      "explanation": "も nghĩa là \"cũng\", thay thế は khi có đối tượng tương đồng đứng sau.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N5"
+      ]
+    },
+    {
+      "id": "P01-N5-03",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "の",
+      "prompt": "Chọn trợ từ thích hợp: これはわたし（　　）日本語の辞書です。",
+      "options": [
+        "の",
+        "を",
+        "へ",
+        "で"
+      ],
+      "answer": "の",
+      "explanation": "の nối hai danh từ chỉ sự sở hữu (\"từ điển tiếng Nhật của tôi\").",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N5"
+      ]
+    },
+    {
+      "id": "P01-N5-04",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "ね",
+      "prompt": "Chọn trợ từ cuối câu (nhấn mạnh đồng cảm/xác nhận): 今日はとても寒いですね。― ええ、本当に寒い（　　）。",
+      "options": [
+        "ですね",
+        "を",
+        "へ",
+        "から"
+      ],
+      "answer": "ですね",
+      "explanation": "ね cuối câu dùng để chia sẻ cảm nhận chung và đồng tình với người nói.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N5"
+      ]
+    },
+    {
+      "id": "P01-N5-05",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "よ",
+      "prompt": "Chọn trợ từ cuối câu khi thông báo thông tin người nghe chưa biết: A「この電車は新宿へ行きますか。」 B「いいえ、行きません（　　）。」",
+      "options": [
+        "よ",
+        "か",
+        "ね",
+        "や"
+      ],
+      "answer": "よ",
+      "explanation": "よ cuối câu nhấn mạnh thông tin mới/lưu ý cho người nghe biết.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N5"
+      ]
+    },
+    {
+      "id": "P01-N4-01",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "particleFocus": "でも",
+      "prompt": "Chọn trợ từ gợi ý nhẹ nhàng: ちょっと疲れましたね。コーヒー（　　）飲みませんか。",
+      "options": [
+        "でも",
+        "しか",
+        "より",
+        "ほど"
+      ],
+      "answer": "でも",
+      "explanation": "N + でも đưa ra một gợi ý ví dụ (\"uống cà phê hay gì đó nhé?\").",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N4"
+      ]
+    },
+    {
+      "id": "P01-N4-02",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "particleFocus": "より",
+      "prompt": "Chọn trợ từ so sánh hơn: 飛行機は新幹線（　　）速いです。",
+      "options": [
+        "より",
+        "ほど",
+        "だけ",
+        "しか"
+      ],
+      "answer": "より",
+      "explanation": "A は B より [tính từ] = A hơn B (Máy bay nhanh hơn Shinkansen).",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N4"
+      ]
+    },
+    {
+      "id": "P01-N4-03",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "particleFocus": "ほど",
+      "prompt": "Chọn trợ từ so sánh không bằng: 今年の冬は去年（　　）寒くないです。",
+      "options": [
+        "ほど",
+        "より",
+        "だけ",
+        "など"
+      ],
+      "answer": "ほど",
+      "explanation": "A は B ほど [tính từ phủ định] = A không ... bằng B.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N4"
+      ]
+    },
+    {
+      "id": "P01-N4-04",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "particleFocus": "について",
+      "prompt": "Chọn trợ từ đúng: 日本の経済（　　）本を読んでいます。",
+      "options": [
+        "についての",
+        "だけの",
+        "ほどの",
+        "しかの"
+      ],
+      "answer": "についての",
+      "explanation": "N + についての + N = quyển sách viết VỀ kinh tế Nhật Bản.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N4"
+      ]
+    },
+    {
+      "id": "P01-N3-01",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "particleFocus": "によって",
+      "prompt": "Chọn cụm trợ từ đúng: 習慣は国（　　）異なります。",
+      "options": [
+        "によって",
+        "にとって",
+        "として",
+        "に比べて"
+      ],
+      "answer": "によって",
+      "explanation": "N + によって異なる = tùy theo từng quốc gia mà khác nhau.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N3"
+      ]
+    },
+    {
+      "id": "P01-N3-02",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "particleFocus": "にとって",
+      "prompt": "Chọn cụm trợ từ đúng: 留学生（　　）、敬語はとても難しい。",
+      "options": [
+        "にとって",
+        "に対して",
+        "によって",
+        "として"
+      ],
+      "answer": "にとって",
+      "explanation": "～にとって đánh dấu lập trường đánh giá: \"Đối với du học sinh mà nói, kính ngữ rất khó\".",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N3"
+      ]
+    },
+    {
+      "id": "P01-N3-03",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "particleFocus": "に対して",
+      "prompt": "Chọn cụm trợ từ đúng: お客様（　　）丁寧な言葉を使うべきだ。",
+      "options": [
+        "に対して",
+        "にとって",
+        "として",
+        "に比べて"
+      ],
+      "answer": "に対して",
+      "explanation": "～に対して chỉ đối tượng hướng tới của hành động/thái độ (\"đối với khách hàng\").",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N3"
+      ]
+    },
+    {
+      "id": "P01-N3-04",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "particleFocus": "として",
+      "prompt": "Chọn cụm trợ từ đúng: 彼はボランティア（　　）地域で活動している。",
+      "options": [
+        "として",
+        "にとって",
+        "に対して",
+        "に関して"
+      ],
+      "answer": "として",
+      "explanation": "N + として = với tư cách là tình nguyện viên.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N3"
+      ]
+    },
+    {
+      "id": "P01-N3-05",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "particleFocus": "に関して",
+      "prompt": "Chọn cụm trợ từ đúng: この計画（　　）質問がある方は手を挙げてください。",
+      "options": [
+        "に関して",
+        "にとって",
+        "に比べて",
+        "として"
+      ],
+      "answer": "に関して",
+      "explanation": "～に関して = liên quan đến (kế hoạch này), sắc thái trang trọng hơn について.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N3"
+      ]
+    },
+    {
+      "id": "P01-N3-06",
+      "module": "particle",
+      "questionType": "P01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "particleFocus": "に比べて",
+      "prompt": "Chọn cụm trợ từ đúng: 都会（　　）、田舎は物価が安いです。",
+      "options": [
+        "に比べて",
+        "にとって",
+        "に対して",
+        "として"
+      ],
+      "answer": "に比べて",
+      "explanation": "～に比べて = so với (đô thị), nông thôn giá cả rẻ hơn.",
+      "skillTags": [
+        "particle",
+        "P01",
+        "N3"
+      ]
+    },
+    {
+      "id": "P02-N5-01",
+      "module": "particle",
+      "questionType": "P02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "interaction": "multi_blank",
+      "prompt": "Điền các trợ từ thích hợp vào 3 chỗ trống:\n毎日、9時 [1] 5時 [2] 会社 [3] 働きます。",
+      "blanks": [
+        {
+          "id": 1,
+          "options": [
+            "から",
+            "まで",
+            "に",
+            "を"
+          ],
+          "answer": "から"
+        },
+        {
+          "id": 2,
+          "options": [
+            "まで",
+            "から",
+            "で",
+            "へ"
+          ],
+          "answer": "まで"
+        },
+        {
+          "id": 3,
+          "options": [
+            "で",
+            "に",
+            "を",
+            "へ"
+          ],
+          "answer": "で"
+        }
+      ],
+      "explanation": "9時【から】5時【まで】= từ 9 giờ đến 5 giờ; 会社【で】働きます = làm việc TẠI công ty (địa điểm hành động dùng で).",
+      "skillTags": [
+        "particle",
+        "P02",
+        "N5"
+      ]
+    },
+    {
+      "id": "P02-N4-01",
+      "module": "particle",
+      "questionType": "P02",
+      "jlptLevel": "N4",
+      "status": "published",
+      "interaction": "multi_blank",
+      "prompt": "Điền các trợ từ thích hợp vào 2 chỗ trống:\n会議 [1] ついての資料は、明日 [2] 出してください。",
+      "blanks": [
+        {
+          "id": 1,
+          "options": [
+            "に",
+            "を",
+            "で",
+            "へ"
+          ],
+          "answer": "に"
+        },
+        {
+          "id": 2,
+          "options": [
+            "までに",
+            "まで",
+            "から",
+            "より"
+          ],
+          "answer": "までに"
+        }
+      ],
+      "explanation": "会議【に】ついて (về cuộc họp) và 明日【までに】出してください (nộp trước hạn chót ngày mai).",
+      "skillTags": [
+        "particle",
+        "P02",
+        "N4"
+      ]
+    },
+    {
+      "id": "P03-wa-ga-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "contrastPair": "wa-ga",
+      "particleFocus": "が",
+      "disambiguatingContext": "Từ để hỏi ở vị trí chủ ngữ bắt buộc dùng が.",
+      "prompt": "Phân biệt は / が: A「明日のパーティーに誰（　　）来ますか。」 B「山田さんが来ます。」",
+      "options": [
+        "が",
+        "は",
+        "を",
+        "に"
+      ],
+      "answer": "が",
+      "explanation": "Từ nghi vấn (誰・何・どれ) làm chủ ngữ luôn đi với が, không dùng は.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "wa-ga"
+      ]
+    },
+    {
+      "id": "P03-wa-ga-02",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "contrastPair": "wa-ga",
+      "particleFocus": "は",
+      "disambiguatingContext": "So sánh đối lập hai đối tượng rõ ràng: tôi thích A, nhưng không thích B.",
+      "prompt": "Phân biệt は / が (Đối chiếu): コーヒーは飲みますが、紅茶（　　）飲みません。",
+      "options": [
+        "は",
+        "が",
+        "に",
+        "で"
+      ],
+      "answer": "は",
+      "explanation": "Khi đối lập hai vế (\"cà phê thì uống, còn hồng trà thì không\"), dùng trợ từ tương phản は.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "wa-ga"
+      ]
+    },
+    {
+      "id": "P03-ni-de-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "contrastPair": "ni-de",
+      "particleFocus": "に",
+      "disambiguatingContext": "Động từ tồn tại います chỉ vị trí tĩnh.",
+      "prompt": "Phân biệt に / で: 教室の中（　　）学生が十人います。",
+      "options": [
+        "に",
+        "で",
+        "を",
+        "へ"
+      ],
+      "answer": "に",
+      "explanation": "います / あります chỉ sự tồn tại tĩnh ở một nơi -> bắt buộc dùng に.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "ni-de"
+      ]
+    },
+    {
+      "id": "P03-ni-he-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "contrastPair": "ni-he",
+      "particleFocus": "に",
+      "disambiguatingContext": "Chỉ mục đích trước động từ di chuyển Vます+に行く.",
+      "prompt": "Phân biệt に / へ: 午後、スーパーへ野菜を買い（　　）行きます。",
+      "options": [
+        "に",
+        "へ",
+        "で",
+        "を"
+      ],
+      "answer": "に",
+      "explanation": "Mẫu Vます + に + 行く/来る/帰る chỉ mục đích di chuyển bắt buộc dùng に, KHÔNG dùng へ.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "ni-he"
+      ]
+    },
+    {
+      "id": "P03-wo-ga-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "contrastPair": "wo-ga",
+      "particleFocus": "が",
+      "disambiguatingContext": "Tự động từ 開く (cửa tự mở / mở sẵn).",
+      "prompt": "Phân biệt を / が: あっ、ドア（　　）開きましたよ。",
+      "options": [
+        "が",
+        "を",
+        "で",
+        "に"
+      ],
+      "answer": "が",
+      "explanation": "開く (あく) là tự động từ (cửa mở ra), chủ thể chịu trạng thái đi với が. Ngoại động từ 開ける mới dùng を.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "wo-ga"
+      ]
+    },
+    {
+      "id": "P03-to-ya-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N5",
+      "status": "published",
+      "contrastPair": "to-ya",
+      "particleFocus": "や",
+      "disambiguatingContext": "Có từ など (vân vân) đi kèm liệt kê không đầy đủ.",
+      "prompt": "Phân biệt と / や: 机の上にペン（　　）ノートなどがあります。",
+      "options": [
+        "や",
+        "と",
+        "も",
+        "を"
+      ],
+      "answer": "や",
+      "explanation": "Cấu trúc A や B など dùng khi liệt kê ví dụ tiêu biểu (không liệt kê hết toàn bộ). と không đi với など.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "to-ya"
+      ]
+    },
+    {
+      "id": "P03-kara-node-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "contrastPair": "kara-node",
+      "particleFocus": "から",
+      "disambiguatingContext": "Vế sau là câu mệnh lệnh mạnh 早く帰りなさい.",
+      "prompt": "Phân biệt から / ので: もう遅い（　　）、早く帰りなさい。",
+      "options": [
+        "から",
+        "ので",
+        "のに",
+        "ても"
+      ],
+      "answer": "から",
+      "explanation": "Khi vế sau là câu mệnh lệnh, yêu cầu mạnh hoặc ý chí chủ quan, dùng から (không dùng ので).",
+      "skillTags": [
+        "particle",
+        "P03",
+        "kara-node"
+      ]
+    },
+    {
+      "id": "P03-made-madeni-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "contrastPair": "made-madeni",
+      "particleFocus": "まで",
+      "disambiguatingContext": "Động từ kéo dài liên tục 待っています.",
+      "prompt": "Phân biệt まで / までに: 友達が来る（　　）、ここでずっと待っています。",
+      "options": [
+        "まで",
+        "までに",
+        "から",
+        "より"
+      ],
+      "answer": "まで",
+      "explanation": "ずっと待っています (đứng chờ liên tục suốt khoảng thời gian) nên dùng まで, không dùng までに.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "made-madeni"
+      ]
+    },
+    {
+      "id": "P03-dake-shika-01",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "contrastPair": "dake-shika",
+      "particleFocus": "しか",
+      "disambiguatingContext": "Động từ cuối câu ở dạng phủ định いません.",
+      "prompt": "Phân biệt だけ / しか: 教室に田中さん（　　）いません。",
+      "options": [
+        "しか",
+        "だけ",
+        "ほど",
+        "より"
+      ],
+      "answer": "しか",
+      "explanation": "Với câu phủ định いません để nhấn mạnh \"chỉ có mỗi anh Tanaka thôi\", dùng しか～ません.",
+      "skillTags": [
+        "particle",
+        "P03",
+        "dake-shika"
+      ]
+    },
+    {
+      "id": "P03-dake-shika-02",
+      "module": "particle",
+      "questionType": "P03",
+      "jlptLevel": "N4",
+      "status": "published",
+      "contrastPair": "dake-shika",
+      "particleFocus": "だけ",
+      "disambiguatingContext": "Động từ cuối câu ở dạng khẳng định あります.",
+      "prompt": "Phân biệt だけ / しか: 時間が少し（　　）ありますから、急ぎましょう。",
+      "options": [
+        "だけ",
+        "しか",
+        "ほど",
+        "より"
+      ],
+      "answer": "だけ",
+      "explanation": "Động từ cuối câu khẳng định (あります) thì bắt buộc dùng だけ (không dùng しか).",
+      "skillTags": [
+        "particle",
+        "P03",
+        "dake-shika"
+      ]
+    },
+    {
+      "id": "P04-N5-01",
+      "module": "particle",
+      "questionType": "P04",
+      "jlptLevel": "N5",
+      "status": "published",
+      "interaction": "error_spot",
+      "particleFocus": "で",
+      "prompt": "Chạm vào phần có trợ từ bị dùng SAI trong câu sau:",
+      "segments": [
+        "きのう",
+        "デパートに",
+        "友達と",
+        "靴を",
+        "買いました。"
+      ],
+      "errorSegmentIndex": 1,
+      "correction": "デパートで",
+      "explanation": "買いました (mua) là hành động diễn ra tại cửa hàng bách hóa, phải dùng で (デパートで), không dùng に.",
+      "skillTags": [
+        "particle",
+        "P04",
+        "ni-de"
+      ]
+    },
+    {
+      "id": "P04-N4-01",
+      "module": "particle",
+      "questionType": "P04",
+      "jlptLevel": "N4",
+      "status": "published",
+      "interaction": "error_spot",
+      "particleFocus": "しか",
+      "prompt": "Chạm vào phần có trợ từ bị dùng SAI trong câu sau:",
+      "segments": [
+        "私の財布には",
+        "千円しか",
+        "あります。",
+        "だから",
+        "買えません。"
+      ],
+      "errorSegmentIndex": 1,
+      "correction": "千円しかありません / 千円だけあります",
+      "explanation": "しか luôn đi kèm động từ phủ định (ありません). Với động từ khẳng định あります phải sửa thành 千円だけ hoặc đổi thành ありません.",
+      "skillTags": [
+        "particle",
+        "P04",
+        "dake-shika"
+      ]
+    },
+    {
+      "id": "P05-N5-01",
+      "module": "particle",
+      "questionType": "P05",
+      "jlptLevel": "N5",
+      "status": "published",
+      "particleFocus": "で",
+      "prompt": "Hoàn thành câu theo ngữ cảnh: Bạn hỏi bạn mình đi đến trường bằng phương tiện gì và trả lời \"đi bằng xe buýt\".\n毎日バス（　　）学校へ行きます。",
+      "options": [
+        "で",
+        "に",
+        "を",
+        "と"
+      ],
+      "answer": "で",
+      "explanation": "Trợ từ で chỉ phương tiện giao thông (バスで = bằng xe buýt).",
+      "skillTags": [
+        "particle",
+        "P05",
+        "N5"
+      ]
+    },
+    {
+      "id": "P05-N4-01",
+      "module": "particle",
+      "questionType": "P05",
+      "jlptLevel": "N4",
+      "status": "published",
+      "particleFocus": "までに",
+      "prompt": "Hoàn thành câu theo ngữ cảnh: Giáo viên dặn học sinh hạn chót nộp bài là thứ Sáu.\n今週の金曜日（　　）作文を出してください。",
+      "options": [
+        "までに",
+        "まで",
+        "から",
+        "しか"
+      ],
+      "answer": "までに",
+      "explanation": "Hạn chót phải nộp bài trước một mốc thời gian dùng までに.",
+      "skillTags": [
+        "particle",
+        "P05",
+        "N4"
+      ]
+    },
+    {
+      "id": "P06-N5-01",
+      "module": "particle",
+      "questionType": "P06",
+      "jlptLevel": "N5",
+      "status": "published",
+      "interaction": "tile_order",
+      "particleFocus": "に・で・を",
+      "prompt": "Sắp xếp các thẻ từ và trợ từ sau thành câu hoàn chỉnh: \"Tôi uống cà phê ở quán giải khát lúc 3 giờ.\"",
+      "tiles": [
+        "３時に",
+        "カフェで",
+        "コーヒーを",
+        "飲みます。"
+      ],
+      "correctOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Trật tự tự nhiên: Thời gian (3時に) → Địa điểm hành động (カフェで) → Tân ngữ (コーヒーを) → Động từ (飲みます).",
+      "skillTags": [
+        "particle",
+        "P06",
+        "N5"
+      ]
+    },
+    {
+      "id": "P06-N4-01",
+      "module": "particle",
+      "questionType": "P06",
+      "jlptLevel": "N4",
+      "status": "published",
+      "interaction": "tile_order",
+      "particleFocus": "しか",
+      "prompt": "Sắp xếp các thẻ thành câu đúng: \"Trong lớp chỉ có 3 học sinh đến thôi.\"",
+      "tiles": [
+        "教室には",
+        "学生が",
+        "三人しか",
+        "来ていません。"
+      ],
+      "correctOrder": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "教室には学生が三人しか来ていません。(しか đi với phủ định ていません).",
+      "skillTags": [
+        "particle",
+        "P06",
+        "N4"
+      ]
+    },
+    {
+      "id": "P07-N5-01",
+      "module": "particle",
+      "questionType": "P07",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "PP-N5-01",
+      "particleFocus": "で",
+      "prompt": "Trong đoạn văn trên, trợ từ 【で】 ở câu 1 (喫茶店【で】コーヒーを飲みます) đóng vai trò gì?",
+      "options": [
+        "Chỉ địa điểm diễn ra hành động uống cà phê",
+        "Chỉ phương tiện di chuyển đến quán",
+        "Chỉ thời điểm uống cà phê",
+        "Chỉ người đi cùng"
+      ],
+      "answer": "Chỉ địa điểm diễn ra hành động uống cà phê",
+      "explanation": "喫茶店で đánh dấu nơi xảy ra hành động 飲みます (uống).",
+      "skillTags": [
+        "particle",
+        "P07",
+        "N5"
+      ]
+    },
+    {
+      "id": "P07-N5-02",
+      "module": "particle",
+      "questionType": "P07",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "PP-N5-01",
+      "particleFocus": "や",
+      "prompt": "Trong câu 3, trợ từ 【や】 (雑誌【や】漫画など) có chức năng gì?",
+      "options": [
+        "Liệt kê ví dụ tiêu biểu (ngoài tạp chí, truyện tranh còn có sách khác)",
+        "Liệt kê đầy đủ chỉ có đúng 2 loại sách",
+        "Chỉ nguyên nhân có nhiều sách",
+        "Nhấn mạnh sự đối lập"
+      ],
+      "answer": "Liệt kê ví dụ tiêu biểu (ngoài tạp chí, truyện tranh còn có sách khác)",
+      "explanation": "や đi với など liệt kê đại diện các món tiêu biểu chứ không phải tất cả.",
+      "skillTags": [
+        "particle",
+        "P07",
+        "N5"
+      ]
+    },
+    {
+      "id": "R01-N5-01",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "RP-R01-N5",
+      "prompt": "さくら図書館の休みの日はいつですか。",
+      "options": [
+        "毎週月曜日",
+        "毎週火曜日",
+        "毎週土曜日",
+        "毎週日曜日"
+      ],
+      "answer": "毎週月曜日",
+      "evidenceSentenceIds": [
+        "s1"
+      ],
+      "evidenceQuote": "さくら図書館は毎週月曜日が休みです。",
+      "explanation": "Câu 1 nêu rõ: \"さくら図書館は毎週月曜日が休みです\" (Thư viện Sakura nghỉ vào thứ Hai hàng tuần).",
+      "skillTags": [
+        "reading",
+        "R01",
+        "N5"
+      ]
+    },
+    {
+      "id": "R01-N5-02",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "RP-R01-N5",
+      "prompt": "本は一度に何冊まで借りられますか。",
+      "options": [
+        "5冊まで",
+        "2冊まで",
+        "9冊まで",
+        "6冊まで"
+      ],
+      "answer": "5冊まで",
+      "evidenceSentenceIds": [
+        "s3"
+      ],
+      "evidenceQuote": "本は一人5冊まで、2週間借りることができます。",
+      "explanation": "Câu 3 dẫn chứng: \"本は一人5冊まで、2週間借りることができます\" (Mỗi người được mượn tối đa 5 quyển trong 2 tuần).",
+      "skillTags": [
+        "reading",
+        "R01",
+        "N5"
+      ]
+    },
+    {
+      "id": "R01-N4-01",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "passageId": "RP-R01-N4",
+      "prompt": "山田さんは午後3時にどこへ行かなければなりませんか。",
+      "options": [
+        "4階の会議室",
+        "2階の会議室",
+        "3階の会議室",
+        "自分の机"
+      ],
+      "answer": "4階の会議室",
+      "evidenceSentenceIds": [
+        "s1"
+      ],
+      "evidenceQuote": "午後3時の会議は2階から4階の会議室に変わりました。",
+      "explanation": "Câu 1 cho biết cuộc họp lúc 3 giờ chiều đã đổi từ tầng 2 sang phòng họp tầng 4.",
+      "skillTags": [
+        "reading",
+        "R01",
+        "N4"
+      ]
+    },
+    {
+      "id": "R01-N3-01",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "RP-R01-N3",
+      "prompt": "筆者が6時に起きるようになって、どのような変化がありましたか。",
+      "options": [
+        "単語が覚えやすくなった",
+        "夜遅くまで起きられるようになった",
+        "睡眠時間が長くなった",
+        "テストの点数が下がった"
+      ],
+      "answer": "単語が覚えやすくなった",
+      "evidenceSentenceIds": [
+        "s2"
+      ],
+      "evidenceQuote": "6時に起きるようにしたら、単語がずっと覚えやすくなった。",
+      "explanation": "Câu 2 nêu rõ kết quả: sau khi dậy lúc 6 giờ sáng, tác giả thấy nhớ từ vựng dễ dàng hơn nhiều.",
+      "skillTags": [
+        "reading",
+        "R01",
+        "N3"
+      ]
+    },
+    {
+      "id": "R01-N2-01",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N2",
+      "status": "published",
+      "passageId": "RP-R01-N2",
+      "prompt": "筆者が考える「最大のリスク」とは何ですか。",
+      "options": [
+        "失敗を恐れて何も行動しないこと",
+        "問題を改善し続けること",
+        "小さな失敗を繰り返すこと",
+        "経験を積むこと"
+      ],
+      "answer": "失敗を恐れて何も行動しないこと",
+      "evidenceSentenceIds": [
+        "s1"
+      ],
+      "evidenceQuote": "失敗を恐れて行動しないことこそが、最大のリスクである。",
+      "explanation": "Câu 1 khẳng định trực tiếp: chính việc sợ thất bại mà không hành động mới là rủi ro lớn nhất.",
+      "skillTags": [
+        "reading",
+        "R01",
+        "N2"
+      ]
+    },
+    {
+      "id": "R01-N1-01",
+      "module": "reading",
+      "questionType": "R01",
+      "jlptLevel": "N1",
+      "status": "published",
+      "passageId": "RP-R01-N1",
+      "prompt": "筆者が「余白を残すこと」を評価している理由はどれか。",
+      "options": [
+        "受け手の想像力が働き、深い共感が生まれることがあるから",
+        "すべてを言語化すると誤解が増えるから",
+        "説明を省いたほうが時間を短縮できるから",
+        "正確な情報を伝える必要がないから"
+      ],
+      "answer": "受け手の想像力が働き、深い共感が生まれることがあるから",
+      "evidenceSentenceIds": [
+        "s2"
+      ],
+      "evidenceQuote": "受け手の想像力が働き、深い共感が生まれることもある。",
+      "explanation": "Câu 2 nêu rõ: nhờ để lại khoảng trống không nói hết, trí tưởng tượng của người tiếp nhận được kích hoạt và tạo ra sự đồng cảm sâu sắc.",
+      "skillTags": [
+        "reading",
+        "R01",
+        "N1"
+      ]
+    },
+    {
+      "id": "R02-N4-01",
+      "module": "reading",
+      "questionType": "R02",
+      "jlptLevel": "N4",
+      "status": "published",
+      "passageId": "RP-R02-N4",
+      "prompt": "ペットボトルなどの資源ゴミは週に何回出しますか。",
+      "options": [
+        "週に1回",
+        "週に2回",
+        "毎日",
+        "月に1回"
+      ],
+      "answer": "週に1回",
+      "evidenceSentenceIds": [
+        "s2"
+      ],
+      "evidenceQuote": "ペットボトルなどの資源ゴミは週に1回出します。",
+      "explanation": "Câu 2 ghi rõ rác tài nguyên như chai nhựa được đổ 1 lần/tuần.",
+      "skillTags": [
+        "reading",
+        "R02",
+        "N4"
+      ]
+    },
+    {
+      "id": "R02-N4-02",
+      "module": "reading",
+      "questionType": "R02",
+      "jlptLevel": "N4",
+      "status": "published",
+      "passageId": "RP-R02-N4",
+      "prompt": "朝8時に遅れるとどうなりますか。",
+      "options": [
+        "収集車がゴミを持って行ってくれない",
+        "罰金を払わなければならない",
+        "別の町のゴミ捨て場に運ばれる",
+        "翌日まで待ってくれる"
+      ],
+      "answer": "収集車がゴミを持って行ってくれない",
+      "evidenceSentenceIds": [
+        "s4"
+      ],
+      "evidenceQuote": "時間に遅れると収集車が持って行ってくれないので、注意が必要です。",
+      "explanation": "Câu 4 nêu rõ nếu trễ giờ quy định thì xe thu gom sẽ không lấy rác đi.",
+      "skillTags": [
+        "reading",
+        "R02",
+        "N4"
+      ]
+    },
+    {
+      "id": "R03-N3-01",
+      "module": "reading",
+      "questionType": "R03",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "RP-R03-N3",
+      "prompt": "大型スーパーができたあと、佐藤さんは何を続けましたか。",
+      "options": [
+        "毎日焼きたてのパンを出し続けること",
+        "店の場所を駅前に移すこと",
+        "値段を半分に下げること",
+        "スーパーで働くこと"
+      ],
+      "answer": "毎日焼きたてのパンを出し続けること",
+      "evidenceSentenceIds": [
+        "s3"
+      ],
+      "evidenceQuote": "佐藤さんは毎日焼きたてのパンを出すことにこだわり続けた。",
+      "explanation": "Câu 3 cho biết dù khách từng giảm khi có siêu thị lớn, ông Sato vẫn kiên trì phục vụ bánh mì mới nướng mỗi ngày.",
+      "skillTags": [
+        "reading",
+        "R03",
+        "N3"
+      ]
+    },
+    {
+      "id": "R03-N3-02",
+      "module": "reading",
+      "questionType": "R03",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "RP-R03-N3",
+      "prompt": "現在のパン屋の様子として本文と合っているものはどれですか。",
+      "options": [
+        "地元の常連客だけでなく遠くからの客も増えている",
+        "30年間ずっと客が来なくて困っている",
+        "朝6時ではなく夜に開くようになった",
+        "スーパーより客が少なくなった"
+      ],
+      "answer": "地元の常連客だけでなく遠くからの客も増えている",
+      "evidenceSentenceIds": [
+        "s4"
+      ],
+      "evidenceQuote": "今では地元の常連客だけでなく、遠くから訪れる人も増えている。",
+      "explanation": "Câu 4 khẳng định không chỉ khách quen địa phương mà người từ xa ghé tới cũng ngày càng tăng.",
+      "skillTags": [
+        "reading",
+        "R03",
+        "N3"
+      ]
+    },
+    {
+      "id": "R04-N2-01",
+      "module": "reading",
+      "questionType": "R04",
+      "jlptLevel": "N2",
+      "status": "published",
+      "passageId": "RP-R04-N2",
+      "prompt": "文章Aと文章Bの共通点として正しいものはどれか。",
+      "options": [
+        "どちらも利点だけでなく課題・不便な点にも触れている",
+        "どちらも電子書籍のほうが記憶に残ると述べている",
+        "どちらも紙の本は今後なくなると主張している",
+        "どちらも端末の価格が高いことを問題視している"
+      ],
+      "answer": "どちらも利点だけでなく課題・不便な点にも触れている",
+      "evidenceSentenceIds": [
+        "a2",
+        "b2"
+      ],
+      "evidenceQuote": "目が疲れやすいという課題も否定できない",
+      "explanation": "Bài A nêu ưu điểm gọn nhẹ nhưng nhược điểm mỏi mắt (a2); Bài B nêu dễ nhớ nhưng tốn diện tích lưu trữ (b2). Cả hai đều đề cập cả ưu và nhược điểm.",
+      "skillTags": [
+        "reading",
+        "R04",
+        "N2"
+      ]
+    },
+    {
+      "id": "R05-N2-01",
+      "module": "reading",
+      "questionType": "R05",
+      "jlptLevel": "N2",
+      "status": "published",
+      "passageId": "RP-R05-N2",
+      "prompt": "筆者が述べる都市緑化の主な効果はどれか。",
+      "options": [
+        "夏の気温上昇を抑える効果と、人々のストレス軽減効果の両方",
+        "ビルの建設コストを下げる効果のみ",
+        "冬の暖房費を増やす効果",
+        "都市の人口を減らす効果"
+      ],
+      "answer": "夏の気温上昇を抑える効果と、人々のストレス軽減効果の両方",
+      "evidenceSentenceIds": [
+        "s2",
+        "s3"
+      ],
+      "evidenceQuote": "環境面と心理面の両方で重要な役割を果たしている。",
+      "explanation": "Câu s2 và s3 tổng kết rõ hai vai trò: hạ nhiệt mùa hè (môi trường) và giảm stress cho người làm việc (tâm lý).",
+      "skillTags": [
+        "reading",
+        "R05",
+        "N2"
+      ]
+    },
+    {
+      "id": "R06-N5-01",
+      "module": "reading",
+      "questionType": "R06",
+      "jlptLevel": "N5",
+      "status": "published",
+      "passageId": "RP-R06-N5",
+      "prompt": "お金を払わなくてもいいクラスはどれですか。",
+      "options": [
+        "Aクラス (初級)",
+        "Bクラス (中級)",
+        "Cクラス (会話)",
+        "どのクラスも有料です"
+      ],
+      "answer": "Aクラス (初級)",
+      "evidenceSentenceIds": [
+        "n1"
+      ],
+      "evidenceQuote": "【Aクラス (初級)】毎週 火曜日 10:00〜11:30 ・ 費用: 無料",
+      "explanation": "Mục n1 ghi rõ lớp A (Sơ cấp) học phí là 無料 (miễn phí).",
+      "skillTags": [
+        "reading",
+        "R06",
+        "N5"
+      ]
+    },
+    {
+      "id": "R06-N3-01",
+      "module": "reading",
+      "questionType": "R06",
+      "jlptLevel": "N3",
+      "status": "published",
+      "passageId": "RP-R06-N3",
+      "prompt": "66歳の田中さんが4月10日に入会する場合、初月に支払う総額はいくらですか。",
+      "options": [
+        "5,000円",
+        "6,500円",
+        "10,000円",
+        "4,000円"
+      ],
+      "answer": "5,000円",
+      "evidenceSentenceIds": [
+        "g1",
+        "g3",
+        "g4"
+      ],
+      "evidenceQuote": "一般プランから毎月1,500円引き。",
+      "explanation": "4/10 nằm trong thời gian ưu đãi nên miễn phí nhập hội 5,000 yên (g1). 66 tuổi thuộc đối tượng giảm 1,500 yên từ gói thường 6,500 yên (g3, g4) => còn 5,000 yên.",
+      "skillTags": [
+        "reading",
+        "R06",
+        "N3"
+      ]
+    },
+    {
+      "id": "L01-N5-01",
+      "module": "listening",
+      "questionType": "L01",
+      "jlptLevel": "N5",
+      "status": "published",
+      "audioId": "AU-L01-N5",
+      "prompt": "学生は帰る前に何をしなければなりませんか。",
+      "options": [
+        "辞書を棚に戻す",
+        "窓を閉める",
+        "机を拭く",
+        "電気を消す"
+      ],
+      "answer": "辞書を棚に戻す",
+      "explanation": "Giáo viên dặn: \"机の上の辞書を棚に戻してください\" (Hãy cất từ điển lên giá). Còn cửa sổ giáo viên tự đóng.",
+      "skillTags": [
+        "listening",
+        "L01",
+        "N5"
+      ]
+    },
+    {
+      "id": "L01-N4-01",
+      "module": "listening",
+      "questionType": "L01",
+      "jlptLevel": "N4",
+      "status": "published",
+      "audioId": "AU-L01-N4",
+      "prompt": "男の人はこれからどこで待ちますか。",
+      "options": [
+        "北口の本屋の前",
+        "南口の喫茶店",
+        "改札の前",
+        "電車の中"
+      ],
+      "answer": "北口の本屋の前",
+      "explanation": "Người nữ đề nghị đợi ở trước hiệu sách cửa Bắc (北口の本屋の前) và người nam đồng ý.",
+      "skillTags": [
+        "listening",
+        "L01",
+        "N4"
+      ]
+    },
+    {
+      "id": "L02-N5-01",
+      "module": "listening",
+      "questionType": "L02",
+      "jlptLevel": "N5",
+      "status": "published",
+      "audioId": "AU-L02-N5",
+      "prompt": "男の人は誰からネクタイをもらいましたか。",
+      "options": [
+        "母親",
+        "女の同僚",
+        "友達",
+        "先生"
+      ],
+      "answer": "母親",
+      "explanation": "Trong đoạn hội thoại (người nhận/giải thích): 母がくれました (Mẹ tôi đã tặng đấy). (Lưu ý: trọng tâm nghe chi tiết người tặng là 母).",
+      "skillTags": [
+        "listening",
+        "L02",
+        "N5"
+      ]
+    },
+    {
+      "id": "L02-N3-01",
+      "module": "listening",
+      "questionType": "L02",
+      "jlptLevel": "N3",
+      "status": "published",
+      "audioId": "AU-L02-N3",
+      "prompt": "面接はいつになりましたか。",
+      "options": [
+        "水曜日の午後2時",
+        "火曜日の午後2時",
+        "水曜日の午前10時",
+        "木曜日の午後2時"
+      ],
+      "answer": "水曜日の午後2時",
+      "explanation": "Nữ bận chiều thứ Ba nên đề xuất chiều thứ Tư; nhân viên chốt \"水曜日の同じ時間\" (cùng giờ 2h chiều thứ Tư).",
+      "skillTags": [
+        "listening",
+        "L02",
+        "N3"
+      ]
+    },
+    {
+      "id": "L03-N3-01",
+      "module": "listening",
+      "questionType": "L03",
+      "jlptLevel": "N3",
+      "status": "published",
+      "audioId": "AU-L03-N3",
+      "prompt": "この話のテーマは何ですか。",
+      "options": [
+        "十分な睡眠が仕事の質を高めること",
+        "徹夜で働くことの素晴らしさ",
+        "朝ごはんを食べない健康法",
+        "作業時間を長くする方法"
+      ],
+      "answer": "十分な睡眠が仕事の質を高めること",
+      "explanation": "Thông điệp chính: しっかり寝ることが仕事の質を高める近道 (ngủ đủ là đường tắt nâng cao chất lượng công việc).",
+      "skillTags": [
+        "listening",
+        "L03",
+        "N3"
+      ]
+    },
+    {
+      "id": "L03-N2-01",
+      "module": "listening",
+      "questionType": "L03",
+      "jlptLevel": "N2",
+      "status": "published",
+      "audioId": "AU-L03-N2",
+      "prompt": "図書館の利用者が増えた主な理由として紹介されたものはどれですか。",
+      "options": [
+        "開館時間の延長とカフェスペースの併設",
+        "本をすべて無料で配ったこと",
+        "図書館を駅の中に移転したこと",
+        "すべての本を電子書籍化したこと"
+      ],
+      "answer": "開館時間の延長とカフェスペースの併設",
+      "explanation": "Phát thanh viên nêu 2 biện pháp: kéo dài giờ mở cửa đến 21h và mở thêm quán cà phê giúp người dùng tăng 1.5 lần.",
+      "skillTags": [
+        "listening",
+        "L03",
+        "N2"
+      ]
+    },
+    {
+      "id": "L04-N5-01",
+      "module": "listening",
+      "questionType": "L04",
+      "jlptLevel": "N5",
+      "status": "published",
+      "audioId": "AU-L04-N5",
+      "prompt": "Chọn câu diễn đạt phù hợp nhất với tình huống vừa nghe:",
+      "options": [
+        "どうぞ、お座りください。",
+        "すみません、そこに座らないで。",
+        "お元気ですか。",
+        "いってきます。"
+      ],
+      "answer": "どうぞ、お座りください。",
+      "explanation": "Khi nhường ghế cho người lớn tuổi trên tàu: どうぞ、お座りください (Xin mời bác/ông/bà ngồi ạ).",
+      "skillTags": [
+        "listening",
+        "L04",
+        "N5"
+      ]
+    },
+    {
+      "id": "L04-N4-01",
+      "module": "listening",
+      "questionType": "L04",
+      "jlptLevel": "N4",
+      "status": "published",
+      "audioId": "AU-L04-N4",
+      "prompt": "Chọn câu diễn đạt phù hợp nhất với tình huống vừa nghe:",
+      "options": [
+        "すみません、傘を貸していただけませんか。",
+        "傘を貸してあげましょうか。",
+        "傘を持って行かないでください。",
+        "雨が降って残念ですね。"
+      ],
+      "answer": "すみません、傘を貸していただけませんか。",
+      "explanation": "Khi muốn mượn ô của đồng nghiệp: ～ていただけませんか (Anh/chị cho tôi mượn ô được không?).",
+      "skillTags": [
+        "listening",
+        "L04",
+        "N4"
+      ]
+    },
+    {
+      "id": "L05-N5-01",
+      "module": "listening",
+      "questionType": "L05",
+      "jlptLevel": "N5",
+      "status": "published",
+      "audioId": "AU-L05-N5",
+      "prompt": "Chọn câu phản hồi tự nhiên nhất:",
+      "options": [
+        "3時15分です。",
+        "はい、そうです。",
+        "いいえ、違いました。",
+        "とてもおいしいです。"
+      ],
+      "answer": "3時15分です。",
+      "explanation": "Hỏi giờ (いま何時ですか) → trả lời giờ cụ thể (3時15分です).",
+      "skillTags": [
+        "listening",
+        "L05",
+        "N5"
+      ]
+    },
+    {
+      "id": "L05-N3-01",
+      "module": "listening",
+      "questionType": "L05",
+      "jlptLevel": "N3",
+      "status": "published",
+      "audioId": "AU-L05-N3",
+      "prompt": "Chọn câu phản hồi tự nhiên nhất của trưởng phòng:",
+      "options": [
+        "うん、助かるよ。よろしく頼むね。",
+        "どういたしまして、よくできました。",
+        "いいえ、昨日送りましたよ。",
+        "申し訳ありません、お送りください。"
+      ],
+      "answer": "うん、助かるよ。よろしく頼むね。",
+      "explanation": "Cấp dưới đề nghị gửi tài liệu (もうお送りしましょうか) → cấp trên đáp: Ừ, thế thì giúp tôi nhiều đấy, nhờ cậu nhé.",
+      "skillTags": [
+        "listening",
+        "L05",
+        "N3"
+      ]
+    },
+    {
+      "id": "L05-N1-01",
+      "module": "listening",
+      "questionType": "L05",
+      "jlptLevel": "N1",
+      "status": "published",
+      "audioId": "AU-L05-N1",
+      "prompt": "Chọn câu phản hồi tự nhiên nhất:",
+      "options": [
+        "ええ、見直しが必要かもしれませんね。",
+        "はい、無理をしてでも遊びに行きましょう。",
+        "いいえ、言わなくてもいいと思います。",
+        "それはスケジュールが正確だからですね。"
+      ],
+      "answer": "ええ、見直しが必要かもしれませんね。",
+      "explanation": "Đồng tình với nhận định lịch trình quá sức (無理があると言わざるを得ない) → \"Vâng, có lẽ cần xem xét lại thật.\"",
+      "skillTags": [
+        "listening",
+        "L05",
+        "N1"
+      ]
+    },
+    {
+      "id": "L06-N2-01",
+      "module": "listening",
+      "questionType": "L06",
+      "jlptLevel": "N2",
+      "status": "published",
+      "audioId": "AU-L06-N2",
+      "prompt": "Câu 1 (Tích hợp): Người nam dự định chọn khóa đào tạo nào?",
+      "options": [
+        "C: ビジネス英語",
+        "A: プレゼン基礎",
+        "B: データ分析",
+        "どれも選ばない"
+      ],
+      "answer": "C: ビジネス英語",
+      "explanation": "Người nam nói đối tác nước ngoài tăng nên muốn học lại tiếng Anh (C: ビジネス英語).",
+      "skillTags": [
+        "listening",
+        "L06",
+        "N2"
+      ]
+    },
+    {
+      "id": "L06-N2-02",
+      "module": "listening",
+      "questionType": "L06",
+      "jlptLevel": "N2",
+      "status": "published",
+      "audioId": "AU-L06-N2",
+      "prompt": "Câu 2 (Tích hợp): Vì sao người nữ chọn khóa B (データ分析)?",
+      "options": [
+        "Vì từ tháng sau công việc xử lý số liệu ở phòng kế hoạch sẽ tăng",
+        "Vì muốn thuyết trình bằng tiếng Anh",
+        "Vì phòng nhân sự bắt buộc",
+        "Vì bạn nam rủ học cùng"
+      ],
+      "answer": "Vì từ tháng sau công việc xử lý số liệu ở phòng kế hoạch sẽ tăng",
+      "explanation": "Người nữ giải thích: 来月から企画部で数字を扱う仕事が増えるから.",
+      "skillTags": [
+        "listening",
+        "L06",
+        "N2"
+      ]
+    }
+  ]
+}
