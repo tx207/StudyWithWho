@@ -29,6 +29,8 @@ không đo bằng giờ xem tutorial.
 ## Quy tắc bảo mật tối thiểu (áp dụng mọi giai đoạn)
 
 - Không bao giờ lưu mật khẩu thô; hash bằng bcrypt/argon2; API không trả `password_hash` ra ngoài.
+- Không gửi `.env`/secret lên AI công cộng; kiểm chứng mọi package AI gợi ý (tồn tại trên registry, ngày đăng ký, maintainer) trước khi cài.
+- Dùng AI để học, không ủy quyền: vật lộn có timebox trước khi hỏi; prompt mẫu nằm ở phần 08 của trang lộ trình.
 - Mọi query dùng parameterized query — không nối chuỗi SQL.
 - Secret nằm trong `.env`; `.env` luôn có trong `.gitignore`, không bao giờ commit.
 - Mọi thay đổi schema đi qua migration; dựng lại DB trống chỉ bằng cách chạy lại toàn bộ migration.

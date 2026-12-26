@@ -406,6 +406,25 @@ footer b{color:var(--mut)}
     đều là bài học phải học, không phải lý do để đổi.</div></div>
   </div>
 
+  <h3>Học trong thời kỳ AI — bằng chứng 2025–2026 và cách dùng AI để học</h3>
+  <p class="lead">AI không làm lộ trình này lỗi thời, nhưng nó đổi thứ được tuyển chọn: từ "viết được CRUD" sang
+  <strong>đọc, phán đoán, kiểm chứng và chịu trách nhiệm với code — kể cả code AI sinh ra</strong>. Cách dùng AI
+  quyết định bạn học được thật hay chỉ trông như đã học:</p>
+  <ul>
+    <li><strong><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">Thí nghiệm ngẫu nhiên của Anthropic (1/2026, 52 kỹ sư)</a>:</strong> nhóm dùng AI đạt 50% ở bài kiểm tra hiểu bài ngay sau đó, nhóm tự code đạt 67% — khoảng cách lớn nhất ở câu hỏi debug. Người đạt điểm cao nhất là nhóm "sinh code xong quay lại truy vấn để hiểu" (86%); điểm thấp nhất thuộc về kiểu "cứ lỗi lại nhờ AI debug hộ" (24%, và còn chậm nhất). Dùng AI để hỏi khái niệm và đòi giải thích kèm code thì giữ được mức học như tự code.</li>
+    <li><strong><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Nghiên cứu PNAS (Bastani et al., 6/2025, ~1.000 học sinh)</a>:</strong> ChatGPT không rào chắn giúp điểm luyện tập tăng 48% nhưng điểm thi khi không có AI lại <em>giảm</em> 17% so với nhóm không dùng; bản "gia sư" bị cấm đưa đáp án thẳng, chỉ cho gợi ý thì không bị giảm. Học sinh không tự cảm nhận được sự sụt giảm này — cảm giác "làm được" không phải thước đo học thật.</li>
+    <li><strong><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR (2025)</a>:</strong> dev kinh nghiệm dùng công cụ AI đầu-2025 chậm hơn 19% trên chính repo quen thuộc của họ, dù trước và sau khi làm vẫn tin AI giúp nhanh hơn ~20%. Bản cập nhật 2/2026 ghi rõ kết quả cũ đã lỗi thời khi công cụ tốt lên — kết luận an toàn duy nhất: <strong>đừng tin cảm giác, hãy tự đo</strong> thời gian và kết quả kiểm thử của chính mình.</li>
+    <li><strong><a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">Stanford — "Canaries in the Coal Mine?" (2025, dữ liệu lương ADP)</a>:</strong> lao động 22–25 tuổi ở các nghề phơi nhiễm AI cao giảm tương đối ~16%, riêng software dev giảm ~20% so với đỉnh cuối 2022 — chủ yếu do tuyển ít junior đi hơn, không phải sa thải; nhóm lao động kinh nghiệm không giảm. Tác động tập trung ở chỗ AI dùng để <em>thay thế</em> việc, không phải chỗ AI dùng để <em>hỗ trợ</em> việc.</li>
+  </ul>
+  <div class="note">
+    <span class="nt">5 cách dùng AI để học của lộ trình này</span>
+    ① <b>Vật lộn trước, hỏi AI sau:</b> timebox 20–30 phút, ghi ra 3 giả thuyết và những gì đã thử trước khi dán lỗi cho AI.<br>
+    ② <b>Dùng AI để hiểu, không ủy quyền:</b> hỏi khái niệm, bắt AI giải thích kèm code; code AI sinh ra phải tự giải thích lại được từng đoạn.<br>
+    ③ <b>Đo bằng kiểm tra không AI:</b> cuối mỗi chặng, tự quiz/làm lại một phần mà không mở AI — đó mới là thước đo học thật.<br>
+    ④ <b>Đo năng suất thật:</b> ghi thời gian làm và kết quả test; cảm giác "nhanh hơn nhờ AI" là thước đo không đáng tin.<br>
+    ⑤ <b>Coi output của AI là đầu vào chưa tin cậy:</b> đọc diff, chạy test, kiểm chứng package tồn tại trước khi cài.
+  </div>
+
   <h3>Bản đồ chặng đường</h3>
   <div class="tl">
     <div class="tl-item done-node">
@@ -550,6 +569,7 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><strong>Git hygiene:</strong> <code>.gitignore</code> chặn tuyệt đối <code>.env</code>, <code>node_modules/</code>, log file, thư mục upload rác. Viết commit theo Conventional Commits — <code>feat(auth): implement register api with password hashing</code>, <code>fix(auth): return 409 when email already exists</code> — thay vì "update", "fix bug".</li>
     <li><strong>Secrets &amp; config:</strong> không hard-code chuỗi kết nối DB, JWT secret, port vào code. Tạo <code>.env.example</code> (chỉ tên biến, giá trị trống) để người clone biết cần điền gì. Thêm <strong>config validation lúc khởi động (fail-fast)</strong>: thiếu biến quan trọng như <code>DATABASE_URL</code> thì dừng server ngay với thông báo rõ ràng, không để chạy dở rồi sập âm thầm.</li>
     <li><strong>Lưu bộ request test API</strong> bằng Bruno hoặc Postman ngay từ GĐ1 — test lại bằng vài click thay vì bấm form tay mỗi lần.</li>
+    <li><strong>Kiểm chứng package AI gợi ý trước khi cài:</strong> kiểm tra tên package có thật trên registry, ngày đăng ký, maintainer và lượt tải. Nghiên cứu tại USENIX Security 2025 (576.000 mẫu code) thấy gần 20% tên package AI gợi ý không tồn tại (mẫu đầu 2024; mô hình mới thấp hơn nhưng chưa bằng 0) — và kẻ tấn công đã đăng ký trước những tên bịa đó để cài mã độc ("slopsquatting"). Tuyệt đối không dán <code>.env</code>/secret lên AI công cộng.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -579,6 +599,7 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><input type="checkbox" id="g1-8" data-check="g1-8"><label for="g1-8">Có <code>.env.example</code> đủ các biến; server dừng ngay (fail-fast) nếu thiếu <code>DATABASE_URL</code></label></li>
     <li><input type="checkbox" id="g1-9" data-check="g1-9"><label for="g1-9">Email được trim + chuyển chữ thường: đăng ký bằng <code>A@x.com&nbsp;</code> rồi login bằng <code>a@x.com</code> vẫn vào được</label></li>
     <li><input type="checkbox" id="g1-10" data-check="g1-10"><label for="g1-10">Login sai chỉ báo chung "Sai email hoặc mật khẩu"; logout vô hiệu phiên ở server (cookie/token cũ gọi lại <code>/me</code> bị <code>401</code>)</label></li>
+    <li><input type="checkbox" id="g1-11" data-check="g1-11"><label for="g1-11">Đã tự làm lại một luồng nhỏ không dùng AI và giải thích được từng đoạn code của chính mình (tự quiz không AI trước khi qua màn)</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g1">đặt lại giai đoạn này</button></p>
 </section>
@@ -638,6 +659,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Error handler tập trung từ GĐ2:</strong> một middleware bắt lỗi ở cuối chuỗi route hứng mọi <code>next(err)</code> để format lỗi + ghi log một chỗ; không để HTML stack-trace văng ra client.</li>
     <li><strong>Validate bằng schema</strong> (Zod, Joi...): chặn dữ liệu rác ngay từ cửa — URL đúng định dạng không, chuỗi có quá dài không — thay vì viết hàng chục câu <code>if</code> thủ công.</li>
     <li><strong>Husky + lint-staged:</strong> tự chạy lint/format trước mỗi commit. Làm việc trên branch, tự đọc diff (hoặc mở Pull Request) trước khi merge.</li>
+    <li><strong>Verification-first ở quy mô nhỏ:</strong> mỗi tính năng phải có kiểm chứng chạy lại được ngay — bộ request Bruno kèm assert kết quả, hoặc smoke test tự động cho luồng chính (đăng ký → tạo link → redirect). Đừng đợi tới GĐ3 mới viết bài kiểm thử tự động đầu tiên.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -656,6 +678,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g2-5" data-check="g2-5"><label for="g2-5">Code tách 3 lớp Controller → Service → Repository; file route mỏng, không chứa nghiệp vụ</label></li>
     <li><input type="checkbox" id="g2-6" data-check="g2-6"><label for="g2-6">Chỉ nhận URL <code>http</code>/<code>https</code>; click đếm bằng cộng ngay trong SQL; dữ liệu user hiển thị bằng <code>textContent</code></label></li>
     <li><input type="checkbox" id="g2-7" data-check="g2-7"><label for="g2-7">Husky/lint-staged chạy trước commit; đã tự đọc diff hoặc mở PR trước khi merge</label></li>
+    <li><input type="checkbox" id="g2-8" data-check="g2-8"><label for="g2-8">Mỗi tính năng đều có kiểm chứng chạy lại được (request kèm assert hoặc smoke test) trước khi coi là xong</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g2">đặt lại giai đoạn này</button></p>
 </section>
@@ -707,6 +730,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Integration test chạy trên DB test riêng</strong>, tách hẳn với DB dev — test không được làm bẩn dữ liệu đang dùng.</li>
     <li><strong>Sửa bug nào thì thêm test cho bug đó:</strong> mỗi bug đã sửa phải có một regression test đi kèm, để nó không quay lại ở lần refactor sau.</li>
     <li><strong>CI bằng GitHub Actions từ chặng này:</strong> mỗi lần push tự chạy lint + integration test. GĐ4 sẽ siết thành pipeline cấm merge khi đỏ.</li>
+    <li><strong>Review code AI như review một PR:</strong> mọi code do AI sinh đều phải đọc diff, chạy test và soi bảo mật trước khi tính là xong. Phân tích 470 PR thật của CodeRabbit (12/2025): PR có đồng tác giả AI chứa khoảng 1.7x số vấn đề, lỗi logic tăng 75%, lỗi bảo mật cao hơn hẳn so với PR của người viết.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -729,6 +753,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g3-6" data-check="g3-6"><label for="g3-6">Tiền không dùng <code>float</code>; server tự tính tổng tiền (thử sửa giá client gửi lên vẫn bị tính lại đúng)</label></li>
     <li><input type="checkbox" id="g3-7" data-check="g3-7"><label for="g3-7">Integration test chạy trên DB test riêng; mỗi bug đã sửa đều có regression test đi kèm</label></li>
     <li><input type="checkbox" id="g3-8" data-check="g3-8"><label for="g3-8">Đã ghi ngưỡng RPS và p95 latency mục tiêu trước khi bắn k6 lần đầu</label></li>
+    <li><input type="checkbox" id="g3-9" data-check="g3-9"><label for="g3-9">Đã đọc và nhận xét một PR hoặc codebase lạ (chỉ đọc, không sửa) — ghi lại 3 rủi ro tìm thấy</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g3">đặt lại giai đoạn này</button></p>
 </section>
@@ -766,6 +791,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Docker chuẩn chỉnh:</strong> <code>Dockerfile</code> dùng <strong>multi-stage build</strong> để image cuối nhẹ nhất có thể và không chứa mã nguồn thừa; chạy app bằng user không phải root (<code>USER node</code>); có file <code>.dockerignore</code> loại trừ <code>node_modules</code>, <code>.git</code>, file test.</li>
     <li><strong>CI/CD cơ bản bằng GitHub Actions:</strong> mỗi push hoặc Pull Request, GitHub tự chạy lint → integration test; đỏ thì <strong>báo đỏ và cấm merge</strong>.</li>
     <li><strong>Tách cấu hình dev/production</strong> rõ ràng; không nhét secret vào Docker image — secret chỉ truyền qua biến môi trường lúc chạy.</li>
+    <li><strong>Hồ sơ minh chứng kiểu mới:</strong> README/demo có một case-study thật — chỗ nào AI (hoặc chính mình) sinh sai, phát hiện bằng cách nào, sửa và kiểm chứng ra sao. Khảo sát BairesDev (6/2026, 1.569 dev): senior xếp tư duy phản biện và kinh nghiệm dự án thật lên trên sự trôi chảy công cụ AI; kinh nghiệm dự án thật được 70% senior coi là dấu hiệu sẵn sàng đi làm mạnh nhất; chỉ 16% senior tin rằng junior hiểu hết code AI nộp lên.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -785,6 +811,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g4-6" data-check="g4-6"><label for="g4-6">Docker multi-stage build, chạy bằng <code>USER node</code> (không root), có <code>.dockerignore</code></label></li>
     <li><input type="checkbox" id="g4-7" data-check="g4-7"><label for="g4-7">Helmet đã gắn header bảo mật; rate limit theo IP (login khoảng 5 req/phút)</label></li>
     <li><input type="checkbox" id="g4-8" data-check="g4-8"><label for="g4-8">Pipeline Actions chạy lint + integration test, fail thì cấm merge; đã diễn tập rollback một lần</label></li>
+    <li><input type="checkbox" id="g4-9" data-check="g4-9"><label for="g4-9">README hoặc bài viết tổng kết có một case-study thật ("AI sinh sai chỗ nào — mình phát hiện, sửa, kiểm chứng thế nào") kèm link demo chạy thật</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g4">đặt lại giai đoạn này</button></p>
 </section>
@@ -818,6 +845,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Ghi ADR cho quyết định lớn:</strong> mỗi quyết định đáng kể (chọn session/JWT, chọn queue, tách microservice) ghi ngắn lý do vào một file ADR — 6 tháng sau còn hiểu vì sao đã chọn thế.</li>
     <li><strong>Nợ kỹ thuật ghi vào GitHub Issues</strong> thay vì nằm trong đầu hoặc comment code trôi nổi.</li>
     <li><strong>Tài liệu API chuẩn OpenAPI:</strong> viết spec OpenAPI cho các endpoint chính; người khác mở Swagger UI là biết cần gửi header/body gì và nhận mã lỗi nào, không phải đi hỏi tác giả backend.</li>
+    <li><strong>Spec trước khi sinh code, ở quy mô vừa đủ:</strong> viết acceptance criteria 5–10 dòng cho mỗi tính năng (bắt buộc với auth, quyền, tiền), chia task nhỏ kiểm chứng được từng cái rồi mới để AI implement; soát lại bằng "con mắt tươi" (đọc diff sau một khoảng nghỉ, hoặc nhờ <code>backend-review</code> soát như người thứ hai). Quy trình spec nặng chỉ cần khi việc kéo dài nhiều phiên/nhiều người — việc nhỏ thì vài dòng criteria là đủ.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót theo từng web mở rộng</h3>
   <ul>
@@ -837,6 +865,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g5-4" data-check="g5-4"><label for="g5-4">Ranh giới module sạch: <code>shop</code> không query trực tiếp bảng của <code>users</code>, chỉ gọi qua service công khai</label></li>
     <li><input type="checkbox" id="g5-5" data-check="g5-5"><label for="g5-5">Có tài liệu OpenAPI/Swagger cho các API chính, mở link xem được header/body/mã lỗi từng endpoint</label></li>
     <li><input type="checkbox" id="g5-6" data-check="g5-6"><label for="g5-6">Quyết định lớn có ADR ghi lý do; job chạy 2 lần vẫn cho đúng một kết quả</label></li>
+    <li><input type="checkbox" id="g5-7" data-check="g5-7"><label for="g5-7">Tính năng mới đều bắt đầu bằng acceptance criteria viết trước; không task nào tính là xong khi chưa kiểm chứng đúng các criteria đó</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g5">đặt lại giai đoạn này</button></p>
 </section>
@@ -857,8 +886,9 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
   <ul>
     <li><strong>Đầu tuần:</strong> học đúng khái niệm tối thiểu của việc sắp làm (đọc tài liệu phần liên quan), không học lan man sang chủ đề khác.</li>
     <li><strong>Giữa tuần:</strong> tự code, tự test bằng curl/httpie và 2 tài khoản trước khi đụng vào giao diện.</li>
-    <li><strong>Gặp bug:</strong> ghi vào "sổ tay bug" (hiện tượng → nguyên nhân gốc → cách sửa) rồi mới gọi <code>debug-coach</code> nếu vẫn bí. Cuối lộ trình, sổ tay này là tài liệu ôn tập và portfolio thật của bạn.</li>
+    <li><strong>Gặp bug:</strong> tự vật lộn có timebox 20–30 phút — ghi ra 3 giả thuyết và những gì đã thử — rồi mới gọi <code>debug-coach</code> (xin gợi ý điều tra, không xin đáp án); mọi bug đều vào "sổ tay bug" (hiện tượng → giả thuyết → thí nghiệm → nguyên nhân → cách sửa). Cuối lộ trình, sổ tay này là tài liệu ôn tập và portfolio thật của bạn.</li>
     <li><strong>Cuối tuần:</strong> gạch checklist của giai đoạn, viết 5 dòng nhật ký tuần (đã xong gì, còn vướng gì, tuần tới đầu tiên làm gì).</li>
+    <li><strong>Kiểm tra không AI cuối tuần:</strong> làm lại một tính năng nhỏ hoặc tự quiz 5 câu hỏi về kiến thức tuần này mà không mở AI — điểm tự kiểm này mới là thước đo, vì thành tích lúc có AI luôn đẹp hơn thực tế (cả nghiên cứu PNAS 2025 và Anthropic 2026 đều thấy khoảng lệch này).</li>
   </ul>
 
   <div class="tblwrap"><table>
@@ -886,7 +916,17 @@ và câu hỏi tự kiểm tra, để tôi tự tìm ra nguyên nhân.</code></p
     Chưa → ở lại đúng giai đoạn hiện tại, xử lý nốt, không mở thêm mặt trận mới.
   </div>
 
-  <button class="reset-all" id="resetAll" type="button">Đặt lại toàn bộ tiến độ đã đánh dấu</button>
+    <h3>Bằng chứng tham khảo (2025–2026)</h3>
+  <ul>
+    <li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">Anthropic — How AI assistance impacts the formation of coding skills (1/2026)</a>: thử nghiệm ngẫu nhiên 52 kỹ sư; nhóm AI 50% vs tự code 67% ở bài kiểm tra sau đó; "sinh code rồi truy vấn để hiểu" đạt 86%, "nhờ AI debug hộ" đạt 24% và chậm nhất.</li>
+    <li><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani et al. — Generative AI without guardrails can harm learning, PNAS (6/2025)</a>: ~1.000 học sinh; AI không rào chắn giúp điểm luyện tập +48% nhưng điểm thi không AI giảm 17%; bản gia sư chỉ gợi ý thì không giảm.</li>
+    <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR (7/2025)</a> và <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">bản cập nhật (2/2026)</a>: dev kinh nghiệm chậm hơn 19% với công cụ đầu-2025 dù vẫn tin mình nhanh hơn; tác giả ghi chú kết quả cũ đã lỗi thời — bài học còn nguyên là tự đo thay vì tin cảm giác.</li>
+    <li><a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">Stanford Digital Economy Lab — Canaries in the Coal Mine? (2025)</a>: dữ liệu lương ADP; lao động 22–25 tuổi ở nghề phơi nhiễm AI giảm tương đối ~16%, software dev giảm ~20% so với đỉnh cuối 2022, chủ yếu qua tuyển dụng; AI hỗ trợ việc thì không giảm.</li>
+    <li><a href="https://www.businesswire.com/news/home/20251217666881/en/CodeRabbits-State-of-AI-vs-Human-Code-Generation-Report-Finds-That-AI-Written-Code-Produces-1.7x-More-Issues-Than-Human-Code" target="_blank" rel="noopener">CodeRabbit — State of AI vs Human Code Generation (12/2025)</a>: 470 PR thật; PR có AI ~1.7x vấn đề, lỗi logic +75%, lỗi bảo mật cao hơn hẳn.</li>
+    <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-slopsquatting-ai-supply-chain-20260419-csa/" target="_blank" rel="noopener">USENIX Security 2025 (Spracklen et al.) qua Cloud Security Alliance — Slopsquatting</a>: 19.7% tên package AI gợi ý trong mẫu nghiên cứu đầu 2024 không tồn tại; kẻ tấn công đăng ký trước các tên bịa này để phân phối mã độc.</li>
+  </ul>
+
+<button class="reset-all" id="resetAll" type="button">Đặt lại toàn bộ tiến độ đã đánh dấu</button>
 </section>
 
 <footer>
