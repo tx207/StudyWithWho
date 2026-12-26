@@ -31,8 +31,11 @@ không đo bằng giờ xem tutorial.
 - Không bao giờ lưu mật khẩu thô; hash bằng bcrypt/argon2; API không trả `password_hash` ra ngoài.
 - Mọi query dùng parameterized query — không nối chuỗi SQL.
 - Secret nằm trong `.env`; `.env` luôn có trong `.gitignore`, không bao giờ commit.
+- Mọi thay đổi schema đi qua migration; dựng lại DB trống chỉ bằng cách chạy lại toàn bộ migration.
+- Mọi API trả cùng một format lỗi `{ error: { code, message } }` — chốt từ GĐ1, không đổi giữa đường.
+- Chống brute-force `/login` từ sớm: giới hạn số lần thử sai, không để bị dò mật khẩu không giới hạn.
 - Chưa đăng nhập → `401`; đã đăng nhập nhưng đụng dữ liệu người khác → `403` (hoặc `404`).
-- Production không lộ stack trace; lỗi đi qua error handler tập trung.
+- Production không lộ stack trace; lỗi đi qua error handler tập trung; `GET /health` phản ánh app + DB còn sống.
 
 ## Skills
 

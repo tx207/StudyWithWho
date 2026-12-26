@@ -387,6 +387,25 @@ footer b{color:var(--mut)}
     Mỗi web tiếp theo (Chat, Upload, Newsfeed) học đúng một mảng backend lớn mới.</div></div>
   </div>
 
+  <h3>Chốt stack mặc định ngay từ GĐ1 — đừng phân vân giữa đường</h3>
+  <p class="lead">Lộ trình này cố ý không bắt bạn chọn mọi thứ ngay ngày đầu, nhưng <strong>phân vân chọn stack</strong>
+  là tốn thời gian thật. Dưới đây là "đường mặc định" đã chốt cho người mới đi trọn 10 tuần lõi —
+  RA đường này nếu có lý do rõ ràng, và chỉ đổi ở GĐ5 khi tách module:</p>
+  <div class="grid2">
+    <div class="mini"><div class="mt">Runtime &amp; API</div>
+    <div class="md">Node.js bản LTS mới nhất + Express, viết JavaScript thuần ở GĐ1–2 cho nhẹ đầu.
+    TypeScript hay Fastify chỉ xét lại ở GĐ5 — đổi framework giữa chừng là đổi cả thói quen debug.</div></div>
+    <div class="mini"><div class="mt">Database</div>
+    <div class="md">PostgreSQL + Prisma ORM ngay từ GĐ1, migration từ ngày đầu. SQLite chỉ hợp để nghịch 1 buổi:
+    GĐ3 cần index, transaction và <code>EXPLAIN</code> như production thật.</div></div>
+    <div class="mini"><div class="mt">Auth mặc định</div>
+    <div class="md">Session cookie <code>HttpOnly</code> — đường mặc định cho monolith cùng một domain: thu hồi phiên dễ,
+    không phải tự quản lý token. JWT chỉ chọn khi thật sự cần khác domain / app mobile.</div></div>
+    <div class="mini"><div class="mt">Đổi stack khi nào</div>
+    <div class="md">Chỉ ở GĐ5, khi tách một module thành server riêng. Trước đó, mọi chỗ "khó chịu vì stack"
+    đều là bài học phải học, không phải lý do để đổi.</div></div>
+  </div>
+
   <h3>Bản đồ chặng đường</h3>
   <div class="tl">
     <div class="tl-item done-node">
@@ -478,7 +497,8 @@ footer b{color:var(--mut)}
   <h4>Database</h4>
   <ul>
     <li>Bảng <code>users</code>: <code>id</code>, <code>email</code> UNIQUE, <code>password_hash</code>, <code>created_at</code>.</li>
-    <li>Chọn <strong>một</strong> cơ chế phiên: dùng Session thì thêm bảng <code>sessions</code>; dùng JWT thì thêm bảng <code>refresh_tokens</code>. Chọn 1 trong 2, đừng làm cả hai.</li>
+    <li>Chọn <strong>một</strong> cơ chế phiên: dùng Session thì thêm bảng <code>sessions</code>; dùng JWT thì thêm bảng <code>refresh_tokens</code>. Chọn 1 trong 2, đừng làm cả hai. Đường mặc định cho monolith cùng domain là Session cookie <code>HttpOnly</code>.</li>
+    <li><strong>Migration ngay từ đầu:</strong> mọi thay đổi schema đi qua migration (kể cả bảng <code>users</code> đầu tiên) — dựng lại DB trống bằng cách chạy lại toàn bộ migration, không sửa schema bằng tay rồi quên ghi lại.</li>
   </ul>
   <h4>API</h4>
   <div class="tblwrap"><table>
@@ -490,6 +510,11 @@ footer b{color:var(--mut)}
       <tr><td><code>GET</code></td><td><code>/api/auth/me</code></td><td>Thông tin user hiện tại — <b>bắt buộc qua auth middleware</b>, chưa login trả <code>401</code></td></tr>
     </tbody>
   </table></div>
+  <h4>Chuẩn response &amp; lỗi dùng chung — chốt ở GĐ1, đừng chờ GĐ5</h4>
+  <ul>
+    <li>Mọi API trả cùng một format. Lỗi: <code>{ "error": { "code": "EMAIL_TAKEN", "message": "Email đã được đăng ký" } }</code>; thành công: <code>{ "data": ... }</code>.</li>
+    <li><code>client/shared/api.js</code> parse đúng format này tại một chỗ duy nhất; từng màn hình không tự đoán cấu trúc lỗi. Tới GĐ5 chỉ rút code lặp về <code>shared/</code>, format đã chốt giữ nguyên.</li>
+  </ul>
   <h4>Client (<code>client/</code>)</h4>
   <ul>
     <li><code>shared/api.js</code>: hàm bọc <code>fetch()</code> dùng chung — tự gửi cookie/token, parse JSON, gặp <code>401</code> thì chuyển về trang login.</li>
@@ -500,6 +525,7 @@ footer b{color:var(--mut)}
   <h3>Kiến thức học đúng lúc này</h3>
   <ul>
     <li><strong>HTTP cơ bản:</strong> status code <code>200 / 201 / 400 / 401 / 403 / 409 / 500</code>, Cookie (<code>HttpOnly</code>, <code>SameSite</code>), CORS.</li>
+    <li><strong>Chống brute-force <code>/login</code> từ sớm:</strong> giới hạn số lần thử sai (rate limit đơn giản bằng bộ nhớ/DB). Bản Redis đầy đủ để GĐ3 tùy chọn — nhưng form login không được bị dò mật khẩu không giới hạn ngay từ GĐ1.</li>
     <li>Hash mật khẩu bằng <code>bcrypt</code> hoặc <code>argon2</code> — không bao giờ lưu mật khẩu thô.</li>
     <li>SQL cơ bản + <strong>parameterized query</strong> (chống SQL Injection).</li>
     <li>Dùng <code>.env</code> và <code>.gitignore</code> để không đẩy secret lên GitHub.</li>
@@ -525,6 +551,8 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><input type="checkbox" id="g1-2" data-check="g1-2"><label for="g1-2">DB lưu mật khẩu đã hash; API không bao giờ trả <code>password_hash</code> ra ngoài</label></li>
     <li><input type="checkbox" id="g1-3" data-check="g1-3"><label for="g1-3">Chưa login hoặc đã logout mà gọi <code>/api/auth/me</code> đều trả <code>401</code></label></li>
     <li><input type="checkbox" id="g1-4" data-check="g1-4"><label for="g1-4">Đẩy được lên GitHub mà không lộ <code>.env</code></label></li>
+    <li><input type="checkbox" id="g1-5" data-check="g1-5"><label for="g1-5">Xóa DB trống dựng lại được chỉ bằng cách chạy lại toàn bộ migration</label></li>
+    <li><input type="checkbox" id="g1-6" data-check="g1-6"><label for="g1-6">Mọi lỗi API đều trả cùng format <code>{ error: { code, message } }</code> và client hiện đúng <code>message</code></label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g1">đặt lại giai đoạn này</button></p>
 </section>
@@ -561,6 +589,7 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><strong>Authorization — phân quyền sở hữu:</strong> phân biệt <code>401</code> (chưa đăng nhập) và <code>403</code> (đã đăng nhập nhưng đụng vào đồ của người khác).</li>
     <li>Phân trang bằng <code>LIMIT/OFFSET</code>; validate input phía server (URL có hợp lệ không).</li>
     <li>HTTP Redirect: <code>301</code> vs <code>302</code> — vì sao <code>/r/:code</code> phải dùng <code>302</code>.</li>
+    <li>Sinh <code>code</code> ngẫu nhiên có thể trùng với link cũ: bắt lỗi vi phạm UNIQUE rồi sinh lại (retry 2–3 lần) thay vì trả <code>500</code> cho người dùng.</li>
   </ul>
 
   <div class="note">
@@ -582,6 +611,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g2-1" data-check="g2-1"><label for="g2-1">Tự test bằng 2 tài khoản A và B: A cố gọi API xóa link của B bị chặn (<code>403</code> hoặc <code>404</code>)</label></li>
     <li><input type="checkbox" id="g2-2" data-check="g2-2"><label for="g2-2">Code Web #1 nằm gọn trong <code>server/src/modules/shortener/</code></label></li>
     <li><input type="checkbox" id="g2-3" data-check="g2-3"><label for="g2-3">Sau khi AI làm đẹp HTML/CSS, mọi chức năng JS vẫn chạy không lỗi</label></li>
+    <li><input type="checkbox" id="g2-4" data-check="g2-4"><label for="g2-4">Bấm thử link vừa tạo: bị chuyển hướng <code>302</code> tới URL gốc và <code>click_count</code> tăng đúng 1</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g2">đặt lại giai đoạn này</button></p>
 </section>
@@ -607,12 +637,13 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li>SQL <code>JOIN</code>, thiết kế bảng chuẩn hóa.</li>
     <li><strong>Transaction (<code>BEGIN / COMMIT / ROLLBACK</code>):</strong> trừ kho + tạo đơn + tạo chi tiết đơn phải cùng thành công hoặc cùng hủy — không có trạng thái “trừ kho rồi mà đơn mất tích”.</li>
     <li><strong>Idempotency:</strong> user bấm nút “Mua” 2 lần liên tiếp không bị tạo thành 2 đơn trùng.</li>
+    <li>Cách làm cụ thể: client gửi kèm một mã idempotency cho mỗi lần đặt hàng; DB có ràng buộc UNIQUE trên mã đó — request lặp lại sẽ trả về đơn cũ thay vì tạo đơn mới.</li>
   </ul>
 
   <h3>Chặng 3B · Làm vỡ hệ thống bằng user ảo rồi tự sửa (Tuần 7–8)</h3>
   <p>Đây là phần ăn tiền nhất của toàn bộ lộ trình:</p>
   <ol>
-    <li><strong>Seed dữ liệu ảo:</strong> viết script bằng Faker bơm khoảng <strong>10.000 user, 50.000 sản phẩm, 500.000 đơn hàng</strong> vào DB (đặt trong <code>server/scripts/</code>).</li>
+    <li><strong>Seed dữ liệu ảo:</strong> viết script bằng Faker bơm khoảng <strong>10.000 user, 50.000 sản phẩm, 500.000 đơn hàng</strong> vào DB (đặt trong <code>server/scripts/</code>). Máy yếu hoặc DB free tier không kham nổi thì giảm xuống khoảng 50.000 đơn — vẫn thấy rõ khác biệt trước/sau index, miễn là số đo là thật.</li>
     <li><strong>Đo &amp; tối ưu query:</strong> gọi API tìm kiếm / xem đơn của 1 user trên 500k dòng và thấy nó chậm → chạy <code>EXPLAIN ANALYZE</code> trong SQL để thấy DB đang quét cả bảng → thêm <strong>index</strong> đúng cột → chạy lại, ghi tốc độ trước và sau.</li>
     <li><strong>Test Flash Sale bằng k6:</strong> đặt 1 sản phẩm tồn kho = <code>10</code>, viết kịch bản <strong>500 user ảo mua cùng lúc</strong>. Lần 1 (đọc tồn kho rồi mới trừ): thấy hệ thống bán lố, tồn kho âm hoặc ra 25 đơn — tận mắt hiểu <strong>race condition</strong>. Lần 2 (sửa bằng atomic update hoặc <code>SELECT ... FOR UPDATE</code>): bắn lại đúng <strong>10 đơn thành công</strong>, 490 request còn lại trả <code>409 Conflict</code>, tồn kho về <code>0</code>.</li>
     <li><strong>Test tự động:</strong> viết vài integration test cho các luồng quan trọng: auth, phân quyền, đặt hàng hết kho.</li>
@@ -649,6 +680,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
   <ul>
     <li><strong>Logging:</strong> dùng thư viện log đàng hoàng (gắn <code>request_id</code>, thời gian xử lý, status code) — không <code>console.log</code> bừa bãi.</li>
     <li><strong>Error handler tập trung:</strong> mọi lỗi đều đi qua một chỗ; production không lộ stack trace cho client.</li>
+    <li><strong>Health check:</strong> endpoint <code>GET /health</code> trả <code>200</code> khi app và DB còn sống — thứ đầu tiên để phân biệt "server chết" với "chỉ là chậm".</li>
     <li><strong>Docker:</strong> <code>Dockerfile</code> cho backend + <code>docker-compose.yml</code> chạy cùng lúc App + Database + Nginx (Nginx phục vụ file tĩnh trong <code>client/</code> và chuyển <code>/api/*</code> vào <code>server/</code>).</li>
     <li><strong>Deploy:</strong> thuê một VPS rẻ (~100k/tháng) hoặc dùng gói free tier, trỏ domain, bật HTTPS.</li>
   </ul>
@@ -669,6 +701,8 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
   <ul class="check">
     <li><input type="checkbox" id="g4-1" data-check="g4-1"><label for="g4-1">Mở điện thoại vào web thật: đăng ký được, tạo link rút gọn được, đặt hàng chạy mượt</label></li>
     <li><input type="checkbox" id="g4-2" data-check="g4-2"><label for="g4-2">Máy khác clone repo về, gõ một lệnh <code>docker compose up</code> là chạy được</label></li>
+    <li><input type="checkbox" id="g4-3" data-check="g4-3"><label for="g4-3"><code>GET /health</code> trả <code>200</code> khi app + DB sống và báo rõ khi một trong hai chết</label></li>
+    <li><input type="checkbox" id="g4-4" data-check="g4-4"><label for="g4-4">Thử restore bản backup vào một DB trống và chạy thử được — backup chưa từng restore thành công thì coi như chưa có backup</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g4">đặt lại giai đoạn này</button></p>
 </section>
@@ -718,13 +752,21 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Đo tiến độ bằng tính năng chạy thật:</strong> cuối mỗi tuần tự kiểm tra xem tuần này đã có thêm API/luồng nào chạy thông từ giao diện xuống DB chưa — không đo bằng “số giờ đã xem tutorial”.</li>
   </ol>
 
+  <h3>Nhịp học tuần gợi ý — chất lượng học quan trọng hơn tốc độ</h3>
+  <ul>
+    <li><strong>Đầu tuần:</strong> học đúng khái niệm tối thiểu của việc sắp làm (đọc tài liệu phần liên quan), không học lan man sang chủ đề khác.</li>
+    <li><strong>Giữa tuần:</strong> tự code, tự test bằng curl/httpie và 2 tài khoản trước khi đụng vào giao diện.</li>
+    <li><strong>Gặp bug:</strong> ghi vào "sổ tay bug" (hiện tượng → nguyên nhân gốc → cách sửa) rồi mới gọi <code>debug-coach</code> nếu vẫn bí. Cuối lộ trình, sổ tay này là tài liệu ôn tập và portfolio thật của bạn.</li>
+    <li><strong>Cuối tuần:</strong> gạch checklist của giai đoạn, viết 5 dòng nhật ký tuần (đã xong gì, còn vướng gì, tuần tới đầu tiên làm gì).</li>
+  </ul>
+
   <div class="tblwrap"><table>
     <thead><tr><th>Việc</th><th>Ai làm</th><th>Gọi skill khi nào</th></tr></thead>
     <tbody>
       <tr><td>Backend (API, DB, auth, transaction) + JS logic (<code>api.js</code>, form handler)</td><td><b>Bạn — 100%</b></td><td>—</td></tr>
       <tr><td>Gặp bug khó, bí hướng điều tra</td><td>Bạn tự xử lý trước</td><td><code>debug-coach</code>: gợi ý từng bước, không đưa code hoàn chỉnh</td></tr>
       <tr><td>Xong một tính năng / qua màn một giai đoạn</td><td>—</td><td><code>backend-review</code>: soi bảo mật &amp; đúng spec, chỉ báo cáo chưa tự sửa</td></tr>
-      <tr><td>Giao diện từng màn hình</td><td>AI</td><td><code>ui-polish</code>: trên branch mới, chỉ HTML/CSS, giữ nguyên wiring JS</td></tr>
+      <tr><td>Giao diện từng màn hình</td><td>AI</td><td><code>ui-polish</code>: trên branch mới, chỉ HTML/CSS, giữ nguyên wiring JS + giữ label/focus/tương phản để màn hình vẫn dùng được bằng bàn phím</td></tr>
     </tbody>
   </table></div>
 
