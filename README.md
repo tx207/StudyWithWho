@@ -4,13 +4,16 @@ Bộ sưu tập các trang web tự học viết bằng tiếng Việt, chạy h
 
 ## Các dự án con
 
-| Dự án | Mô tả |
-|-------|-------|
-| `web/java` | Giáo trình Java Core và Java Backend Web: Spring Boot, REST API, SQL, JPA, Security, Testing và triển khai. |
-| `web/kanjistudy` | Công cụ học Kanji theo JLPT, kèm đánh giá, viết tay và ngân hàng câu hỏi. |
-| `web/react-learning-hub` | Học ReactJS từ nền tảng đến thực hành, kèm quy tắc UI/UX và chuyên mục Material UI (MUI). |
-| `web/sql-postgresql-learning-site` | Hướng dẫn SQL / PostgreSQL: schema, truy vấn, index, transaction, backup, monitoring, production readiness. |
-| `website-hub/` | Dashboard Python local quét các thư mục con có `index.html` và hiển thị danh sách có thể tìm kiếm. |
+Mỗi web có một **tên ngắn** để dễ nhắc và phân biệt (đây là tên hiển thị — tên thư mục giữ nguyên để không vỡ link; dashboard `website-hub` đọc tên này từ thẻ `<title>` của từng trang):
+
+| Tên ngắn | Thư mục | Mô tả |
+|----------|---------|-------|
+| ☕ **JavaSpring** | `web/java` | Giáo trình Java Core và Java Backend Web: Spring Boot, REST API, SQL, JPA, Security, Testing và triển khai. |
+| 🟨 **NodeAPI** | `web/backend-api(Nodejs)` | Lộ trình Backend & API bằng Node.js theo 5 giai đoạn: từ Login (Auth) tới Portal chạy thật — Shortener, Mini Shop/Flash Sale, Docker/deploy. |
+| あ **KanjiMichi** | `web/kanjistudy` | Công cụ học Kanji theo JLPT, kèm đánh giá, viết tay và ngân hàng câu hỏi. |
+| ⚛️ **ReactHub** | `web/react-learning-hub` | Học ReactJS từ nền tảng đến thực hành, kèm quy tắc UI/UX và chuyên mục Material UI (MUI). |
+| 🗄️ **SQL Field Guide** | `web/sql-postgresql-learning-site` | Hướng dẫn SQL / PostgreSQL: schema, truy vấn, index, transaction, backup, monitoring, production readiness. |
+| 🚀 **Website Hub** | `website-hub/` | Dashboard Python local quét các thư mục con có `index.html` và hiển thị danh sách có thể tìm kiếm. |
 
 ## Shortcut mở nhanh
 
