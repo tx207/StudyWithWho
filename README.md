@@ -12,6 +12,14 @@ Bộ sưu tập các trang web tự học viết bằng tiếng Việt, chạy h
 | `web/sql-postgresql-learning-site` | Hướng dẫn SQL / PostgreSQL: schema, truy vấn, index, transaction, backup, monitoring, production readiness. |
 | `website-hub/` | Dashboard Python local quét các thư mục con có `index.html` và hiển thị danh sách có thể tìm kiếm. |
 
+## Shortcut mở nhanh
+
+- **`index.html` ở thư mục gốc** — trang shortcut mở đầu repo: kiểm tra trạng thái Website Hub, mở nhanh 5 dự án bằng phím `1`–`5`, tìm kiếm bằng phím `/`. Bookmark trang này, hoặc kéo link "WebHub" trong đó vào thanh dấu trang.
+- **`start-webhub.bat`** (Windows) / **`start-webhub.sh`** (Linux/macOS) ở thư mục gốc — nhấp đúp/chạy 1 lệnh là khởi động Website Hub.
+- **`StudyWithWho-WebHub.url`** (Windows) / **`StudyWithWho-WebHub.desktop`** (Linux) — file shortcut kéo ra Desktop để mở WebHub bằng 1 click (trên Linux cần bật "Allow Launching").
+
+> Lưu ý: trang web không tự khởi động được tiến trình Python trên máy bạn (bảo mật trình duyệt). Hãy chạy `start-webhub.*` để bật WebHub trước, nút trên trang shortcut sẽ mở dashboard khi server đang chạy.
+
 ## Cách chạy
 
 Mỗi dự án trong `web/` có thể mở trực tiếp file `index.html` bằng trình duyệt hiện đại, không cần cài đặt thêm.

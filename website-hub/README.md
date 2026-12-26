@@ -2,6 +2,16 @@
 
 Dashboard local tự tìm các thư mục con có `index.html` và hiển thị chúng thành danh sách có thể tìm kiếm.
 
+## Chạy nhanh nhất
+
+Từ **thư mục gốc repo** (thư mục cha của `website-hub/`):
+
+- Windows: nhấp đúp `start-webhub.bat`, hoặc kéo `StudyWithWho-WebHub.url` ra Desktop rồi nhấp đúp.
+- Linux/macOS: `./start-webhub.sh`, hoặc trên Linux kéo `StudyWithWho-WebHub.desktop` ra Desktop và bật "Allow Launching".
+- Mở `index.html` ở thư mục gốc repo để dùng trang shortcut (kiểm tra trạng thái WebHub + mở nhanh các dự án bằng phím `1`–`5`).
+
+Sau đó dashboard có tại <http://127.0.0.1:8765/> — trang này sẽ không tự khởi động được server Python; hãy chạy một trong các launcher trên trước.
+
 ## Cách dùng trên Windows
 
 1. Giải nén thư mục `website-hub` vào **thư mục cha đang chứa các website con**. Ví dụ:
