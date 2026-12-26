@@ -3,279 +3,421 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101522">
-  <meta name="description" content="Shortcut mở nhanh StudyWithWho và Website Hub trên máy local.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="WebHub tĩnh của StudyWithWho: mở nhanh JavaSpring, NodeAPI, KanjiMichi, ReactHub và SQL Field Guide. Không server, không build.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-  <title>StudyWithWho — Shortcut mở nhanh</title>
+  <title>StudyWithWho — WebHub tĩnh</title>
   <style>
-    :root { color-scheme: dark; --bg:#0b1020; --panel:#121a2b; --panel2:#182338;
-      --line:#29364d; --text:#edf2ff; --muted:#96a4bd; --accent:#85a7ff; --ok:#4ade80; --bad:#f87171; }
+    :root { color-scheme: dark;
+      --bg:#0b1020; --panel:#121a2b; --panel2:#182338; --line:#29364d;
+      --text:#edf2ff; --muted:#9fb0cc; --muted2:#7488ab; --accent:#85a7ff;
+      --radius:18px; --shadow:0 18px 40px rgba(2,6,18,.45); }
     * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
     body { margin:0; min-height:100vh; color:var(--text);
-      background:radial-gradient(ellipse at 15% 0%, #1a2b50 0, transparent 42%), var(--bg);
-      font:15px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    .shell { width:min(1100px, calc(100% - 40px)); margin:0 auto; padding:56px 0 48px; }
-    .eyebrow { color:var(--accent); font-size:12px; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
-    h1 { margin:10px 0 8px; font-size:clamp(32px, 6vw, 52px); line-height:1.05; letter-spacing:-.045em; }
-    h1 .dot { color:var(--accent); }
-    .intro { margin:0; max-width:680px; color:var(--muted); font-size:16px; }
-    kbd { font:12px ui-monospace, monospace; color:#c5d4ff; background:#26324a;
-      border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 6px; }
+      background:
+        radial-gradient(900px 480px at 85% -5%, rgba(56,130,246,.20), transparent 60%),
+        radial-gradient(760px 420px at -10% 22%, rgba(56,189,248,.10), transparent 55%),
+        var(--bg);
+      background-repeat:no-repeat;
+      font:15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .shell { width:min(1120px, calc(100% - 40px)); margin:0 auto; padding-bottom:56px; }
+    kbd { font:11px ui-monospace, monospace; color:#c5d4ff; background:#26324a;
+      border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; padding:1px 6px; }
+    code { color:#c5d4ff; background:#26324a; padding:1px 6px; border-radius:6px;
+      font:12.5px ui-monospace, monospace; }
 
-    /* WebHub hero */
-    .hub-card { margin-top:30px; padding:22px; border-radius:18px;
-      background:linear-gradient(145deg, #16233d, #111827); border:1px solid #3b5180; }
-    .hub-top { display:flex; flex-wrap:wrap; align-items:center; gap:14px; }
-    .hub-icon { width:52px; height:52px; flex:0 0 52px; display:grid; place-items:center; font-size:26px;
-      background:#26385c; border-radius:14px; }
-    .hub-copy { flex:1; min-width:220px; }
-    .hub-copy strong { font-size:19px; }
-    .hub-copy p { margin:2px 0 0; color:var(--muted); font-size:13px; }
-    .status { display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700;
-      padding:5px 11px; border-radius:999px; border:1px solid var(--line); background:var(--panel); }
-    .status .pip { width:9px; height:9px; border-radius:50%; background:#94a3b8; }
-    .status.on .pip { background:var(--ok); box-shadow:0 0 8px var(--ok); }
-    .status.off .pip { background:var(--bad); }
-    .hub-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
-    .btn { display:inline-flex; align-items:center; gap:8px; height:44px; padding:0 18px;
-      color:var(--text); background:var(--panel2); border:1px solid var(--line); border-radius:12px;
-      font:inherit; font-weight:600; cursor:pointer; text-decoration:none; }
-    .btn:hover { border-color:var(--accent); }
-    .btn.primary { background:#2b4c9b; border-color:#4c74d9; color:#fff; }
-    .btn.primary:hover { background:#355cb5; }
-    .hub-note { margin:14px 0 0; color:var(--muted); font-size:13px; max-width:760px; }
-    .cmd-box { margin-top:14px; }
-    .tabs { display:flex; gap:8px; margin-bottom:8px; }
-    .tab { height:34px; padding:0 14px; border-radius:9px; border:1px solid var(--line);
-      background:var(--panel); color:var(--muted); font:inherit; font-size:13px; cursor:pointer; }
-    .tab[aria-selected="true"] { color:var(--text); background:var(--panel2); border-color:var(--accent); }
-    .cmd-row { display:flex; gap:8px; align-items:stretch; }
-    pre.cmd { flex:1; margin:0; overflow-x:auto; padding:12px 14px; color:#c5d4ff; background:#0a0f1e;
-      border:1px solid var(--line); border-radius:10px; font:13px ui-monospace, monospace; white-space:nowrap; }
-    .drag-link { color:var(--accent); font-weight:700; text-decoration:none; border-bottom:1px dashed var(--accent); cursor:grab; }
+    /* ===== top bar ===== */
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:20px 0 8px; }
+    .brand { display:flex; align-items:center; gap:11px; color:var(--text); text-decoration:none; font-weight:800; letter-spacing:-.01em; }
+    .brand .logo { width:38px; height:38px; display:grid; place-items:center; font-size:20px;
+      background:linear-gradient(145deg, #2b4c9b, #16294d); border:1px solid #4c74d9; border-radius:12px; }
+    .brand small { display:block; font-weight:600; font-size:11.5px; color:var(--muted2); letter-spacing:.14em; text-transform:uppercase; }
+    .top-badge { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700;
+      color:#b9f7cf; background:rgba(74,222,128,.09); border:1px solid rgba(74,222,128,.35);
+      padding:6px 12px; border-radius:999px; white-space:nowrap; }
+    .top-badge .pip { width:8px; height:8px; border-radius:50%; background:#4ade80; box-shadow:0 0 8px #4ade80; }
 
-    /* Search + grid */
-    .toolbar { display:flex; gap:12px; align-items:center; margin:34px 0 18px; }
-    .search-wrap { position:relative; flex:1; }
-    .search-wrap span { position:absolute; left:15px; top:11px; color:var(--muted); font-size:19px; }
-    input { width:100%; height:46px; padding:0 16px 0 43px; color:var(--text);
-      background:var(--panel); border:1px solid var(--line); border-radius:12px; outline:none; font:inherit; }
-    input:focus { border-color:var(--accent); box-shadow:0 0 0 3px #85a7ff22; }
-    .meta { display:flex; justify-content:space-between; gap:12px; margin:0 2px 13px; color:var(--muted); font-size:13px; flex-wrap:wrap; }
+    /* ===== hero ===== */
+    .hero { padding:34px 0 6px; max-width:760px; }
+    .eyebrow { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; }
+    h1 { margin:10px 0 10px; font-size:clamp(34px, 6vw, 56px); line-height:1.06; letter-spacing:-.04em; }
+    h1 .grad { background:linear-gradient(90deg, #93c5fd, #38bdf8, #a5b4fc);
+      -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .intro { margin:0; color:var(--muted); font-size:16.5px; max-width:640px; }
+    .hero-chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .hero-chips span { font-size:12.5px; font-weight:600; color:var(--muted);
+      border:1px solid var(--line); background:rgba(18,26,43,.7); padding:5px 11px; border-radius:999px; }
+    .hero-chips b { color:var(--text); }
+
+    /* ===== search + filters ===== */
+    .toolbar { display:flex; flex-direction:column; gap:14px; margin:30px 0 8px; }
+    .search-wrap { position:relative; }
+    .search-wrap .icon { position:absolute; left:16px; top:50%; transform:translateY(-50%);
+      color:var(--muted); font-size:19px; pointer-events:none; }
+    .search-wrap kbd { position:absolute; right:14px; top:50%; transform:translateY(-50%); pointer-events:none; }
+    input[type="search"] { width:100%; height:52px; padding:0 52px 0 46px; color:var(--text);
+      background:rgba(18,26,43,.88); border:1px solid var(--line); border-radius:14px; outline:none; font:inherit; font-size:15.5px; }
+    input[type="search"]:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(133,167,255,.16); }
+    input[type="search"]::placeholder { color:var(--muted2); }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .chip-btn { height:36px; padding:0 15px; border-radius:999px; border:1px solid var(--line);
+      background:var(--panel); color:var(--muted); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+    .chip-btn:hover { color:var(--text); border-color:var(--accent); }
+    .chip-btn[aria-pressed="true"] { color:#fff; background:#2b4c9b; border-color:#4c74d9; }
+    .chip-btn .n { font-size:11px; opacity:.75; font-weight:700; margin-left:5px;
+      background:rgba(255,255,255,.12); border-radius:999px; padding:1px 7px; }
+    .meta { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin:6px 2px 14px; color:var(--muted); font-size:13px; }
     .meta strong { color:var(--text); font-variant-numeric:tabular-nums; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap:12px; }
-    .site-card { min-width:0; display:flex; align-items:center; gap:13px; padding:15px; color:inherit;
-      text-decoration:none; background:linear-gradient(145deg, #151f32, #111827); border:1px solid var(--line);
-      border-radius:15px; transition:transform .15s ease, border-color .15s ease, background .15s ease; }
-    .site-card:hover { transform:translateY(-2px); border-color:#718fce; background:var(--panel2); }
-    .site-icon { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; font-size:20px;
-      background:#26385c; border-radius:12px; }
-    .site-copy { min-width:0; flex:1; display:flex; flex-direction:column; gap:3px; }
-    .site-copy strong { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:14px; }
-    .site-copy small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--muted); font-size:12px; }
-    .site-card kbd { flex:0 0 auto; }
-    .open-icon { color:var(--muted); font-size:18px; }
-    #no-results { display:none; padding:35px 12px; text-align:center; color:var(--muted); }
-    .tips { margin-top:30px; padding:18px 20px; border:1px dashed var(--line); border-radius:15px; color:var(--muted); font-size:14px; }
-    .tips strong { color:var(--text); }
-    .tips ul { margin:8px 0 0; padding-left:18px; }
-    .tips li { margin:4px 0; }
-    code { color:#c5d4ff; background:#26324a; padding:2px 6px; border-radius:5px; font-size:13px; }
-    footer { margin-top:34px; color:#75839b; font-size:12px; text-align:center; }
-    @media (max-width:600px) { .shell { width:min(100% - 28px, 1100px); padding-top:40px; } }
+
+    /* ===== recent ===== */
+    #recent-row { display:none; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+    #recent-row .lbl { color:var(--muted2); font-size:12.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; }
+    .recent-chip { display:inline-flex; align-items:center; gap:7px; padding:6px 12px; border-radius:999px;
+      border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-size:13px; font-weight:650; }
+    .recent-chip:hover { border-color:var(--accent); }
+
+    /* ===== cards ===== */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap:16px; }
+    .card { position:relative; border-radius:var(--radius); overflow:hidden;
+      background:linear-gradient(155deg, #16233f 0%, #101827 55%, #0d1524 100%);
+      border:1px solid var(--line); box-shadow:var(--shadow);
+      transition:transform .18s ease, border-color .18s ease; }
+    .card::before { content:""; position:absolute; inset:0 0 auto 0; height:3px;
+      background:linear-gradient(90deg, var(--card1, #60a5fa), var(--card2, #38bdf8)); opacity:.9; }
+    .card:hover { transform:translateY(-4px); border-color:#54689c; }
+    .card-link { display:flex; flex-direction:column; gap:0; min-height:196px; padding:22px 22px 18px;
+      color:inherit; text-decoration:none; }
+    .card-top { display:flex; align-items:flex-start; gap:14px; }
+    .site-icon { width:54px; height:54px; flex:0 0 54px; display:grid; place-items:center; font-size:27px;
+      border-radius:16px; color:#fff; background:linear-gradient(145deg, var(--card1, #2563eb), var(--card2, #0284c7));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 22px rgba(2,6,18,.4); }
+    .card-title { min-width:0; padding-top:3px; }
+    .card-title h2 { margin:0; font-size:21px; letter-spacing:-.02em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .card-title .cat { display:block; margin-top:2px; font-size:11.5px; font-weight:800;
+      letter-spacing:.13em; text-transform:uppercase; color:var(--muted2); }
+    .card-desc { margin:14px 0 0; color:var(--muted); font-size:14px; flex:1; }
+    .tags { display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+    .tags span { font-size:11.5px; font-weight:700; color:#bcd0f5;
+      background:rgba(133,167,255,.10); border:1px solid rgba(133,167,255,.22);
+      padding:3px 9px; border-radius:999px; }
+    .card-foot { display:flex; align-items:center; gap:10px; margin-top:18px; padding-top:14px;
+      border-top:1px solid rgba(41,54,77,.7); }
+    .card-foot .path { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+      color:var(--muted2); font:12px ui-monospace, monospace; }
+    .card-foot .open { color:var(--accent); font-size:17px; font-weight:800; }
+    .fav-btn { position:absolute; top:14px; right:14px; z-index:2; width:38px; height:38px;
+      display:grid; place-items:center; border-radius:12px; border:1px solid var(--line);
+      background:rgba(11,16,32,.65); color:#8fa3c4; font-size:17px; cursor:pointer; line-height:1; }
+    .fav-btn:hover { color:#ffd76a; border-color:#ffd76a; }
+    .fav-btn[aria-pressed="true"] { color:#ffd76a; border-color:rgba(255,215,106,.55); background:rgba(255,215,106,.10); }
+    .pinned-badge { display:none; font-size:10.5px; font-weight:800; letter-spacing:.08em;
+      color:#ffd76a; border:1px solid rgba(255,215,106,.4); border-radius:999px; padding:2px 8px; margin-left:8px; vertical-align:3px; }
+    .card.is-fav .pinned-badge { display:inline-block; }
+    #no-results { display:none; padding:44px 12px; text-align:center; color:var(--muted); }
+    #no-results .big { font-size:34px; display:block; margin-bottom:8px; }
+
+    /* ===== tips ===== */
+    .tips { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap:14px; margin-top:36px; }
+    .tip { border:1px dashed var(--line); border-radius:var(--radius); padding:18px 20px; color:var(--muted); font-size:13.5px; background:rgba(18,26,43,.45); }
+    .tip strong { display:block; color:var(--text); font-size:14.5px; margin-bottom:6px; }
+    .tip p { margin:0; }
+    footer { margin-top:38px; color:var(--muted2); font-size:12.5px; text-align:center; line-height:1.8; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      .card { transition:none; }
+    }
+    @media (max-width:600px) {
+      .shell { width:min(100% - 28px, 1120px); }
+      .top-badge { display:none; }
+      .card-link { min-height:0; }
+    }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <div class="eyebrow">StudyWithWho · Shortcut</div>
-    <h1>Chạy nhanh mọi thứ<span class="dot">.</span></h1>
-    <p class="intro">Một trang để mở <strong>Website Hub</strong> và tất cả dự án học tập. Bấm phím
-      <kbd>1</kbd>–<kbd>5</kbd> để mở dự án, <kbd>/</kbd> để tìm kiếm.</p>
+  <div class="shell">
 
-    <!-- ===== WebHub ===== -->
-    <section class="hub-card" aria-label="Website Hub">
-      <div class="hub-top">
-        <div class="hub-icon" aria-hidden="true">🚀</div>
-        <div class="hub-copy">
-          <strong>Website Hub</strong>
-          <p><code>http://127.0.0.1:8765/</code> — dashboard quét &amp; mở mọi website con trên máy bạn.</p>
-        </div>
-        <span class="status" id="hub-status"><span class="pip"></span><span id="hub-status-text">Đang kiểm tra…</span></span>
-      </div>
-      <div class="hub-actions">
-        <a class="btn primary" href="http://127.0.0.1:8765/" target="_blank" rel="noopener noreferrer">Mở WebHub ↗</a>
-        <a class="btn" href="http://127.0.0.1:8765/" id="hub-bookmark" title="Kéo link này vào thanh dấu trang (Ctrl+Shift+B) để mở WebHub bằng 1 click">🔖 Kéo vào thanh Bookmark</a>
-        <button class="btn" type="button" id="hub-recheck">↻ Kiểm tra lại</button>
-      </div>
-      <p class="hub-note" id="hub-note">Trang web không tự khởi động được tiến trình Python trên máy bạn (bảo mật trình duyệt).
-        Nếu WebHub chưa chạy, hãy nhấp đúp <code>start-webhub.bat</code> (Windows) hoặc chạy
-        <code>./start-webhub.sh</code> (Linux/macOS) ở thư mục gốc repo — hoặc dùng lệnh bên dưới.</p>
-      <div class="cmd-box">
-        <div class="tabs" role="tablist" aria-label="Hệ điều hành">
-          <button class="tab" type="button" role="tab" aria-selected="true" data-os="win">Windows</button>
-          <button class="tab" type="button" role="tab" aria-selected="false" data-os="posix">Linux / macOS</button>
-        </div>
-        <div class="cmd-row">
-          <pre class="cmd" id="hub-cmd">cd website-hub &amp;&amp; py -3 launcher.py --root ..</pre>
-          <button class="btn" type="button" id="copy-cmd" style="height:auto">⧉ Copy</button>
-        </div>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="StudyWithWho — trang chủ WebHub">
+        <span class="logo" aria-hidden="true">🚀</span>
+        <span>StudyWithWho<small>WebHub · Tĩnh 100%</small></span>
+      </a>
+      <span class="top-badge"><span class="pip" aria-hidden="true"></span>Không server · Không build</span>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">WebHub</div>
+      <h1>Mọi web học tập,<br><span class="grad">ở một nơi.</span></h1>
+      <p class="intro">Mở trang này là vào thẳng hub — chọn một web để học ngay. Tìm bằng tên (gõ không dấu cũng được),
+        lọc theo chuyên mục, ghim web hay dùng bằng dấu ★, hoặc bấm phím <kbd>1</kbd>–<kbd>5</kbd>.</p>
+      <div class="hero-chips">
+        <span><b>5</b> web học tập</span>
+        <span>Trang tĩnh — chạy trên GitHub Pages</span>
+        <span>Không cần bật server</span>
       </div>
     </section>
 
-    <!-- ===== Search ===== -->
     <div class="toolbar">
       <label class="search-wrap">
-        <span aria-hidden="true">⌕</span>
-        <input id="search" type="search" placeholder="Tìm dự án… (phím /)" autocomplete="off" aria-label="Tìm dự án">
+        <span class="icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Tìm web theo tên hoặc từ khóa… (ví dụ: kanji, sql, login)" autocomplete="off" aria-label="Tìm web">
+        <kbd aria-hidden="true">/</kbd>
       </label>
+      <div class="filters" role="group" aria-label="Lọc theo chuyên mục" id="filters">
+        <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">Tất cả<span class="n">5</span></button>
+        <button type="button" class="chip-btn" data-filter="backend" aria-pressed="false">Backend<span class="n">2</span></button>
+        <button type="button" class="chip-btn" data-filter="frontend" aria-pressed="false">Frontend<span class="n">1</span></button>
+        <button type="button" class="chip-btn" data-filter="du-lieu" aria-pressed="false">Dữ liệu<span class="n">1</span></button>
+        <button type="button" class="chip-btn" data-filter="ngon-ngu" aria-pressed="false">Ngôn ngữ<span class="n">1</span></button>
+      </div>
     </div>
+
     <div class="meta">
-      <span><strong id="visible-count">5</strong> / 5 dự án</span>
-      <span>Phím <kbd>1</kbd>–<kbd>5</kbd>: mở nhanh · <kbd>/</kbd>: tìm kiếm</span>
+      <span>Hiện <strong id="visible-count">5</strong> / 5 web</span>
+      <span>Phím <kbd>1</kbd>–<kbd>5</kbd> mở web · <kbd>/</kbd> tìm kiếm · <kbd>Esc</kbd> xóa lọc</span>
     </div>
 
-    <!-- ===== Projects ===== -->
-    <section class="grid" id="site-grid" aria-label="Danh sách dự án">
-      <a class="site-card" href="web/java/" data-search="java core spring boot giáo trình backend">
-        <span class="site-icon" aria-hidden="true">☕</span>
-        <span class="site-copy"><strong>Java Core &amp; Backend Web</strong><small>web/java/ — Spring Boot, REST API, SQL, JPA, Security</small></span>
-        <kbd>1</kbd><span class="open-icon" aria-hidden="true">↗</span>
-      </a>
-      <a class="site-card" href="web/backend-api%28Nodejs%29/lo-trinh-backend-api-12-thang.html" data-search="backend api nodejs lộ trình 12 tháng">
-        <span class="site-icon" aria-hidden="true">🟨</span>
-        <span class="site-copy"><strong>Lộ trình Backend &amp; API 12 tháng</strong><small>web/backend-api(Nodejs)/ — Node.js, REST API</small></span>
-        <kbd>2</kbd><span class="open-icon" aria-hidden="true">↗</span>
-      </a>
-      <a class="site-card" href="web/kanjistudy/main/" data-search="kanji kanjimichi tiếng nhật jlpt minna no nihongo">
-        <span class="site-icon" aria-hidden="true">あ</span>
-        <span class="site-copy"><strong>KanjiMichi</strong><small>web/kanjistudy/main/ — học Kanji, flashcard, luyện viết, thi JLPT</small></span>
-        <kbd>3</kbd><span class="open-icon" aria-hidden="true">↗</span>
-      </a>
-      <a class="site-card" href="web/react-learning-hub/" data-search="react reactjs mui ui ux">
-        <span class="site-icon" aria-hidden="true">⚛️</span>
-        <span class="site-copy"><strong>React Learning Hub</strong><small>web/react-learning-hub/ — React từ nền tảng đến thực hành, MUI</small></span>
-        <kbd>4</kbd><span class="open-icon" aria-hidden="true">↗</span>
-      </a>
-      <a class="site-card" href="web/sql-postgresql-learning-site/" data-search="sql postgresql database cơ sở dữ liệu">
-        <span class="site-icon" aria-hidden="true">🗄️</span>
-        <span class="site-copy"><strong>SQL / PostgreSQL Field Guide</strong><small>web/sql-postgresql-learning-site/ — truy vấn, index, transaction, vận hành</small></span>
-        <kbd>5</kbd><span class="open-icon" aria-hidden="true">↗</span>
-      </a>
-    </section>
-    <div id="no-results">Không tìm thấy dự án phù hợp.</div>
+    <div id="recent-row" aria-label="Mở gần đây">
+      <span class="lbl">Mở gần đây</span>
+      <span id="recent-chips"></span>
+    </div>
 
-    <!-- ===== Desktop shortcuts ===== -->
-    <section class="tips">
-      <strong>🎯 Muốn mở WebHub từ Desktop?</strong>
-      <ul>
-        <li><strong>Windows:</strong> kéo file <code>StudyWithWho-WebHub.url</code> ở thư mục gốc repo ra Desktop → nhấp đúp để mở WebHub (nhớ chạy <code>start-webhub.bat</code> trước).</li>
-        <li><strong>Linux:</strong> kéo <code>StudyWithWho-WebHub.desktop</code> ra Desktop, nhấp phải → “Allow Launching” → nhấp đúp là chạy luôn cả server lẫn trình duyệt.</li>
-        <li><strong>Trình duyệt:</strong> <a class="drag-link" href="http://127.0.0.1:8765/">🚀 WebHub</a> — kéo link này vào thanh dấu trang, hoặc bấm <kbd>Ctrl</kbd>+<kbd>D</kbd> khi đang ở trang WebHub để lưu bookmark.</li>
-        <li>Trang shortcut này cũng chạy bằng server tĩnh thường: <code>python -m http.server 8000</code> ở thư mục gốc → mở <code>http://localhost:8000/</code>. Các link dự án ở trên dùng đường dẫn tương đối nên hoạt động cả khi mở trực tiếp file này.</li>
-      </ul>
+    <section class="grid" id="site-grid" aria-label="Danh sách web học tập">
+
+      <article class="card" data-id="javaspring" data-cat="backend" data-idx="0" style="--card1:#f59e0b;--card2:#b45309">
+        <button type="button" class="fav-btn" data-fav="javaspring" aria-pressed="false" aria-label="Ghim JavaSpring" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/java/">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">☕</span>
+            <span class="card-title"><h2>JavaSpring<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Giáo trình</span></span>
+          </span>
+          <span class="card-desc">Giáo trình Java Core tới Java Backend Web: Spring Boot, SQL, JPA, Security, testing và triển khai.</span>
+          <span class="tags"><span>Spring Boot</span><span>REST API</span><span>JPA · Security</span></span>
+          <span class="card-foot"><span class="path">web/java/</span><kbd>1</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="nodeapi" data-cat="backend" data-idx="1" style="--card1:#65a30d;--card2:#15803d">
+        <button type="button" class="fav-btn" data-fav="nodeapi" aria-pressed="false" aria-label="Ghim NodeAPI" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/backend-api%28Nodejs%29/lo-trinh-backend-api-12-thang.html">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🟨</span>
+            <span class="card-title"><h2>NodeAPI<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Lộ trình</span></span>
+          </span>
+          <span class="card-desc">Lộ trình backend từ Login tới Portal: Auth, URL Shortener, Mini Shop/Flash Sale, Docker và deploy thật.</span>
+          <span class="tags"><span>Node.js</span><span>Auth · PostgreSQL</span><span>5 giai đoạn</span></span>
+          <span class="card-foot"><span class="path">web/backend-api(Nodejs)/</span><kbd>2</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="kanjimichi" data-cat="ngon-ngu" data-idx="2" style="--card1:#f43f5e;--card2:#be123c">
+        <button type="button" class="fav-btn" data-fav="kanjimichi" aria-pressed="false" aria-label="Ghim KanjiMichi" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/kanjistudy/main/">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">あ</span>
+            <span class="card-title"><h2>KanjiMichi<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Ngôn ngữ · Tiếng Nhật</span></span>
+          </span>
+          <span class="card-desc">Học Kanji theo Minna no Nihongo: flashcard SRS, luyện viết tay, ngân hàng câu hỏi kiểm tra JLPT.</span>
+          <span class="tags"><span>JLPT</span><span>Minna no Nihongo</span><span>Luyện viết</span></span>
+          <span class="card-foot"><span class="path">web/kanjistudy/main/</span><kbd>3</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="reacthub" data-cat="frontend" data-idx="3" style="--card1:#06b6d4;--card2:#0369a1">
+        <button type="button" class="fav-btn" data-fav="reacthub" aria-pressed="false" aria-label="Ghim ReactHub" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/react-learning-hub/">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">⚛️</span>
+            <span class="card-title"><h2>ReactHub<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Frontend · Giáo trình</span></span>
+          </span>
+          <span class="card-desc">Học ReactJS từ nền tảng tới thực hành, kèm quy tắc UI/UX và chuyên mục Material UI (MUI).</span>
+          <span class="tags"><span>ReactJS</span><span>MUI</span><span>UI/UX</span></span>
+          <span class="card-foot"><span class="path">web/react-learning-hub/</span><kbd>4</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="sqlguide" data-cat="du-lieu" data-idx="4" style="--card1:#8b5cf6;--card2:#6d28d9">
+        <button type="button" class="fav-btn" data-fav="sqlguide" aria-pressed="false" aria-label="Ghim SQL Field Guide" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/sql-postgresql-learning-site/">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🗄️</span>
+            <span class="card-title"><h2>SQL Field Guide<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Dữ liệu · Cẩm nang</span></span>
+          </span>
+          <span class="card-desc">SQL/PostgreSQL thực chiến: schema, truy vấn, index, transaction, backup và monitoring production.</span>
+          <span class="tags"><span>PostgreSQL</span><span>Index</span><span>Vận hành</span></span>
+          <span class="card-foot"><span class="path">web/sql-postgresql-learning-site/</span><kbd>5</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+    </section>
+    <div id="no-results"><span class="big" aria-hidden="true">⌕</span>Không tìm thấy web phù hợp — thử xóa từ khóa hoặc chọn “Tất cả”.</div>
+
+    <section class="tips" aria-label="Thông tin thêm">
+      <div class="tip">
+        <strong>🖥️ Chạy trên máy của bạn</strong>
+        <p>Chỉ cần mở file <code>index.html</code> này bằng trình duyệt — không cần bật server nào. Riêng KanjiMichi tải dữ liệu bằng <code>fetch()</code> nên khi chạy local cần một static host bất kỳ (Live Server, GitHub Pages…); mở trực tiếp bằng <code>file://</code> sẽ không tải được dữ liệu của nó.</p>
+      </div>
+      <div class="tip">
+        <strong>🌐 Deploy lên GitHub Pages</strong>
+        <p>Repo đã có sẵn GitHub Actions: push lên nhánh <code>main</code> là web tự deploy tại địa chỉ <code>https://tx207.github.io/StudyWithWho/</code> (chỉ cần bật một lần trong Settings → Pages → Source: GitHub Actions).</p>
+      </div>
+      <div class="tip">
+        <strong>➕ Thêm một web mới</strong>
+        <p>Tạo thư mục <code>web/&lt;tên-web&gt;/index.html</code>, rồi thêm một thẻ dự án vào lưới ở trang này (số thứ tự trên phím <kbd>1</kbd>–<kbd>5</kbd> đi theo vị trí thẻ). Không còn bước quét thư mục tự động như bản server cũ.</p>
+      </div>
     </section>
 
-    <footer>StudyWithWho · Khi WebHub chạy qua <code>website-hub/launcher.py</code>, dashboard tại <code>/</code> vẫn là giao diện chính — trang này chỉ là lối tắt.</footer>
-  </main>
+    <footer>
+      StudyWithWho · WebHub tĩnh — trang này chính là hub, không qua một server trung gian nào.<br>
+      Ghim ★ và mục “Mở gần đây” được lưu ngay trong trình duyệt của bạn.
+    </footer>
+  </div>
 
   <script>
-    // ---- Kiểm tra trạng thái WebHub ----
-    const HUB_URL = 'http://127.0.0.1:8765/';
-    const statusEl = document.getElementById('hub-status');
-    const statusText = document.getElementById('hub-status-text');
-    const hubNote = document.getElementById('hub-note');
+    "use strict";
+    var $ = function (s, c) { return (c || document).querySelector(s); };
+    var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-    async function checkHub() {
-      statusEl.className = 'status';
-      statusText.textContent = 'Đang kiểm tra…';
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 1800);
-      try {
-        // no-cors: chỉ cần biết server có phản hồi hay không, không đọc nội dung.
-        await fetch(HUB_URL, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
-        clearTimeout(timer);
-        statusEl.classList.add('on');
-        statusText.textContent = 'WebHub đang chạy ●';
-        hubNote.innerHTML = '✅ <strong>WebHub đang chạy.</strong> Bấm “Mở WebHub” hoặc kéo link bookmark vào thanh dấu trang để mở bằng 1 click từ lần sau.';
-      } catch {
-        clearTimeout(timer);
-        statusEl.classList.add('off');
-        statusText.textContent = 'WebHub chưa chạy ○';
-      }
+    /* ---------- dữ liệu thẻ ---------- */
+    var grid = $("#site-grid");
+    var cards = $$(".card", grid);
+    var search = $("#search");
+    var countEl = $("#visible-count");
+    var noResults = $("#no-results");
+    var activeFilter = "all";
+
+    function fold(str) {
+      return String(str).toLocaleLowerCase("vi")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
     }
-    document.getElementById('hub-recheck').addEventListener('click', checkHub);
-    checkHub();
+    cards.forEach(function (card) {
+      card.dataset.search = fold(card.textContent);
+    });
 
-    // ---- Tabs lệnh chạy + copy ----
-    const CMDS = {
-      win:   'cd website-hub && py -3 launcher.py --root ..',
-      posix: 'cd website-hub && python3 launcher.py --root ..'
-    };
-    let currentOs = 'win';
-    const cmdEl = document.getElementById('hub-cmd');
-    document.querySelectorAll('.tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', 'false'));
-        tab.setAttribute('aria-selected', 'true');
-        currentOs = tab.dataset.os;
-        cmdEl.textContent = CMDS[currentOs];
+    /* ---------- localStorage: ghim + gần đây ---------- */
+    var FAV_KEY = "sww-favorites", RECENT_KEY = "sww-recent";
+    function loadList(key) {
+      try { var v = JSON.parse(localStorage.getItem(key) || "[]"); return Array.isArray(v) ? v : []; }
+      catch (e) { return []; }
+    }
+    function saveList(key, list) {
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+    }
+    var favorites = loadList(FAV_KEY);
+    var recent = loadList(RECENT_KEY);
+
+    function byId(id) {
+      return cards.filter(function (c) { return c.dataset.id === id; })[0] || null;
+    }
+    function applyFavorites() {
+      cards.forEach(function (card) {
+        var isFav = favorites.indexOf(card.dataset.id) >= 0;
+        card.classList.toggle("is-fav", isFav);
+        var btn = $(".fav-btn", card);
+        btn.setAttribute("aria-pressed", isFav ? "true" : "false");
+        btn.textContent = isFav ? "★" : "☆";
+      });
+      /* Đưa thẻ đã ghim lên đầu, giữ thứ tự gốc trong từng nhóm */
+      var ordered = cards.slice().sort(function (a, b) {
+        var fa = favorites.indexOf(a.dataset.id) >= 0 ? 0 : 1;
+        var fb = favorites.indexOf(b.dataset.id) >= 0 ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        return Number(a.dataset.idx) - Number(b.dataset.idx);
+      });
+      ordered.forEach(function (card) { grid.appendChild(card); });
+    }
+    $$(".fav-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.dataset.fav;
+        var i = favorites.indexOf(id);
+        if (i >= 0) favorites.splice(i, 1); else favorites.push(id);
+        saveList(FAV_KEY, favorites);
+        applyFavorites();
+        applyFilter();
       });
     });
-    document.getElementById('copy-cmd').addEventListener('click', async (e) => {
-      const btn = e.currentTarget;
-      try {
-        await navigator.clipboard.writeText(CMDS[currentOs]);
-        btn.textContent = '✓ Đã copy';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(cmdEl);
-        const sel = window.getSelection();
-        sel.removeAllRanges(); sel.addRange(range);
-      }
-      setTimeout(() => { btn.textContent = '⧉ Copy'; }, 1600);
+
+    var recentRow = $("#recent-row"), recentChips = $("#recent-chips");
+    function renderRecent() {
+      recentChips.innerHTML = "";
+      var valid = recent.filter(function (id) { return !!byId(id); });
+      if (!valid.length) { recentRow.style.display = "none"; return; }
+      valid.forEach(function (id) {
+        var card = byId(id);
+        var a = document.createElement("a");
+        a.className = "recent-chip";
+        a.href = $(".card-link", card).getAttribute("href");
+        var icon = $(".site-icon", card).textContent;
+        a.textContent = icon + " " + $("h2", card).childNodes[0].textContent.trim();
+        recentChips.appendChild(a);
+      });
+      recentRow.style.display = "flex";
+    }
+    function rememberRecent(id) {
+      recent = [id].concat(recent.filter(function (x) { return x !== id; })).slice(0, 4);
+      saveList(RECENT_KEY, recent);
+    }
+    cards.forEach(function (card) {
+      $(".card-link", card).addEventListener("click", function () { rememberRecent(card.dataset.id); });
     });
 
-    // ---- Tìm kiếm ----
-    const search = document.getElementById('search');
-    const cards = [...document.querySelectorAll('.site-card')];
-    const count = document.getElementById('visible-count');
-    const noResults = document.getElementById('no-results');
+    /* ---------- lọc theo chuyên mục + tìm kiếm ---------- */
+    var filterBtns = $$(".chip-btn", $("#filters"));
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+        activeFilter = btn.dataset.filter;
+        applyFilter();
+      });
+    });
 
+    function visibleCards() {
+      return cards.filter(function (c) { return !c.hidden; });
+    }
     function applyFilter() {
-      const q = search.value.trim().toLocaleLowerCase('vi');
-      let visible = 0;
-      for (const card of cards) {
-        const show = !q || card.dataset.search.toLocaleLowerCase('vi').includes(q)
-          || card.textContent.toLocaleLowerCase('vi').includes(q);
+      var q = fold(search.value.trim());
+      var visible = 0;
+      cards.forEach(function (card) {
+        var matchCat = activeFilter === "all" || card.dataset.cat === activeFilter;
+        var matchQ = !q || card.dataset.search.indexOf(q) >= 0;
+        var show = matchCat && matchQ;
         card.hidden = !show;
         if (show) visible++;
-      }
-      count.textContent = visible;
-      noResults.style.display = visible === 0 ? 'block' : 'none';
+      });
+      countEl.textContent = visible;
+      noResults.style.display = visible === 0 ? "block" : "none";
     }
-    search.addEventListener('input', applyFilter);
+    search.addEventListener("input", applyFilter);
 
-    // ---- Phím tắt: 1–5 mở dự án, / tìm kiếm, Esc xóa tìm kiếm ----
-    document.addEventListener('keydown', (e) => {
-      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
-      if (e.key === 'Escape') { search.value = ''; applyFilter(); search.blur(); return; }
+    /* ---------- phím tắt ---------- */
+    document.addEventListener("keydown", function (e) {
+      var tag = (document.activeElement && document.activeElement.tagName) || "";
+      var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag);
+      if (e.key === "Escape") {
+        search.value = ""; applyFilter(); search.blur(); return;
+      }
       if (typing) return;
-      if (e.key === '/') { e.preventDefault(); search.focus(); }
-      else if (e.key >= '1' && e.key <= '5') {
-        const idx = Number(e.key) - 1;
-        const card = cards.find(c => !c.hidden) ;
-        const visible = cards.filter(c => !c.hidden);
-        if (visible[idx]) window.open(visible[idx].href, '_blank', 'noopener');
+      if (e.key === "/") {
+        e.preventDefault(); search.focus(); search.select();
+      } else if (e.key >= "1" && e.key <= "5") {
+        var vis = visibleCards();
+        var target = vis[Number(e.key) - 1];
+        if (target) {
+          rememberRecent(target.dataset.id);
+          window.location.href = $(".card-link", target).getAttribute("href");
+        }
       }
     });
 
-    // ---- Cho phép kéo link WebHub vào thanh bookmark ----
-    const bookmarkLink = document.getElementById('hub-bookmark');
-    bookmarkLink.addEventListener('dragstart', (e) => {
-      e.dataTransfer.setData('text/uri-list', HUB_URL + '\nWebsite Hub — StudyWithWho');
-      e.dataTransfer.setData('text/plain', HUB_URL);
-      e.dataTransfer.effectAllowed = 'link';
-    });
+    applyFavorites();
+    renderRecent();
+    applyFilter();
   </script>
 </body>
 </html>

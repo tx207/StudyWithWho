@@ -1,0 +1,51 @@
+name: Deploy GitHub Pages
+
+# Toàn bộ repo là web tĩnh: workflow đóng gói index.html + web/ vào _site
+# rồi deploy lên GitHub Pages. Chạy mỗi khi push lên main (hoặc bấm
+# "Run workflow" thủ công trong tab Actions).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy code
+        uses: actions/checkout@v4
+
+      - name: Đóng gói bản tĩnh vào _site
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          cp -r web _site/web
+          rm -rf "_site/web/backend-api(Nodejs)/.agents"
+          touch _site/.nojekyll
+
+      - name: Cấu hình GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Tải artifact lên Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
