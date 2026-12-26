@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lộ trình Backend &amp; API 12 tháng — AI lo giao diện</title>
+<meta name="description" content="Lộ trình học 12 tháng cho solo dev: tập trung backend và API, dùng AI thiết kế toàn bộ giao diện, 6 website clone được đào sâu, gộp thành Portal 1.0.">
+<style>
+:root{
+  --bg:#0a1628; --bg2:#0c1a30; --panel:#0f2038; --panel2:#122544; --panel3:#16294d;
+  --line:rgba(96,165,250,.16); --line2:rgba(96,165,250,.3);
+  --txt:#dce5f4; --mut:#8fa3c4; --mut2:#6b7fa3;
+  --acc:#60a5fa; --acc2:#38bdf8; --accdeep:#2563eb;
+  --ok:#4ade80; --warn:#fbbf24; --bad:#f87171;
+  --mget:#34d399; --mpost:#38bdf8; --mpatch:#fbbf24; --mdel:#f87171;
+  --r:14px;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--txt);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 500px at 85% -5%,rgba(37,99,235,.16),transparent 60%),
+                   radial-gradient(900px 480px at -10% 12%,rgba(56,189,248,.09),transparent 55%);
+  background-repeat:no-repeat;
+}
+a{color:var(--acc2);text-decoration:none}
+a:hover{text-decoration:underline}
+p{margin:0 0 14px}
+strong{color:#eaf1fd;font-weight:650}
+em{color:#c7d6ef}
+code{font-family:var(--mono);font-size:.88em;background:rgba(56,189,248,.1);
+  border:1px solid var(--line);border-radius:6px;padding:.08em .38em;color:#a5d8ff;white-space:nowrap}
+pre{font-family:var(--mono);font-size:.82rem;line-height:1.65;background:#081222;
+  border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow-x:auto;color:#c9dcf7}
+pre code{background:none;border:none;padding:0;white-space:pre;color:inherit}
+ul,ol{padding-left:1.35rem;margin:0 0 14px}
+li{margin:.3rem 0}
+li::marker{color:var(--acc)}
+h2,h3,h4{line-height:1.3;font-weight:700;letter-spacing:.2px}
+h2{font-size:clamp(1.45rem,3.4vw,1.95rem);margin:0 0 6px;color:#f0f6ff}
+h3{font-size:clamp(1.12rem,2.6vw,1.32rem);margin:28px 0 10px;color:#e6eefc}
+h4{font-size:1.02rem;margin:20px 0 8px;color:#dfeaf9}
+.sec h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.kicker{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--acc2);font-weight:700;margin-bottom:8px}
+.h2line{height:2px;width:64px;border-radius:2px;margin:10px 0 18px;
+  background:linear-gradient(90deg,var(--acc),transparent);flex-basis:100%}
+
+/* ===== progress bar ===== */
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;
+  background:linear-gradient(90deg,var(--accdeep),var(--acc),var(--acc2));
+  box-shadow:0 0 10px rgba(56,189,248,.7)}
+
+/* ===== layout ===== */
+.layout{display:block}
+.content{min-width:0;margin-left:288px}
+.wrap{max-width:920px;margin:0 auto;padding:34px clamp(16px,4vw,44px) 90px}
+
+/* ===== sidebar ===== */
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:288px;overflow-y:auto;
+  background:rgba(10,20,37,.92);backdrop-filter:blur(8px);
+  border-right:1px solid var(--line);padding:26px 18px 40px;z-index:50;
+  scrollbar-width:thin;scrollbar-color:rgba(96,165,250,.35) transparent}
+.brand{display:flex;flex-direction:column;gap:2px;padding:0 10px 18px;
+  border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand .b1{font-weight:800;font-size:1.06rem;color:#f0f6ff;letter-spacing:.2px}
+.brand .b1 .dot{color:var(--acc2)}
+.brand .b2{font-size:.72rem;color:var(--mut2);letter-spacing:.14em;text-transform:uppercase}
+.nav-lbl{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut2);
+  padding:10px 10px 6px;font-weight:700}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;
+  color:var(--mut);font-size:.86rem;line-height:1.4;transition:all .15s}
+.nav a .no{font-family:var(--mono);font-size:.68rem;color:var(--mut2);min-width:18px}
+.nav a:hover{color:var(--txt);background:rgba(96,165,250,.07);text-decoration:none}
+.nav a.on{color:#fff;background:linear-gradient(90deg,rgba(37,99,235,.32),rgba(56,189,248,.12));
+  box-shadow:inset 0 0 0 1px var(--line2)}
+.nav a.on .no{color:var(--acc2)}
+.side-note{margin:20px 10px 0;padding:12px;border-radius:10px;font-size:.75rem;line-height:1.6;
+  color:var(--mut);background:rgba(96,165,250,.06);border:1px solid var(--line)}
+.side-note b{color:var(--acc2)}
+
+/* ===== mobile topbar ===== */
+.topbar{display:none;position:fixed;top:0;left:0;right:0;z-index:55;
+  background:rgba(10,20,37,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:0 14px;height:56px;
+  align-items:center;justify-content:space-between}
+.topbar .tbrand{font-weight:800;font-size:.92rem;color:#f0f6ff}
+.topbar .tbrand .dot{color:var(--acc2)}
+.burger{display:flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:22px;height:2px;background:var(--txt);border-radius:2px;transition:all .2s}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(4,10,20,.66);z-index:49}
+body.nav-open .backdrop{display:block}
+
+/* ===== hero ===== */
+.hero{padding:clamp(28px,6vw,58px) 0 6px}
+.hero .tagline{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--acc2);
+  border:1px solid var(--line2);border-radius:999px;padding:6px 14px;margin-bottom:18px;
+  background:rgba(56,189,248,.07)}
+.hero h1{font-size:clamp(1.7rem,5.2vw,2.9rem);line-height:1.18;font-weight:800;letter-spacing:.3px;
+  color:#f4f8ff;max-width:21ch;
+  text-shadow:0 0 28px rgba(56,189,248,.25)}
+.hero h1 .glow{color:transparent;background:linear-gradient(90deg,#7cc2ff,#38bdf8);
+  -webkit-background-clip:text;background-clip:text}
+.hero p.sub{margin:16px 0 20px;color:var(--mut);max-width:62ch;font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.chip{font-size:.78rem;font-weight:600;color:#cfe1ff;background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+.chip b{color:var(--acc2);font-weight:800}
+.hero-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;
+  margin:26px 0 8px;max-width:760px}
+.stat{background:linear-gradient(160deg,var(--panel),var(--bg2));
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat .v{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:800;color:#f0f6ff}
+.stat .v em{font-style:normal;font-size:.95rem;color:var(--acc2)}
+.stat .k{font-size:.72rem;color:var(--mut2);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+
+/* ===== section card ===== */
+.sec{background:linear-gradient(175deg,rgba(15,32,56,.88),rgba(12,26,48,.88));
+  border:1px solid var(--line);border-radius:18px;
+  padding:clamp(20px,4vw,38px);margin:26px 0;position:relative}
+.sec::before{content:"";position:absolute;inset:-1px;border-radius:19px;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.lead{color:var(--mut);font-size:.98rem;margin-bottom:16px}
+
+/* ===== tables ===== */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:14px 0 18px;
+  background:rgba(8,18,34,.55)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.86rem}
+th{background:rgba(18,37,68,.95);color:#cfe0f8;text-align:left;font-weight:700;
+  padding:10px 14px;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:9px 14px;border-bottom:1px solid rgba(96,165,250,.09);vertical-align:top;color:#cfdaec}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:rgba(96,165,250,.045)}
+td .hr{color:var(--warn);font-weight:700;font-family:var(--mono);font-size:.84rem}
+.tbl-cap{font-size:.75rem;color:var(--mut2);margin:-10px 0 16px}
+
+/* ===== callouts ===== */
+.note{border-left:3px solid var(--acc);background:rgba(96,165,250,.08);
+  border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0;font-size:.9rem;color:#c9d8ef}
+.note.warn{border-color:var(--warn);background:rgba(251,191,36,.07)}
+.note.bad{border-color:var(--bad);background:rgba(248,113,113,.07)}
+.note.good{border-color:var(--ok);background:rgba(74,222,128,.07)}
+.note b{color:#f0f6ff}
+.note .nt{display:block;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;
+  font-weight:800;margin-bottom:4px;color:var(--acc2)}
+.note.warn .nt{color:var(--warn)} .note.bad .nt{color:var(--bad)} .note.good .nt{color:var(--ok)}
+
+/* ===== pills & badges ===== */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;
+  border-radius:999px;padding:3px 11px;letter-spacing:.04em;white-space:nowrap}
+.pill.clone{color:#031024;background:linear-gradient(90deg,#7cc2ff,#38bdf8)}
+.pill.gd{color:var(--acc2);border:1px solid var(--line2);background:rgba(56,189,248,.1)}
+.pill.th{color:var(--warn);border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08)}
+
+/* ===== arch diagram ===== */
+.arch{display:flex;flex-direction:column;align-items:center;gap:0;margin:20px 0 8px}
+.arch .layer{width:100%;max-width:640px;border-radius:12px;padding:13px 16px;text-align:center;
+  border:1px solid var(--line2);background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.arch .layer .lt{font-size:.8rem;font-weight:800;color:#eaf2ff;letter-spacing:.05em}
+.arch .layer .ld{font-size:.75rem;color:var(--mut);margin-top:2px;line-height:1.5}
+.arch .arrow{width:2px;height:26px;background:linear-gradient(180deg,var(--acc),transparent);
+  position:relative}
+.arch .arrow::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  border:5px solid transparent;border-top:7px solid var(--acc)}
+.arch .arrow .albl{position:absolute;left:calc(50% + 12px);top:2px;font-size:.68rem;
+  color:var(--mut2);font-family:var(--mono);white-space:nowrap}
+.arch .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:640px;margin-top:8px}
+.arch .mod{border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center;
+  background:rgba(18,37,68,.7);font-size:.76rem;color:#cfe0f8;font-weight:600}
+.arch .mod small{display:block;color:var(--mut2);font-weight:400;font-size:.66rem;margin-top:1px}
+
+/* ===== timeline ===== */
+.tl{position:relative;margin:22px 0 8px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+  background:linear-gradient(180deg,var(--acc),rgba(56,189,248,.1))}
+.tl-item{position:relative;padding:0 0 20px}
+.tl-item::before{content:"";position:absolute;left:-29px;top:7px;width:12px;height:12px;
+  border-radius:50%;background:var(--bg);border:2.5px solid var(--acc);box-shadow:0 0 10px rgba(56,189,248,.5)}
+.tl-item.done-node::before{background:var(--acc)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.tl-head .tt{font-weight:700;color:#eef4ff;font-size:.95rem}
+.tl-item .td2{font-size:.83rem;color:var(--mut);line-height:1.6}
+.tl-item .td2 b{color:#cfe0f8}
+
+/* ===== stage details ===== */
+details.stage{border:1px solid var(--line);border-radius:16px;margin:18px 0;
+  background:rgba(11,23,42,.5);overflow:hidden}
+details.stage[open]{border-color:var(--line2);
+  box-shadow:0 0 0 1px rgba(56,189,248,.08),0 10px 34px -18px rgba(37,99,235,.5)}
+details.stage summary{list-style:none;cursor:pointer;padding:16px 18px;
+  display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;
+  transition:background .15s}
+details.stage summary::-webkit-details-marker{display:none}
+details.stage summary:hover{background:rgba(96,165,250,.05)}
+.stage-badge{font-family:var(--mono);font-weight:800;font-size:.78rem;color:#04101f;
+  background:linear-gradient(135deg,#7cc2ff,#38bdf8);border-radius:8px;padding:4px 10px;
+  box-shadow:0 0 14px rgba(56,189,248,.35);justify-self:start}
+.sum-mid{min-width:0}
+.sum-title{font-weight:700;color:#eef4ff;font-size:.98rem;line-height:1.35}
+.sum-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sum-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;justify-content:center}
+.sum-side .hrs{font-family:var(--mono);font-size:.74rem;color:var(--warn);font-weight:700;white-space:nowrap}
+.sum-side .tgr{font-size:.7rem;color:var(--mut2);white-space:nowrap}
+.stage-body{padding:4px 20px 20px;border-top:1px solid var(--line)}
+.stage-body h4{margin-top:16px}
+details.stage .caret{position:absolute;display:none}
+.sum-arrow{color:var(--mut2);font-size:.9rem;grid-column:3;justify-self:end}
+
+/* ===== clone deep-dive ===== */
+.clone{border:1px dashed rgba(56,189,248,.45);border-radius:14px;margin:20px 0;
+  background:linear-gradient(170deg,rgba(18,37,68,.55),rgba(10,22,40,.55));padding:18px 20px}
+.clone-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:4px}
+.clone-head .ct{font-size:1.05rem;font-weight:800;color:#f0f6ff}
+.clone-head .like{font-size:.75rem;color:var(--mut2)}
+.clone h5{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc2);
+  margin:18px 0 8px;font-weight:800}
+.m{font-family:var(--mono);font-size:.68rem;font-weight:800;border-radius:6px;padding:2px 8px;letter-spacing:.05em}
+.m.get{color:#03150d;background:var(--mget)} .m.post{color:#04141f;background:var(--mpost)}
+.m.patch{color:#211300;background:var(--mpatch)} .m.del{color:#1f0505;background:var(--mdel)}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:10px 0 4px;display:grid;gap:6px}
+.check li{display:flex;gap:10px;align-items:flex-start;margin:0}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin-top:4px;
+  border:1.5px solid rgba(96,165,250,.5);border-radius:6px;background:rgba(8,18,34,.8);
+  cursor:pointer;position:relative;transition:all .15s}
+.check input:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));
+  border-color:var(--acc2);box-shadow:0 0 10px rgba(56,189,248,.4)}
+.check input:checked::after{content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:solid #04101f;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.check label{cursor:pointer;font-size:.9rem;color:#cdd9ea}
+.check input:checked+label{color:var(--mut2);text-decoration:line-through rgba(143,163,196,.6)}
+.chk-cap{font-size:.72rem;color:var(--mut2);margin-top:8px}
+.chk-cap button{background:none;border:1px solid var(--line);color:var(--mut);
+  border-radius:6px;padding:2px 10px;font-size:.68rem;cursor:pointer;font-family:var(--sans)}
+.chk-cap button:hover{color:var(--txt);border-color:var(--line2)}
+
+/* prompt block */
+.prompt{position:relative;margin:12px 0 16px}
+.prompt pre{margin:0;padding-right:44px;border-color:rgba(56,189,248,.3);
+  background:#081426;color:#b8d4f5;font-size:.8rem}
+.prompt .cp{position:absolute;top:10px;right:10px;border:1px solid var(--line2);
+  background:rgba(15,32,56,.9);color:var(--acc2);font-size:.68rem;font-weight:700;
+  border-radius:6px;padding:3px 10px;cursor:pointer;font-family:var(--sans)}
+.prompt .cp:hover{background:rgba(37,99,235,.4);color:#fff}
+.prompt .cp.okd{color:var(--ok);border-color:rgba(74,222,128,.5)}
+
+/* schema */
+.schema pre{border-color:rgba(125,211,252,.28);color:#a8c8ec}
+
+/* misc */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0}
+.mini{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(15,32,56,.5)}
+.mini .mt{font-weight:800;color:#eaf2ff;font-size:.9rem;margin-bottom:6px}
+.mini .md{font-size:.84rem;color:var(--mut);line-height:1.65}
+.mini .md b{color:#cfe0f8}
+.kbd{font-family:var(--mono);font-size:.78em;border:1px solid var(--line2);
+  border-bottom-width:2px;border-radius:5px;padding:.1em .45em;background:rgba(96,165,250,.08);color:#cfe0f8}
+.hr-sum{font-family:var(--mono);color:var(--warn)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 16px}
+.flow .step{border:1px solid var(--line2);background:rgba(18,37,68,.75);border-radius:10px;
+  padding:8px 13px;font-size:.8rem;color:#d7e3f5;font-weight:600}
+.flow .sep{color:var(--acc2);font-weight:800;font-family:var(--mono)}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 4px 10px;
+  color:var(--mut2);font-size:.78rem;text-align:center}
+footer b{color:var(--mut)}
+.reset-all{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;
+  padding:6px 14px;font-size:.76rem;cursor:pointer;margin:6px 0 10px;font-family:var(--sans)}
+.reset-all:hover{color:var(--bad);border-color:rgba(248,113,113,.5)}
+
+/* ===== responsive ===== */
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  .content{margin-left:0}
+  .sidebar{transform:translateX(-100%);transition:transform .25s ease;width:min(86vw,320px)}
+  body.nav-open .sidebar{transform:translateX(0);box-shadow:24px 0 60px rgba(0,0,0,.5)}
+  .topbar{display:flex}
+  html{scroll-padding-top:70px}
+  .wrap{padding-top:76px}
+  .arch .mods{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .arch .mods{grid-template-columns:repeat(2,1fr)}
+  details.stage summary{grid-template-columns:auto 1fr;padding:14px}
+  .sum-side{grid-column:2;flex-direction:row;align-items:center;gap:10px;justify-content:flex-start}
+  .stage-body{padding:4px 14px 16px}
+  .clone{padding:14px}
+  table{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important;animation:none!important}
+}
+@media print{
+  .sidebar,.topbar,#pbar,.backdrop,.prompt .cp,.reset-all{display:none!important}
+  body{background:#fff;color:#111}
+  .sec,.clone,details.stage{break-inside:avoid;border-color:#bbb;background:#fff}
+  details{open:true}
+  a{color:#0645ad}
+}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<div class="topbar" id="topbar">
+  <div class="tbrand">Lộ trình Backend<span class="dot">·</span>API</div>
+  <button class="burger" id="burger" aria-label="Mở mục lục"><span></span><span></span><span></span></button>
+</div>
+<div class="backdrop" id="backdrop"></div>
+
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Mục lục">
+  <div class="brand">
+    <span class="b1">Lộ trình Backend<span class="dot"> · </span>API</span>
+    <span class="b2">12 tháng · Solo dev</span>
+  </div>
+  <div class="nav-lbl">Nội dung</div>
+  <div class="nav" id="nav">
+    <a href="#tong-quan"><span class="no">01</span>Tổng quan lộ trình</a>
+    <a href="#kien-truc"><span class="no">02</span>Kiến trúc API-first</a>
+    <a href="#ai-ui"><span class="no">03</span>Quy trình AI làm UI</a>
+    <a href="#nguyen-tac"><span class="no">04</span>Nguyên tắc học</a>
+    <a href="#ban-do"><span class="no">05</span>Bản đồ 12 tháng</a>
+    <a href="#chi-tiet"><span class="no">06</span>11 giai đoạn &amp; 6 clone</a>
+    <a href="#moc"><span class="no">07</span>Mốc theo tháng</a>
+    <a href="#tre-han"><span class="no">08</span>Trễ hạn thì sao</a>
+    <a href="#sau-1-0"><span class="no">09</span>Sau 1.0</a>
+    <a href="#phu-luc"><span class="no">10</span>Phụ lục</a>
+  </div>
+  <div class="side-note">
+    <b>Tiến độ của bạn</b> được lưu ngay trên máy này (localStorage) khi bạn đánh dấu
+    ô hoàn thành trong từng clone. Mở lại trang vẫn còn.
+  </div>
+</nav>
+
+<div class="content">
+<main class="wrap">
+
+<header class="hero">
+  <span class="tagline">Bản 2 · Tập trung backend &amp; API — AI lo giao diện</span>
+  <h1>Xây toàn bộ phần <span class="glow">backend &amp; API</span> của một web lớn, giao diện để AI thiết kế</h1>
+  <p class="sub">Lộ trình 12 tháng cho solo dev: bạn viết từng dòng API, database, xác thực, cache,
+  realtime — còn giao diện sinh từ AI theo spec của bạn. Mỗi website được clone đều được đào sâu
+  tới mức "đọc schema là hiểu", rồi gộp tất cả thành một Portal 1.0 như mục tiêu ban đầu.</p>
+  <div class="chips">
+    <span class="chip"><b>386</b> giờ học</span>
+    <span class="chip"><b>12</b> tháng · 7,4 giờ/tuần</span>
+    <span class="chip"><b>6</b> clone đào sâu</span>
+    <span class="chip"><b>~88%</b> giờ cho backend</span>
+    <span class="chip">Chi phí <b>0đ</b> (trừ tên miền)</span>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="v">386<em> giờ</em></div><div class="k">Tổng thời lượng</div></div>
+    <div class="stat"><div class="v">7,4<em> giờ/tuần</em></div><div class="k">Trung bình (vùng 5–10)</div></div>
+    <div class="stat"><div class="v">11<em> giai đoạn</em></div><div class="k">GĐ0 → GĐ10</div></div>
+    <div class="stat"><div class="v">6+1<em> sản phẩm</em></div><div class="k">6 clone + Portal 1.0</div></div>
+  </div>
+</header>
+
+<!-- ================= 01 TỔNG QUAN ================= -->
+<section class="sec" id="tong-quan">
+  <span class="kicker">01 · Tổng quan</span>
+  <h2>Đổi gì so với bản lộ trình trước?<span class="h2line"></span></h2>
+  <p class="lead">Bản trước chia đều cho frontend lẫn backend vì bạn tự làm mọi thứ. Bản này đổi chiến lược:
+  giao diện có AI lo, nên toàn bộ "khung giờ vàng" của bạn dồn vào phần khó thay thế nhất —
+  backend, database và API.</p>
+
+  <p>Thực tế nghề nghiệp cũng ủng hộ hướng đi này: UI ngày càng rẻ nhờ AI (v0, Claude, Copilot),
+  còn người biết <strong>thiết kế API đúng, mô hình hóa dữ liệu chuẩn, xử lý xác thực và độ trễ</strong>
+  thì vẫn khan hiếm. Bạn chọn bên khó — và khó này lại học được bằng lộ trình có kỷ luật, không cần khiếu thẩm mỹ.</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>Hạng mục</th><th>Bản trước (full-stack)</th><th>Bản này (backend-first)</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Giao diện</strong></td><td>Tự học thiết kế + code UI từ đầu</td><td>AI sinh UI từ spec bạn viết; bạn review, tinh chỉnh, ghép API</td></tr>
+      <tr><td><strong>Frontend</strong></td><td>Học sâu HTML/CSS/JS rồi React</td><td>Chỉ học đủ để <em>đọc và sửa</em> code AI tạo ra (GĐ1, ~30 giờ)</td></tr>
+      <tr><td><strong>Backend</strong></td><td>Một nửa của lộ trình</td><td>Trục chính: REST → database → auth → cache → realtime → test → deploy</td></tr>
+      <tr><td><strong>Dự án</strong></td><td>4 sub-site theo chức năng portal</td><td>6 clone <em>đào sâu từng cái</em>, cuối cùng gộp thành Portal 1.0</td></tr>
+      <tr><td><strong>Thời lượng</strong></td><td class="hr">386 giờ / 12 tháng</td><td class="hr">386 giờ / 12 tháng (giữ nguyên)</td></tr>
+    </tbody>
+  </table></div>
+
+  <p>Phân bổ giờ cụ thể: giao diện-related chỉ còn khoảng <strong>48 giờ (~12%)</strong> — gồm GĐ1
+  (30 giờ nền HTML/CSS/JS tối thiểu) cộng ~3 giờ "ghép UI" trong mỗi clone. Số giờ còn lại
+  (~88%) dồn cho backend, dữ liệu, kiểm thử và triển khai. Solo dev không có ai gánh hộ phần
+  nào, nên mỗi giờ học phải đặt đúng chỗ.</p>
+
+  <h3>6 website clone — mỗi cái một "khóa học thực tế"</h3>
+  <p>Thay vì làm 10 dự án cộc lốc, bạn clone <strong>sáu</strong> sản phẩm thật, mỗi cái đào đúng một cụm
+  kiến thức backend. Thứ tự sắp để kiến thức sau đứng trên kiến thức trước:</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>#</th><th>Clone</th><th>Mô phỏng theo</th><th>Trọng tâm backend</th><th>Tháng</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Dịch vụ rút gọn link</td><td>bit.ly</td><td>REST đầu tiên, HTTP redirect, mã hoá base62, đếm click</td><td>2–3</td></tr>
+      <tr><td><strong>2</strong></td><td>Nền tảng blog</td><td>Medium</td><td>CRUD chuẩn, PostgreSQL + Prisma, quan hệ dữ liệu, phân trang</td><td>3–4</td></tr>
+      <tr><td><strong>3</strong></td><td>Báo điện tử</td><td>VnExpress</td><td>Auth (Better Auth), phân quyền RBAC, luồng biên tập, API công/không công</td><td>4–5</td></tr>
+      <tr><td><strong>4</strong></td><td>Diễn đàn</td><td>Reddit</td><td>Bình luận lồng nhau, vote chống spam, hot ranking, rate limit + cache</td><td>6–7</td></tr>
+      <tr><td><strong>5</strong></td><td>Backend shop</td><td>Tiki / Shopify</td><td>Giỏ hàng, tồn kho, transaction, máy trạng thái đơn hàng, tìm kiếm</td><td>7–8</td></tr>
+      <tr><td><strong>6</strong></td><td>Chat realtime</td><td>Slack (bản gọn)</td><td>WebSocket, presence, broadcast, cursor pagination</td><td>8–9</td></tr>
+      <tr><td><strong>+1</strong></td><td colspan="3"><strong>Portal 1.0</strong> — gộp cả 6 thành một web lớn chứa nhiều web nhỏ, một đăng nhập dùng chung</td><td>10–12</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note good">
+    <span class="nt">Vì sao phương án này hợp solo dev</span>
+    Một mình bạn không đủ giờ để vừa giỏi CSS vừa giỏi backend trong 12 tháng. AI biến UI từ
+    "kỹ năng cần 300 giờ" thành "kỹ năng đọc + chỉnh sửa 30 giờ", giải phóng 250+ giờ cho backend —
+    phần quyết định sản phẩm của bạn sống được hay không.
+  </div>
+</section>
+
+<!-- ================= 02 KIẾN TRÚC ================= -->
+<section class="sec" id="kien-truc">
+  <span class="kicker">02 · Kiến trúc</span>
+  <h2>Kiến trúc API-first<span class="h2line"></span></h2>
+  <p class="lead">Toàn bộ hệ thống được thiết kế từ API ra ngoài: hợp đồng API (contract) là trung tâm,
+  giao diện chỉ là một "khách hàng" của API — và khách hàng này do AI sản xuất.</p>
+
+  <p><strong>API-first</strong> nghĩa là trước khi viết bất kỳ dòng nào, bạn định nghĩa API sẽ trông thế nào:
+  <code>GET /api/posts</code> trả JSON gồm những trường nào, lỗi trả mã nào, đăng nhập gửi gì lên.
+  Viết xong hợp đồng đó (file OpenAPI hoặc đơn giản là bảng Notion), bạn mới code backend cho khớp,
+  rồi mới lấy nó nhét vào prompt cho AI sinh UI. UI hỏng thì sinh lại; API đúng thì không phải đụng tới.</p>
+
+  <div class="arch" role="img" aria-label="Sơ đồ kiến trúc API-first nhiều lớp">
+    <div class="layer">
+      <div class="lt">Lớp giao diện — do AI sinh</div>
+      <div class="ld">Next.js (App Router) + Tailwind + shadcn/ui · bạn chỉ review, tinh chỉnh, không thiết kế từ đầu</div>
+    </div>
+    <div class="arrow"><span class="albl">fetch · REST · WebSocket</span></div>
+    <div class="layer">
+      <div class="lt">Lớp API — do bạn code</div>
+      <div class="ld">Route Handlers / Express · xác thực Better Auth · validate zod · rate limit</div>
+    </div>
+    <div class="arrow"><span class="albl">Prisma ORM</span></div>
+    <div class="mods">
+      <div class="mod">Tin tức<small>news</small></div>
+      <div class="mod">Blog<small>blog</small></div>
+      <div class="mod">Diễn đàn<small>forum</small></div>
+      <div class="mod">Cửa hàng<small>shop</small></div>
+      <div class="mod">Chat<small>realtime</small></div>
+      <div class="mod">Rút gọn link<small>tools</small></div>
+    </div>
+    <div class="arrow"><div class="albl" style="position:static;display:block;margin:4px 0 2px"></div></div>
+    <div class="layer" style="max-width:640px">
+      <div class="lt">Lớp dữ liệu &amp; dịch vụ — dịch vụ miễn phí</div>
+      <div class="ld">Neon (PostgreSQL) · Upstash Redis (cache/hàng đợi) · Cloudinary (ảnh) · Resend (email)</div>
+    </div>
+  </div>
+
+  <h3>Vì sao kiến trúc này "khớp" việc dùng AI làm UI</h3>
+  <ul>
+    <li><strong>UI dùng thử được:</strong> AI sinh giao diện demo chạy trên JSON giả (mock) của chính contract bạn viết — đúng dữ liệu, đúng trường, không bịa.</li>
+    <li><strong>UI là phần rẻ tiền thay thế được:</strong> ngày mai có công cụ AI tốt hơn, bạn sinh lại giao diện mới mà backend không đổi một dòng. Đó là lợi thế của việc tách lớp.</li>
+    <li><strong>Bạn kiểm soát cái khó:</strong> dữ liệu nằm đâu, ai được gọi API nào, giới hạn bao nhiêu — những thứ AI không quyết thay bạn được.</li>
+    <li><strong>Một đăng nhập cho cả portal:</strong> Better Auth gắn ở lớp API, mọi "web nhỏ" phía trên dùng chung session.</li>
+  </ul>
+
+  <h3>Một ứng dụng, một database (monolith-first)</h3>
+  <p>Solo dev không đi theo hướng microservices — quá nhiều chi phí vận hành cho một người. Bạn chọn
+  <strong>một ứng dụng Next.js duy nhất</strong>, các module (news, blog, forum, shop, chat) là các thư mục
+  con trong codebase, dùng chung <strong>một PostgreSQL</strong> với schema phân vùng rõ ràng. Đây chính là
+  "Phương án A" đã chọn ở bản lộ trình trước, giữ nguyên nhưng đảo trục: trước đây trung tâm là trang
+  Next.js, bây giờ trung tâm là API và dữ liệu.</p>
+
+  <div class="note">
+    <span class="nt">Quy tắc vàng suốt 12 tháng</span>
+    Mỗi tính năng đều đi theo hướng này: <strong>thiết kế API → code backend → test API (bằng HTTP, chưa cần UI)
+    → sinh UI bằng AI → ghép nối</strong>. Làm đủ 6 clone, vòng lặp này thành phản xạ — đó mới là đích đến.
+  </div>
+</section>
+
+
+<!-- ================= 03 AI LÀM UI ================= -->
+<section class="sec" id="ai-ui">
+  <span class="kicker">03 · Quy trình AI làm UI</span>
+  <h2>Giao diện do AI thiết kế — nhưng theo quy trình của bạn<span class="h2line"></span></h2>
+  <p class="lead">"AI làm UI" không có nghĩa là bấm một nút rồi xong. Nó là một quy trình 5 bước,
+  trong đó bạn giữ vai trò viết spec và nghiệm thu — vai trò quan trọng nhất.</p>
+
+  <div class="flow">
+    <span class="step">1 · Viết spec + API contract</span><span class="sep">→</span>
+    <span class="step">2 · Prompt AI sinh UI</span><span class="sep">→</span>
+    <span class="step">3 · Review code AI xuất</span><span class="sep">→</span>
+    <span class="step">4 · Ghép vào app, nối API thật</span><span class="sep">→</span>
+    <span class="step">5 · Tinh chỉnh nhỏ</span>
+  </div>
+
+  <ol>
+    <li><strong>Spec + contract trước:</strong> danh sách màn hình, mỗi màn hình có những gì, JSON của API cho màn đó ra sao. Đây là phần <em>bạn</em> viết — nó cũng chính là tài liệu backend.</li>
+    <li><strong>Prompt có dữ liệu thật:</strong> dán contract và JSON mẫu vào prompt. AI sinh giao diện khớp dữ liệu thật ngay từ đầu, thay vì UI đẹp nhưng đểnh đoăng không khớp backend.</li>
+    <li><strong>Review như review pull request:</strong> đọc code AI xuất — có gọi đúng endpoint? có hard-code dữ liệu? có che hết lỗi 4xx/5xx? Bước này chính là bài tập đọc code miễn phí.</li>
+    <li><strong>Ghép và nối:</strong> thay JSON giả bằng <code>fetch</code> tới API thật của bạn, xử lý loading, lỗi, rỗng — ba trạng thái AI hay quên nhất.</li>
+    <li><strong>Tinh chỉnh nhỏ:</strong> đổi Tailwind class, chỉnh khoảng cách, thêm empty state. Không tự vẽ lại từ đầu.</li>
+  </ol>
+
+  <h3>Prompt khung — dùng cho mọi clone</h3>
+  <p>Mỗi clone ở phần sau đều có prompt riêng sẵn sàng copy. Đây là khung chung, chỗ <code>[...]</code> thay bằng chi tiết của clone đó:</p>
+  <div class="prompt">
+    <button class="cp" type="button">Copy</button>
+    <pre><code>Tôi có API backend cho [tên clone]. Hãy tạo các trang UI bằng Next.js App Router
++ Tailwind CSS + shadcn/ui, chỉ dùng client-side, KHÔNG thêm thư viện khác.
+
+Các endpoint (JSON thật trả về):
+[dsách endpoint + JSON mẫu]
+
+Màn hình cần làm:
+1. [màn 1 — mô tả ngắn]
+2. [màn 2 — mô tả ngắn]
+
+Yêu cầu:
+- UI [dark/light], tiếng Việt, mobile trước (mobile-first)
+- Mọi màn có 3 trạng thái: đang tải / lỗi / rỗng
+- Không thêm tính năng ngoài danh sách trên
+- Xuất từng file đầy đủ, không viết tắt</code></pre>
+  </div>
+
+  <h3>Vậy bạn còn cần biết gì về frontend?</h3>
+  <div class="grid2">
+    <div class="mini">
+      <div class="mt">Phải biết (đọc — sửa — nối)</div>
+      <div class="md"><b>Đọc HTML/CSS</b> đủ để hiểu AI viết gì · <b>Tailwind class</b> để chỉnh khoảng cách, màu · <b>fetch/REST từ client</b> và xử lý JSON · <b>cấu trúc React component</b> đủ để di chuyển, đổi tên · <b>giác quan UI tốt</b> — biết giao diện nào chuẩn để yêu cầu AI làm lại đúng hướng</div>
+    </div>
+    <div class="mini">
+      <div class="mt">Bỏ qua (AI lo hoặc không cần)</div>
+      <div class="md"><b>Thiết kế UI/UX từ tờ giấy trắng</b> · <b>Figma/Illustrator</b> · <b>Animation nâng cao, canvas</b> · <b>CSS thuần chuyên sâu</b> (grid phức tạp, hack trình duyệt) · <b>Cắt ảnh, làm logo</b> · Mọi thư viện UI tự chế — dùng shadcn/ui có sẵn</div>
+    </div>
+  </div>
+
+  <h3>Bộ công cụ (miễn phí)</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Công cụ</th><th>Dùng để</th><th>Gói miễn phí</th></tr></thead>
+    <tbody>
+      <tr><td><strong>v0.dev</strong> (Vercel)</td><td>Sinh UI từ prompt, xuất code React + Tailwind + shadcn/ui</td><td>Dùng được mỗi tháng với số lệnh (credit) giới hạn — đủ cho 6 clone nếu prompt chuẩn</td></tr>
+      <tr><td><strong>AI trong editor</strong> (Claude, Copilot…)</td><td>Sinh/chỉnh từng component ngay trong dự án, refactor code AI trước đó</td><td>Bản miễn phí / dùng trong trình duyệt</td></tr>
+      <tr><td><strong>shadcn/ui</strong></td><td>Bộ component chất lượng cao (bảng, form, dialog) — UI sinh ra đều dựa trên nó</td><td>Miễn phí hoàn toàn, mã nguồn mở</td></tr>
+      <tr><td><strong>Tailwind CSS</strong></td><td>Định kiểu bằng class — dễ đọc, dễ yêu cầu AI sửa</td><td>Miễn phí</td></tr>
+      <tr><td><strong>API client</strong> (Postman / Hoppscotch)</td><td>Kiểm thử API <em>trước cả khi có UI</em> — vũ khí chính của người làm backend</td><td>Miễn phí</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note bad">
+    <span class="nt">Bẫy lớn nhất: tin AI mù quáng</span>
+    AI sinh UI rất giỏi phần "đẹp" và rất kém phần "đúng": hard-code dữ liệu, quên xử lý lỗi, thêm
+    tính năng bạn không yêu cầu. Không review là nợ kỹ thuật chồng chất. Quy tắc: <b>không dán code
+    nào vào dự án mà bạn chưa hiểu ít nhất 80%</b> — không hiểu thì hỏi lại AI "đoạn này làm gì" cho tới khi hiểu.
+  </div>
+</section>
+
+<!-- ================= 04 NGUYÊN TẮC ================= -->
+<section class="sec" id="nguyen-tac">
+  <span class="kicker">04 · Nguyên tắc</span>
+  <h2>Nguyên tắc học cho solo dev<span class="h2line"></span></h2>
+  <p class="lead">Bảy nguyên tắc lọc từ bản trước cho đúng hướng backend — tất cả đều phục vụ một mục tiêu:
+  mỗi giờ học đều đọng lại thành sản phẩm chạy được.</p>
+
+  <ol>
+    <li><strong>Tính năng dẫn đường, không phải giáo trình.</strong> Không học "học xong Node rồi làm gì đó". Mỗi tuần chọn đúng một tính năng của clone đang làm (VD: "phân trang cho danh sách bài viết"), học vừa đủ để làm nó, làm xong mới tính tiếp. Kiến thức bám vào sản phẩm thì không bay màu.</li>
+    <li><strong>Đào sâu từng clone, không trải mỏng.</strong> Mỗi clone có một checklist "tính năng bắt buộc" (phần 06). Chưa đánh dấu đủ thì không được sang clone sau. Sáu cái đào kỹ hơn mười cái nửa vời — và hồ sơ GitHub của bạn sẽ chứng minh điều đó.</li>
+    <li><strong>Tỉ lệ 1:4.</strong> Mỗi giờ đọc/xem là bốn giờ code. Nếu tuần nào tỷ lệ lệch hơn 1:2 là dấu hiệu tutorial hell — dừng xem, mở editor.</li>
+    <li><strong>Mỗi clone là một repo có README + bảng API.</strong> README ghi rõ API làm gì, schema thế nào. Đây vừa là tài liệu học, vừa là hồ sơ nghề — nhà tuyển dụng backend đọc README và API design trước khi đọc code.</li>
+    <li><strong>Git mỗi buổi học.</strong> Dù chỉ đổi được một dòng, vẫn commit. Chuỗi commit của 386 giờ là hồ sơ học thật, không ai làm hộ được.</li>
+    <li><strong>API chạy được trước khi có UI.</strong> Mọi thứ test bằng API client (Postman) trước. UI chỉ ghép vào khi API đã trả đúng JSON. Nghịch lý: càng tập trung backend, bạn càng giao hàng sớm.</li>
+    <li><strong>Demo cuối tháng cho chính mình.</strong> Quay video 2 phút màn mình thao tác sản phẩm, gắn vào README. Xem lại video tháng trước khi muốn bỏ cuộc.</li>
+  </ol>
+
+  <h3>Lịch tuần mẫu — 7,4 giờ/tuần</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Khung giờ</th><th>Thời lượng</th><th>Nội dung</th></tr></thead>
+    <tbody>
+      <tr><td>Tối thứ 3</td><td class="hr">2 giờ</td><td>Code tính năng tuần này (theo checklist clone đang làm)</td></tr>
+      <tr><td>Tối thứ 5</td><td class="hr">2 giờ</td><td>Code tiếp + học vừa đủ tài liệu cho phần đang kẹt</td></tr>
+      <tr><td>Tối thứ 6</td><td class="hr">1–2 giờ</td><td>Hoặc nghỉ, hoặc học nhẹ (đọc code mẫu, xem người khác review API)</td></tr>
+      <tr><td>Cuối tuần</td><td class="hr">2–4 giờ</td><td>Khối sâu nhất: thiết kế schema, viết API docs, demo, commit dọn repo</td></tr>
+      <tr><td>Rải rác</td><td class="hr">~30 phút</td><td>Chép thuật ngữ mới vào sổ Anh–Việt (phụ lục 10)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Tuần bận rộn: giữ tối thứ 3 + khối cuối tuần (tối thiểu ~4 giờ) là lộ trình vẫn sống. Tuần rảnh: trần 10 giờ, đừng binged rồi cháy sạch tuần sau.</p>
+
+  <h3>Năm cái bẫy của hướng backend-first</h3>
+  <ul>
+    <li><strong>Khóac v0 cho vui rồi quên backend.</strong> Sinh UI thử rất "phê" vì ra kết quả nhanh. Giới hạn: UI chỉ làm ở bước 5 của quy trình, sau khi API đã chạy.</li>
+    <li><strong>Học React quá sâu.</strong> Bạn cần đọc component, không cần trở thành frontend dev. Dấu hiệu trượt: tuần nào cũng đụng CSS/animations thay vì API/schema.</li>
+    <li><strong>Clone quá nông.</strong> Làm xong CRUD gọi là xong clone — sai. Checklist chưa đủ thì chưa xong; phần "đào sâu" (transaction, race condition, cache) mới là thịt của lộ trình.</li>
+    <li><strong>Không deploy sớm.</strong> Deploy ngay tuần đầu của mỗi clone lên dịch vụ miễn phí. Sản phẩm không có URL công khai = chưa tồn tại.</li>
+    <li><strong>Chép code AI không hiểu.</strong> Bẫy số một của thời AI. Hỏi "đoạn này làm gì" tới khi trả lời được thì mới cho vào dự án.</li>
+  </ul>
+</section>
+
+
+<!-- ================= 05 BẢN ĐỒ ================= -->
+<section class="sec" id="ban-do">
+  <span class="kicker">05 · Bản đồ</span>
+  <h2>Bản đồ 12 tháng<span class="h2line"></span></h2>
+  <p class="lead">Mười một giai đoạn (GĐ0 → GĐ10), tổng 386 giờ, xếp theo ba nhịp lớn. Xem bản đồ này
+  mỗi đầu tháng để biết mình đang ở đâu và tháng tới tới đâu.</p>
+
+  <div class="grid2">
+    <div class="mini"><div class="mt">Nhịp 1 · Tháng 1–5: nền backend</div>
+    <div class="md">Từ con số 0 tới ba clone đầu chạy thật: rút gọn link, blog, báo. Sau nhịp này bạn đã là người biết <b>tạo và vận hành một API thật</b> có dữ liệu, có đăng nhập.</div></div>
+    <div class="mini"><div class="mt">Nhịp 2 · Tháng 5–9: đào sâu</div>
+    <div class="md">Ba hệ thống khó nhất: forum (dữ liệu quan hệ phức tạp), shop (giao dịch tiền), chat (realtime). Kiến thức backend "đắt giá" nhất nằm ở đây.</div></div>
+    <div class="mini"><div class="mt">Nhịp 3 · Tháng 9–12: hoàn thiện &amp; gộp</div>
+    <div class="md">Kiểm thử, CI/CD, giám sát cho toàn bộ; rồi gộp 6 clone thành Portal 1.0 — đúng mục tiêu ban đầu: một web lớn chứa nhiều web nhỏ.</div></div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-head"><span class="pill gd">GĐ0</span><span class="tt">Nền móng công cụ — Git, terminal, Node</span><span class="pill th">28 giờ</span></div>
+      <div class="td2">Tháng 1 · Git/branch/commit, dòng lệnh, JavaScript chạy trên Node. <b>Kết thúc GĐ0:</b> đẩy được repo đầu tiên lên GitHub có CI xanh.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head"><span class="pill gd">GĐ1</span><span class="tt">HTML/CSS/JS tối thiểu — đủ để làm việc với AI</span><span class="pill th">30 giờ</span></div>
+      <div class="td2">Tháng 1–2 · Không học để làm UI, học để <b>đọc và sửa</b> code AI: cấu trúc trang, Tailwind, fetch API, component React cơ bản.</div>
+    </div>
+    <div class="tl-item done-node">
+      <div class="tl-head"><span class="pill gd">GĐ2</span><span class="tt">Node.js + Express + REST API</span><span class="pill clone">Clone #1 · Rút gọn link</span><span class="pill th">36 giờ</span></div>
+      <div class="td2">Tháng 2–3 · API đầu tiên: route, middleware, status code, redirect. <b>Clone #1</b> — bit.ly bản nhỏ, có đếm click.</div>
+    </div>
+    <div class="tl-item done-node">
+      <div class="tl-head"><span class="pill gd">GĐ3</span><span class="tt">PostgreSQL + Prisma ORM</span><span class="pill clone">Clone #2 · Blog</span><span class="pill th">38 giờ</span></div>
+      <div class="td2">Tháng 3–4 · Mô hình hoá dữ liệu, migration, quan hệ, N+1, phân trang. <b>Clone #2</b> — nền tảng blog kiểu Medium.</div>
+    </div>
+    <div class="tl-item done-node">
+      <div class="tl-head"><span class="pill gd">GĐ4</span><span class="tt">Xác thực + phân quyền (Better Auth)</span><span class="pill clone">Clone #3 · Báo điện tử</span><span class="pill th">38 giờ</span></div>
+      <div class="td2">Tháng 4–5 · Session, hash mật khẩu, RBAC, luồng biên tập. <b>Clone #3</b> — báo điện tử có editor/admin/reader.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head"><span class="pill gd">GĐ5</span><span class="tt">Gia cố API — validate, rate limit, cache</span><span class="pill th">30 giờ</span></div>
+      <div class="td2">Tháng 5–6 · zod, helmet, CORS, giới hạn request (Upstash), cache Redis, log chuẩn. Áp hồi tố cho cả 3 clone trước.</div>
+    </div>
+    <div class="tl-item done-node">
+      <div class="tl-head"><span class="pill gd">GĐ6</span><span class="tt">Dữ liệu quan hệ phức tạp</span><span class="pill clone">Clone #4 · Diễn đàn</span><span class="pill th">40 giờ</span></div>
+      <div class="td2">Tháng 6–7 · Bình luận lồng nhau, vote, hot ranking (công thức Reddit), chống spam. <b>Clone #4</b> — Reddit bản nhỏ.</div>
+    </div>
+    <div class="tl-item done-node">
+      <div class="tl-head"><span class="pill gd">GĐ7</span><span class="tt">Giao dịch &amp; toàn vẹn dữ liệu</span><span class="pill clone">Clone #5 · Backend shop</span><span class="pill th">40 giờ</span></div>
+      <div class="td2">Tháng 7–8 · Transaction, tồn kho không âm, máy trạng thái đơn hàng, tìm kiếm. <b>Clone #5</b> — xương sống shop như Tiki.</div>
+    </div>
+    <div class="tl-item done-node">
+      <div class="tl-head"><span class="pill gd">GĐ8</span><span class="tt">Realtime — WebSocket</span><span class="pill clone">Clone #6 · Chat</span><span class="pill th">34 giờ</span></div>
+      <div class="td2">Tháng 8–9 · Kết nối dài hạn, presence, broadcast, cursor pagination. <b>Clone #6</b> — chat nhóm kiểu Slack bản gọn.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head"><span class="pill gd">GĐ9</span><span class="tt">Kiểm thử + CI/CD + giám sát</span><span class="pill th">30 giờ</span></div>
+      <div class="td2">Tháng 9–10 · Unit test, integration test API, GitHub Actions, Sentry, health check. Lớp "chuyên nghiệp" phủ lên cả 6 clone.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-head"><span class="pill gd">GĐ10</span><span class="tt">Portal 1.0 — gộp tất cả</span><span class="pill th">42 giờ</span></div>
+      <div class="td2">Tháng 10–12 · Một tên miền, một đăng nhập, sáu web nhỏ: news, blog, forum, shop, chat, tools. UI tổng do AI sinh theo spec của bạn. Ship bản 1.0.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <span class="nt">Cách đọc bản đồ</span>
+    Mốc màu sáng là giai đoạn có clone. Các GĐ xếp kiểu "cầu thang": mỗi bậc dùng lại toàn bộ
+    những gì bậc dưới đã học — vì thế <b>không nhảy bậc</b>, kể cả khi nghe thấy "Express thì dễ".
+    Chi tiết từng bậc (kiến thức, tài liệu, checklist, bẫy) nằm ngay ở phần 06.
+  </div>
+</section>
+
+
+<!-- ================= 06 CHI TIẾT ================= -->
+<section class="sec" id="chi-tiet">
+  <span class="kicker">06 · Chi tiết</span>
+  <h2>11 giai đoạn &amp; 6 clone — đào sâu từng cái<span class="h2line"></span></h2>
+  <p class="lead">Mỗi giai đoạn là một thẻ: mở ra có mục tiêu, kiến thức, tài liệu kèm giờ học, và — với
+  giai đoạn có clone — toàn bộ "hồ sơ đào sâu": tính năng bắt buộc (đánh dấu được), thiết kế API,
+  schema database, prompt UI cho AI, và bẫy riêng.</p>
+
+  <details class="stage" open>
+    <summary>
+      <span class="stage-badge">GĐ0</span>
+      <span class="sum-mid">
+        <span class="sum-title">Nền móng công cụ — Git, terminal, Node</span>
+        <span class="sum-sub"><span class="pill clone">Chuẩn bị</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">28 giờ</span><span class="tgr">Tháng 1</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Công cụ không cản trở việc học nữa: mọi lệnh git cần thiết thành phản xạ, terminal không còn đáng sợ, JavaScript chạy thoải mái trên Node thay vì trong trình duyệt.</p>
+      <h4>Biết gì sau giai đoạn này</h4>
+      <ul>
+        <li><strong>Git:</strong> init, add, commit, branch, merge, xử lý conflict, đẩy lên GitHub, viết .gitignore đúng chỗ.</li>
+        <li><strong>Terminal:</strong> điều hướng, tạo/xoá, pipe cơ bản, biến môi trường, chạy script từ package.json.</li>
+        <li><strong>Node + npm:</strong> chạy file .js, cài package, phân biệt dependency/devDependency.</li>
+        <li><strong>GitHub Actions:</strong> workflow "hello world" chạy xanh mỗi lần push.</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>Pro Git (chương 1–3)</td><td><a href="https://git-scm.com/book/vi" target="_blank" rel="noopener">git-scm.com/book</a></td><td class="hr">10</td></tr>
+          <tr><td>JavaScript — phần cơ bản (JS trên Node)</td><td><a href="https://javascript.info" target="_blank" rel="noopener">javascript.info</a> (phần 1–2)</td><td class="hr">12</td></tr>
+          <tr><td>npm scripts + package.json</td><td><a href="https://docs.npmjs.com/cli/v10/using-npm/scripts" target="_blank" rel="noopener">docs.npmjs.com</a></td><td class="hr">2</td></tr>
+          <tr><td>GitHub Actions quickstart</td><td><a href="https://docs.github.com/actions/quickstart" target="_blank" rel="noopener">docs.github.com/actions</a></td><td class="hr">4</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Checkpoint hoàn thành</h4>
+      <ul>
+        <li>Repo GitHub có ≥ 20 commit thật (không phải 1 commit "init"), có branch đã merge tối thiểu 1 lần.</li>
+        <li>Workflow CI chạy xanh khi push, đỏ khi cố tình lỗi.</li>
+        <li>Giải thích được <code>npm run dev</code> chạy gì phía sau.</li>
+      </ul>
+      <div class="note warn">
+        <span class="nt">Bẫy GĐ0</span>
+        Đừng học Git bằng GUI trước — bài thi thật của backend dev là dòng lệnh. Và đừng sa đà học
+        JavaScript trong trình duyệt (DOM, event): GĐ0 cần JS thuần chạy trên Node.
+      </div>
+    </div>
+  </details>
+
+  <details class="stage" open>
+    <summary>
+      <span class="stage-badge">GĐ1</span>
+      <span class="sum-mid">
+        <span class="sum-title">HTML/CSS/JS tối thiểu — đủ để làm việc với AI</span>
+        <span class="sum-sub"><span class="pill clone">Đọc — sửa — nối</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">30 giờ</span><span class="tgr">Tháng 1–2</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Không phải "biết làm UI" mà là <strong>biết đọc và sửa code UI mà AI sinh ra</strong>, và biết nối nó với API thật. Mục tiêu đo được: cho một component AI sinh, bạn sửa được mọi yêu cầu phổ biến và giải thích được từng dòng.</p>
+      <h4>Biết gì sau giai đoạn này</h4>
+      <ul>
+        <li><strong>HTML ngữ nghĩa:</strong> div/span/button/form/table — đọc là hiểu cấu trúc trang.</li>
+        <li><strong>Tailwind:</strong> đọc class biết vì sao element trông thế đó; đổi màu, khoảng cách, cột responsive.</li>
+        <li><strong>fetch + async/await:</strong> gọi API, xử lý JSON, xử lý lỗi — nền của mọi UI nối API.</li>
+        <li><strong>React đủ dùng:</strong> component, props, state, render danh sách (map), event cơ bản.</li>
+        <li><strong>Next.js App Router đủ dùng:</strong> cấu trúc thư mục app/, phân biệt "use client", gọi API từ component.</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>HTML cơ bản + form/table</td><td><a href="https://developer.mozilla.org/vi/docs/Learn/HTML" target="_blank" rel="noopener">MDN Learn HTML</a></td><td class="hr">6</td></tr>
+          <tr><td>Tailwind — đọc class, layout</td><td><a href="https://tailwindcss.com/docs" target="_blank" rel="noopener">tailwindcss.com/docs</a></td><td class="hr">4</td></tr>
+          <tr><td>Async/await, fetch, promise</td><td><a href="https://javascript.info/async" target="_blank" rel="noopener">javascript.info/async</a></td><td class="hr">6</td></tr>
+          <tr><td>React — Describing the UI + Managing State</td><td><a href="https://react.dev/learn" target="_blank" rel="noopener">react.dev/learn</a></td><td class="hr">8</td></tr>
+          <tr><td>Next.js App Router cơ bản</td><td><a href="https://nextjs.org/docs" target="_blank" rel="noopener">nextjs.org/docs</a></td><td class="hr">6</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Bài tập tốt nghiệp GĐ1</h4>
+      <p>Lấy một dashboard mẫu của shadcn/ui, tự đặt 10 yêu cầu thay đổi (đổi bảng thành 3 cột, thêm trạng thái rỗng, đổi màu badge, gọi một API công khai thay dữ liệu giả…) và làm đủ 10/10. Làm được là đạt, không cần đẹp — đẹp là việc của AI.</p>
+      <div class="note warn">
+        <span class="nt">Bẫy GĐ1</span>
+        Kéo dài GĐ1 quá 30 giờ là dấu hiệu đang học frontend chuyên sâu. Không học animation, không
+        tự chế CSS, không học thêm thư viện UI nào ngoài shadcn/ui. Hết 30 giờ — sang GĐ2 dù còn ngứa tay.
+      </div>
+    </div>
+  </details>
+
+  <details class="stage" open>
+    <summary>
+      <span class="stage-badge">GĐ2</span>
+      <span class="sum-mid">
+        <span class="sum-title">Node.js + Express + REST API đầu tiên</span>
+        <span class="sum-sub"><span class="pill clone">Clone #1 · Rút gọn link</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">36 giờ</span><span class="tgr">Tháng 2–3</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Xây và vận hành API REST thật đầu tiên: nhận request, trả JSON, trả lỗi đúng chuẩn, chạy công khai trên internet. Clone đi kèm nhỏ nhất lộ trình — đúng nghĩa "khởi động bằng sản phẩm thật".</p>
+      <h4>Biết gì</h4>
+      <ul>
+        <li>Express: route, middleware chain, request/response, error handler tập trung.</li>
+        <li>HTTP sâu: verbs, status code (2xx/3xx/4xx/5xx), header, body JSON.</li>
+        <li>Biến môi trường (.env) — không hard-code bí mật trong code.</li>
+        <li>Kiểm thử API bằng Postman/Hoppscotch — workflow chính của backend dev.</li>
+        <li>Deploy lên Render (gói miễn phí, 750 giờ/tháng).</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>Express — Guide + Router</td><td><a href="https://expressjs.com/en/guide/routing.html" target="_blank" rel="noopener">expressjs.com</a></td><td class="hr">8</td></tr>
+          <tr><td>HTTP status codes</td><td><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status" target="_blank" rel="noopener">MDN HTTP Status</a></td><td class="hr">3</td></tr>
+          <tr><td>Postman — test API</td><td><a href="https://learning.postman.com/docs/getting-started/introduction/" target="_blank" rel="noopener">Postman docs</a></td><td class="hr">3</td></tr>
+          <tr><td>Deploy Node lên Render</td><td><a href="https://render.com/docs/web-services" target="_blank" rel="noopener">render.com/docs</a></td><td class="hr">4</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="clone">
+        <div class="clone-head">
+          <span class="pill clone">Clone #1</span>
+          <span class="ct">Dịch vụ rút gọn link</span>
+          <span class="like">mô phỏng bit.ly</span>
+        </div>
+        <p>Nhỏ mà có đủ "hồn backend": nhận URL dài, trả URL ngắn, redirect đúng và đếm được click. Không cần UI đẹp — một prompt AI là có giao diện.</p>
+
+        <h5>Tính năng bắt buộc — tự đánh dấu</h5>
+        <ul class="check">
+          <li><input type="checkbox" id="c1-f1" data-check="c1-f1"><label for="c1-f1">Tạo link ngắn: gửi URL dài, nhận slug 6 ký tự (mã hoá base62)</label></li>
+          <li><input type="checkbox" id="c1-f2" data-check="c1-f2"><label for="c1-f2">Chọn slug tuỳ chỉnh + báo 409 khi bị trùng</label></li>
+          <li><input type="checkbox" id="c1-f3" data-check="c1-f3"><label for="c1-f3">Truy cập /:slug → redirect 302 tới URL gốc</label></li>
+          <li><input type="checkbox" id="c1-f4" data-check="c1-f4"><label for="c1-f4">Mỗi lượt redirect ghi 1 dòng click (thời điểm, referrer)</label></li>
+          <li><input type="checkbox" id="c1-f5" data-check="c1-f5"><label for="c1-f5">Thống kê: tổng click + biểu đồ theo ngày cho 14 ngày gần nhất</label></li>
+          <li><input type="checkbox" id="c1-f6" data-check="c1-f6"><label for="c1-f6">Danh sách link + xoá link (user cứng, chưa cần đăng nhập)</label></li>
+          <li><input type="checkbox" id="c1-f7" data-check="c1-f7"><label for="c1-f7">Validate URL đầu vào — chặn javascript:, data:, URL nội bộ</label></li>
+          <li><input type="checkbox" id="c1-f8" data-check="c1-f8"><label for="c1-f8">Deploy công khai + README có bảng API đầy đủ</label></li>
+        </ul>
+        <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="c1">đặt lại clone này</button></p>
+
+        <h5>Thiết kế API</h5>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Method</th><th>Đường dẫn</th><th>Chức năng</th><th>Thành công</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/links</code></td><td>Tạo link ngắn từ URL dài (slug tự sinh hoặc tuỳ chọn)</td><td>201 + JSON link</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/:slug</code></td><td>Redirect tới URL gốc, ghi click</td><td>302</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/links</code></td><td>Danh sách link (phân trang)</td><td>200</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/links/:slug/stats</code></td><td>Tổng click + chuỗi theo ngày</td><td>200</td></tr>
+            <tr><td><span class="m del">DELETE</span></td><td><code>/api/links/:slug</code></td><td>Xoá link</td><td>204</td></tr>
+          </tbody>
+        </table></div>
+
+        <h5>Schema dữ liệu (lúc này chưa cần DB — lưu file JSON rồi GĐ3 chuyển sang Postgres)</h5>
+        <div class="schema"><pre><code>links
+  id          tự tăng
+  url         text        URL gốc đã validate
+  slug        text        duy nhất (unique index)
+  custom      boolean     slug do người dùng chọn?
+  createdAt   timestamp
+
+clicks
+  id          tự tăng
+  linkId      → links.id  (khóa ngoại)
+  createdAt   timestamp
+  referrer    text        header referer (nếu có)</code></pre></div>
+
+        <h5>Điểm đào sâu — chỗ "thịt" của clone này</h5>
+        <ul>
+          <li><strong>301 hay 302?</strong> Trình duyệt cache 301 vĩnh viễn → click sau đó không tới server → thống kê sai. Phải dùng 302. Đây là quyết định "kinh nghiệm" mà tutorial hiếm khi nói.</li>
+          <li><strong>Base62:</strong> sinh slug từ counter tăng dần (id → aB3x9K) vừa ngắn vừa không trùng; slug trùng thì sinh lại (vòng lặp thử tối đa 5 lần).</li>
+          <li><strong>Đếm click đúng:</strong> ghi 1 dòng vào bảng <code>clicks</code> rồi đếm bằng <code>COUNT</code> — không giữ biến tăng dần (chết khi chạy nhiều tiến trình).</li>
+          <li><strong>Chống open redirect:</strong> chỉ nhận http/https, chặn IP nội bộ — không để service của bạn thành cầu nối phishing.</li>
+          <li><strong>Index:</strong> query theo slug là 100% traffic → unique index trên slug là bắt buộc, giải thích được vì sao.</li>
+        </ul>
+
+        <h5>Prompt UI cho AI</h5>
+        <div class="prompt">
+          <button class="cp" type="button">Copy</button>
+          <pre><code>Làm UI cho dịch vụ rút gọn link, Next.js + Tailwind + shadcn/ui, tối giản:
+1. Trang chủ: ô nhập URL + nút "Rút gọn", hiện link kết quả kèm nút copy
+2. Trang /stats/:slug: tổng click + biểu đồ cột 14 ngày (dữ liệu GET /api/links/:slug/stats)
+3. Bảng "link của tôi": cột link ngắn, URL gốc, click, thời gian, nút xoá (confirm)
+Trạng thái đang tải/lỗi/rỗng cho mọi màn. Tiếng Việt, dark theme, mobile-first.</code></pre>
+        </div>
+
+        <div class="note bad">
+          <span class="nt">Bẫy của clone #1</span>
+          Nghĩ "nhỏ quá, làm 2 buổi rồi nghỉ". Clone này là lần đầu bạn đối mặt redirect, status code,
+          index, validate đầu vào — làm chậm, làm hiểu. Cũng đừng dùng database ngay: lưu file JSON,
+          GĐ3 chuyển sang Postgres và so sánh nỗi đau → bài học về DB tự khắc sâu.
+        </div>
+      </div>
+    </div>
+  </details>
+
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ3</span>
+      <span class="sum-mid">
+        <span class="sum-title">PostgreSQL + Prisma — mô hình hoá dữ liệu thật</span>
+        <span class="sum-sub"><span class="pill clone">Clone #2 · Blog</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">38 giờ</span><span class="tgr">Tháng 3–4</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Từ "lưu file JSON" lên database quan hệ thật: thiết kế schema, chạy migration, viết CRUD chuẩn, và hiểu những bệnh kinh điển (N+1, phân trang sai). Clone #2 là nền tảng blog kiểu Medium.</p>
+      <h4>Biết gì</h4>
+      <ul>
+        <li>PostgreSQL: bảng, khóa chính/khóa ngoại, quan hệ 1-n và n-n, index, JOIN.</li>
+        <li>Prisma: schema.prisma, migrate, query client, include/select quan hệ.</li>
+        <li>CRUD REST chuẩn: trả đúng status (201/200/204/404/409/400), validate đầu vào.</li>
+        <li>Phân trang, sắp xếp, lọc — và vì sao N+1 là kẻ thù số một.</li>
+        <li>Neon — Postgres miễn phí trên cloud, không cần cài máy.</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>PostgreSQL cơ bản</td><td><a href="https://www.postgresqltutorial.com" target="_blank" rel="noopener">postgresqltutorial.com</a></td><td class="hr">8</td></tr>
+          <tr><td>Prisma — schema, relations, CRUD, pagination</td><td><a href="https://www.prisma.io/docs" target="_blank" rel="noopener">prisma.io/docs</a></td><td class="hr">10</td></tr>
+          <tr><td>Neon — tạo DB miễn phí</td><td><a href="https://neon.com/docs" target="_blank" rel="noopener">neon.com/docs</a></td><td class="hr">2</td></tr>
+          <tr><td>Bài tập: chuyển clone #1 từ JSON sang Postgres</td><td>tự thực hành</td><td class="hr">4</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="clone">
+        <div class="clone-head">
+          <span class="pill clone">Clone #2</span>
+          <span class="ct">Nền tảng blog</span>
+          <span class="like">mô phỏng Medium</span>
+        </div>
+        <p>Blog đầy đủ: viết bằng Markdown, gắn tag, bình luận, phân trang. Chưa có đăng nhập thật (GĐ4 mới học auth) — tác giả là user cứng, trọng tâm là <strong>dữ liệu</strong>.</p>
+
+        <h5>Tính năng bắt buộc — tự đánh dấu</h5>
+        <ul class="check">
+          <li><input type="checkbox" id="c2-f1" data-check="c2-f1"><label for="c2-f1">CRUD bài viết: tạo / sửa / xoá / xem chi tiết</label></li>
+          <li><input type="checkbox" id="c2-f2" data-check="c2-f2"><label for="c2-f2">Slug tự sinh, bỏ dấu tiếng Việt, duy nhất — xử lý trùng bằng cách thêm số</label></li>
+          <li><input type="checkbox" id="c2-f3" data-check="c2-f3"><label for="c2-f3">Nội dung Markdown, render HTML an toàn (đã sanitize chống XSS)</label></li>
+          <li><input type="checkbox" id="c2-f4" data-check="c2-f4"><label for="c2-f4">Danh sách phân trang + sắp xếp mới nhất, trạng thái draft/published</label></li>
+          <li><input type="checkbox" id="c2-f5" data-check="c2-f5"><label for="c2-f5">Tag nhiều-nhiều, lọc danh sách theo tag</label></li>
+          <li><input type="checkbox" id="c2-f6" data-check="c2-f6"><label for="c2-f6">Bình luận 1 cấp, xoá bình luận</label></li>
+          <li><input type="checkbox" id="c2-f7" data-check="c2-f7"><label for="c2-f7">Chuyển clone #1 sang Postgres — cùng 1 DB, tách bảng rõ ràng</label></li>
+          <li><input type="checkbox" id="c2-f8" data-check="c2-f8"><label for="c2-f8">README có bảng API + sơ đồ quan hệ bảng (dùng dbdiagram.io)</label></li>
+        </ul>
+        <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="c2">đặt lại clone này</button></p>
+
+        <h5>Thiết kế API</h5>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Method</th><th>Đường dẫn</th><th>Chức năng</th><th>Thành công</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/posts</code></td><td>Tạo bài (draft hoặc published)</td><td>201</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/posts?page=&amp;tag=</code></td><td>Danh sách đã xuất bản, phân trang</td><td>200</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/posts/:slug</code></td><td>Chi tiết bài + tag + bình luận</td><td>200</td></tr>
+            <tr><td><span class="m patch">PATCH</span></td><td><code>/api/posts/:id</code></td><td>Sửa bài</td><td>200</td></tr>
+            <tr><td><span class="m del">DELETE</span></td><td><code>/api/posts/:id</code></td><td>Xoá bài</td><td>204</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/posts/:id/comments</code></td><td>Thêm bình luận</td><td>201</td></tr>
+          </tbody>
+        </table></div>
+
+        <h5>Schema dữ liệu</h5>
+        <div class="schema"><pre><code>users        id, name, email (duy nhất)
+posts        id, slug (duy nhất, index), title, contentMd,
+             coverImage, status [draft|published],
+             authorId → users.id, publishedAt, createdAt
+tags         id, slug (duy nhất), name
+post_tags    postId → posts.id, tagId → tags.id      (bảng nối n-n)
+comments     id, postId → posts.id (index),
+             authorId → users.id, body, createdAt</code></pre></div>
+
+        <h5>Điểm đào sâu</h5>
+        <ul>
+          <li><strong>Quan hệ n-n:</strong> bài viết ↔ tag qua bảng nối. Vẽ lại trên giấy 3 lần: một bài nhiều tag, một tag nhiều bài — không vẽ được là chưa hiểu.</li>
+          <li><strong>N+1:</strong> lấy 20 bài kèm 3 tag mỗi bài = 1 + 20 query nếu viết sai. Dùng include của Prisma, đo bằng console log thời gian query, thấy tận mắt sự khác biệt.</li>
+          <li><strong>Slug tiếng Việt:</strong> "Học backend hay frontend?" → <code>hoc-backend-hay-frontend</code>. Chuẩn hoá Unicode (NFC), bỏ dấu, thay khoảng trắng — bài tập xử lý chuỗi kinh điển của dev Việt.</li>
+          <li><strong>XSS:</strong> Markdown render ra HTML; người đọc nhúng được &lt;script&gt; là toi. Dùng thư viện sanitize sau render và hiểu vì sao.</li>
+          <li><strong>Offset vs cursor:</strong> ở blog dùng offset đủ tốt (dữ liệu ít); ghi chú công thức cursor để dùng ở forum — nơi dữ liệu nhảy liên tục.</li>
+        </ul>
+
+        <h5>Prompt UI cho AI</h5>
+        <div class="prompt">
+          <button class="cp" type="button">Copy</button>
+          <pre><code>Làm UI blog kiểu Medium bằng Next.js + Tailwind + shadcn/ui:
+1. Trang chủ: danh sách bài (ảnh bìa, tiêu đề, tags, ngày), phân trang, lọc tag
+2. Trang bài viết: render Markdown, đếm đọc, tag, form bình luận + danh sách
+3. Trang soạn: form tiêu đề, chọn tag, textarea Markdown có preview hai cột
+4. Bảng quản trị bài của tôi: trạng thái draft/published, nút sửa/xoá
+Ba trạng thái tải/lỗi/rỗng cho mọi màn. Tiếng Việt, dark theme, mobile-first.</code></pre>
+        </div>
+
+        <div class="note bad">
+          <span class="nt">Bẫy của clone #2</span>
+          Thứ nhất: bị cuốn làm UI đẹp cho trang đọc — đó là việc của AI, bạn chỉ cần 1 prompt.
+          Thứ hai: tự chế đăng nhập ở clone này "cho tiện" — đừng, auth là GĐ4 với thư viện chuẩn.
+          Thứ ba: thiết kế bảng thiếu index rồi tự hỏi vì sao chậm.
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ4</span>
+      <span class="sum-mid">
+        <span class="sum-title">Xác thực + phân quyền — Better Auth</span>
+        <span class="sum-sub"><span class="pill clone">Clone #3 · Báo điện tử</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">38 giờ</span><span class="tgr">Tháng 4–5</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Cài đặt xác thực bằng thư viện chuẩn (Better Auth — NextAuth đã hợp nhất vào Better Auth từ 2025), hiểu cơ chế phía sau, rồi xây hệ phân quyền và luồng nghiệp vụ biên tập.</p>
+      <h4>Biết gì</h4>
+      <ul>
+        <li>Better Auth: đăng ký email/mật khẩu, session cookie httpOnly, đăng xuất, bảo vệ route.</li>
+        <li>Cơ chế: mật khẩu được hash (argon2) trước khi lưu; session là bản ghi trong DB, không phải JWT tự chế.</li>
+        <li>RBAC: 3 vai trò reader/editor/admin; quyền tập trung một chỗ (hàm <code>can()</code>).</li>
+        <li>Middleware bảo vệ API: đọc công khai, ghi cần phiên, duyệt cần đúng vai trò.</li>
+        <li>Truy cập trái phép trả 401 (chưa đăng nhập) khác 403 (đăng nhập rồi nhưng không đủ quyền).</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>Better Auth — cài đặt + email/password</td><td><a href="https://www.better-auth.com" target="_blank" rel="noopener">better-auth.com</a></td><td class="hr">10</td></tr>
+          <tr><td>OWASP — Authentication Cheat Sheet (đọc chọn lọc)</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP</a></td><td class="hr">4</td></tr>
+          <tr><td>Hiểu session vs JWT (bài so sánh)</td><td><a href="https://github.com/nextauthjs/next-auth/discussions/8024" target="_blank" rel="noopener">thảo luận NextAuth</a></td><td class="hr">3</td></tr>
+          <tr><td>Bài tập: gắn auth vào clone #1, #2</td><td>tự thực hành</td><td class="hr">5</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="clone">
+        <div class="clone-head">
+          <span class="pill clone">Clone #3</span>
+          <span class="ct">Báo điện tử</span>
+          <span class="like">mô phỏng VnExpress</span>
+        </div>
+        <p>Báo có toà soạn: editor viết bản nháp, nộp duyệt; admin duyệt và xuất bản; độc giả chỉ đọc. Ở đây auth + phân quyền + luồng nghiệp vụ là nhân vật chính.</p>
+
+        <h5>Tính năng bắt buộc — tự đánh dấu</h5>
+        <ul class="check">
+          <li><input type="checkbox" id="c3-f1" data-check="c3-f1"><label for="c3-f1">Đăng ký / đăng nhập / đăng xuất email + mật khẩu, phiên lưu DB</label></li>
+          <li><input type="checkbox" id="c3-f2" data-check="c3-f2"><label for="c3-f2">Phân quyền 3 vai trò reader / editor / admin, kiểm tra tập trung một chỗ</label></li>
+          <li><input type="checkbox" id="c3-f3" data-check="c3-f3"><label for="c3-f3">Editor tạo bản nháp, nộp duyệt, chỉ sửa được bài của mình</label></li>
+          <li><input type="checkbox" id="c3-f4" data-check="c3-f4"><label for="c3-f4">Admin duyệt / từ chối (kèm lý do), xuất bản lên trang chủ</label></li>
+          <li><input type="checkbox" id="c3-f5" data-check="c3-f5"><label for="c3-f5">Chuyên mục cha-con, trang chủ theo chuyên mục, bài nổi bật ghim đầu</label></li>
+          <li><input type="checkbox" id="c3-f6" data-check="c3-f6"><label for="c3-f6">Tách API công khai (đọc) và API riêng (viết) — kiểm thử bằng Postman cả hai</label></li>
+          <li><input type="checkbox" id="c3-f7" data-check="c3-f7"><label for="c3-f7">401 với khách chưa đăng nhập, 403 với vai trò sai — viết test cho cả hai nhánh</label></li>
+          <li><input type="checkbox" id="c3-f8" data-check="c3-f8"><label for="c3-f8">Một tài khoản dùng chung cho cả 3 clone — mầm của Portal 1.0</label></li>
+        </ul>
+        <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="c3">đặt lại clone này</button></p>
+
+        <h5>Thiết kế API</h5>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Method</th><th>Đường dẫn</th><th>Ai được gọi</th><th>Chức năng</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/auth/sign-up</code></td><td>công khai</td><td>Đăng ký</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/auth/sign-in</code> / <code>sign-out</code></td><td>công khai</td><td>Đăng nhập / đăng xuất</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/articles?category=&amp;page=</code></td><td>công khai</td><td>Tin đã xuất bản theo chuyên mục</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/articles/:slug</code></td><td>công khai</td><td>Đọc bài</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/articles</code></td><td>editor</td><td>Tạo bản nháp</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/articles/:id/submit</code></td><td>editor (chủ bài)</td><td>Nộp duyệt</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/articles/:id/approve</code></td><td>admin</td><td>Duyệt + hẹn giờ xuất bản</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/articles/:id/reject</code></td><td>admin</td><td>Từ chối, kèm lý do cho editor</td></tr>
+          </tbody>
+        </table></div>
+
+        <h5>Schema dữ liệu</h5>
+        <div class="schema"><pre><code>users          id, name, email, role [reader|editor|admin]
+accounts       (Better Auth quản lý)  mật khẩu đã hash
+sessions       (Better Auth quản lý)  phiên đăng nhập
+categories     id, slug, name, parentId → categories.id (cha-con)
+articles       id, slug, title, contentMd,
+               categoryId → categories.id,
+               authorId → users.id,
+               status [draft|pending|published|rejected],
+               rejectReason, sticky, publishedAt
+audit_logs     id, userId, action, articleId, createdAt   (ai làm gì, lúc nào)</code></pre></div>
+
+        <h5>Điểm đào sâu</h5>
+        <ul>
+          <li><strong>Hash mật khẩu:</strong> mở bảng users trong DB, thấy chuỗi hash — hiểu vì sao không bao giờ lưu plain text và vì sao "quên mật khẩu" chỉ có thể đặt lại chứ không xem lại được.</li>
+          <li><strong>Session ở đâu:</strong> cookie chỉ chứa ID; bản ghi thật nằm bảng sessions — xoá bản ghi là đá phiên người ta ra khỏi hệ thống. Đó là vì sao session dễ thu hồi hơn JWT.</li>
+          <li><strong>Luồng trạng thái:</strong> draft → pending → published/rejected. Chỉ cho phép chuyển đúng hướng (editor không tự publish); mỗi chuyển đổi ghi 1 dòng audit_logs.</li>
+          <li><strong>Quyền tập trung:</strong> một hàm can(user, action, resource) duy nhất; gọi ở middleware. Quyền rải rác 15 chỗ là chỗ đầu tiên hack sẽ moi.</li>
+          <li><strong>Sở hữu:</strong> editor sửa bài <em>của mình</em> — khác với "editor sửa mọi bài". Đây là quyền theo ngữ cảnh, nhánh 403 hay gặp nhất đời backend.</li>
+        </ul>
+
+        <h5>Prompt UI cho AI</h5>
+        <div class="prompt">
+          <button class="cp" type="button">Copy</button>
+          <pre><code>Làm UI báo điện tử + toà soạn, Next.js + Tailwind + shadcn/ui:
+1. Trang chủ: chuyên mục, bài nổi bật lớn đầu trang, danh sách tin theo cột
+2. Trang đọc bài: nội dung, chuyên mục, bài liên quan cùng mục
+3. Trang biên tập (/soan): danh sách bài của tôi theo trạng thái (màu khác nhau),
+   form soạn: tiêu đề, chuyên mục, Markdown có preview, nút "Nộp duyệt"
+4. Trang admin (/duyet): hàng chờ duyệt, nút duyệt/từ chối + ô lý do
+5. Đăng nhập/đăng ký đơn giản; menu đổi theo vai trò (độc giả không thấy soạn thảo)
+Ba trạng thái tải/lỗi/rỗng. Tiếng Việt, dark theme, mobile-first.</code></pre>
+        </div>
+
+        <div class="note bad">
+          <span class="nt">Bẫy của clone #3</span>
+          <b>Tự viết auth từ đầu</b> — mỏ sa lầy lớn nhất của người mới: bạn sẽ mất 3 tuần và làm sai
+          ở chỗ không biết là sai. Thư viện chuẩn + hiểu cơ chế là chiến lược đúng cho solo dev.
+          Bẫy hai: chỉ test luồng "vui vẻ" (đăng nhập đúng) mà quên test 401/403 — backend thật
+          được đo bằng cách nó từ chối sai người ra sao.
+        </div>
+      </div>
+    </div>
+  </details>
+
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ5</span>
+      <span class="sum-mid">
+        <span class="sum-title">Gia cố API — validate, rate limit, cache</span>
+        <span class="sum-sub"><span class="pill clone">Áp hồi tố cho clone #1–#3</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">30 giờ</span><span class="tgr">Tháng 5–6</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Ba clone trước "chạy được" — giờ biến chúng thành "chịu đựng được internet thật": đầu vào bẩn bị chặn, request quá nhanh bị限, dữ liệu nóng được cache, log nhìn ra được chuyện gì đang xảy ra.</p>
+      <h4>Biết gì</h4>
+      <ul>
+        <li><strong>zod:</strong> validate mọi input ở cửa API; lỗi trả 400 kèm field sai cụ thể.</li>
+        <li><strong>Error handler tập trung:</strong> mọi lỗi về một chỗ, JSON lỗi có hình dạng nhất quán {error, message, code}.</li>
+        <li><strong>Rate limit:</strong> express-rate-limit + Upstash (gói miễn phí 500.000 lệnh/tháng — dư cho dự án học).</li>
+        <li><strong>Cache Redis:</strong> Upstash miễn phí — cache kết quả đọc nhiều, TTL rõ ràng, biết khi nào phải vô hiệu hoá.</li>
+        <li><strong>Log cấu trúc (pino)</strong> + header an toàn (helmet) + CORS đúng thay vì bật rộng cho tất cả.</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>zod — schema validation</td><td><a href="https://zod.dev" target="_blank" rel="noopener">zod.dev</a></td><td class="hr">4</td></tr>
+          <tr><td>Rate limiting + cache với Upstash</td><td><a href="https://upstash.com/docs" target="_blank" rel="noopener">upstash.com/docs</a></td><td class="hr">6</td></tr>
+          <tr><td>pino structured logging</td><td><a href="https://getpino.io" target="_blank" rel="noopener">getpino.io</a></td><td class="hr">3</td></tr>
+          <tr><td>Bài tập: gia cố cả 3 clone + viết lại bảng lỗi API</td><td>tự thực hành</td><td class="hr">12</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Checkpoint hoàn thành</h4>
+      <ul>
+        <li>Script nhỏ bắn 1.000 request liên tiếp vào 1 endpoint → bị chặn 429 sau ngưỡng đặt ra.</li>
+        <li>Gửi body thiếu trường / sai kiểu → 400 với thông điệp chỉ đúng field lỗi, không crash server.</li>
+        <li>Endpoint thống kê của clone #1 trả nhanh gấp trăm lần nhờ cache — có số đo trước/sau.</li>
+        <li>Log 1 dòng JSON cho 1 request: ai (user/session), gì (method + path), bao lâu (ms), kết quả (status).</li>
+      </ul>
+      <div class="note warn">
+        <span class="nt">Bẫy GĐ5</span>
+        Cache mọi thứ "cho nhanh" là tự hại: dữ liệu ghi nhiều mà cache không vô hiệu hoá đúng lúc
+        thì người dùng thấy thông tin cũ. Quy tắc: <b>chỉ cache cái đọc nhiều + viết ít</b>, và luôn
+        có TTL. Rate limit quá gắt cũng tự hại chính mình khi UI gọi dồn dập.
+      </div>
+    </div>
+  </details>
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ6</span>
+      <span class="sum-mid">
+        <span class="sum-title">Dữ liệu quan hệ phức tạp</span>
+        <span class="sum-sub"><span class="pill clone">Clone #4 · Diễn đàn</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">40 giờ</span><span class="tgr">Tháng 6–7</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Mô hình hoá cấu trúc "gai": bình luận lồng nhau, vote hai chiều, thứ hạng hot — kèm chống spam bằng rate limit và cache. Đây là clone "đá thử vàng" dữ liệu quan hệ.</p>
+
+      <div class="clone">
+        <div class="clone-head">
+          <span class="pill clone">Clone #4</span>
+          <span class="ct">Diễn đàn</span>
+          <span class="like">mô phỏng Reddit</span>
+        </div>
+        <p>Board chủ đề → thread → bình luận lồng nhiều cấp, vote điểm, trang hot. Toàn bộ "kỹ năng mô hình hoá" của bạn sẽ được tuyển lại trong clone này.</p>
+
+        <h5>Tính năng bắt buộc — tự đánh dấu</h5>
+        <ul class="check">
+          <li><input type="checkbox" id="c4-f1" data-check="c4-f1"><label for="c4-f1">Board chủ đề + thread bên trong, phân trang cursor</label></li>
+          <li><input type="checkbox" id="c4-f2" data-check="c4-f2"><label for="c4-f2">Bình luận lồng nhiều cấp: parentId tự tham chiếu, render cây thụt lề</label></li>
+          <li><input type="checkbox" id="c4-f3" data-check="c4-f3"><label for="c4-f3">Vote up/down cho thread và bình luận — mỗi user mỗi mục tiêu đúng 1 lần, đổi chiều được</label></li>
+          <li><input type="checkbox" id="c4-f4" data-check="c4-f4"><label for="c4-f4">Sắp xếp: mới nhất / hot — hot dùng công thức thời gian kiểu Reddit</label></li>
+          <li><input type="checkbox" id="c4-f5" data-check="c4-f5"><label for="c4-f5">Rate limit riêng: 5 thread/ngày, 30 bình luận/giờ mỗi user</label></li>
+          <li><input type="checkbox" id="c4-f6" data-check="c4-f6"><label for="c4-f6">Cache trang hot 60 giây (Upstash) — có số đo thời gian đáp ứng trước/sau</label></li>
+          <li><input type="checkbox" id="c4-f7" data-check="c4-f7"><label for="c4-f7">Xoá mềm bình luận: ẩn nội dung nhưng giữ nguyên cây bên dưới</label></li>
+          <li><input type="checkbox" id="c4-f8" data-check="c4-f8"><label for="c4-f8">README giải thích vì sao chọn cây bình luận và công thức hot</label></li>
+        </ul>
+        <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="c4">đặt lại clone này</button></p>
+
+        <h5>Thiết kế API</h5>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Method</th><th>Đường dẫn</th><th>Ai được gọi</th><th>Chức năng</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/boards</code></td><td>công khai</td><td>Danh sách board</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/threads?board=&amp;sort=hot|new&amp;cursor=</code></td><td>công khai</td><td>Danh sách thread</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/threads</code></td><td>đã đăng nhập</td><td>Tạo thread (rate limit)</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/threads/:id/comments</code></td><td>công khai</td><td>Cây bình luận (flat + depth)</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/comments</code></td><td>đã đăng nhập</td><td>Bình luận (threadId hoặc parentId)</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/threads/:id/vote</code> · <code>/api/comments/:id/vote</code></td><td>đã đăng nhập</td><td>Vote ±1 hoặc bỏ vote</td></tr>
+            <tr><td><span class="m del">DELETE</span></td><td><code>/api/comments/:id</code></td><td>chủ bình luận / admin</td><td>Xoá mềm</td></tr>
+          </tbody>
+        </table></div>
+
+        <h5>Schema dữ liệu</h5>
+        <div class="schema"><pre><code>boards     id, slug (duy nhất), name, description
+threads    id, boardId → boards.id, authorId → users.id,
+           title, body, score (đếm từ votes), createdAt
+comments   id, threadId → threads.id (index),
+           parentId → comments.id   (tự tham chiếu: lồng nhau),
+           authorId → users.id, body, score, deletedAt (xoá mềm)
+votes      id, userId, targetType [thread|comment],
+           targetId, value (+1|-1)
+           UNIQUE(userId, targetType, targetId)   ← chống vote 2 lần</code></pre></div>
+
+        <h5>Điểm đào sâu</h5>
+        <ul>
+          <li><strong>Cây bình luận 2 nhánh:</strong> lưu parentId rồi (a) truy vấn đệ quy trong DB hoặc (b) lấy flat + tự ráp cây trong ứng dụng. Làm cách (b) trước vì dễ debug, đo tốc độ, rồi đọc về cách (a) để biết khi nào nó thắng.</li>
+          <li><strong>Vote là nguồn sự thật:</strong> score chỉ là cache đếm được — cập nhật score trong cùng transaction với vote; ràng buộc UNIQUE chính là luật "mỗi người một vote".</li>
+          <li><strong>Công thức hot kiểu Reddit:</strong> điểm = log10(max(điểm|, 1)) + (tuổi theo giờ) / 12,5 — tuổi càng lớn càng tụt, vote càng nhiều càng nổi nhưng bão hoà (log). Thay số, xem thứ hạng đổi ra sao, giải thích từng hạng trong README.</li>
+          <li><strong>Cursor pagination:</strong> với sắp xếp hot, con trỏ là cặp (điểm, id) — trang 2 không được trùng/sốt trang 1 khi có vote mới. Đây là bài nâng cấp tự nhiên từ offset của clone #2.</li>
+          <li><strong>Xoá mềm vì cây:</strong> xoá cứng bình luận có con là gãy cả nhánh. Ẩn nội dung ("đã bị xoá") giữ nguyên cấu trúc — quyết định sản phẩm thật sự, không phải mánh kỹ thuật.</li>
+        </ul>
+
+        <h5>Prompt UI cho AI</h5>
+        <div class="prompt">
+          <button class="cp" type="button">Copy</button>
+          <pre><code>Làm UI diễn đàn kiểu Reddit, Next.js + Tailwind + shadcn/ui:
+1. Trang board: danh sách thread (điểm, số bình luận, tiêu đề, ai đăng, bao lâu trước),
+   chuyển tab "Hot" / "Mới nhất", tải thêm bằng nút (cursor)
+2. Trang thread: nội dung + vote 2 nút (điểm giữa), cây bình luận thụt lề
+   theo cấp, mỗi bình luận có vote riêng
+3. Form tạo thread + form bình luận (trả lời cấp nào thì gắn cấp đó)
+Ba trạng thái tải/lỗi/rỗng. Tiếng Việt, dark theme, mobile-first.</code></pre>
+        </div>
+
+        <div class="note bad">
+          <span class="nt">Bẫy của clone #4</span>
+          Tính điểm hot "trực tiếp trong query ORDER BY" cho cả trang → mỗi lần tải là quét và tính
+          lại toàn bộ DB. Tính sẵn cột điểm + cache trang hot 60 giây là đủ cho mọi traffic dự án
+          học. Bẫy thứ hai: đếm vote riêng rồi "đồng bộ" score bằng tay — hai bảng lệch nhau sau
+          đúng 1 lần deploy.
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ7</span>
+      <span class="sum-mid">
+        <span class="sum-title">Giao dịch &amp; toàn vẹn dữ liệu</span>
+        <span class="sum-sub"><span class="pill clone">Clone #5 · Backend shop</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">40 giờ</span><span class="tgr">Tháng 7–8</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Backend shop là nơi "ăn tiền" của kỹ năng backend: tồn kho không âm, giá không đổi sau khi đặt, một cú click không tạo hai đơn. Làm đúng phần này là hiểu transaction thật sự.</p>
+
+      <div class="clone">
+        <div class="clone-head">
+          <span class="pill clone">Clone #5</span>
+          <span class="ct">Backend cửa hàng</span>
+          <span class="like">mô phỏng xương sống của Tiki / Shopify</span>
+        </div>
+        <p>Không cần payment thật — mục tiêu là xương sống: sản phẩm, biến thể, giỏ hàng, đơn hàng có máy trạng thái, tồn kho an toàn dưới tải đồng thời. UI là phần AI làm đẹp nhất (danh mục + giỏ hàng).</p>
+
+        <h5>Tính năng bắt buộc — tự đánh dấu</h5>
+        <ul class="check">
+          <li><input type="checkbox" id="c5-f1" data-check="c5-f1"><label for="c5-f1">Sản phẩm + biến thể (size/màu), giá bằng số nguyên đồng</label></li>
+          <li><input type="checkbox" id="c5-f2" data-check="c5-f2"><label for="c5-f2">Tồn kho theo biến thể — đặt hàng trừ đúng biến thể đã chọn</label></li>
+          <li><input type="checkbox" id="c5-f3" data-check="c5-f3"><label for="c5-f3">Giỏ hàng phía server: thêm/sửa số lượng/xoá theo phiên</label></li>
+          <li><input type="checkbox" id="c5-f4" data-check="c5-f4"><label for="c5-f4">Đặt hàng trong 1 transaction: tạo đơn + trừ kho, kho không bao giờ âm</label></li>
+          <li><input type="checkbox" id="c5-f5" data-check="c5-f5"><label for="c5-f5">Máy trạng thái đơn: chờ → đã thanh toán → đang giao → hoàn tất / huỷ — chỉ đi đúng hướng</label></li>
+          <li><input type="checkbox" id="c5-f6" data-check="c5-f6"><label for="c5-f6">Idempotency: nhấn "đặt hàng" 2 lần không tạo 2 đơn (idempotency key)</label></li>
+          <li><input type="checkbox" id="c5-f7" data-check="c5-f7"><label for="c5-f7">Tìm kiếm sản phẩm (toàn văn) + gợi ý theo tên gõ dần</label></li>
+          <li><input type="checkbox" id="c5-f8" data-check="c5-f8"><label for="c5-f8">Upload ảnh sản phẩm qua Cloudinary (gói miễn phí)</label></li>
+          <li><input type="checkbox" id="c5-f9" data-check="c5-f9"><label for="c5-f9">Thử nghiệm tải đồng thời: script 50 đơn cùng lúc lên 10 sản phẩm cuối — kho bằng 0 đúng, không âm</label></li>
+        </ul>
+        <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="c5">đặt lại clone này</button></p>
+
+        <h5>Thiết kế API</h5>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Method</th><th>Đường dẫn</th><th>Ai được gọi</th><th>Chức năng</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/products?search=&amp;cursor=</code></td><td>công khai</td><td>Danh sách + tìm kiếm</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/products/:slug</code></td><td>công khai</td><td>Chi tiết + biến thể + tồn kho</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/cart/items</code></td><td>có phiên</td><td>Thêm biến thể vào giỏ</td></tr>
+            <tr><td><span class="m patch">PATCH</span></td><td><code>/api/cart/items/:id</code></td><td>có phiên</td><td>Đổi số lượng</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/orders</code></td><td>đã đăng nhập</td><td>Đặt hàng (header idempotency-key)</td></tr>
+            <tr><td><span class="m get">GET</span></td><td><code>/api/orders/:code</code></td><td>chủ đơn</td><td>Trạng thái đơn + chi tiết</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/orders/:code/cancel</code></td><td>chủ đơn (khi còn cho phép)</td><td>Huỷ — hoàn trả tồn kho</td></tr>
+            <tr><td><span class="m post">POST</span></td><td><code>/api/uploads</code></td><td>admin</td><td>Chữ ký upload ảnh Cloudinary</td></tr>
+          </tbody>
+        </table></div>
+
+        <h5>Schema dữ liệu</h5>
+        <div class="schema"><pre><code>products     id, slug (duy nhất), name, description,
+             image (Cloudinary), createdAt
+variants     id, productId → products.id, sku (duy nhất),
+             name (VD "Áo đen / L"), priceVnd INTEGER, stockQty INTEGER
+carts        id, sessionId (hoặc userId), createdAt
+cart_items   cartId → carts.id, variantId → variants.id, qty,
+             UNIQUE(cartId, variantId)
+orders       id, code (tra cứu), userId, status, totalVnd,
+             idempotencyKey (duy nhất!)  ← chặn đặt 2 lần, createdAt
+order_items  orderId → orders.id, variantId → variants.id,
+             qty, priceAtOrderVnd INTEGER   ← giá tại thời điểm đặt</code></pre></div>
+
+        <h5>Điểm đào sâu</h5>
+        <ul>
+          <li><strong>Tiền là số nguyên:</strong> lưu đồng (VND) bằng integer — 250.000, không phải 250000.0. Số thực lẻ: 0,1 + 0,2 ≠ 0,3; tiền lẻ một đồng là sai số kế toán.</li>
+          <li><strong>Trừ kho an toàn:</strong> một câu UPDATE ... SET stockQty = stockQty - qty WHERE id = ? AND stockQty &gt;= qty — nếu 0 dòng được cập nhật nghĩa là hết hàng. Đây là nguyên tử (atomic), hai đơn chạy đồng thời không bao giờ cùng đếm nhầm 1 chiếc cuối.</li>
+          <li><strong>Transaction:</strong> tạo đơn + trừ kho + ghi order_items hoặc tất cả thành công hoặc tất cả rollback. Demo hỏng giữa chừng (cố tình lỗi) và xem DB không để lại rác.</li>
+          <li><strong>Snapshot giá:</strong> order_items lưu giá lúc đặt — sản phẩm đổi giá sau đó không làm thay đổi đơn cũ. Bài học "dữ liệu nghiệp vụ là dữ liệu của thời điểm".</li>
+          <li><strong>Idempotency:</strong> key lặp → trả lại đúng đơn đã tạo (200), không phải tạo đơn mới (201). Header chuẩn cho mọi API nhận tiền thật sau này.</li>
+          <li><strong>Máy trạng thái:</strong> hàm chuyển tiếp hợp lệ (pending→paid→shipped→completed; pending|paid→cancelled kèm hoàn kho). Từ chối mọi bước nhảy loạn — trả 409.</li>
+        </ul>
+
+        <h5>Prompt UI cho AI</h5>
+        <div class="prompt">
+          <button class="cp" type="button">Copy</button>
+          <pre><code>Làm UI shop, Next.js + Tailwind + shadcn/ui:
+1. Trang chủ + trang danh mục: lưới sản phẩm, ô tìm kiếm gợi ý khi gõ
+2. Trang sản phẩm: ảnh, giá, chọn biến thể (size/màu — hết hàng thì mờ),
+   số lượng, nút "Thêm vào giỏ"
+3. Giỏ hàng: sửa số lượng, xoá, tổng tiền, nút "Đặt hàng" có loading
+   chống nhấn đôi
+4. Trang theo dõi đơn theo mã: trạng thái dạng bước (chờ → đã thanh toán →
+   đang giao → hoàn tất), nút huỷ khi còn cho phép
+Ba trạng thái tải/lỗi/rỗng. Tiếng Việt, dark theme, mobile-first.</code></pre>
+        </div>
+
+        <div class="note bad">
+          <span class="nt">Bẫy của clone #5</span>
+          Ba cái kinh điển: dùng <b>float cho tiền</b>; trừ kho <b>sau</b> khi tạo đơn (đúng chỗ là
+          trong cùng transaction); và lưu "variantId" trong đơn rồi tính tiền theo <b>giá hiện tại</b>
+          — giá đổi là tổng tiền đơn cũ đổi theo. Ai phỏng vấn backend mà hỏi kinh nghiệm,
+          cứ kể ba cái này là được nửa phút im lặng gật gù.
+        </div>
+      </div>
+    </div>
+  </details>
+
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ8</span>
+      <span class="sum-mid">
+        <span class="sum-title">Realtime — WebSocket</span>
+        <span class="sum-sub"><span class="pill clone">Clone #6 · Chat</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">34 giờ</span><span class="tgr">Tháng 8–9</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Hết mô hình "client hỏi — server trả": lần đầu server chủ động đẩy dữ liệu xuống. Chat nhóm kiểu Slack bản gọn là bài tập realtime đầy đủ nhất mà vẫn vừa với solo dev.</p>
+
+      <div class="clone">
+        <div class="clone-head">
+          <span class="pill clone">Clone #6</span>
+          <span class="ct">Chat nhóm realtime</span>
+          <span class="like">mô phỏng Slack (bản gọn)</span>
+        </div>
+        <p>Phòng chat, tin nhắn đẩy tức thì, trạng thái online, "đang nhập…", lịch sử không mất khi mất mạng. REST vẫn gánh phần đọc (danh sách, lịch sử); WebSocket chỉ gánh phần đẩy.</p>
+
+        <h5>Tính năng bắt buộc — tự đánh dấu</h5>
+        <ul class="check">
+          <li><input type="checkbox" id="c6-f1" data-check="c6-f1"><label for="c6-f1">Kết nối WS có xác thực ngay khi bắt tay — không token thì từ chối</label></li>
+          <li><input type="checkbox" id="c6-f2" data-check="c6-f2"><label for="c6-f2">Gửi tin → mọi người trong phòng nhận ngay, không cần tải lại</label></li>
+          <li><input type="checkbox" id="c6-f3" data-check="c6-f3"><label for="c6-f3">Presence: ai đang online (heartbeat), ai vừa rời</label></li>
+          <li><input type="checkbox" id="c6-f4" data-check="c6-f4"><label for="c6-f4">Chỉ báo "đang nhập…" hiển thị với người khác trong phòng</label></li>
+          <li><input type="checkbox" id="c6-f5" data-check="c6-f5"><label for="c6-f5">Lịch sử theo phòng, cuộn lên tải thêm bằng cursor</label></li>
+          <li><input type="checkbox" id="c6-f6" data-check="c6-f6"><label for="c6-f6">Đếm tin chưa đọc mỗi phòng (dựa lastReadAt)</label></li>
+          <li><input type="checkbox" id="c6-f7" data-check="c6-f7"><label for="c6-f7">Rate limit tin nhắn (VD 10 tin/10 giây) — spam bị đẩy back</label></li>
+          <li><input type="checkbox" id="c6-f8" data-check="c6-f8"><label for="c6-f8">Mất mạng → tự kết nối lại → lấy lại tin nhắn đã bỏ lỡ (theo since)</label></li>
+        </ul>
+        <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="c6">đặt lại clone này</button></p>
+
+        <h5>Thiết kế API</h5>
+        <div class="tblwrap"><table>
+          <thead><tr><th>Kênh</th><th>Tên</th><th>Chức năng</th></tr></thead>
+          <tbody>
+            <tr><td><span class="m get">REST</span></td><td><code>GET /api/rooms</code></td><td>Danh sách phòng + số chưa đọc</td></tr>
+            <tr><td><span class="m get">REST</span></td><td><code>GET /api/rooms/:id/messages?before=</code></td><td>Lịch sử, cursor pagination</td></tr>
+            <tr><td><span class="m post">WS</span></td><td><code>join</code> / <code>leave</code></td><td>Vào/ra phòng, nhận sự kiện của phòng đó</td></tr>
+            <tr><td><span class="m post">WS</span></td><td><code>message</code> (gửi) → <code>newMessage</code> (nhận)</td><td>Tin nhắn realtime, lưu DB rồi broadcast</td></tr>
+            <tr><td><span class="m post">WS</span></td><td><code>typing</code> / <code>presence</code></td><td>Chỉ báo nhập + ai đang online</td></tr>
+          </tbody>
+        </table></div>
+
+        <h5>Schema dữ liệu</h5>
+        <div class="schema"><pre><code>rooms          id, slug (duy nhất), name, createdAt
+room_members   roomId → rooms.id, userId → users.id,
+               lastReadAt (mốc đếm chưa đọc), UNIQUE(roomId, userId)
+messages       id, roomId → rooms.id (index),
+               userId → users.id, body, createdAt</code></pre></div>
+
+        <h5>Điểm đào sâu</h5>
+        <ul>
+          <li><strong>WS bắt đầu từ HTTP:</strong> client bắt tay qua HTTP rồi "nâng cấp" kết nối — vì vậy xác thực vẫn dùng được token quen thuộc, nhưng phải kiểm ở <em>phút đầu tiên</em> của kết nối, không tin ai tự xưng.</li>
+          <li><strong>Broadcast theo phòng:</strong> khái niệm "room" phía server Socket.IO; gửi cho room thay vì toàn server — hiểu ranh giới này là hiểu 80% kiến trúc chat.</li>
+          <li><strong>Lưu rồi mới đẩy:</strong> tin nhắn ghi DB trước, broadcast sau. Server chết giữa chừng thì mất một lần đẩy, không bao giờ mất tin — dữ liệu bền hơn sự kiện.</li>
+          <li><strong>Presence bằng heartbeat:</strong> client gói "tôi còn đây" mỗi 20 giây; quá 45 giây không có gì coi như offline. Không tin vào "ngắt kết nối" event một mình (người dùng tắt wifi thì event không đến).</li>
+          <li><strong>Bắt kịp sau mất mạng:</strong> khi mở lại tab, lấy tin từ <code>?since=</code> thời điểm cuối cùng mình có — cùng cơ chế cursor với forum, chỉ khác chiều dùng.</li>
+          <li><strong>Scale (chỉ đọc, không làm):</strong> 2 server chat thì người ở server A không thấy người ở server B — giải pháp là redis adapter / sticky session. Biết vấn đề tồn tại là đủ ở trình độ này.</li>
+        </ul>
+
+        <h5>Prompt UI cho AI</h5>
+        <div class="prompt">
+          <button class="cp" type="button">Copy</button>
+          <pre><code>Làm UI chat kiểu Slack, Next.js + Tailwind + shadcn/ui:
+1. Bố cục 2 cột (mobile: rút gọn 1 cột): trái danh sách phòng
+   (tên + chấm màu online + badge số chưa đọc), phải khung chat
+2. Khung chat: danh sách tin (avatar, tên, giờ), cuộn lên tải
+   lịch sử thêm, tự cuộn xuống khi có tin mới
+3. Ô nhập + gửi; dòng "ai đó đang nhập..." mờ phía trên ô nhập
+4. Cờ hiệu kết nối: "đang kết nối lại" khi mất mạng
+Ba trạng thái tải/lỗi/rỗng. Tiếng Việt, dark theme, mobile-first.</code></pre>
+        </div>
+
+        <div class="note bad">
+          <span class="nt">Bẫy của clone #6</span>
+          Nghĩ realtime là không cần DB → mất mạng là mất tin. Và broadcast cả server thay vì
+          theo phòng: mở 2 tab 2 phòng khác nhau mà tin này hiện ở phòng kia là toang ngay.
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ9</span>
+      <span class="sum-mid">
+        <span class="sum-title">Kiểm thử + CI/CD + giám sát</span>
+        <span class="sum-sub"><span class="pill clone">Phủ lên cả 6 clone</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">30 giờ</span><span class="tgr">Tháng 9–10</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Lớp "chuyên nghiệp": mỗi push được kiểm thử tự động, mỗi lỗi runtime được báo về Sentry, mỗi dịch vụ có endpoint health check. Điểm cộng lớn nhất của lợi thế backend-first: <strong>test API không cần UI</strong>.</p>
+      <h4>Biết gì</h4>
+      <ul>
+        <li><strong>Vitest:</strong> unit test cho hàm quan trọng (slug, base62, công thức hot, máy trạng thái đơn hàng).</li>
+        <li><strong>Supertest:</strong> integration test bắn HTTP thật vào API — test cả 401/403/409, không chỉ 200.</li>
+        <li><strong>GitHub Actions:</strong> workflow chạy test + build mỗi push; PR đỏ không được merge.</li>
+        <li><strong>Sentry (miễn phí):</strong> bắt lỗi runtime, thấy stack trace, biết lỗi xảy ra từ request nào.</li>
+        <li><strong>Health check + smoke test:</strong> <code>GET /health</code> báo sống/chết; script sau deploy tự bấm vài endpoint chính.</li>
+        <li><strong>k6 (cục bộ):</strong> kịch bản 100 người dùng ảo 30 giây — nhìn tỉ lệ lỗi và thời gian đáp ứng p95.</li>
+      </ul>
+      <h4>Tài liệu</h4>
+      <div class="tblwrap"><table>
+        <thead><tr><th>Tài liệu</th><th>Link</th><th class="hr">Giờ</th></tr></thead>
+        <tbody>
+          <tr><td>Vitest — bắt đầu</td><td><a href="https://vitest.dev/guide/" target="_blank" rel="noopener">vitest.dev</a></td><td class="hr">5</td></tr>
+          <tr><td>Supertest — test API</td><td><a href="https://github.com/ladjs/supertest" target="_blank" rel="noopener">github.com/ladjs/supertest</a></td><td class="hr">4</td></tr>
+          <tr><td>Sentry cho Node</td><td><a href="https://docs.sentry.io/platforms/node/" target="_blank" rel="noopener">docs.sentry.io</a></td><td class="hr">4</td></tr>
+          <tr><td>k6 — load test</td><td><a href="https://k6.io/docs/get-started/quickstart/" target="_blank" rel="noopener">k6.io</a></td><td class="hr">4</td></tr>
+          <tr><td>Bài tập: test đủ luồng đặt hàng của clone #5 (thành công, hết hàng, idempotency)</td><td>tự thực hành</td><td class="hr">10</td></tr>
+        </tbody>
+      </table></div>
+      <h4>Checkpoint hoàn thành</h4>
+      <ul>
+        <li>CI đỏ khi cố tình break một test, xanh khi sửa lại — trên GitHub thật, không phải máy local.</li>
+        <li>Bộ test của shop phủ đủ 3 luồng: đặt thành công, hết hàng, đặt trùng idempotency key.</li>
+        <li>Cố gắng gây lỗi 500 trên bản deploy → thấy nó hiện trên dashboard Sentry kèm thông tin request.</li>
+        <li>k6: 100 người dùng ảo trong 30 giây vào endpoint danh sách — không lỗi 5xx, p95 dưới 500 ms.</li>
+      </ul>
+      <div class="note warn">
+        <span class="nt">Bẫy GĐ9</span>
+        Chạy theo "tỉ lệ phủ 90%" rồi test toàn hàm slug — trong khi luồng đặt hàng (nơi có tiền)
+        không có test nào. Độ phủ là chỉ số phụ; <b>test cái gì hỏng là mất tiền trước</b>. Test phụ thuộc
+        thứ tự chạy (test A tạo dữ liệu cho test B) là dấu hiệu bộ test mỏng manh.
+      </div>
+    </div>
+  </details>
+
+  <details class="stage">
+    <summary>
+      <span class="stage-badge">GĐ10</span>
+      <span class="sum-mid">
+        <span class="sum-title">Portal 1.0 — gộp tất cả thành một web lớn</span>
+        <span class="sum-sub"><span class="pill clone">Ship sản phẩm thật</span></span>
+      </span>
+      <span class="sum-side"><span class="hrs">42 giờ</span><span class="tgr">Tháng 10–12</span></span>
+    </summary>
+    <div class="stage-body">
+      <h4>Mục tiêu</h4>
+      <p>Đúng mục tiêu ban đầu của bạn: một web lớn chứa nhiều web nhỏ. Sáu clone thành sáu khu của một portal trên một tên miền, một lần đăng nhập dùng cho cả hệ thống. Bạn không viết lại từ đầu — bạn <strong>gộp có kỷ luật</strong>.</p>
+      <h4>Kế hoạch gộp (tháng 10)</h4>
+      <ul>
+        <li>Một DB Neon duy nhất: mỗi module có tiền tố bảng riêng (<code>news_</code>, <code>blog_</code>, <code>forum_</code>, <code>shop_</code>, <code>chat_</code>, <code>tools_</code>); bảng <code>users</code>/auth dùng chung.</li>
+        <li>Better Auth một chỗ: đăng nhập ở portal là đăng nhập mọi khu; session check trong BFF.</li>
+        <li>Một app Next.js (App Router): mỗi khu là một route — <code>/news</code>, <code>/blog</code>, <code>/forum</code>, <code>/shop</code>, <code>/chat</code>, <code>/tools/short-link</code>. API giữ logic từng module, BFF ghép UI.</li>
+        <li>Rà từng clone: bỏ tính năng thừa, giữ đúng checklist đã đánh dấu — không nêu thêm tính năng mới.</li>
+      </ul>
+      <h4>Shell giao diện (tháng 11)</h4>
+      <ul>
+        <li>Một prompt lớn cho AI sinh shell: header điều hướng giữa các khu, menu đổi theo vai trò (độc giả / editor / admin), dark theme đồng bộ — sáu khu nhìn như một sản phẩm.</li>
+        <li>Kiểm tra từng khu trên mobile 375 px: không cuộn ngang, menu thu về một nút.</li>
+        <li>Tên miền riêng (.vn khoảng 250.000–350.000 đồng/năm — chi phí duy nhất của lộ trình), trỏ DNS về Vercel, HTTPS tự động.</li>
+      </ul>
+      <h4>Ship 1.0 (tháng 12)</h4>
+      <ul>
+        <li>Smoke test tự động: script bấm xuyên suốt luồng "đăng ký → đọc báo → viết blog → bình luận forum → đặt 1 đơn → chat giữa 2 trình duyệt → rút 1 link".</li>
+        <li>Sentry + health check cho bản gộp; sửa mọi lỗi P0 phát hiện được.</li>
+        <li>Quay video demo 5 phút gắn README; viết bài "Portal 1.0 — 12 tháng, 1 người, 386 giờ": ghi lại các quyết định API đáng nhớ (302 vs 301, idempotency, transaction tồn kho…). Bài này chính là hồ sơ nghề của bạn.</li>
+      </ul>
+      <h4>Định nghĩa "hoàn thành Portal 1.0"</h4>
+      <ul class="check">
+        <li><input type="checkbox" id="g10-f1" data-check="g10-f1"><label for="g10-f1">Đăng ký 1 tài khoản → dùng được cả 6 khu, đăng nhập 1 lần</label></li>
+        <li><input type="checkbox" id="g10-f2" data-check="g10-f2"><label for="g10-f2">Luồng đầy đủ chạy thông: viết blog → nộp duyệt → xuất bản trên khu news</label></li>
+        <li><input type="checkbox" id="g10-f3" data-check="g10-f3"><label for="g10-f3">Đặt 1 đơn trong shop: tồn kho trừ đúng, đơn theo dõi được trạng thái</label></li>
+        <li><input type="checkbox" id="g10-f4" data-check="g10-f4"><label for="g10-f4">Mở 2 trình duyệt chat với nhau — tin hiện tức thì</label></li>
+        <li><input type="checkbox" id="g10-f5" data-check="g10-f5"><label for="g10-f5">Tên miền riêng chạy HTTPS, có Sentry + health check + CI xanh</label></li>
+        <li><input type="checkbox" id="g10-f6" data-check="g10-f6"><label for="g10-f6">Video demo 5 phút + bài viết tổng kết trên README</label></li>
+      </ul>
+      <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g10">đặt lại giai đoạn này</button></p>
+      <div class="note bad">
+        <span class="nt">Bẫy của GĐ10 (bẫy cuối)</span>
+        Tháng 11 "thêm tính năng cho giống thật" — scope creep giết chết mọi roadmap ở tháng thứ 11.
+        GĐ10 chỉ gộp cái đã có. Bẫy thứ hai: không để dành thời gian cho demo + viết bài — nhưng đó
+        chính là phần người khác nhìn thấy.
+      </div>
+    </div>
+  </details>
+</section>
+
+
+<!-- ================= 07 MỐC ================= -->
+<section class="sec" id="moc">
+  <span class="kicker">07 · Mốc</span>
+  <h2>Mốc theo tháng — đối chiếu mỗi đầu tháng<span class="h2line"></span></h2>
+  <p class="lead">In ra hoặc để mở sẵn mục này. Đến đầu mỗi tháng, soi vào bảng: mốc tháng trước đã
+  "live" chưa (có URL công khai) và bạn làm được gì mới mà tháng trước không làm được.</p>
+
+  <div class="tblwrap"><table>
+    <thead><tr><th>Tháng</th><th>Mốc phải đạt</th><th>Kỹ năng chứng minh được</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Repo GitHub CI xanh + tốt nghiệp GĐ1 (10 yêu cầu sửa UI)</td><td>Git, terminal, Node; đọc/sửa code UI của AI</td></tr>
+      <tr><td><strong>2–3</strong></td><td>Clone #1 live: rút gọn link có thống kê click</td><td>REST đầu tiên, status code, redirect, deploy</td></tr>
+      <tr><td><strong>3–4</strong></td><td>Clone #2 live: blog đầy đủ CRUD trên Postgres</td><td>Thiết kế schema, quan hệ, N+1, phân trang</td></tr>
+      <tr><td><strong>4–5</strong></td><td>Clone #3 live: báo có toà soạn 3 vai trò</td><td>Auth Better Auth, RBAC, luồng nghiệp vụ</td></tr>
+      <tr><td><strong>5–6</strong></td><td>Clone #1–#3 được gia cố: 429 khi spam, 400 rõ ràng, cache có số đo</td><td>Validate, rate limit, cache, log cấu trúc</td></tr>
+      <tr><td><strong>6–7</strong></td><td>Clone #4 live: forum vote + hot ranking + cây bình luận</td><td>Mô hình dữ liệu phức tạp, cursor pagination</td></tr>
+      <tr><td><strong>7–8</strong></td><td>Clone #5 live: shop đặt hàng an toàn, thoát 100 đơn đồng thời kho không âm</td><td>Transaction, idempotency, máy trạng thái</td></tr>
+      <tr><td><strong>8–9</strong></td><td>Clone #6 live: chat 2 trình duyệt nhận tin tức thì</td><td>WebSocket, presence, đồng bộ khi mất mạng</td></tr>
+      <tr><td><strong>9–10</strong></td><td>CI + Sentry + health check phủ 6 repo; k6 không 5xx</td><td>Kiểm thử, giám sát, quy trình chuyên nghiệp</td></tr>
+      <tr><td><strong>10–11</strong></td><td>Portal alpha: 6 khu trên 1 domain, đăng nhập 1 lần dùng mọi nơi</td><td>Gộp hệ thống, BFF, shell UI từ AI</td></tr>
+      <tr><td><strong>12</strong></td><td>Portal 1.0: tên miền riêng + video demo + bài tổng kết</td><td>Ship sản phẩm thật — mục tiêu 12 tháng</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ================= 08 TRỄ HẠN ================= -->
+<section class="sec" id="tre-han">
+  <span class="kicker">08 · Rủi ro</span>
+  <h2>Trễ hạn thì sao?<span class="h2line"></span></h2>
+  <p class="lead">Trễ là mặc định của mọi lộ trình 12 tháng, không phải dấu hiệu thất bại. Nguyên tắc
+  xử lý: <strong>dời trước, cắt sau</strong> — và tuyệt đối không cắt kiểu "bỏ học phần khó".</p>
+
+  <div class="grid2">
+    <div class="mini">
+      <div class="mt">Trễ nhẹ · 1–2 tuần</div>
+      <div class="md">Dời toàn bộ mốc sau ra 2 tuần, giữ nguyên scope. Tuần lễ "trả nợ": tạm ngừng học cái mới, chỉ hoàn thành checklist clone đang dở. Không cắt gì.</div>
+    </div>
+    <div class="mini">
+      <div class="mt">Trễ vừa · ~1 tháng</div>
+      <div class="md">Cắt <b>chat (clone #6)</b> khỏi portal — nó là clone hay nhất nhưng không nằm trong mục tiêu gốc. Portal 1.0 vẫn đủ đầy với 5 khu: news, blog, forum, shop, tools.</div>
+    </div>
+    <div class="mini">
+      <div class="mt">Trễ nặng · từ 2 tháng</div>
+      <div class="md">Đổi sang lịch 5 giờ/tuần và chấp nhận lộ trình <b>18 tháng</b> thay vì 12 — giữ nguyên toàn bộ kiến thức. Cắt kiến thức để giữ deadline là đổi lấy con số ảo.</div>
+    </div>
+    <div class="mini">
+      <div class="mt">Không bao giờ cắt</div>
+      <div class="md"><b>GĐ5</b> (gia cố) và <b>GĐ9</b> (kiểm thử) — hai giai đoạn "không thấy được sản phẩm mới" nhưng chính là phần khiến hồ sơ của bạn khác biệt với 90% người tự học khác.</div>
+    </div>
+  </div>
+
+  <div class="note warn">
+    <span class="nt">Dấu hiệu cần xử lý ngay</span>
+    Hai tuần liên tiếp không mở editor (dù vẫn xem tài liệu) — khởi động lại bằng cách mở repo cũ
+    sửa đúng 1 dòng nhỏ và commit. Động lực quay qua hành động, không phải ngược lại.
+  </div>
+</section>
+
+<!-- ================= 09 SAU 1.0 ================= -->
+<section class="sec" id="sau-1-0">
+  <span class="kicker">09 · Tiếp theo</span>
+  <h2>Sau Portal 1.0<span class="h2line"></span></h2>
+  <p class="lead">Ship xong 1.0 không phải đích — đó là điểm lên đường. Bốn hướng đi khả thi cho một
+  solo dev backend, chọn <strong>một</strong> hướng và theo nó 3 tháng trước khi đổi.</p>
+
+  <ol>
+    <li><strong>Người dùng thật (khuyên chọn trước):</strong> mời 10–20 người dùng thử portal, ngồi xem họ dùng ở đâu bị kẹt. Mỗi tuần sửa theo phản hồi. Không gì dạy nhanh hơn người thật bấm vào sản phẩm của bạn — và mọi thứ họ làm sẽ chạm tới API của bạn.</li>
+    <li><strong>Đào sâu hạ tầng:</strong> Docker hoá portal (chạy được bằng 1 lệnh), hàng đợi tác vụ nền với QStash (gửi email chào mừng không chờ request), cron dọn dữ liệu. Đây là bước chuyển từ "web" sang "hệ thống".</li>
+    <li><strong>Hướng nghề nghiệp:</strong> 6 repo + portal 1.0 chính là portfolio junior backend: API docs, test, CI, giám sát — đúng checklist nhà tuyển dụng. Ưu tiên viết thêm bài kỹ thuật (những quyết định 302 vs 301, idempotency…), nộp CV junior backend.</li>
+    <li><strong>Hướng sản phẩm:</strong> shop và rút gọn link là hai khu gần tiền nhất: bán được thứ gì đó thật (kể cả 100k đồng/tháng) sẽ dạy bạn về phí, hoá đơn, vận hành — những thứ không tài liệu nào dạy được ở mức này.</li>
+  </ol>
+</section>
+
+<!-- ================= 10 PHỤ LỤC ================= -->
+<section class="sec" id="phu-luc">
+  <span class="kicker">10 · Phụ lục</span>
+  <h2>Phụ lục — tài nguyên, chi phí, thuật ngữ<span class="h2line"></span></h2>
+
+  <h3>A · Tài nguyên tổng hợp</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Giai đoạn</th><th>Tài nguyên chính</th><th>Link</th></tr></thead>
+    <tbody>
+      <tr><td>GĐ0–GĐ2</td><td>Git, JavaScript, HTTP, Express</td><td>git-scm.com/book · javascript.info · MDN HTTP · expressjs.com</td></tr>
+      <tr><td>GĐ1</td><td>Tailwind, React, Next.js</td><td>tailwindcss.com/docs · react.dev/learn · nextjs.org/docs</td></tr>
+      <tr><td>GĐ3</td><td>PostgreSQL, Prisma</td><td>postgresqltutorial.com · prisma.io/docs · neon.com/docs</td></tr>
+      <tr><td>GĐ4</td><td>Xác thực</td><td>better-auth.com · OWASP Cheat Sheets</td></tr>
+      <tr><td>GĐ5–GĐ6</td><td>Validate, rate limit, cache</td><td>zod.dev · upstash.com/docs · getpino.io</td></tr>
+      <tr><td>GĐ7</td><td>Giao dịch, upload</td><td>Prisma docs (transactions) · cloudinary.com/docs</td></tr>
+      <tr><td>GĐ8</td><td>Realtime</td><td>socket.io · github.com/websockets/ws</td></tr>
+      <tr><td>GĐ9</td><td>Kiểm thử, giám sát</td><td>vitest.dev · Supertest · docs.sentry.io · k6.io</td></tr>
+      <tr><td>Suốt lộ trình</td><td>Bản đồ kỹ năng backend (tham khảo)</td><td>roadmap.sh/backend · theodinproject.com</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>B · Chi phí — miễn phí tới tận ghế, trừ tên miền</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Dịch vụ</th><th>Dùng để</th><th>Gói miễn phí</th></tr></thead>
+    <tbody>
+      <tr><td>Vercel Hobby</td><td>Chạy Next.js + UI portal</td><td>Miễn phí cho dự án phi thương mại</td></tr>
+      <tr><td>Neon</td><td>PostgreSQL</td><td>Gói free đủ cho 12 tháng học</td></tr>
+      <tr><td>Upstash</td><td>Redis: rate limit + cache</td><td>250 MB · 500.000 lệnh/tháng</td></tr>
+      <tr><td>Render</td><td>Chạy API Node tách riêng (clone #1)</td><td>750 giờ/tháng, ngủ sau 15 phút không hoạt động</td></tr>
+      <tr><td>Cloudinary</td><td>Ảnh sản phẩm, bìa bài viết</td><td>Gói free</td></tr>
+      <tr><td>Resend</td><td>Email (đăng ký, thông báo)</td><td>Gói free</td></tr>
+      <tr><td>Sentry · GitHub</td><td>Giám sát · repo + CI</td><td>Miễn phí</td></tr>
+      <tr><td><strong>Tên miền .vn</strong></td><td>Portal 1.0</td><td><strong>~250.000–350.000 đồng/năm — chi phí duy nhất</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p class="tbl-cap">Điều kiện cần nhớ: Vercel Hobby chỉ dành cho dự án phi thương mại — khi portal kiếm tiền thì nâng gói hoặc chuyển hạ tầng.</p>
+
+  <h3>C · Thuật ngữ Anh–Việt dùng suốt lộ trình</h3>
+  <div class="tblwrap"><table>
+    <thead><tr><th>Thuật ngữ</th><th>Nghĩa / vai trò trong lộ trình</th></tr></thead>
+    <tbody>
+      <tr><td><code>API</code></td><td>Cửa giao tiếp: ứng dụng khác "gọi" phần mềm của bạn theo quy ước, không cần biết code bên trong</td></tr>
+      <tr><td><code>REST</code></td><td>Chuẩn thiết kế API phổ biến nhất: URL là danh từ, method là hành động, JSON là ngôn ngữ</td></tr>
+      <tr><td><code>endpoint</code></td><td>Một địa chỉ cụ thể của API, ví dụ <code>GET /api/posts</code></td></tr>
+      <tr><td><code>middleware</code></td><td>Đoạn code đứng giữa request và xử lý chính: xác thực, validate, rate limit</td></tr>
+      <tr><td><code>ORM / Prisma</code></td><td>Tầng dịch query: viết TypeScript, DB nhận SQL — quản lý schema + migration</td></tr>
+      <tr><td><code>migration</code></td><td>Bản ghi thay đổi cấu trúc DB, chạy lại được trên môi trường mới</td></tr>
+      <tr><td><code>schema</code></td><td>Bản thiết kế dữ liệu: bảng nào, cột gì, quan hệ ra sao — bước đầu tiên của mọi clone</td></tr>
+      <tr><td><code>session</code></td><td>Phiên đăng nhập: bản ghi ở server, cookie chỉ giữ ID — dễ thu hồi</td></tr>
+      <tr><td><code>RBAC</code></td><td>Phân quyền theo vai trò (reader/editor/admin) — trục của clone #3</td></tr>
+      <tr><td><code>rate limit</code></td><td>Giới hạn số request trong khoảng thời gian — chặn spam, trả 429</td></tr>
+      <tr><td><code>cache / TTL</code></td><td>Bản sao nhanh của kết quả; TTL là thời gian nó còn "hợp lệ"</td></tr>
+      <tr><td><code>idempotency</code></td><td>Lặp lại thao tác vẫn cho cùng kết quả — nhấn đặt hàng 2 lần, vẫn 1 đơn</td></tr>
+      <tr><td><code>transaction</code></td><td>Chùm thao tác hoặc thành công cả, hoặc hoàn tác cả — trái tim của clone #5</td></tr>
+      <tr><td><code>cursor pagination</code></td><td>Phân trang bằng "mốc" (id/điểm) thay vì số trang — an toàn khi dữ liệu đổi liên tục</td></tr>
+      <tr><td><code>WebSocket</code></td><td>Kết nối hai chiều giữ mở: server chủ động đẩy xuống — trái tim của clone #6</td></tr>
+      <tr><td><code>presence</code></td><td>Trạng thái online/offline của người dùng, duy trì bằng heartbeat</td></tr>
+      <tr><td><code>CI/CD</code></td><td>Tự động kiểm thử mỗi push (CI) và triển khai khi đạt (CD)</td></tr>
+      <tr><td><code>health check</code></td><td>Endpoint nhỏ trả "tôi vẫn sống" — thứ đầu tiên giám sát bấm vào</td></tr>
+    </tbody>
+  </table></div>
+
+  <button class="reset-all" id="resetAll" type="button">Đặt lại toàn bộ tiến độ đã đánh dấu</button>
+</section>
+
+<footer>
+  <p><b>Lộ trình Backend &amp; API · 12 tháng · 386 giờ · Solo dev + AI làm giao diện</b></p>
+  <p>Bản 2 — cập nhật từ lộ trình portal full-stack. Tiến độ đánh dấu lưu trong trình duyệt của bạn, không gửi đi đâu cả.</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s,c){ return (c||document).querySelector(s); };
+  var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* ---------- progress bar ---------- */
+  var pbar = $("#pbar");
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    pbar.style.width = p + "%";
+  }
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- mobile nav ---------- */
+  var burger = $("#burger"), backdrop = $("#backdrop"), sidebar = $("#sidebar");
+  function navClose(){ document.body.classList.remove("nav-open"); burger.setAttribute("aria-label","Mở mục lục"); }
+  burger.addEventListener("click", function(){
+    var open = document.body.classList.toggle("nav-open");
+    burger.setAttribute("aria-label", open ? "Đóng mục lục" : "Mở mục lục");
+  });
+  backdrop.addEventListener("click", navClose);
+  $$("#nav a").forEach(function(a){ a.addEventListener("click", navClose); });
+
+  /* ---------- scrollspy ---------- */
+  var links = $$("#nav a");
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy(){
+    var pos = window.scrollY + 120, i = 0;
+    for (var k = 0; k < secs.length; k++){ if (secs[k] && secs[k].offsetTop <= pos) i = k; }
+    links.forEach(function(a, k){ a.classList.toggle("on", k === i); });
+  }
+  window.addEventListener("scroll", spy, {passive:true});
+  spy();
+
+  /* ---------- checkbox progress (localStorage) ---------- */
+  var KEY = "lotrinh-be-v2";
+  var store;
+  try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ store = {}; }
+  var boxes = $$("input[data-check]");
+  boxes.forEach(function(b){
+    if (store[b.dataset.check]) b.checked = true;
+    b.addEventListener("change", function(){
+      store[b.dataset.check] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+    });
+  });
+  function resetPrefix(prefix){
+    boxes.forEach(function(b){
+      if (b.dataset.check.indexOf(prefix) === 0){ b.checked = false; delete store[b.dataset.check]; }
+    });
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+  }
+  $$("button[data-reset]").forEach(function(btn){
+    btn.addEventListener("click", function(){ resetPrefix(btn.dataset.reset + "-"); });
+  });
+  var resetAll = $("#resetAll");
+  if (resetAll) resetAll.addEventListener("click", function(){
+    boxes.forEach(function(b){ b.checked = false; delete store[b.dataset.check]; });
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+  });
+
+  /* ---------- copy prompt buttons ---------- */
+  $$(".prompt .cp").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var pre = btn.parentElement.querySelector("pre");
+      var txt = pre ? pre.innerText : "";
+      function done(){
+        btn.textContent = "Đã copy";
+        btn.classList.add("okd");
+        setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("okd"); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done, function(){ done(); });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
