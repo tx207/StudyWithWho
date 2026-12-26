@@ -570,6 +570,7 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><strong>Secrets &amp; config:</strong> không hard-code chuỗi kết nối DB, JWT secret, port vào code. Tạo <code>.env.example</code> (chỉ tên biến, giá trị trống) để người clone biết cần điền gì. Thêm <strong>config validation lúc khởi động (fail-fast)</strong>: thiếu biến quan trọng như <code>DATABASE_URL</code> thì dừng server ngay với thông báo rõ ràng, không để chạy dở rồi sập âm thầm.</li>
     <li><strong>Lưu bộ request test API</strong> bằng Bruno hoặc Postman ngay từ GĐ1 — test lại bằng vài click thay vì bấm form tay mỗi lần.</li>
     <li><strong>Kiểm chứng package AI gợi ý trước khi cài:</strong> kiểm tra tên package có thật trên registry, ngày đăng ký, maintainer và lượt tải. Nghiên cứu tại USENIX Security 2025 (576.000 mẫu code) thấy gần 20% tên package AI gợi ý không tồn tại (mẫu đầu 2024; mô hình mới thấp hơn nhưng chưa bằng 0) — và kẻ tấn công đã đăng ký trước những tên bịa đó để cài mã độc ("slopsquatting"). Tuyệt đối không dán <code>.env</code>/secret lên AI công cộng.</li>
+    <li><strong>Dùng AI theo quy trình 4 bước Thử → Hỏi để hiểu → Tự viết lại → Kiểm tra không AI</strong> (chi tiết ở phần 08) ngay từ giai đoạn đầu: AI chỉ được hỏi khái niệm và phản biện, mọi logic auth tự viết. Quy tắc vàng: dòng code nào không giải thích được bằng lời thường thì chưa được coi là code của mình.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -600,6 +601,7 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><input type="checkbox" id="g1-9" data-check="g1-9"><label for="g1-9">Email được trim + chuyển chữ thường: đăng ký bằng <code>A@x.com&nbsp;</code> rồi login bằng <code>a@x.com</code> vẫn vào được</label></li>
     <li><input type="checkbox" id="g1-10" data-check="g1-10"><label for="g1-10">Login sai chỉ báo chung "Sai email hoặc mật khẩu"; logout vô hiệu phiên ở server (cookie/token cũ gọi lại <code>/me</code> bị <code>401</code>)</label></li>
     <li><input type="checkbox" id="g1-11" data-check="g1-11"><label for="g1-11">Đã tự làm lại một luồng nhỏ không dùng AI và giải thích được từng đoạn code của chính mình (tự quiz không AI trước khi qua màn)</label></li>
+    <li><input type="checkbox" id="g1-12" data-check="g1-12"><label for="g1-12">Đã áp dụng quy trình 4 bước với AI cho ít nhất một tính năng và tự viết lại được từ bộ nhớ (không copy-paste mù)</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g1">đặt lại giai đoạn này</button></p>
 </section>
@@ -660,6 +662,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Validate bằng schema</strong> (Zod, Joi...): chặn dữ liệu rác ngay từ cửa — URL đúng định dạng không, chuỗi có quá dài không — thay vì viết hàng chục câu <code>if</code> thủ công.</li>
     <li><strong>Husky + lint-staged:</strong> tự chạy lint/format trước mỗi commit. Làm việc trên branch, tự đọc diff (hoặc mở Pull Request) trước khi merge.</li>
     <li><strong>Verification-first ở quy mô nhỏ:</strong> mỗi tính năng phải có kiểm chứng chạy lại được ngay — bộ request Bruno kèm assert kết quả, hoặc smoke test tự động cho luồng chính (đăng ký → tạo link → redirect). Đừng đợi tới GĐ3 mới viết bài kiểm thử tự động đầu tiên.</li>
+    <li><strong>Code AI viết hộ chỉ được đóng vai "mẫu đã giải" (worked example) rồi phải tự làm lại:</strong> đọc từng dòng và tự giải thích vì sao bước đó làm vậy, đóng AI viết lại từ đầu, rồi làm thêm một biến thể nhỏ (đổi yêu cầu). Đây là cơ chế "fading" trong nghiên cứu học tập: mẫu sẵn mờ dần thành bài tự làm, kèm tự giải thích, giúp chuyển giao sang bài mới tốt hơn hẳn đọc mẫu thụ động.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -679,6 +682,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g2-6" data-check="g2-6"><label for="g2-6">Chỉ nhận URL <code>http</code>/<code>https</code>; click đếm bằng cộng ngay trong SQL; dữ liệu user hiển thị bằng <code>textContent</code></label></li>
     <li><input type="checkbox" id="g2-7" data-check="g2-7"><label for="g2-7">Husky/lint-staged chạy trước commit; đã tự đọc diff hoặc mở PR trước khi merge</label></li>
     <li><input type="checkbox" id="g2-8" data-check="g2-8"><label for="g2-8">Mỗi tính năng đều có kiểm chứng chạy lại được (request kèm assert hoặc smoke test) trước khi coi là xong</label></li>
+    <li><input type="checkbox" id="g2-9" data-check="g2-9"><label for="g2-9">Đã tự viết lại một tính năng nhỏ sau khi đóng AI (rewrite-from-memory) và làm thêm một biến thể đổi yêu cầu, không nhìn lại code mẫu</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g2">đặt lại giai đoạn này</button></p>
 </section>
@@ -891,7 +895,71 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Kiểm tra không AI cuối tuần:</strong> làm lại một tính năng nhỏ hoặc tự quiz 5 câu hỏi về kiến thức tuần này mà không mở AI — điểm tự kiểm này mới là thước đo, vì thành tích lúc có AI luôn đẹp hơn thực tế (cả nghiên cứu PNAS 2025 và Anthropic 2026 đều thấy khoảng lệch này).</li>
   </ul>
 
+    <h3>Dùng AI khi mới học: quy trình Thử → Hỏi để hiểu → Tự viết lại → Kiểm tra không AI</h3>
+  <p class="lead">Khi mới học, mục tiêu của AI là <strong>giúp bạn học nhanh hơn</strong>, không phải thay bạn viết code.
+  Bằng chứng rất nhất quán: sinh viên có ChatGPT làm bài được điểm cao hơn hẳn (89% so với 69% ở một thí nghiệm
+  với sinh viên năm nhất) nhưng nhớ lại sau 48 giờ lại kém hơn (39% so với 52%) và ít tự nhận code là của mình hơn
+  (45% so với 81%) — tức là AI nâng <em>thành tích trước mắt</em> trong khi ăn mòn phần học thật. Quy trình sau
+  ép AI đóng vai gia sư còn bạn vẫn là người viết:</p>
+  <ol>
+    <li><strong>Thử trước (Attempt) — 15–30 phút không AI:</strong> đọc kỹ đề và thông báo lỗi, tra tài liệu, tự viết dự thảo. Với bug: tái hiện lỗi thành một câu, đọc trọn error, nêu giả thuyết, tự kiểm tra giả thuyết bằng print/debugger/ví dụ nhỏ — rồi mới mở AI.</li>
+    <li><strong>Hỏi để hiểu (Ask to understand):</strong> xin gợi ý, giải thích hoặc phản biện — không xin code hoàn chỉnh. Với lỗi, hãy đưa error + kỳ vọng + thực tế + đã thử gì, và nhờ AI giải thích lỗi đó nghĩa là gì; bạn tự sửa.</li>
+    <li><strong>Tự viết lại (Rewrite):</strong> gõ lại bằng tay (không copy-paste mù), <strong>đoán output trước khi chạy</strong> (predict-then-run), rồi đổi tên biến/đổi một yêu cầu nhỏ để chắc chắn mình hiểu chứ không thuộc vẹt. Đoạn nào không giải thích được bằng lời thường thì đó là chỗ hổng — mang đúng chỗ đó quay lại bước 2.</li>
+    <li><strong>Kiểm tra không AI (Verify solo):</strong> đóng AI, làm lại một phần nhỏ từ bộ nhớ hoặc tự quiz. Không làm lại được nghĩa là chưa học xong — quay lại bước 1, không phải học tiếp phần mới.</li>
+  </ol>
+
+  <h4>Từ prompt "làm hộ" sang prompt "dạy tôi" — copy dùng ngay</h4>
+  <div class="prompt">
+    <button class="cp" type="button">Copy</button>
+    <pre><code>Tôi đang học [chủ đề]. Đừng đưa code hay đáp án hoàn chỉnh.
+Hãy dẫn tôi bằng câu hỏi gợi mở — mỗi lần đúng 1 câu — dựa trên phần tôi đã thử dưới đây.
+Đề bài: ...
+Tôi đã thử: ...
+Giả thuyết của tôi: ...
+Nếu tôi sai, hãy chỉ ra bước tư duy nào sai, không viết lại code thay tôi.</code></pre>
+  </div>
+  <div class="prompt">
+    <button class="cp" type="button">Copy</button>
+    <pre><code>Hãy soát đoạn code này như senior review: chỉ ra lỗi, rủi ro và đoạn khó hiểu kèm lý do.
+Không viết lại code thay tôi. Cuối cùng đặt 2 câu hỏi để tôi tự sửa.
+[dán code của tôi]</code></pre>
+  </div>
+  <div class="prompt">
+    <button class="cp" type="button">Copy</button>
+    <pre><code>Hãy kiểm tra hiểu biết của tôi về [chủ đề vừa học] theo kiểu vấn đáp:
+mỗi lần 1 câu (trộn câu hỏi khái niệm, đọc code và đoán output trước khi chạy).
+Nhận xét câu trả lời của tôi rồi mới sang câu tiếp theo.
+Cuối buổi tổng kết: tôi hổng ở đâu và nên ôn gì.</code></pre>
+  </div>
+
+  <h4>Phần nào AI được giúp, phần nào cấm giao</h4>
   <div class="tblwrap"><table>
+    <thead><tr><th>Việc</th><th>Bạn tự làm</th><th>AI được hỗ trợ</th></tr></thead>
+    <tbody>
+      <tr><td>Logic nghiệp vụ lõi của chặng (luồng auth, transaction đặt hàng, kiểm quyền sở hữu)</td><td><strong>Tự viết 100%</strong></td><td>Chỉ hỏi khái niệm và phản biện thiết kế</td></tr>
+      <tr><td>Debug</td><td>Tự tái hiện lỗi, nêu giả thuyết, chạy thí nghiệm</td><td>Giải thích error, gợi ý hướng điều tra</td></tr>
+      <tr><td>Test</td><td>Tự viết assert cho hành vi của mình</td><td>Sinh thêm test case/edge case để bạn soát</td></tr>
+      <tr><td>Giao diện + boilerplate lặp lại</td><td>Tự nối wiring JS chính</td><td><code>ui-polish</code> làm đẹp khi luồng đã thông</td></tr>
+      <tr><td>Tài liệu/API lạ</td><td>Tự đọc docs gốc</td><td>Giải thích đoạn khó, tóm tắt, quiz lại bạn</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Giảm dần "ghế đỡ" khi trình độ tăng lên (fading)</h4>
+  <ul>
+    <li><strong>Giai đoạn đầu (GĐ1–2):</strong> AI ở chế độ gia sư chặt nhất — hint-only, giải thích, quiz; mọi logic tự viết. Nghiên cứu về worked examples cho thấy mẫu có lời giải chỉ phát huy tác dụng khi người học <em>tự giải thích từng bước</em> và mẫu được "mờ dần" (faded) thành bài tự làm; đọc mẫu thụ động thì chuyển giao kém.</li>
+    <li><strong>Đã quen tay (GĐ3):</strong> tự làm toàn bộ trước, AI chỉ review ở cuối và sinh thêm test/dữ liệu mẫu; tắt AI khi chạy k6 và integration test cốt lõi.</li>
+    <li><strong>Thành thạo hơn (GĐ4–5):</strong> AI được draft boilerplate/migration nháp nhưng bạn soát như PR — và vẫn giữ buổi kiểm tra không AI hàng tuần. Lưu ý: rào chắn quá chặt khiến người học khó chịu và bỏ sang dùng AI ngoài luồng, nên quy trình phải có "lối thoát" khi thật sự tắc: hết timebox mà vẫn bí thì được xem gợi ý mạnh hơn, ghi vào sổ tay bug.</li>
+  </ul>
+
+  <div class="note warn">
+    <span class="nt">Dấu hiệu bạn đang dựa dẫm vào AI</span>
+    Không giải thích được code mình nộp; gặp lỗi là phản xạ đầu tiên mở AI thay vì đọc error; đổi một yêu cầu nhỏ
+    là vỡ và không tự sửa nổi; "đã xong" nhiều dự án nhưng không xây nổi một cái mới từ đầu một mình.
+    Thấy từ 2 dấu hiệu trở lên: cắt lượng dùng AI xuống một nửa trong 1–2 tuần, chỉ dùng để giải thích khái niệm,
+    và tự viết lại một project nhỏ hoàn toàn bằng tay.
+  </div>
+
+<div class="tblwrap"><table>
     <thead><tr><th>Việc</th><th>Ai làm</th><th>Gọi skill khi nào</th></tr></thead>
     <tbody>
       <tr><td>Backend (API, DB, auth, transaction) + JS logic (<code>api.js</code>, form handler)</td><td><b>Bạn — 100%</b></td><td>—</td></tr>
@@ -920,6 +988,8 @@ và câu hỏi tự kiểm tra, để tôi tự tìm ra nguyên nhân.</code></p
   <ul>
     <li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">Anthropic — How AI assistance impacts the formation of coding skills (1/2026)</a>: thử nghiệm ngẫu nhiên 52 kỹ sư; nhóm AI 50% vs tự code 67% ở bài kiểm tra sau đó; "sinh code rồi truy vấn để hiểu" đạt 86%, "nhờ AI debug hộ" đạt 24% và chậm nhất.</li>
     <li><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Bastani et al. — Generative AI without guardrails can harm learning, PNAS (6/2025)</a>: ~1.000 học sinh; AI không rào chắn giúp điểm luyện tập +48% nhưng điểm thi không AI giảm 17%; bản gia sư chỉ gợi ý thì không giảm.</li>
+    <li><a href="https://arxiv.org/pdf/2609.21194" target="_blank" rel="noopener">Thí nghiệm với sinh viên lập trình C (2026)</a>: nhóm có ChatGPT đạt điểm code 89% so với 69% nhưng nhớ lại sau 48 giờ chỉ 39% so với 52%, và cảm giác sở hữu code 45% so với 81% — thành tích trước mắt đánh lừa thước đo học thật.</li>
+    <li><a href="https://yuhuang-lab.github.io/paper/ICSE-SEET2024.pdf" target="_blank" rel="noopener">Does ChatGPT Help With Introductory Programming? (ICSE-SEET 2024)</a>: dùng ChatGPT không giúp điểm học tập tốt lên đáng kể, đồng thời sinh viên giảm hẳn việc tra cứu tài nguyên học truyền thống và dựa gần như chỉ vào ChatGPT.</li>
     <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR (7/2025)</a> và <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">bản cập nhật (2/2026)</a>: dev kinh nghiệm chậm hơn 19% với công cụ đầu-2025 dù vẫn tin mình nhanh hơn; tác giả ghi chú kết quả cũ đã lỗi thời — bài học còn nguyên là tự đo thay vì tin cảm giác.</li>
     <li><a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">Stanford Digital Economy Lab — Canaries in the Coal Mine? (2025)</a>: dữ liệu lương ADP; lao động 22–25 tuổi ở nghề phơi nhiễm AI giảm tương đối ~16%, software dev giảm ~20% so với đỉnh cuối 2022, chủ yếu qua tuyển dụng; AI hỗ trợ việc thì không giảm.</li>
     <li><a href="https://www.businesswire.com/news/home/20251217666881/en/CodeRabbits-State-of-AI-vs-Human-Code-Generation-Report-Finds-That-AI-Written-Code-Produces-1.7x-More-Issues-Than-Human-Code" target="_blank" rel="noopener">CodeRabbit — State of AI vs Human Code Generation (12/2025)</a>: 470 PR thật; PR có AI ~1.7x vấn đề, lỗi logic +75%, lỗi bảo mật cao hơn hẳn.</li>

@@ -22,6 +22,7 @@ Chưa tới GĐ3 đừng cài Redis; chưa tới GĐ4 đừng đụng Docker/Kub
 - Gặp bug → skill `debug-coach`: gợi ý hướng điều tra từng bước, không đưa code hoàn chỉnh.
 - Xong tính năng / qua màn → skill `backend-review`: soi bảo mật & đúng spec, báo cáo trước, không tự sửa.
 - Xong luồng ở client → skill `ui-polish`: chỉ làm đẹp HTML/CSS trên branch riêng, giữ nguyên hành vi JS.
+- Quy trình học với AI (chi tiết ở phần 08 trang lộ trình): Thử trước (timebox + ghi giả thuyết) → Hỏi để hiểu (hint/giải thích/phản biện, không xin code hoàn chỉnh) → Tự viết lại từ bộ nhớ → Kiểm tra không AI. Phần nghiệp vụ lõi của chặng đang học không ủy quyền cho AI.
 
 Code xong (luồng chạy thông từ giao diện xuống DB) mới gọi AI làm đẹp. Đo tiến độ bằng tính năng chạy thật,
 không đo bằng giờ xem tutorial.
