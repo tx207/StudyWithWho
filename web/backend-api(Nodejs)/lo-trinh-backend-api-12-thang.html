@@ -512,7 +512,7 @@ footer b{color:var(--mut)}
   </table></div>
   <h4>Chuẩn response &amp; lỗi dùng chung — chốt ở GĐ1, đừng chờ GĐ5</h4>
   <ul>
-    <li>Mọi API trả cùng một format. Lỗi: <code>{ "error": { "code": "EMAIL_TAKEN", "message": "Email đã được đăng ký" } }</code>; thành công: <code>{ "data": ... }</code>.</li>
+    <li>Mọi API trả cùng một format. Thành công: <code>{ "success": true, "data": { ... } }</code>; lỗi: <code>{ "success": false, "error": { "code": "EMAIL_TAKEN", "message": "Email đã được đăng ký" } }</code>.</li>
     <li><code>client/shared/api.js</code> parse đúng format này tại một chỗ duy nhất; từng màn hình không tự đoán cấu trúc lỗi. Tới GĐ5 chỉ rút code lặp về <code>shared/</code>, format đã chốt giữ nguyên.</li>
   </ul>
   <h4>Client (<code>client/</code>)</h4>
@@ -544,6 +544,28 @@ Soi theo checklist: hash mật khẩu, parameterized query, không lộ password
 cookie HttpOnly/SameSite, CORS, trùng email trả 409, chưa login gọi /me trả 401.
 Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và gợi ý sửa — chưa tự sửa code.</code></pre>
   </div>
+  <h3>Thói quen nghề của chặng</h3>
+  <ul>
+    <li><strong>Linter &amp; formatter ngay từ đầu:</strong> ESLint bắt lỗi logic/style (biến khai báo không dùng), Prettier ép format thống nhất (thụt lề 2 spaces...). Cấu hình riêng cho môi trường browser (<code>client/</code>) và Node (<code>server/</code>); kèm <code>.editorconfig</code>. Cài: <code>npm init @eslint/config@latest</code> và <code>npm install --save-dev --save-exact prettier</code>.</li>
+    <li><strong>Git hygiene:</strong> <code>.gitignore</code> chặn tuyệt đối <code>.env</code>, <code>node_modules/</code>, log file, thư mục upload rác. Viết commit theo Conventional Commits — <code>feat(auth): implement register api with password hashing</code>, <code>fix(auth): return 409 when email already exists</code> — thay vì "update", "fix bug".</li>
+    <li><strong>Secrets &amp; config:</strong> không hard-code chuỗi kết nối DB, JWT secret, port vào code. Tạo <code>.env.example</code> (chỉ tên biến, giá trị trống) để người clone biết cần điền gì. Thêm <strong>config validation lúc khởi động (fail-fast)</strong>: thiếu biến quan trọng như <code>DATABASE_URL</code> thì dừng server ngay với thông báo rõ ràng, không để chạy dở rồi sập âm thầm.</li>
+    <li><strong>Lưu bộ request test API</strong> bằng Bruno hoặc Postman ngay từ GĐ1 — test lại bằng vài click thay vì bấm form tay mỗi lần.</li>
+  </ul>
+  <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
+  <ul>
+    <li><strong>Email:</strong> luôn <code>trim()</code> khoảng trắng thừa và chuyển về chữ thường (<code>toLowerCase()</code>) trước khi lưu và so sánh — nếu không, <code>A@x.com</code> và <code>a@x.com</code> thành hai tài khoản khác nhau.</li>
+    <li><strong>Hash mật khẩu:</strong> bcrypt/argon2 với salt rounds khoảng <strong>10–12</strong> — thấp thì dễ bị brute-force, cao quá thì nhiều người login cùng lúc sẽ nghẽn CPU.</li>
+    <li><strong>Không rò rỉ dữ liệu:</strong> response user phải qua DTO/hàm chuyển đổi chủ động loại <code>password_hash</code> — đừng "lỡ tay" spread cả object từ DB thẳng ra JSON.</li>
+    <li><strong>Login sai chỉ báo chung:</strong> "Sai email hoặc mật khẩu" cho cả hai trường hợp sai email lẫn sai mật khẩu — không tiết lộ email có tồn tại trong hệ thống hay không.</li>
+    <li><strong>Logout phải vô hiệu phiên ở server</strong> (xóa session / thu hồi token), không chỉ xóa cookie phía client rồi tưởng đã thoát.</li>
+    <li><strong>Không log mật khẩu, token</strong> — kể cả dòng log debug tạm thời rồi quên xóa.</li>
+  </ul>
+  <div class="note good">
+    <span class="nt">Việc làm ngay trong tuần này</span>
+    Chỉ cần đúng 4 thứ: cài ESLint + Prettier và chạy thử xem nó báo gì, tạo migration đầu tiên cho bảng
+    <code>users</code>, tạo file <code>.env.example</code>, và kiểm tra lại hàm login xem response có đang lộ
+    <code>password_hash</code> không. Đủ 4 việc này là xong phần nghiệp vụ chuẩn của chặng đầu.
+  </div>
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
@@ -552,7 +574,11 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
     <li><input type="checkbox" id="g1-3" data-check="g1-3"><label for="g1-3">Chưa login hoặc đã logout mà gọi <code>/api/auth/me</code> đều trả <code>401</code></label></li>
     <li><input type="checkbox" id="g1-4" data-check="g1-4"><label for="g1-4">Đẩy được lên GitHub mà không lộ <code>.env</code></label></li>
     <li><input type="checkbox" id="g1-5" data-check="g1-5"><label for="g1-5">Xóa DB trống dựng lại được chỉ bằng cách chạy lại toàn bộ migration</label></li>
-    <li><input type="checkbox" id="g1-6" data-check="g1-6"><label for="g1-6">Mọi lỗi API đều trả cùng format <code>{ error: { code, message } }</code> và client hiện đúng <code>message</code></label></li>
+    <li><input type="checkbox" id="g1-6" data-check="g1-6"><label for="g1-6">Mọi API đều trả <code>success</code> true/false kèm <code>data</code> hoặc <code>error { code, message }</code>, client hiện đúng <code>message</code></label></li>
+    <li><input type="checkbox" id="g1-7" data-check="g1-7"><label for="g1-7">ESLint + Prettier chạy sạch và commit không chứa code sai format</label></li>
+    <li><input type="checkbox" id="g1-8" data-check="g1-8"><label for="g1-8">Có <code>.env.example</code> đủ các biến; server dừng ngay (fail-fast) nếu thiếu <code>DATABASE_URL</code></label></li>
+    <li><input type="checkbox" id="g1-9" data-check="g1-9"><label for="g1-9">Email được trim + chuyển chữ thường: đăng ký bằng <code>A@x.com&nbsp;</code> rồi login bằng <code>a@x.com</code> vẫn vào được</label></li>
+    <li><input type="checkbox" id="g1-10" data-check="g1-10"><label for="g1-10">Login sai chỉ báo chung "Sai email hoặc mật khẩu"; logout vô hiệu phiên ở server (cookie/token cũ gọi lại <code>/me</code> bị <code>401</code>)</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g1">đặt lại giai đoạn này</button></p>
 </section>
@@ -605,6 +631,21 @@ data-action và wiring JS hiện có — chỉ thay đổi trình bày, bố c�
 Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt kê những gì đã đổi
 để tôi tự test lại luồng tạo link / xóa link.</code></pre>
   </div>
+  <h3>Thói quen nghề của chặng</h3>
+  <ul>
+    <li><strong>Kiến trúc tách lớp ngay từ đầu</strong> — không nhồi toàn bộ code vào file route. Tối thiểu 3 lớp: <strong>Controller/Handler</strong> (chỉ đọc <code>req</code>, gọi Service, trả <code>res</code> đúng status code) → <strong>Service</strong> (toàn bộ business logic: kiểm tra trùng, sinh mã, cộng click) → <strong>Repository/Model</strong> (chỉ lo SQL/ORM xuống DB).</li>
+    <li><strong>Migration đánh số thứ tự</strong> (<code>001_create_users.sql</code>, <code>002_create_links.sql</code>...): tuyệt đối không tạo bảng bằng tay trong GUI như DBeaver/pgAdmin — đồng đội hoặc server deploy chỉ cần gõ một lệnh là dựng lại DB y hệt máy bạn.</li>
+    <li><strong>Error handler tập trung từ GĐ2:</strong> một middleware bắt lỗi ở cuối chuỗi route hứng mọi <code>next(err)</code> để format lỗi + ghi log một chỗ; không để HTML stack-trace văng ra client.</li>
+    <li><strong>Validate bằng schema</strong> (Zod, Joi...): chặn dữ liệu rác ngay từ cửa — URL đúng định dạng không, chuỗi có quá dài không — thay vì viết hàng chục câu <code>if</code> thủ công.</li>
+    <li><strong>Husky + lint-staged:</strong> tự chạy lint/format trước mỗi commit. Làm việc trên branch, tự đọc diff (hoặc mở Pull Request) trước khi merge.</li>
+  </ul>
+  <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
+  <ul>
+    <li><strong>Chỉ nhận URL <code>http</code>/<code>https</code></strong> — chặn <code>javascript:</code>, <code>data:</code> và URL nội bộ ngay tại khâu validate phía server.</li>
+    <li><strong>Đếm click bằng phép cộng ngay trong SQL:</strong> <code>click_count = click_count + 1</code> (atomic) thay vì đọc giá trị ra JS rồi cộng lại — cách đọc-rồi-cộng sẽ mất lượt khi nhiều người bấm cùng lúc.</li>
+    <li><strong>Dùng <code>302</code>, không dùng <code>301</code>:</strong> <code>301</code> bị trình duyệt cache nên những lần bấm sau không về server nữa, lượt click sẽ bị đếm thiếu.</li>
+    <li><strong>Hiển thị dữ liệu người dùng nhập bằng <code>textContent</code></strong>, tránh <code>innerHTML</code> — chống XSS ngay cả trên trang của chính mình.</li>
+  </ul>
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
@@ -612,6 +653,9 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g2-2" data-check="g2-2"><label for="g2-2">Code Web #1 nằm gọn trong <code>server/src/modules/shortener/</code></label></li>
     <li><input type="checkbox" id="g2-3" data-check="g2-3"><label for="g2-3">Sau khi AI làm đẹp HTML/CSS, mọi chức năng JS vẫn chạy không lỗi</label></li>
     <li><input type="checkbox" id="g2-4" data-check="g2-4"><label for="g2-4">Bấm thử link vừa tạo: bị chuyển hướng <code>302</code> tới URL gốc và <code>click_count</code> tăng đúng 1</label></li>
+    <li><input type="checkbox" id="g2-5" data-check="g2-5"><label for="g2-5">Code tách 3 lớp Controller → Service → Repository; file route mỏng, không chứa nghiệp vụ</label></li>
+    <li><input type="checkbox" id="g2-6" data-check="g2-6"><label for="g2-6">Chỉ nhận URL <code>http</code>/<code>https</code>; click đếm bằng cộng ngay trong SQL; dữ liệu user hiển thị bằng <code>textContent</code></label></li>
+    <li><input type="checkbox" id="g2-7" data-check="g2-7"><label for="g2-7">Husky/lint-staged chạy trước commit; đã tự đọc diff hoặc mở PR trước khi merge</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g2">đặt lại giai đoạn này</button></p>
 </section>
@@ -658,6 +702,22 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     Backend hai chặng đã chạy thông thì mới gọi <code>backend-review</code> (đặc biệt soi transaction và
     chống race khi đặt hàng), rồi mới tới <code>ui-polish</code> — trên branch riêng như GĐ2.
   </div>
+  <h3>Thói quen nghề của chặng</h3>
+  <ul>
+    <li><strong>Integration test chạy trên DB test riêng</strong>, tách hẳn với DB dev — test không được làm bẩn dữ liệu đang dùng.</li>
+    <li><strong>Sửa bug nào thì thêm test cho bug đó:</strong> mỗi bug đã sửa phải có một regression test đi kèm, để nó không quay lại ở lần refactor sau.</li>
+    <li><strong>CI bằng GitHub Actions từ chặng này:</strong> mỗi lần push tự chạy lint + integration test. GĐ4 sẽ siết thành pipeline cấm merge khi đỏ.</li>
+  </ul>
+  <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
+  <ul>
+    <li><strong>Tiền dùng số nguyên hoặc <code>NUMERIC</code></strong> — tuyệt đối không dùng <code>float</code> (sai số thập phân sẽ lệch tiền lẻ).</li>
+    <li><strong>Server tự tính tổng tiền từ DB</strong> — không bao giờ tin giá hay tổng tiền do client gửi lên.</li>
+    <li><strong>Vẽ state machine của đơn trước khi code</strong> (chờ xử lý → đã trả → đã giao / đã hủy...): mỗi nút bấm trên UI phải tương ứng đúng một chuyển trạng thái hợp lệ.</li>
+    <li><strong>Hủy đơn chỉ hoàn kho đúng một lần</strong> — kể cả khi user bấm hủy 2 lần liên tiếp, kho không được cộng lại 2 lần.</li>
+    <li><strong>Lưu mọi thời điểm theo UTC</strong> trong DB; hiển thị theo múi giờ của người dùng ở lớp giao diện.</li>
+    <li><strong>Đọc <code>EXPLAIN ANALYZE</code> phải phân biệt được Seq Scan</strong> (quét toàn bộ bảng — rất tệ khi bảng lớn) <strong>với Index Scan</strong> (tìm theo cây chỉ mục — cực nhanh); đánh <strong>composite index</strong> cho truy vấn lọc + sắp xếp thường xuyên, ví dụ index <code>(user_id, created_at DESC)</code> để lấy lịch sử đơn mới nhất của một user.</li>
+    <li><strong>Định nghĩa ngưỡng k6 trước khi bắn:</strong> hệ thống phải chịu được bao nhiêu RPS (requests/giây), p95 latency dưới bao nhiêu ms — không đạt ngưỡng nghĩa là chưa tối ưu xong, chứ không phải "test cho vui".</li>
+  </ul>
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
@@ -665,6 +725,10 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g3-2" data-check="g3-2"><label for="g3-2">Có số liệu thật trước/sau khi thêm Index và kết quả bắn k6 Flash Sale lần 1 (bán lố) lẫn lần 2 (đúng 10 đơn, 490×<code>409</code>, kho = 0)</label></li>
     <li><input type="checkbox" id="g3-3" data-check="g3-3"><label for="g3-3">Integration test cho auth, phân quyền và đặt hàng hết kho đều xanh</label></li>
     <li><input type="checkbox" id="g3-4" data-check="g3-4"><label for="g3-4">Trong <code>README.md</code> của project, viết ngắn gọn: đã làm vỡ chỗ nào và sửa ra sao</label></li>
+    <li><input type="checkbox" id="g3-5" data-check="g3-5"><label for="g3-5">Đã vẽ state machine của đơn trước khi code; hủy đơn hoàn kho đúng một lần kể cả hủy 2 lần liên tiếp</label></li>
+    <li><input type="checkbox" id="g3-6" data-check="g3-6"><label for="g3-6">Tiền không dùng <code>float</code>; server tự tính tổng tiền (thử sửa giá client gửi lên vẫn bị tính lại đúng)</label></li>
+    <li><input type="checkbox" id="g3-7" data-check="g3-7"><label for="g3-7">Integration test chạy trên DB test riêng; mỗi bug đã sửa đều có regression test đi kèm</label></li>
+    <li><input type="checkbox" id="g3-8" data-check="g3-8"><label for="g3-8">Đã ghi ngưỡng RPS và p95 latency mục tiêu trước khi bắn k6 lần đầu</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g3">đặt lại giai đoạn này</button></p>
 </section>
@@ -696,6 +760,20 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     mà mang lên VPS chỉ là mang lỗi đi xa hơn. Ngược lại, xong GĐ4 thì đây là mốc đầu tiên “có sản phẩm thật”
     để khoe và xin việc.
   </div>
+  <h3>Thói quen nghề của chặng — chuẩn production</h3>
+  <ul>
+    <li><strong>Structured logging:</strong> bỏ hẳn <code>console.log</code>, dùng logger chuyên nghiệp (Pino/Winston) xuất <strong>JSON</strong> gồm <code>timestamp</code>, <code>level</code> (info/warn/error), <code>message</code>, <code>requestId</code>, <code>userId</code>, <code>executionTime</code>. Cấu hình tự động <strong>masking</strong> các trường nhạy cảm (<code>password</code>, <code>token</code>, số thẻ...) nếu chúng lỡ xuất hiện trong request body.</li>
+    <li><strong>Docker chuẩn chỉnh:</strong> <code>Dockerfile</code> dùng <strong>multi-stage build</strong> để image cuối nhẹ nhất có thể và không chứa mã nguồn thừa; chạy app bằng user không phải root (<code>USER node</code>); có file <code>.dockerignore</code> loại trừ <code>node_modules</code>, <code>.git</code>, file test.</li>
+    <li><strong>CI/CD cơ bản bằng GitHub Actions:</strong> mỗi push hoặc Pull Request, GitHub tự chạy lint → integration test; đỏ thì <strong>báo đỏ và cấm merge</strong>.</li>
+    <li><strong>Tách cấu hình dev/production</strong> rõ ràng; không nhét secret vào Docker image — secret chỉ truyền qua biến môi trường lúc chạy.</li>
+  </ul>
+  <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
+  <ul>
+    <li><strong>Helmet:</strong> cài thư viện thêm các header bảo mật HTTP quan trọng (CSP, X-Content-Type-Options, HSTS...).</li>
+    <li><strong>Rate limiting theo IP cụ thể:</strong> ví dụ tối đa 100 req/phút với API thường, ~5 req/phút với <code>/api/auth/login</code> để chặn brute-force.</li>
+    <li><strong>Kiểm tra lỗ hổng dependency</strong> bằng <code>npm audit</code> / Dependabot — xử lý các lỗ hổng nghiêm trọng trước khi coi là production-ready.</li>
+    <li><strong>Biết cách quay lại bản cũ khi deploy lỗi</strong> (rollback): giữ image/tag bản trước, có quy trình quay lại trong vài phút chứ không phải sửa nóng trên server.</li>
+  </ul>
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
@@ -703,6 +781,10 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><input type="checkbox" id="g4-2" data-check="g4-2"><label for="g4-2">Máy khác clone repo về, gõ một lệnh <code>docker compose up</code> là chạy được</label></li>
     <li><input type="checkbox" id="g4-3" data-check="g4-3"><label for="g4-3"><code>GET /health</code> trả <code>200</code> khi app + DB sống và báo rõ khi một trong hai chết</label></li>
     <li><input type="checkbox" id="g4-4" data-check="g4-4"><label for="g4-4">Thử restore bản backup vào một DB trống và chạy thử được — backup chưa từng restore thành công thì coi như chưa có backup</label></li>
+    <li><input type="checkbox" id="g4-5" data-check="g4-5"><label for="g4-5">Log JSON đủ <code>timestamp/level/requestId/userId/executionTime</code>, tự masking <code>password</code>/<code>token</code></label></li>
+    <li><input type="checkbox" id="g4-6" data-check="g4-6"><label for="g4-6">Docker multi-stage build, chạy bằng <code>USER node</code> (không root), có <code>.dockerignore</code></label></li>
+    <li><input type="checkbox" id="g4-7" data-check="g4-7"><label for="g4-7">Helmet đã gắn header bảo mật; rate limit theo IP (login khoảng 5 req/phút)</label></li>
+    <li><input type="checkbox" id="g4-8" data-check="g4-8"><label for="g4-8">Pipeline Actions chạy lint + integration test, fail thì cấm merge; đã diễn tập rollback một lần</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g4">đặt lại giai đoạn này</button></p>
 </section>
@@ -730,12 +812,31 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     </tbody>
   </table></div>
 
+  <h3>Thói quen nghề của chặng</h3>
+  <ul>
+    <li><strong>Clean monolith — ranh giới module rõ ràng:</strong> mỗi web nhỏ là một module độc lập trong <code>modules/</code>. Module <code>shop</code> không được trực tiếp query bảng của module <code>users</code>; cần thông tin user thì gọi hàm do <code>users.service</code> công khai ra.</li>
+    <li><strong>Ghi ADR cho quyết định lớn:</strong> mỗi quyết định đáng kể (chọn session/JWT, chọn queue, tách microservice) ghi ngắn lý do vào một file ADR — 6 tháng sau còn hiểu vì sao đã chọn thế.</li>
+    <li><strong>Nợ kỹ thuật ghi vào GitHub Issues</strong> thay vì nằm trong đầu hoặc comment code trôi nổi.</li>
+    <li><strong>Tài liệu API chuẩn OpenAPI:</strong> viết spec OpenAPI cho các endpoint chính; người khác mở Swagger UI là biết cần gửi header/body gì và nhận mã lỗi nào, không phải đi hỏi tác giả backend.</li>
+  </ul>
+  <h3>Nghiệp vụ dễ sót theo từng web mở rộng</h3>
+  <ul>
+    <li><strong>Background jobs:</strong> việc nặng (gửi mail xác nhận, resize ảnh đại diện, tạo báo cáo) không xử lý trong luồng HTTP chính — đẩy vào hàng đợi (Redis + BullMQ/RabbitMQ), trả <code>202 Accepted</code> cho client ngay, Worker chạy nền xử lý sau.</li>
+    <li><strong>Cache theo mô hình Cache-Aside:</strong> đọc dữ liệu → kiểm tra Redis → không có thì đọc DB → lưu vào Redis kèm TTL; và phải xử lý <strong>xóa cache khi dữ liệu đổi</strong> (admin sửa giá sản phẩm thì key cache danh sách sản phẩm bị xóa ngay).</li>
+    <li><strong>Chat:</strong> kiểm tra <strong>quyền vào phòng</strong> cho từng user, không chỉ kiểm tra đã đăng nhập.</li>
+    <li><strong>Upload:</strong> giới hạn dung lượng và kiểm tra nội dung file thật (định dạng/kích thước), không tin vào đuôi mở rộng do client gửi lên.</li>
+    <li><strong>Queue idempotent:</strong> một job có thể chạy 2 lần (retry, worker chết giữa chừng) mà kết quả cuối vẫn đúng như chạy một lần.</li>
+  </ul>
+
   <h3>Điều kiện qua màn — tự đặt, gạch khi đạt</h3>
   <p>Roadmap gốc không đặt sẵn mốc đóng cho GĐ5 vì đây là phần mở rộng dài hạn. Ba điều kiện tự đặt hợp lý:</p>
   <ul class="check">
     <li><input type="checkbox" id="g5-1" data-check="g5-1"><label for="g5-1">Portal chạy thật: đăng nhập một lần ở trang chủ, vào mọi web nhỏ đều đã đăng nhập sẵn</label></li>
     <li><input type="checkbox" id="g5-2" data-check="g5-2"><label for="g5-2">Ít nhất một web trong #3–#5 qua màn với checklist riêng kiểu GĐ1–4 (qua từ giao diện xuống DB)</label></li>
     <li><input type="checkbox" id="g5-3" data-check="g5-3"><label for="g5-3">Đã tách thử 1 module thành server riêng, giao tiếp qua HTTP/Queue, hệ thống vẫn chạy ổn</label></li>
+    <li><input type="checkbox" id="g5-4" data-check="g5-4"><label for="g5-4">Ranh giới module sạch: <code>shop</code> không query trực tiếp bảng của <code>users</code>, chỉ gọi qua service công khai</label></li>
+    <li><input type="checkbox" id="g5-5" data-check="g5-5"><label for="g5-5">Có tài liệu OpenAPI/Swagger cho các API chính, mở link xem được header/body/mã lỗi từng endpoint</label></li>
+    <li><input type="checkbox" id="g5-6" data-check="g5-6"><label for="g5-6">Quyết định lớn có ADR ghi lý do; job chạy 2 lần vẫn cho đúng một kết quả</label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g5">đặt lại giai đoạn này</button></p>
 </section>

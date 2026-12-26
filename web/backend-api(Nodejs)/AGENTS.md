@@ -18,7 +18,7 @@ Chưa tới GĐ3 đừng cài Redis; chưa tới GĐ4 đừng đụng Docker/Kub
 
 ## Phân vai với AI
 
-- **Con người viết 100% backend + JS logic** (API, DB, `client/shared/api.js`, form handler).
+- **Con người viết 100% backend + JS logic** (API, DB, mọi file `.js` trong `client/` — gồm `shared/api.js` dùng chung và handler JS theo từng thư mục màn hình).
 - Gặp bug → skill `debug-coach`: gợi ý hướng điều tra từng bước, không đưa code hoàn chỉnh.
 - Xong tính năng / qua màn → skill `backend-review`: soi bảo mật & đúng spec, báo cáo trước, không tự sửa.
 - Xong luồng ở client → skill `ui-polish`: chỉ làm đẹp HTML/CSS trên branch riêng, giữ nguyên hành vi JS.
@@ -32,10 +32,11 @@ không đo bằng giờ xem tutorial.
 - Mọi query dùng parameterized query — không nối chuỗi SQL.
 - Secret nằm trong `.env`; `.env` luôn có trong `.gitignore`, không bao giờ commit.
 - Mọi thay đổi schema đi qua migration; dựng lại DB trống chỉ bằng cách chạy lại toàn bộ migration.
-- Mọi API trả cùng một format lỗi `{ error: { code, message } }` — chốt từ GĐ1, không đổi giữa đường.
+- Mọi API trả cùng một format `{ success: true, data }` / `{ success: false, error: { code, message } }` — chốt từ GĐ1, không đổi giữa đường.
 - Chống brute-force `/login` từ sớm: giới hạn số lần thử sai, không để bị dò mật khẩu không giới hạn.
 - Chưa đăng nhập → `401`; đã đăng nhập nhưng đụng dữ liệu người khác → `403` (hoặc `404`).
 - Production không lộ stack trace; lỗi đi qua error handler tập trung; `GET /health` phản ánh app + DB còn sống.
+- Kiến trúc mỗi module: Controller mỏng → Service (nghiệp vụ) → Repository (SQL/ORM); module này không query trực tiếp bảng của module khác, chỉ gọi qua service công khai.
 
 ## Skills
 
