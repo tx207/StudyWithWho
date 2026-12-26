@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab GĐ5 · Portal — NodeAPI</title>
+<style>
+:root{--bg:#0a1628;--panel:#0f2038;--line:rgba(96,165,250,.16);--txt:#dce5f4;--mut:#8fa3c4;--acc:#60a5fa;--accdeep:#2563eb;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--r:14px;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:radial-gradient(1100px 600px at 80% -10%,#12325e 0%,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+.back{display:inline-block;margin:0 8px 8px 0;border:1px solid var(--line);color:var(--acc);text-decoration:none;border-radius:99px;padding:6px 14px;font-size:.85rem;font-weight:700;background:rgba(15,32,56,.7)}
+.back:hover{border-color:var(--acc)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+.lead{color:var(--mut);margin:0 0 6px}
+.card{background:linear-gradient(175deg,rgba(15,32,56,.92),rgba(12,26,48,.92));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:1.15rem}
+.card .hint{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+code{font-family:var(--mono);background:rgba(96,165,250,.12);padding:1px 6px;border-radius:6px;font-size:.88em}
+input,select,textarea{background:#0b1c33;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;font-size:.92rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accdeep)}
+textarea{width:100%;min-height:130px;resize:vertical}
+.btn{background:var(--accdeep);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:#1d4ed8}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.log{background:#081426;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;min-height:44px;line-height:1.7}
+.log .ok{color:var(--ok)} .log .bad{color:var(--bad)} .log .warn{color:var(--warn)} .log .mut{color:var(--mut)}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:800;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.ok{background:rgba(74,222,128,.15);color:var(--ok);border-color:rgba(74,222,128,.5)}
+.badge.warn{background:rgba(251,191,36,.12);color:var(--warn);border-color:rgba(251,191,36,.5)}
+.badge.bad{background:rgba(248,113,113,.12);color:var(--bad);border-color:rgba(248,113,113,.5)}
+.mod{border:1px solid rgba(96,165,250,.35);background:transparent;color:var(--txt);border-radius:99px;padding:7px 16px;font-weight:800;cursor:pointer;font-family:var(--mono);font-size:.85rem}
+.mod.on{background:var(--accdeep);border-color:var(--accdeep);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.col{border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.9rem}
+.col.ok{border-color:rgba(74,222,128,.4)}
+.col.bad{border-color:rgba(248,113,113,.45)}
+.col ul{margin:6px 0 0;padding-left:18px}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:.9rem}
+.chk input{width:auto}
+.crit{margin:6px 0;font-size:.92rem}
+.crit .yes{color:var(--ok);font-weight:800}
+.crit .no{color:var(--bad);font-weight:800}
+footer{color:var(--mut);font-size:.88rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../lo-trinh-backend-api-12-thang.html#giai-doan-5">← Lộ trình NodeAPI · GĐ5</a>
+<a class="back" href="../../../index.html">🚀 WebHub</a>
+<h1>🧪 Lab GĐ5 · Portal &amp; mở rộng</h1>
+<p class="lead">Bốn trạm của chặng cuối: <b>ranh giới module sạch</b>, <b>cache-aside có TTL và xóa cache</b>, <b>job chạy 2 lần vẫn đúng một kết quả</b> và <b>acceptance criteria viết trước</b>. Checklist liên quan: <code>g5-4</code>, <code>g5-6</code>, <code>g5-7</code>.</p>
+
+<section class="card">
+  <h2>1 · Ranh giới module: được gọi qua service, cấm query chéo</h2>
+  <p class="hint">Bấm từng module để xem nó được làm gì và bị cấm làm gì. Đây là quy tắc đã chốt trong <code>AGENTS.md</code> của NodeAPI — vi phạm ranh giới là lý do tách microservices sau này sẽ vỡ.</p>
+  <div class="row" id="modBtns"></div>
+  <div class="two">
+    <div class="col ok"><b style="color:var(--ok)">Được phép</b><ul id="modCan"></ul></div>
+    <div class="col bad"><b style="color:var(--bad)">Bị cấm</b><ul id="modCant"></ul></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>2 · Cache-aside: miss đọc DB, cập nhật phải xóa cache</h2>
+  <p class="hint">Đọc sản phẩm: có cache thì “hit” (nhanh, stale cũng nhanh), không có thì “miss” → đọc DB rồi nạp cache với TTL 10 giây (lab rút gọn). Thử tick ô “quên xóa cache” rồi cập nhật giá và đọc lại.</p>
+  <div class="row">
+    <button class="btn" id="btnRead" type="button">Đọc sản phẩm</button>
+    <button class="btn ghost" id="btnUpd" type="button">Cập nhật giá DB (+10.000₫)</button>
+    <label class="chk"><input type="checkbox" id="forgetInv"> Quên xóa cache khi cập nhật (tái hiện bug)</label>
+  </div>
+  <div class="log" id="cacheOut">Chưa đọc gì cả.</div>
+  <div class="row" style="margin-bottom:0">
+    <span class="badge" id="dbBadge">DB: —</span>
+    <span class="badge" id="cacheBadge">Cache: trống</span>
+    <span class="badge" id="hitBadge">hit 0 · miss 0</span>
+  </div>
+</section>
+
+<section class="card">
+  <h2>3 · Job queue: giao 2 lần vẫn chỉ xử lý 1 lần</h2>
+  <p class="hint">Queue có thể giao cùng một job hai lần (worker timeout, retry…). Consumer idempotent ghi lại job id đã xử lý: lần giao thứ hai bị chặn trước khi gửi email trùng.</p>
+  <div class="row">
+    <button class="btn" id="btnEnq" type="button">Enqueue: gửi email chào mừng user #7</button>
+    <button class="btn ghost" id="btnWork" type="button">Worker chạy</button>
+    <label class="chk"><input type="checkbox" id="dupJob"> Giao cùng job 2 lần</label>
+  </div>
+  <div class="log" id="queueOut">Queue trống.</div>
+</section>
+
+<section class="card">
+  <h2>4 · Acceptance criteria: viết trước khi sinh code</h2>
+  <p class="hint">Mỗi tính năng mới ở GĐ5 bắt đầu bằng vài dòng tiêu chí — ngắn thôi (3–12 dòng), có actor rõ và có case lỗi, đủ để làm “spec” kiểm chứng sau này. Viết thử vào ô dưới rồi bấm Kiểm tra.</p>
+  <textarea id="acIn" placeholder="Ví dụ tiêu chí tốt:&#10;User đã đăng nhập tạo link mới thì nhận 201 kèm code ngắn.&#10;URL không phải http/https bị từ chối 400 với error.code rõ ràng.&#10;User chưa đăng nhập tạo link bị từ chối 401."></textarea>
+  <div class="row"><button class="btn" id="btnAC" type="button">Kiểm tra acceptance criteria</button></div>
+  <div id="acResult"></div>
+</section>
+
+<footer>
+  Xong lab này → quay lại <a href="../lo-trinh-backend-api-12-thang.html#giai-doan-5">checklist GĐ5</a>: ranh giới module (<code>g5-4</code>), job idempotent + ADR (<code>g5-6</code>) và thói quen spec-trước-code (<code>g5-7</code>) là ba thứ phân biệt Portal “làm cho vui” với Portal chạy thật.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  function logTo(el, msg, cls){
+    var d = document.createElement("div"); if (cls) d.className = cls;
+    d.textContent = msg; el.appendChild(d);
+  }
+  function fmt(n){ return n.toLocaleString("vi-VN") + "₫"; }
+
+  /* ---------- 1 · Module boundaries ---------- */
+  var MODULES = {
+    auth:      { can:["Module khác gọi authService.getUserById(id) để hiển thị tên/email","Đọc trạng thái phiên qua API công khai của auth"],
+                 cant:["Query trực tiếp bảng users / sessions từ shop hay chat","Đọc password_hash của user khác"] },
+    shortener: { can:["Dùng chung shared/: pagination, validate, format response","Gọi authService để biết chủ link"],
+                 cant:["Chứa logic Docker/deploy (việc của GĐ4)","Query bảng không thuộc module của mình"] },
+    shop:      { can:["Gọi auth service để biết ai đang đặt hàng","Tự quản lý bảng products/orders của mình"],
+                 cant:["JOIN trực tiếp bảng users để lấy email — vi phạm ranh giới module (g5-4)","Tin giá do client gửi lên khi tính tiền"] },
+    chat:      { can:["Kiểm quyền phòng qua membership service trong chính module chat","Nhận sự kiện user đăng nhập qua auth service"],
+                 cant:["Đọc bảng orders/products của shop","Tự tạo tài khoản riêng ngoài auth"] }
+  };
+  var modBtns = $("#modBtns");
+  Object.keys(MODULES).forEach(function(name){
+    var b = document.createElement("button"); b.type = "button"; b.className = "mod"; b.textContent = name;
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(modBtns.children, function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      var fill = function(ulId, items){
+        var ul = $(ulId); ul.innerHTML = "";
+        items.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      };
+      fill("#modCan", MODULES[name].can);
+      fill("#modCant", MODULES[name].cant);
+    });
+    modBtns.appendChild(b);
+  });
+  modBtns.children[0].click();
+
+  /* ---------- 2 · Cache-aside ---------- */
+  var dbPrice = 100000, cache = null, ttl = 0, hits = 0, misses = 0;
+  function renderCache(){
+    $("#dbBadge").textContent = "DB: " + fmt(dbPrice);
+    $("#cacheBadge").textContent = cache === null ? "Cache: trống" : "Cache: " + fmt(cache) + " (TTL " + ttl + "s)";
+    $("#cacheBadge").className = "badge " + (cache === null ? "" : "warn");
+    $("#hitBadge").textContent = "hit " + hits + " · miss " + misses;
+  }
+  setInterval(function(){ if (ttl > 0) { ttl -= 1; if (ttl === 0) { cache = null; logTo($("#cacheOut"), "TTL hết hạn → cache tự trống. Lần đọc sau sẽ miss và nạp lại từ DB.", "mut"); } renderCache(); } }, 1000);
+  $("#btnRead").addEventListener("click", function(){
+    var out = $("#cacheOut"); out.innerHTML = "";
+    if (cache !== null) {
+      hits += 1;
+      var stale = cache !== dbPrice;
+      logTo(out, "HIT → trả giá từ cache: " + fmt(cache) + (stale ? " — STALE! DB đã là " + fmt(dbPrice) + " nhưng cache chưa được xóa." : " (khớp DB)"), stale ? "bad" : "ok");
+    } else {
+      misses += 1; cache = dbPrice; ttl = 10;
+      logTo(out, "MISS → đọc DB: " + fmt(dbPrice) + ", nạp vào cache với TTL 10s.", "warn");
+    }
+    renderCache();
+  });
+  $("#btnUpd").addEventListener("click", function(){
+    dbPrice += 10000;
+    var out = $("#cacheOut"); out.innerHTML = "";
+    logTo(out, "Đã cập nhật DB: giá mới " + fmt(dbPrice) + ".", "mut");
+    if ($("#forgetInv").checked) {
+      logTo(out, "Quên xóa cache! Người dùng vẫn thấy giá cũ cho tới khi TTL hết — bug cache-aside kinh điển.", "bad");
+    } else {
+      cache = null; ttl = 0;
+      logTo(out, "Đã xóa cache (invalidate). Lần đọc sau sẽ miss → lấy giá mới từ DB.", "ok");
+    }
+    renderCache();
+  });
+  renderCache();
+
+  /* ---------- 3 · Job queue idempotent ---------- */
+  var queue = [], processed = {}, jobSeq = 0;
+  function renderQueue(){
+    $("#queueOut").innerHTML = queue.length ? "" : "Queue trống.";
+    queue.forEach(function(j, i){
+      logTo($("#queueOut"), "Trong queue: " + j.id + " (" + j.type + ", user#" + j.user + ")", i === 0 ? "mut" : "");
+    });
+  }
+  $("#btnEnq").addEventListener("click", function(){
+    jobSeq += 1;
+    var job = { id:"job-" + jobSeq + "-" + Math.random().toString(16).slice(2,6), type:"send_welcome_email", user:7 };
+    queue.push(job); renderQueue();
+    logTo($("#queueOut"), "Đã enqueue " + job.id + ".", "ok");
+  });
+  function runJob(job, out){
+    if (processed[job.id]) {
+      logTo(out, job.id + " giao lần nữa → đã xử lý rồi (idempotent) → bỏ qua, KHÔNG gửi email trùng.", "warn");
+      return;
+    }
+    processed[job.id] = true;
+    logTo(out, job.id + " xử lý xong: email chào mừng đã gửi cho user #7.", "ok");
+  }
+  $("#btnWork").addEventListener("click", function(){
+    var out = $("#queueOut"); out.innerHTML = "";
+    if (!queue.length) { logTo(out, "Queue trống — enqueue job trước đã.", "warn"); return; }
+    var job = queue.shift();
+    runJob(job, out);
+    if ($("#dupJob").checked) runJob(job, out);
+    renderQueue();
+    if (queue.length) logTo(out, "(còn " + queue.length + " job trong queue)", "mut");
+  });
+  renderQueue();
+
+  /* ---------- 4 · Acceptance criteria checker ---------- */
+  $("#btnAC").addEventListener("click", function(){
+    var raw = $("#acIn").value;
+    var lines = raw.split("\n").map(function(x){ return x.trim(); }).filter(function(x){ return x.length > 0; });
+    var checks = [
+      { ok: lines.length >= 3 && lines.length <= 12, label:"Số dòng 3–12 (hiện " + lines.length + ") — spec ngắn, đọc được trong 1 phút" },
+      { ok: /(lỗi|401|403|404|409|trùng|thiếu|invalid|không hợp lệ|hết hàng|quá dài)/i.test(raw), label:"Có ít nhất một tiêu chí cho case lỗi (mã lỗi/không hợp lệ)" },
+      { ok: /(user|khách|admin|người dùng|buyer)/i.test(raw), label:"Có actor rõ ràng (user/khách/admin…)" },
+      { ok: !lines.some(function(l){ return l.length > 140; }), label:"Không dòng nào dài quá 140 ký tự (dài là đang viết văn thay vì spec)" }
+    ];
+    var score = checks.filter(function(c){ return c.ok; }).length;
+    var box = $("#acResult"); box.innerHTML = "";
+    checks.forEach(function(c){
+      var d = document.createElement("div"); d.className = "crit";
+      d.innerHTML = "<span class='" + (c.ok ? "yes" : "no") + "'>" + (c.ok ? "✓" : "✗") + "</span> " + c.label;
+      box.appendChild(d);
+    });
+    var sum = document.createElement("p");
+    sum.innerHTML = "<b>Điểm: " + score + "/4.</b> " + (score === 4 ? "Đủ chuẩn spec-first của GĐ5 (g5-7) — giữ thói quen này cho mọi tính năng mới." : "Bổ sung các dòng còn ✗ rồi kiểm tra lại trước khi code.");
+    box.appendChild(sum);
+  });
+})();
+</script>
+</body>
+</html>

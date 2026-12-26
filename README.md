@@ -11,6 +11,7 @@ Mỗi web có một **tên ngắn** để dễ nhắc và phân biệt (đây l�
 | 🚀 **WebHub** | `index.html` (gốc repo) | Trang chủ tĩnh mở thẳng khi vào repo: tìm kiếm, lọc chuyên mục, ghim web hay dùng, phím `1`–`5` mở nhanh. |
 | ☕ **JavaSpring** | `web/java` | Giáo trình Java Core và Java Backend Web: Spring Boot, REST API, SQL, JPA, Security, Testing và triển khai. |
 | 🟨 **NodeAPI** | `web/backend-api(Nodejs)` | Lộ trình Backend & API bằng Node.js theo 5 giai đoạn: từ Login (Auth) tới Portal chạy thật — Shortener, Mini Shop/Flash Sale, Docker/deploy. |
+| 🧪 **NodeAPI Lab ×5** | `web/backend-api(Nodejs)/lab` | Web phụ thực hành theo từng giai đoạn của NodeAPI — Auth, Shortener, Mini Shop, Deploy, Portal: băm mật khẩu, base62, transaction, Dockerfile, cache-aside. Có link trong từng chặng của lộ trình. |
 | あ **KanjiMichi** | `web/kanjistudy` | Công cụ học Kanji theo JLPT, kèm đánh giá, viết tay và ngân hàng câu hỏi. |
 | ⚛️ **ReactHub** | `web/react-learning-hub` | Học ReactJS từ nền tảng đến thực hành, kèm quy tắc UI/UX và chuyên mục Material UI (MUI). |
 | 🗄️ **SQL Field Guide** | `web/sql-postgresql-learning-site` | Hướng dẫn SQL / PostgreSQL: schema, truy vấn, index, transaction, backup, monitoring, production readiness. |
