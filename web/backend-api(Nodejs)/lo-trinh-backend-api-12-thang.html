@@ -305,6 +305,95 @@ footer b{color:var(--mut)}
   details{open:true}
   a{color:#0645ad}
 }
+
+/* ===== v2 tương tác: sidebar tiến độ, task 3 trạng thái, focus mode, timebox khóa Copy ===== */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:2px 0 16px}
+.focus-btn{border:1px solid var(--line2,rgba(96,165,250,.35));background:var(--panel);color:var(--txt);border-radius:99px;padding:8px 16px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit}
+.focus-btn:hover{border-color:var(--acc)}
+.focus-btn[aria-pressed="true"]{background:var(--accdeep);border-color:var(--accdeep);color:#fff}
+.struggle-chip{border:1px solid rgba(251,191,36,.55);color:var(--warn);border-radius:99px;padding:6px 14px;font-size:.82rem;font-weight:700;background:rgba(251,191,36,.08)}
+.focus-msg{color:var(--acc);font-size:.85rem}
+.struggle-chip[hidden],.focus-msg[hidden]{display:none}
+body.focus-mode .hero{display:none}
+body.focus-mode .fhide{display:none!important}
+body.focus-mode details.stage>*:not(summary):not(ul.check):not(.chk-cap){display:none!important}
+body.focus-mode .task{display:none!important}
+body.focus-mode .task.next-task{display:flex!important;outline:2px solid var(--acc);outline-offset:2px}
+.side-prog{margin:18px 10px 0;border-top:1px solid var(--line);padding-top:14px}
+.side-prog .nav-lbl{margin:0 0 8px}
+.prog-overall{display:flex;align-items:center;gap:8px}
+.prog-bar{flex:1;height:9px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+.prog-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accdeep),var(--acc));border-radius:99px;transition:width .35s}
+.prog-bar.sm{height:5px}
+.prog-row{display:grid;grid-template-columns:1fr auto;gap:3px 8px;margin:9px 0 0}
+.prog-row .prog-bar{grid-column:1/-1}
+.pr-name{font-size:.8rem;color:var(--txt)}
+.pr-count{font-family:var(--mono);font-size:.72rem;color:var(--mut)}
+.prog-row.full .pr-name{color:var(--ok)}
+.prog-row.full .prog-bar>i{background:var(--ok)}
+#progOverallTxt{font-family:var(--mono);font-size:.75rem;color:var(--mut);white-space:nowrap}
+.prog-hint{font-size:.72rem;color:var(--mut);line-height:1.55;margin:8px 0 0}
+.side-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.side-actions button{flex:1;border:1px solid var(--line2,rgba(96,165,250,.35));background:rgba(96,165,250,.08);color:var(--txt);border-radius:9px;padding:8px 6px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
+.side-actions button:hover{background:rgba(37,99,235,.35)}
+.stage-sum{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;list-style:none;padding:4px 2px 12px}
+.stage-sum::-webkit-details-marker{display:none}
+.stage-sum::before{content:"▸";color:var(--acc);font-size:1.1rem;transition:transform .2s;flex:none}
+details.stage[open]>.stage-sum::before{transform:rotate(90deg)}
+.stage-sum .kicker{flex-basis:100%}
+.stage-title{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:800;line-height:1.25;color:var(--txt)}
+.stage-prog{margin-left:auto;font-family:var(--mono);font-size:.75rem;color:var(--mut);border:1px solid var(--line);padding:3px 10px;border-radius:99px;white-space:nowrap}
+.stage-prog.done{background:var(--ok);border-color:var(--ok);color:#06281a;font-weight:800}
+.lab-link{border:1px solid rgba(96,165,250,.35);background:rgba(96,165,250,.07);border-radius:12px;padding:10px 14px;font-size:.88rem;margin:0 0 14px}
+.lab-link a{color:var(--acc);font-weight:700}
+ul.check li.task{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02)}
+ul.check li.task[data-status="done"]{border-color:rgba(74,222,128,.45)}
+.status-btn{flex:none;font-size:.75rem;font-weight:800;border-radius:99px;padding:5px 12px;border:1px solid var(--line2,rgba(96,165,250,.35));background:transparent;color:var(--mut);cursor:pointer;min-width:86px;font-family:inherit}
+.status-btn:hover{border-color:var(--acc);color:var(--txt)}
+.status-btn.st-doing{background:var(--warn);border-color:var(--warn);color:#3a2a00}
+.status-btn.st-done{background:var(--ok);border-color:var(--ok);color:#06281a}
+.task-title{flex:1 1 240px;font-size:.9rem;color:#cdd9ea}
+li.task[data-status="done"] .task-title{color:var(--mut);text-decoration:line-through rgba(143,163,196,.55)}
+.check .tick{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;font-weight:700;color:var(--mut);border:1px dashed var(--line2,rgba(96,165,250,.35));border-radius:99px;padding:4px 10px;cursor:pointer}
+.check .tick input{appearance:auto;-webkit-appearance:auto;width:14px;height:14px;margin:0;border:none;background:none;accent-color:var(--acc);cursor:pointer;flex:none}
+.check .tick:has(input:checked){color:var(--ok);border-style:solid;border-color:rgba(74,222,128,.6)}
+.timer-btn,.note-btn{flex:none;background:transparent;border:1px solid var(--line2,rgba(96,165,250,.35));color:var(--txt);border-radius:9px;padding:5px 9px;cursor:pointer;font-size:.82rem;font-family:var(--mono)}
+.timer-btn:hover,.note-btn:hover{border-color:var(--acc)}
+.timer-btn.running{border-color:var(--warn);color:var(--warn);font-weight:800}
+.note-btn.has-note{border-color:var(--acc);color:var(--acc)}
+ul.check li.task-note{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:0 0 4px 14px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px}
+ul.check li.task-note[hidden]{display:none!important}
+body.focus-mode ul.check li.task-note.next-task-note{display:flex}
+.task-note label{display:flex;flex-direction:column;gap:4px;font-size:.72rem;color:var(--mut)}
+.task-note label.wide{flex:1 1 220px}
+.task-note input{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:6px 9px;font-size:.83rem;font-family:inherit;width:100%;box-sizing:border-box}
+.task-note input:focus{outline:2px solid var(--accdeep)}
+details.more{display:inline}
+details.more>summary{display:inline;cursor:pointer;color:var(--acc);font-size:.9em;font-weight:700;list-style:none;font-family:inherit}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"▸ "}
+details.more[open]>summary::before{content:"▾ "}
+.tagstrip{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+details.tagchip{border:1px solid var(--line2,rgba(96,165,250,.35));border-radius:99px;background:var(--panel)}
+details.tagchip>summary{cursor:pointer;list-style:none;padding:7px 15px;font-weight:800;font-size:.9rem;color:var(--acc)}
+details.tagchip>summary::-webkit-details-marker{display:none}
+details.tagchip>summary::after{content:" ▾";font-size:.75em;color:var(--mut)}
+details.tagchip[open]{border-radius:14px;flex:1 1 300px}
+details.tagchip[open]>summary::after{content:" ▴"}
+details.tagchip>p{margin:0;padding:2px 15px 12px;color:var(--mut);font-size:.86rem;line-height:1.6}
+.dl{opacity:.32}
+.hot{color:var(--ok);font-weight:700}
+tr.dim-row{opacity:.42}
+.tree-cap{font-size:.82rem;color:var(--mut);margin:4px 0 8px}
+.ai-reminder{border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.06);border-radius:14px;padding:14px 16px;margin:14px 0}
+.ai-reminder .nt{display:block;font-weight:800;margin-bottom:6px;color:var(--warn)}
+details.evidence-box{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);padding:12px 16px;margin:16px 0}
+details.evidence-box>summary{cursor:pointer;font-weight:800;color:var(--txt);font-size:1.02rem;list-style:none}
+details.evidence-box>summary::-webkit-details-marker{display:none}
+.prompt.locked pre{filter:blur(4px);user-select:none;pointer-events:none}
+.prompt .cp:disabled{opacity:.35;cursor:not-allowed}
+.prompt.locked::after{content:"⏱ Đang khóa — hết giờ tự vật lộn mới copy được";position:absolute;left:10px;bottom:10px;background:rgba(10,22,40,.94);border:1px solid rgba(251,191,36,.55);color:var(--warn);font-size:.75rem;font-weight:700;border-radius:8px;padding:5px 10px;z-index:3}
+@media print{.toolbar,.side-prog{display:none!important}}
 </style>
 </head>
 <body>
@@ -334,14 +423,35 @@ footer b{color:var(--mut)}
     <a href="#nguyen-tac"><span class="no">08</span>4 nguyên tắc &amp; phân vai AI</a>
   </div>
   <div class="side-note">
-    <b>Tiến độ của bạn</b> được lưu ngay trên máy này (localStorage) khi bạn đánh dấu
-    ô hoàn thành trong từng giai đoạn. Xong giai đoạn nào thì gạch giai đoạn đó —
-    mở lại trang vẫn còn.
+    <b>Tiến độ của bạn</b> lưu ngay trên máy này. Mỗi task có 3 trạng thái
+    (Chưa làm → Đang làm → Xong), tick thêm Code/Hiểu, gắn ghi chú 📝 —
+    và backup được bằng Export JSON bên dưới.
+  </div>
+  <div class="side-prog">
+    <div class="nav-lbl">Tiến độ</div>
+    <div class="prog-overall"><div class="prog-bar"><i id="progOverallFill"></i></div><span id="progOverallTxt">0/46</span></div>
+    <div class="prog-row" data-progrow="1"><span class="pr-name">GĐ1 · Auth</span><span class="pr-count" data-count="1">0/12</span><div class="prog-bar sm"><i data-fill="1"></i></div></div>
+    <div class="prog-row" data-progrow="2"><span class="pr-name">GĐ2 · Shortener</span><span class="pr-count" data-count="2">0/9</span><div class="prog-bar sm"><i data-fill="2"></i></div></div>
+    <div class="prog-row" data-progrow="3"><span class="pr-name">GĐ3 · Shop</span><span class="pr-count" data-count="3">0/9</span><div class="prog-bar sm"><i data-fill="3"></i></div></div>
+    <div class="prog-row" data-progrow="4"><span class="pr-name">GĐ4 · Deploy</span><span class="pr-count" data-count="4">0/9</span><div class="prog-bar sm"><i data-fill="4"></i></div></div>
+    <div class="prog-row" data-progrow="5"><span class="pr-name">GĐ5 · Portal</span><span class="pr-count" data-count="5">0/7</span><div class="prog-bar sm"><i data-fill="5"></i></div></div>
+    <div class="side-actions">
+      <button type="button" id="btnExport">⬇ Export JSON</button>
+      <button type="button" id="btnImport">⬆ Import JSON</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+    <p class="prog-hint">Backup tiến độ ra file <code>nodeapi-progress.json</code> — phòng xóa cache hoặc đổi máy. Import để khôi phục.</p>
   </div>
 </nav>
 
 <div class="content">
 <main class="wrap">
+
+<div class="toolbar">
+  <button type="button" class="focus-btn" id="focusToggle" aria-pressed="false">🎯 Focus Mode</button>
+  <span class="struggle-chip" id="struggleChip" hidden></span>
+  <span class="focus-msg" id="focusMsg" hidden></span>
+</div>
 
 <header class="hero">
   <span class="tagline">Bản 3 · Từ chỗ đang đứng (đang làm Login) tới web tổng hợp chạy thật</span>
@@ -388,41 +498,22 @@ footer b{color:var(--mut)}
   </div>
 
   <h3>Chốt stack mặc định ngay từ GĐ1 — đừng phân vân giữa đường</h3>
-  <p class="lead">Lộ trình này cố ý không bắt bạn chọn mọi thứ ngay ngày đầu, nhưng <strong>phân vân chọn stack</strong>
-  là tốn thời gian thật. Dưới đây là "đường mặc định" đã chốt cho người mới đi trọn 10 tuần lõi —
+  <p class="lead">Đường mặc định đã chốt cho trọn 10 tuần lõi — <strong>bấm từng tag để xem lý do</strong>.
   RA đường này nếu có lý do rõ ràng, và chỉ đổi ở GĐ5 khi tách module:</p>
-  <div class="grid2">
-    <div class="mini"><div class="mt">Runtime &amp; API</div>
-    <div class="md">Node.js bản LTS mới nhất + Express, viết JavaScript thuần ở GĐ1–2 cho nhẹ đầu.
-    TypeScript hay Fastify chỉ xét lại ở GĐ5 — đổi framework giữa chừng là đổi cả thói quen debug.</div></div>
-    <div class="mini"><div class="mt">Database</div>
-    <div class="md">PostgreSQL + Prisma ORM ngay từ GĐ1, migration từ ngày đầu. SQLite chỉ hợp để nghịch 1 buổi:
-    GĐ3 cần index, transaction và <code>EXPLAIN</code> như production thật.</div></div>
-    <div class="mini"><div class="mt">Auth mặc định</div>
-    <div class="md">Session cookie <code>HttpOnly</code> — đường mặc định cho monolith cùng một domain: thu hồi phiên dễ,
-    không phải tự quản lý token. JWT chỉ chọn khi thật sự cần khác domain / app mobile.</div></div>
-    <div class="mini"><div class="mt">Đổi stack khi nào</div>
-    <div class="md">Chỉ ở GĐ5, khi tách một module thành server riêng. Trước đó, mọi chỗ "khó chịu vì stack"
-    đều là bài học phải học, không phải lý do để đổi.</div></div>
+  <div class="tagstrip">
+    <details class="tagchip"><summary>Node LTS</summary><p>Node.js bản LTS mới nhất, viết JavaScript thuần ở GĐ1–2 cho nhẹ đầu. TypeScript hay Fastify chỉ xét lại ở GĐ5.</p></details>
+    <details class="tagchip"><summary>Express JS</summary><p>Framework mặc định. Đổi framework giữa chừng là đổi cả thói quen debug — trước GĐ5, mọi chỗ “khó chịu vì stack” đều là bài học phải học.</p></details>
+    <details class="tagchip"><summary>PostgreSQL</summary><p>PostgreSQL ngay từ GĐ1, migration từ ngày đầu: GĐ3 cần index, transaction và <code>EXPLAIN</code> như production thật. SQLite chỉ hợp để nghịch 1 buổi.</p></details>
+    <details class="tagchip"><summary>Prisma</summary><p>ORM mặc định, migration từ ngày đầu — không sửa schema bằng tay trong DB GUI rồi quên ghi lại.</p></details>
+    <details class="tagchip"><summary>Session Cookie</summary><p>Session cookie <code>HttpOnly</code> — đường mặc định cho monolith cùng một domain: thu hồi phiên dễ, không phải tự quản lý token. JWT chỉ chọn khi thật sự cần khác domain / app mobile.</p></details>
   </div>
 
-  <h3>Học trong thời kỳ AI — bằng chứng 2025–2026 và cách dùng AI để học</h3>
-  <p class="lead">AI không làm lộ trình này lỗi thời, nhưng nó đổi thứ được tuyển chọn: từ "viết được CRUD" sang
-  <strong>đọc, phán đoán, kiểm chứng và chịu trách nhiệm với code — kể cả code AI sinh ra</strong>. Cách dùng AI
-  quyết định bạn học được thật hay chỉ trông như đã học:</p>
-  <ul>
-    <li><strong><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">Thí nghiệm ngẫu nhiên của Anthropic (1/2026, 52 kỹ sư)</a>:</strong> nhóm dùng AI đạt 50% ở bài kiểm tra hiểu bài ngay sau đó, nhóm tự code đạt 67% — khoảng cách lớn nhất ở câu hỏi debug. Người đạt điểm cao nhất là nhóm "sinh code xong quay lại truy vấn để hiểu" (86%); điểm thấp nhất thuộc về kiểu "cứ lỗi lại nhờ AI debug hộ" (24%, và còn chậm nhất). Dùng AI để hỏi khái niệm và đòi giải thích kèm code thì giữ được mức học như tự code.</li>
-    <li><strong><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Nghiên cứu PNAS (Bastani et al., 6/2025, ~1.000 học sinh)</a>:</strong> ChatGPT không rào chắn giúp điểm luyện tập tăng 48% nhưng điểm thi khi không có AI lại <em>giảm</em> 17% so với nhóm không dùng; bản "gia sư" bị cấm đưa đáp án thẳng, chỉ cho gợi ý thì không bị giảm. Học sinh không tự cảm nhận được sự sụt giảm này — cảm giác "làm được" không phải thước đo học thật.</li>
-    <li><strong><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR (2025)</a>:</strong> dev kinh nghiệm dùng công cụ AI đầu-2025 chậm hơn 19% trên chính repo quen thuộc của họ, dù trước và sau khi làm vẫn tin AI giúp nhanh hơn ~20%. Bản cập nhật 2/2026 ghi rõ kết quả cũ đã lỗi thời khi công cụ tốt lên — kết luận an toàn duy nhất: <strong>đừng tin cảm giác, hãy tự đo</strong> thời gian và kết quả kiểm thử của chính mình.</li>
-    <li><strong><a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">Stanford — "Canaries in the Coal Mine?" (2025, dữ liệu lương ADP)</a>:</strong> lao động 22–25 tuổi ở các nghề phơi nhiễm AI cao giảm tương đối ~16%, riêng software dev giảm ~20% so với đỉnh cuối 2022 — chủ yếu do tuyển ít junior đi hơn, không phải sa thải; nhóm lao động kinh nghiệm không giảm. Tác động tập trung ở chỗ AI dùng để <em>thay thế</em> việc, không phải chỗ AI dùng để <em>hỗ trợ</em> việc.</li>
-  </ul>
-  <div class="note">
-    <span class="nt">5 cách dùng AI để học của lộ trình này</span>
-    ① <b>Vật lộn trước, hỏi AI sau:</b> timebox 20–30 phút, ghi ra 3 giả thuyết và những gì đã thử trước khi dán lỗi cho AI.<br>
-    ② <b>Dùng AI để hiểu, không ủy quyền:</b> hỏi khái niệm, bắt AI giải thích kèm code; code AI sinh ra phải tự giải thích lại được từng đoạn.<br>
-    ③ <b>Đo bằng kiểm tra không AI:</b> cuối mỗi chặng, tự quiz/làm lại một phần mà không mở AI — đó mới là thước đo học thật.<br>
-    ④ <b>Đo năng suất thật:</b> ghi thời gian làm và kết quả test; cảm giác "nhanh hơn nhờ AI" là thước đo không đáng tin.<br>
-    ⑤ <b>Coi output của AI là đầu vào chưa tin cậy:</b> đọc diff, chạy test, kiểm chứng package tồn tại trước khi cài.
+  <div class="ai-reminder">
+    <span class="nt">⚠️ Đừng nhờ AI debug hộ</span>
+    Theo nghiên cứu, nhờ AI debug hộ là cách học tệ nhất — bài kiểm tra hiểu bài sau đó chỉ đạt 24%, trong khi
+    nhóm “sinh code xong truy vấn để hiểu” đạt 86%. Lý do đầy đủ + 5 cách dùng AI để học nằm ở
+    <a href="#tai-sao-cam-debug-ho">mục “Tại sao cấm nhờ AI debug hộ?”</a> (phần 08); quy trình thực hành 4 bước ở ngay trên mục đó.
+    Bấm nút <b>⏱ 25p</b> cạnh từng task để khóa nút Copy prompt AI trong lúc tự vật lộn.
   </div>
 
   <h3>Bản đồ chặng đường</h3>
@@ -452,8 +543,7 @@ footer b{color:var(--mut)}
   <div class="note">
     <span class="nt">Cách dùng bản đồ này</span>
     Mỗi giai đoạn ở các phần 03–07 gồm đúng một nhịp: <b>mục tiêu → bạn tự code gì → kiến thức học đúng
-    lúc này → dùng AI lúc nào → checklist điều kiện qua màn</b>. Đánh dấu vào ô vuông khi đạt — tiến độ
-    lưu trên máy này, không gửi đi đâu cả.
+    lúc này → dùng AI lúc nào → checklist điều kiện qua màn</b>. Mỗi task bấm để xoay 3 trạng thái (Chưa làm → Đang làm → Xong), tick thêm <b>Code</b> (chạy thật) và <b>Hiểu</b> (không cần AI vẫn giải thích lại được), bấm <b>⏱ 25p</b> để tự vật lộn trong khi nút Copy prompt AI bị khóa, bấm <b>📝</b> để gắn link commit, phút làm và lỗi kẹt. Tiến độ lưu trên máy bạn — backup bằng Export JSON ở sidebar.
   </div>
 </section>
 
@@ -465,22 +555,23 @@ footer b{color:var(--mut)}
   Tới giai đoạn nào thì thêm thư mục của giai đoạn đó. Phần dùng chung (<code>shared/</code>) lúc đầu chỉ
   chứa thứ thật sự cần, tới GĐ5 mới rút nốt những chỗ đang viết lặp.</p>
 
+<p class="tree-cap">Đang ở <b>GĐ1</b> — chỉ cần quan tâm phần <span class="hot">đậm</span>; phần mờ là của chặng sau, tới đâu mới mở tới đó.</p>
 <pre><code>project/
 ├── AGENTS.md
 ├── .agents/skills/          # ui-polish, backend-review, debug-coach
 ├── client/                  # HTML/CSS (AI làm đẹp sau) + JS (bạn tự viết)
 │   ├── shared/              # api.js (wrapper fetch), common.css
-│   ├── auth/                # login.html, register.html
-│   ├── shortener/           # Web nhỏ #1
-│   └── shop/                # Web nhỏ #2
+<span class="hot">│   ├── auth/                # login.html, register.html</span>
+<span class="dl">│   ├── shortener/           # Web nhỏ #1</span>
+<span class="dl">│   └── shop/                # Web nhỏ #2</span>
 └── server/                  # 1 stack backend duy nhất, chia theo module
     ├── src/
     │   ├── shared/          # kết nối DB, auth middleware, xử lý lỗi, log
     │   └── modules/
-    │       ├── auth/
-    │       ├── shortener/
-    │       └── shop/
-    └── scripts/             # script seed user ảo, script k6 load test</code></pre>
+<span class="hot">    │       ├── auth/</span>
+<span class="dl">    │       ├── shortener/</span>
+<span class="dl">    │       └── shop/</span>
+<span class="dl">    └── scripts/             # script seed user ảo, script k6 load test</span></code></pre>
 
   <div class="tblwrap"><table>
     <thead><tr><th>Thư mục / file</th><th>Xuất hiện ở</th><th>Vai trò</th></tr></thead>
@@ -488,12 +579,12 @@ footer b{color:var(--mut)}
       <tr><td><code>server/src/modules/auth/</code></td><td>GĐ1</td><td>Register / login / logout / me, bảng <code>users</code></td></tr>
       <tr><td><code>client/shared/api.js</code> + <code>client/auth/</code></td><td>GĐ1</td><td>Wrapper <code>fetch()</code> dùng chung + form đăng nhập/đăng ký thô</td></tr>
       <tr><td><code>server/src/shared/</code> (khung đầu)</td><td>GĐ1</td><td>Kết nối DB, auth middleware, xử lý lỗi — chỉ phần Auth cần</td></tr>
-      <tr><td><code>modules/shortener/</code> + <code>client/shortener/</code></td><td>GĐ2</td><td>Web nhỏ #1: bảng <code>links</code>, redirect, đếm click</td></tr>
-      <tr><td><code>modules/shop/</code> + <code>client/shop/</code></td><td>GĐ3</td><td>Web nhỏ #2: sản phẩm, đơn hàng, transaction trừ kho</td></tr>
-      <tr><td><code>server/scripts/</code> (seed + k6)</td><td>GĐ3</td><td>Script bơm dữ liệu ảo và kịch bản load test Flash Sale</td></tr>
-      <tr><td><code>Dockerfile</code> + <code>docker-compose.yml</code> + Nginx</td><td>GĐ4</td><td>Đóng gói App + DB + Nginx phục vụ <code>client/</code>, proxy <code>/api/*</code></td></tr>
-      <tr><td><code>client/</code> — trang Portal</td><td>GĐ5</td><td>Trang chủ liệt kê mọi web nhỏ, đăng nhập một lần dùng tất cả</td></tr>
-      <tr><td><code>server/src/shared/</code> (bản đầy đủ)</td><td>GĐ5</td><td>Rút pagination, validate, format response, error class về một chỗ</td></tr>
+      <tr class="dim-row"><td><code>modules/shortener/</code> + <code>client/shortener/</code></td><td>GĐ2</td><td>Web nhỏ #1: bảng <code>links</code>, redirect, đếm click</td></tr>
+      <tr class="dim-row"><td><code>modules/shop/</code> + <code>client/shop/</code></td><td>GĐ3</td><td>Web nhỏ #2: sản phẩm, đơn hàng, transaction trừ kho</td></tr>
+      <tr class="dim-row"><td><code>server/scripts/</code> (seed + k6)</td><td>GĐ3</td><td>Script bơm dữ liệu ảo và kịch bản load test Flash Sale</td></tr>
+      <tr class="dim-row"><td><code>Dockerfile</code> + <code>docker-compose.yml</code> + Nginx</td><td>GĐ4</td><td>Đóng gói App + DB + Nginx phục vụ <code>client/</code>, proxy <code>/api/*</code></td></tr>
+      <tr class="dim-row"><td><code>client/</code> — trang Portal</td><td>GĐ5</td><td>Trang chủ liệt kê mọi web nhỏ, đăng nhập một lần dùng tất cả</td></tr>
+      <tr class="dim-row"><td><code>server/src/shared/</code> (bản đầy đủ)</td><td>GĐ5</td><td>Rút pagination, validate, format response, error class về một chỗ</td></tr>
     </tbody>
   </table></div>
 
@@ -507,8 +598,9 @@ footer b{color:var(--mut)}
 
 <!-- ================= 03 GĐ1 ================= -->
 <section class="sec" id="giai-doan-1">
-  <span class="kicker">03 · Giai đoạn 1 · Tuần 1–2 · Đang ở đây</span>
-  <h2>Khung nền &amp; Auth: tài khoản dùng chung cho mọi web nhỏ<span class="h2line"></span></h2>
+<details class="stage" data-stage="1" open>
+<summary class="stage-sum"><span class="kicker">03 · Giai đoạn 1 · Tuần 1–2 · Đang ở đây</span><span class="stage-title">Khung nền &amp; Auth: tài khoản dùng chung cho mọi web nhỏ</span><span class="stage-prog" data-stageprog="1">–</span></summary>
+  <p class="lab-link">🧪 <b>Lab của chặng:</b> <a href="lab/gd1-auth.html">Lab GĐ1 · Auth</a> — băm mật khẩu với salt, đoán response register/login, mô phỏng session cookie. Học bằng tay trên lab này trước, rồi quay lại checklist bên dưới để gạch trạng thái.</p>
   <p class="lead"><strong>Mục tiêu:</strong> có hệ thống tài khoản dùng chung cho mọi web nhỏ sau này, chạy thật
   với database. Đây là giai đoạn bạn đang đứng — xong 4 API ở đây là qua màn, chưa xong thì chưa đụng GĐ2.</p>
 
@@ -544,7 +636,7 @@ footer b{color:var(--mut)}
   <h3>Kiến thức học đúng lúc này</h3>
   <ul>
     <li><strong>HTTP cơ bản:</strong> status code <code>200 / 201 / 400 / 401 / 403 / 409 / 500</code>, Cookie (<code>HttpOnly</code>, <code>SameSite</code>), CORS.</li>
-    <li><strong>Chống brute-force <code>/login</code> từ sớm:</strong> giới hạn số lần thử sai (rate limit đơn giản bằng bộ nhớ/DB). Bản Redis đầy đủ để GĐ3 tùy chọn — nhưng form login không được bị dò mật khẩu không giới hạn ngay từ GĐ1.</li>
+    <li><strong>Chống brute-force <code>/login</code> từ sớm:</strong> giới hạn số lần thử sai (rate limit đơn giản bằng bộ nhớ/DB). <details class="more"><summary>Chi tiết</summary>Bản Redis đầy đủ để GĐ3 tùy chọn — nhưng form login không được bị dò mật khẩu không giới hạn ngay từ GĐ1.</details></li>
     <li>Hash mật khẩu bằng <code>bcrypt</code> hoặc <code>argon2</code> — không bao giờ lưu mật khẩu thô.</li>
     <li>SQL cơ bản + <strong>parameterized query</strong> (chống SQL Injection).</li>
     <li>Dùng <code>.env</code> và <code>.gitignore</code> để không đẩy secret lên GitHub.</li>
@@ -565,11 +657,11 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
   </div>
   <h3>Thói quen nghề của chặng</h3>
   <ul>
-    <li><strong>Linter &amp; formatter ngay từ đầu:</strong> ESLint bắt lỗi logic/style (biến khai báo không dùng), Prettier ép format thống nhất (thụt lề 2 spaces...). Cấu hình riêng cho môi trường browser (<code>client/</code>) và Node (<code>server/</code>); kèm <code>.editorconfig</code>. Cài: <code>npm init @eslint/config@latest</code> và <code>npm install --save-dev --save-exact prettier</code>.</li>
-    <li><strong>Git hygiene:</strong> <code>.gitignore</code> chặn tuyệt đối <code>.env</code>, <code>node_modules/</code>, log file, thư mục upload rác. Viết commit theo Conventional Commits — <code>feat(auth): implement register api with password hashing</code>, <code>fix(auth): return 409 when email already exists</code> — thay vì "update", "fix bug".</li>
-    <li><strong>Secrets &amp; config:</strong> không hard-code chuỗi kết nối DB, JWT secret, port vào code. Tạo <code>.env.example</code> (chỉ tên biến, giá trị trống) để người clone biết cần điền gì. Thêm <strong>config validation lúc khởi động (fail-fast)</strong>: thiếu biến quan trọng như <code>DATABASE_URL</code> thì dừng server ngay với thông báo rõ ràng, không để chạy dở rồi sập âm thầm.</li>
-    <li><strong>Lưu bộ request test API</strong> bằng Bruno hoặc Postman ngay từ GĐ1 — test lại bằng vài click thay vì bấm form tay mỗi lần.</li>
-    <li><strong>Kiểm chứng package AI gợi ý trước khi cài:</strong> kiểm tra tên package có thật trên registry, ngày đăng ký, maintainer và lượt tải. Nghiên cứu tại USENIX Security 2025 (576.000 mẫu code) thấy gần 20% tên package AI gợi ý không tồn tại (mẫu đầu 2024; mô hình mới thấp hơn nhưng chưa bằng 0) — và kẻ tấn công đã đăng ký trước những tên bịa đó để cài mã độc ("slopsquatting"). Tuyệt đối không dán <code>.env</code>/secret lên AI công cộng.</li>
+    <li><strong>Linter &amp; formatter ngay từ đầu:</strong> ESLint bắt lỗi logic/style (biến khai báo không dùng), Prettier ép format thống nhất (thụt lề 2 spaces...). <details class="more"><summary>Chi tiết</summary>Cấu hình riêng cho môi trường browser (<code>client/</code>) và Node (<code>server/</code>); kèm <code>.editorconfig</code>. Cài: <code>npm init @eslint/config@latest</code> và <code>npm install --save-dev --save-exact prettier</code>.</details></li>
+    <li><strong>Git hygiene:</strong> <code>.gitignore</code> chặn tuyệt đối <code>.env</code>, <code>node_modules/</code>, log file, thư mục upload rác. <details class="more"><summary>Chi tiết</summary>Viết commit theo Conventional Commits — <code>feat(auth): implement register api with password hashing</code>, <code>fix(auth): return 409 when email already exists</code> — thay vì "update", "fix bug".</details></li>
+    <li><strong>Secrets &amp; config:</strong> không hard-code chuỗi kết nối DB, JWT secret, port vào code. <details class="more"><summary>Chi tiết</summary>Tạo <code>.env.example</code> (chỉ tên biến, giá trị trống) để người clone biết cần điền gì. Thêm <strong>config validation lúc khởi động (fail-fast)</strong>: thiếu biến quan trọng như <code>DATABASE_URL</code> thì dừng server ngay với thông báo rõ ràng, không để chạy dở rồi sập âm thầm.</details></li>
+    <li><strong>Lưu bộ request test API</strong> bằng Bruno hoặc Postman ngay từ GĐ1 — <details class="more"><summary>Chi tiết</summary>test lại bằng vài click thay vì bấm form tay mỗi lần.</details></li>
+    <li><strong>Kiểm chứng package AI gợi ý trước khi cài:</strong> kiểm tra tên package có thật trên registry, ngày đăng ký, maintainer và lượt tải. <details class="more"><summary>Chi tiết</summary>Nghiên cứu tại USENIX Security 2025 (576.000 mẫu code) thấy gần 20% tên package AI gợi ý không tồn tại (mẫu đầu 2024; mô hình mới thấp hơn nhưng chưa bằng 0) — và kẻ tấn công đã đăng ký trước những tên bịa đó để cài mã độc ("slopsquatting"). Tuyệt đối không dán <code>.env</code>/secret lên AI công cộng.</details></li>
     <li><strong>Dùng AI theo quy trình 4 bước Thử → Hỏi để hiểu → Tự viết lại → Kiểm tra không AI</strong> (chi tiết ở phần 08) ngay từ giai đoạn đầu: AI chỉ được hỏi khái niệm và phản biện, mọi logic auth tự viết. Quy tắc vàng: dòng code nào không giải thích được bằng lời thường thì chưa được coi là code của mình.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
@@ -590,26 +682,40 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
-    <li><input type="checkbox" id="g1-1" data-check="g1-1"><label for="g1-1">Đăng ký trùng email trả <code>409</code>, không văng lỗi 500 ra ngoài</label></li>
-    <li><input type="checkbox" id="g1-2" data-check="g1-2"><label for="g1-2">DB lưu mật khẩu đã hash; API không bao giờ trả <code>password_hash</code> ra ngoài</label></li>
-    <li><input type="checkbox" id="g1-3" data-check="g1-3"><label for="g1-3">Chưa login hoặc đã logout mà gọi <code>/api/auth/me</code> đều trả <code>401</code></label></li>
-    <li><input type="checkbox" id="g1-4" data-check="g1-4"><label for="g1-4">Đẩy được lên GitHub mà không lộ <code>.env</code></label></li>
-    <li><input type="checkbox" id="g1-5" data-check="g1-5"><label for="g1-5">Xóa DB trống dựng lại được chỉ bằng cách chạy lại toàn bộ migration</label></li>
-    <li><input type="checkbox" id="g1-6" data-check="g1-6"><label for="g1-6">Mọi API đều trả <code>success</code> true/false kèm <code>data</code> hoặc <code>error { code, message }</code>, client hiện đúng <code>message</code></label></li>
-    <li><input type="checkbox" id="g1-7" data-check="g1-7"><label for="g1-7">ESLint + Prettier chạy sạch và commit không chứa code sai format</label></li>
-    <li><input type="checkbox" id="g1-8" data-check="g1-8"><label for="g1-8">Có <code>.env.example</code> đủ các biến; server dừng ngay (fail-fast) nếu thiếu <code>DATABASE_URL</code></label></li>
-    <li><input type="checkbox" id="g1-9" data-check="g1-9"><label for="g1-9">Email được trim + chuyển chữ thường: đăng ký bằng <code>A@x.com&nbsp;</code> rồi login bằng <code>a@x.com</code> vẫn vào được</label></li>
-    <li><input type="checkbox" id="g1-10" data-check="g1-10"><label for="g1-10">Login sai chỉ báo chung "Sai email hoặc mật khẩu"; logout vô hiệu phiên ở server (cookie/token cũ gọi lại <code>/me</code> bị <code>401</code>)</label></li>
-    <li><input type="checkbox" id="g1-11" data-check="g1-11"><label for="g1-11">Đã tự làm lại một luồng nhỏ không dùng AI và giải thích được từng đoạn code của chính mình (tự quiz không AI trước khi qua màn)</label></li>
-    <li><input type="checkbox" id="g1-12" data-check="g1-12"><label for="g1-12">Đã áp dụng quy trình 4 bước với AI cho ít nhất một tính năng và tự viết lại được từ bộ nhớ (không copy-paste mù)</label></li>
+    <li class="task" data-id="g1-1" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-1" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đăng ký trùng email trả <code>409</code>, không văng lỗi 500 ra ngoài</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g1-1"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-1"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-1" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-1" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-1" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-2" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-2" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">DB lưu mật khẩu đã hash; API không bao giờ trả <code>password_hash</code> ra ngoài</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g1-2"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-2"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-2" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-2" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-2" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-3" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-3" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Chưa login hoặc đã logout mà gọi <code>/api/auth/me</code> đều trả <code>401</code></span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g1-3"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-3"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-3" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-3" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-3" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-4" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-4" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đẩy được lên GitHub mà không lộ <code>.env</code></span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-4"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-4" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-4" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-4" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-5" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-5" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Xóa DB trống dựng lại được chỉ bằng cách chạy lại toàn bộ migration</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g1-5"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-5"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-5" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-5" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-5" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-6" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-6" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Mọi API đều trả <code>success</code> true/false kèm <code>data</code> hoặc <code>error { code, message }</code>, client hiện đúng <code>message</code></span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g1-6"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-6"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-6" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-6" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-6" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-7" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-7" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">ESLint + Prettier chạy sạch và commit không chứa code sai format</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-7"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-7" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-7" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-7" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-8" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-8" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Có <code>.env.example</code> đủ các biến; server dừng ngay (fail-fast) nếu thiếu <code>DATABASE_URL</code></span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-8"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-8" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-8" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-8" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-9" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-9" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Email được trim + chuyển chữ thường: đăng ký bằng <code>A@x.com&nbsp;</code> rồi login bằng <code>a@x.com</code> vẫn vào được</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-9"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-9" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-9" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-9" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-10" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-10" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Login sai chỉ báo chung "Sai email hoặc mật khẩu"; logout vô hiệu phiên ở server (cookie/token cũ gọi lại <code>/me</code> bị <code>401</code>)</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g1-10"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-10"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-10" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-10" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-10" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-11" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-11" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã tự làm lại một luồng nhỏ không dùng AI và giải thích được từng đoạn code của chính mình (tự quiz không AI trước khi qua màn)</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-11"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-11" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-11" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-11" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g1-12" data-stage="1" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g1-12" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã áp dụng quy trình 4 bước với AI cho ít nhất một tính năng và tự viết lại được từ bộ nhớ (không copy-paste mù)</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g1-12"> Hiểu</label><button type="button" class="timer-btn" data-timer="g1-12" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g1-12" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g1-12" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g1">đặt lại giai đoạn này</button></p>
+</details>
 </section>
 
 <!-- ================= 04 GĐ2 ================= -->
 <section class="sec" id="giai-doan-2">
-  <span class="kicker">04 · Giai đoạn 2 · Tuần 3–4</span>
-  <h2>Web nhỏ #1 · URL Shortener: thông cả vòng đời đầu tiên<span class="h2line"></span></h2>
+<details class="stage" data-stage="2">
+<summary class="stage-sum"><span class="kicker">04 · Giai đoạn 2 · Tuần 3–4</span><span class="stage-title">Web nhỏ #1 · URL Shortener: thông cả vòng đời đầu tiên</span><span class="stage-prog" data-stageprog="2">–</span></summary>
+  <p class="lab-link">🧪 <b>Lab của chặng:</b> <a href="lab/gd2-shortener.html">Lab GĐ2 · Shortener</a> — base62, validate URL chỉ http/https, redirect 302 và đếm click nguyên tử. Học bằng tay trên lab này trước, rồi quay lại checklist bên dưới để gạch trạng thái.</p>
   <p class="lead"><strong>Mục tiêu:</strong> làm xong một web gọn nhẹ để thử toàn bộ khung chung — Auth + DB +
   phân quyền + AI vibe UI. Gợi ý tốt nhất là URL Shortener kiểu Bitly (hoặc Ghi chú / Bookmark cá nhân);
   trang này đi theo phương án Shortener.</p>
@@ -636,7 +742,7 @@ Trả danh sách lỗi theo mức nghiêm trọng kèm vị trí file:dòng và 
   <ul>
     <li>Khóa ngoại (Foreign Key), quan hệ 1–nhiều giữa <code>users</code> và <code>links</code>.</li>
     <li><strong>Authorization — phân quyền sở hữu:</strong> phân biệt <code>401</code> (chưa đăng nhập) và <code>403</code> (đã đăng nhập nhưng đụng vào đồ của người khác).</li>
-    <li>Phân trang bằng <code>LIMIT/OFFSET</code>; validate input phía server (URL có hợp lệ không).</li>
+    <li>Phân trang bằng <code>LIMIT/OFFSET</code>; <details class="more"><summary>Chi tiết</summary>validate input phía server (URL có hợp lệ không).</details></li>
     <li>HTTP Redirect: <code>301</code> vs <code>302</code> — vì sao <code>/r/:code</code> phải dùng <code>302</code>.</li>
     <li>Sinh <code>code</code> ngẫu nhiên có thể trùng với link cũ: bắt lỗi vi phạm UNIQUE rồi sinh lại (retry 2–3 lần) thay vì trả <code>500</code> cho người dùng.</li>
   </ul>
@@ -656,12 +762,12 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
   </div>
   <h3>Thói quen nghề của chặng</h3>
   <ul>
-    <li><strong>Kiến trúc tách lớp ngay từ đầu</strong> — không nhồi toàn bộ code vào file route. Tối thiểu 3 lớp: <strong>Controller/Handler</strong> (chỉ đọc <code>req</code>, gọi Service, trả <code>res</code> đúng status code) → <strong>Service</strong> (toàn bộ business logic: kiểm tra trùng, sinh mã, cộng click) → <strong>Repository/Model</strong> (chỉ lo SQL/ORM xuống DB).</li>
-    <li><strong>Migration đánh số thứ tự</strong> (<code>001_create_users.sql</code>, <code>002_create_links.sql</code>...): tuyệt đối không tạo bảng bằng tay trong GUI như DBeaver/pgAdmin — đồng đội hoặc server deploy chỉ cần gõ một lệnh là dựng lại DB y hệt máy bạn.</li>
+    <li><strong>Kiến trúc tách lớp ngay từ đầu</strong> — không nhồi toàn bộ code vào file route. <details class="more"><summary>Chi tiết</summary>Tối thiểu 3 lớp: <strong>Controller/Handler</strong> (chỉ đọc <code>req</code>, gọi Service, trả <code>res</code> đúng status code) → <strong>Service</strong> (toàn bộ business logic: kiểm tra trùng, sinh mã, cộng click) → <strong>Repository/Model</strong> (chỉ lo SQL/ORM xuống DB).</details></li>
+    <li><strong>Migration đánh số thứ tự</strong> (<code>001_create_users.sql</code>, <code>002_create_links.sql</code>...): tuyệt đối không tạo bảng bằng tay trong GUI như DBeaver/pgAdmin — <details class="more"><summary>Chi tiết</summary>đồng đội hoặc server deploy chỉ cần gõ một lệnh là dựng lại DB y hệt máy bạn.</details></li>
     <li><strong>Error handler tập trung từ GĐ2:</strong> một middleware bắt lỗi ở cuối chuỗi route hứng mọi <code>next(err)</code> để format lỗi + ghi log một chỗ; không để HTML stack-trace văng ra client.</li>
-    <li><strong>Validate bằng schema</strong> (Zod, Joi...): chặn dữ liệu rác ngay từ cửa — URL đúng định dạng không, chuỗi có quá dài không — thay vì viết hàng chục câu <code>if</code> thủ công.</li>
-    <li><strong>Husky + lint-staged:</strong> tự chạy lint/format trước mỗi commit. Làm việc trên branch, tự đọc diff (hoặc mở Pull Request) trước khi merge.</li>
-    <li><strong>Verification-first ở quy mô nhỏ:</strong> mỗi tính năng phải có kiểm chứng chạy lại được ngay — bộ request Bruno kèm assert kết quả, hoặc smoke test tự động cho luồng chính (đăng ký → tạo link → redirect). Đừng đợi tới GĐ3 mới viết bài kiểm thử tự động đầu tiên.</li>
+    <li><strong>Validate bằng schema</strong> (Zod, Joi...): chặn dữ liệu rác ngay từ cửa — <details class="more"><summary>Chi tiết</summary>URL đúng định dạng không, chuỗi có quá dài không — thay vì viết hàng chục câu <code>if</code> thủ công.</details></li>
+    <li><strong>Husky + lint-staged:</strong> tự chạy lint/format trước mỗi commit. <details class="more"><summary>Chi tiết</summary>Làm việc trên branch, tự đọc diff (hoặc mở Pull Request) trước khi merge.</details></li>
+    <li><strong>Verification-first ở quy mô nhỏ:</strong> mỗi tính năng phải có kiểm chứng chạy lại được ngay — <details class="more"><summary>Chi tiết</summary>bộ request Bruno kèm assert kết quả, hoặc smoke test tự động cho luồng chính (đăng ký → tạo link → redirect). Đừng đợi tới GĐ3 mới viết bài kiểm thử tự động đầu tiên.</details></li>
     <li><strong>Code AI viết hộ chỉ được đóng vai "mẫu đã giải" (worked example) rồi phải tự làm lại:</strong> đọc từng dòng và tự giải thích vì sao bước đó làm vậy, đóng AI viết lại từ đầu, rồi làm thêm một biến thể nhỏ (đổi yêu cầu). Đây là cơ chế "fading" trong nghiên cứu học tập: mẫu sẵn mờ dần thành bài tự làm, kèm tự giải thích, giúp chuyển giao sang bài mới tốt hơn hẳn đọc mẫu thụ động.</li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
@@ -674,23 +780,34 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
-    <li><input type="checkbox" id="g2-1" data-check="g2-1"><label for="g2-1">Tự test bằng 2 tài khoản A và B: A cố gọi API xóa link của B bị chặn (<code>403</code> hoặc <code>404</code>)</label></li>
-    <li><input type="checkbox" id="g2-2" data-check="g2-2"><label for="g2-2">Code Web #1 nằm gọn trong <code>server/src/modules/shortener/</code></label></li>
-    <li><input type="checkbox" id="g2-3" data-check="g2-3"><label for="g2-3">Sau khi AI làm đẹp HTML/CSS, mọi chức năng JS vẫn chạy không lỗi</label></li>
-    <li><input type="checkbox" id="g2-4" data-check="g2-4"><label for="g2-4">Bấm thử link vừa tạo: bị chuyển hướng <code>302</code> tới URL gốc và <code>click_count</code> tăng đúng 1</label></li>
-    <li><input type="checkbox" id="g2-5" data-check="g2-5"><label for="g2-5">Code tách 3 lớp Controller → Service → Repository; file route mỏng, không chứa nghiệp vụ</label></li>
-    <li><input type="checkbox" id="g2-6" data-check="g2-6"><label for="g2-6">Chỉ nhận URL <code>http</code>/<code>https</code>; click đếm bằng cộng ngay trong SQL; dữ liệu user hiển thị bằng <code>textContent</code></label></li>
-    <li><input type="checkbox" id="g2-7" data-check="g2-7"><label for="g2-7">Husky/lint-staged chạy trước commit; đã tự đọc diff hoặc mở PR trước khi merge</label></li>
-    <li><input type="checkbox" id="g2-8" data-check="g2-8"><label for="g2-8">Mỗi tính năng đều có kiểm chứng chạy lại được (request kèm assert hoặc smoke test) trước khi coi là xong</label></li>
-    <li><input type="checkbox" id="g2-9" data-check="g2-9"><label for="g2-9">Đã tự viết lại một tính năng nhỏ sau khi đóng AI (rewrite-from-memory) và làm thêm một biến thể đổi yêu cầu, không nhìn lại code mẫu</label></li>
+    <li class="task" data-id="g2-1" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-1" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Tự test bằng 2 tài khoản A và B: A cố gọi API xóa link của B bị chặn (<code>403</code> hoặc <code>404</code>)</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g2-1"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-1"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-1" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-1" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-1" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-2" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-2" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Code Web #1 nằm gọn trong <code>server/src/modules/shortener/</code></span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-2"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-2" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-2" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-2" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-3" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-3" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Sau khi AI làm đẹp HTML/CSS, mọi chức năng JS vẫn chạy không lỗi</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-3"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-3" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-3" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-3" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-4" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-4" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Bấm thử link vừa tạo: bị chuyển hướng <code>302</code> tới URL gốc và <code>click_count</code> tăng đúng 1</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g2-4"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-4"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-4" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-4" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-4" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-5" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-5" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Code tách 3 lớp Controller → Service → Repository; file route mỏng, không chứa nghiệp vụ</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-5"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-5" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-5" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-5" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-6" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-6" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Chỉ nhận URL <code>http</code>/<code>https</code>; click đếm bằng cộng ngay trong SQL; dữ liệu user hiển thị bằng <code>textContent</code></span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g2-6"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-6"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-6" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-6" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-6" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-7" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-7" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Husky/lint-staged chạy trước commit; đã tự đọc diff hoặc mở PR trước khi merge</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-7"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-7" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-7" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-7" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-8" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-8" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Mỗi tính năng đều có kiểm chứng chạy lại được (request kèm assert hoặc smoke test) trước khi coi là xong</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g2-8"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-8"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-8" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-8" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-8" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g2-9" data-stage="2" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g2-9" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã tự viết lại một tính năng nhỏ sau khi đóng AI (rewrite-from-memory) và làm thêm một biến thể đổi yêu cầu, không nhìn lại code mẫu</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g2-9"> Hiểu</label><button type="button" class="timer-btn" data-timer="g2-9" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g2-9" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g2-9" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g2">đặt lại giai đoạn này</button></p>
+</details>
 </section>
 
 <!-- ================= 05 GĐ3 ================= -->
 <section class="sec" id="giai-doan-3">
-  <span class="kicker">05 · Giai đoạn 3 · Tuần 5–8</span>
-  <h2>Web nhỏ #2 · Mini Shop &amp; Flash Sale: đụng bài toán backend thật<span class="h2line"></span></h2>
+<details class="stage" data-stage="3">
+<summary class="stage-sum"><span class="kicker">05 · Giai đoạn 3 · Tuần 5–8</span><span class="stage-title">Web nhỏ #2 · Mini Shop &amp; Flash Sale: đụng bài toán backend thật</span><span class="stage-prog" data-stageprog="3">–</span></summary>
+  <p class="lab-link">🧪 <b>Lab của chặng:</b> <a href="lab/gd3-shop.html">Lab GĐ3 · Mini Shop</a> — transaction trừ kho có rollback, idempotency chống đặt trùng, state machine đơn hàng. Học bằng tay trên lab này trước, rồi quay lại checklist bên dưới để gạch trạng thái.</p>
   <p class="lead"><strong>Mục tiêu:</strong> chạm vào những thứ phân biệt “thợ CRUD” với backend dev —
   transaction, index, race condition, load test. Gợi ý kinh điển: Mini Shop / Flash Sale kiểu Shopee
   (hoặc Đặt vé sự kiện). Giai đoạn này có hai chặng: làm nghiệp vụ cho đúng, rồi làm vỡ hệ thống bằng
@@ -734,7 +851,7 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
     <li><strong>Integration test chạy trên DB test riêng</strong>, tách hẳn với DB dev — test không được làm bẩn dữ liệu đang dùng.</li>
     <li><strong>Sửa bug nào thì thêm test cho bug đó:</strong> mỗi bug đã sửa phải có một regression test đi kèm, để nó không quay lại ở lần refactor sau.</li>
     <li><strong>CI bằng GitHub Actions từ chặng này:</strong> mỗi lần push tự chạy lint + integration test. GĐ4 sẽ siết thành pipeline cấm merge khi đỏ.</li>
-    <li><strong>Review code AI như review một PR:</strong> mọi code do AI sinh đều phải đọc diff, chạy test và soi bảo mật trước khi tính là xong. Phân tích 470 PR thật của CodeRabbit (12/2025): PR có đồng tác giả AI chứa khoảng 1.7x số vấn đề, lỗi logic tăng 75%, lỗi bảo mật cao hơn hẳn so với PR của người viết.</li>
+    <li><strong>Review code AI như review một PR:</strong> mọi code do AI sinh đều phải đọc diff, chạy test và soi bảo mật trước khi tính là xong. <details class="more"><summary>Chi tiết</summary>Phân tích 470 PR thật của CodeRabbit (12/2025): PR có đồng tác giả AI chứa khoảng 1.7x số vấn đề, lỗi logic tăng 75%, lỗi bảo mật cao hơn hẳn so với PR của người viết.</details></li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -749,23 +866,34 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
-    <li><input type="checkbox" id="g3-1" data-check="g3-1"><label for="g3-1">Đặt hàng bấm 2 lần liên tiếp chỉ tạo 1 đơn (idempotency chạy đúng)</label></li>
-    <li><input type="checkbox" id="g3-2" data-check="g3-2"><label for="g3-2">Có số liệu thật trước/sau khi thêm Index và kết quả bắn k6 Flash Sale lần 1 (bán lố) lẫn lần 2 (đúng 10 đơn, 490×<code>409</code>, kho = 0)</label></li>
-    <li><input type="checkbox" id="g3-3" data-check="g3-3"><label for="g3-3">Integration test cho auth, phân quyền và đặt hàng hết kho đều xanh</label></li>
-    <li><input type="checkbox" id="g3-4" data-check="g3-4"><label for="g3-4">Trong <code>README.md</code> của project, viết ngắn gọn: đã làm vỡ chỗ nào và sửa ra sao</label></li>
-    <li><input type="checkbox" id="g3-5" data-check="g3-5"><label for="g3-5">Đã vẽ state machine của đơn trước khi code; hủy đơn hoàn kho đúng một lần kể cả hủy 2 lần liên tiếp</label></li>
-    <li><input type="checkbox" id="g3-6" data-check="g3-6"><label for="g3-6">Tiền không dùng <code>float</code>; server tự tính tổng tiền (thử sửa giá client gửi lên vẫn bị tính lại đúng)</label></li>
-    <li><input type="checkbox" id="g3-7" data-check="g3-7"><label for="g3-7">Integration test chạy trên DB test riêng; mỗi bug đã sửa đều có regression test đi kèm</label></li>
-    <li><input type="checkbox" id="g3-8" data-check="g3-8"><label for="g3-8">Đã ghi ngưỡng RPS và p95 latency mục tiêu trước khi bắn k6 lần đầu</label></li>
-    <li><input type="checkbox" id="g3-9" data-check="g3-9"><label for="g3-9">Đã đọc và nhận xét một PR hoặc codebase lạ (chỉ đọc, không sửa) — ghi lại 3 rủi ro tìm thấy</label></li>
+    <li class="task" data-id="g3-1" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-1" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đặt hàng bấm 2 lần liên tiếp chỉ tạo 1 đơn (idempotency chạy đúng)</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g3-1"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-1"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-1" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-1" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-1" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-2" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-2" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Có số liệu thật trước/sau khi thêm Index và kết quả bắn k6 Flash Sale lần 1 (bán lố) lẫn lần 2 (đúng 10 đơn, 490×<code>409</code>, kho = 0)</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-2"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-2" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-2" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-2" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-3" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-3" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Integration test cho auth, phân quyền và đặt hàng hết kho đều xanh</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g3-3"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-3"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-3" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-3" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-3" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-4" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-4" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Trong <code>README.md</code> của project, viết ngắn gọn: đã làm vỡ chỗ nào và sửa ra sao</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-4"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-4" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-4" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-4" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-5" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-5" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã vẽ state machine của đơn trước khi code; hủy đơn hoàn kho đúng một lần kể cả hủy 2 lần liên tiếp</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g3-5"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-5"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-5" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-5" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-5" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-6" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-6" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Tiền không dùng <code>float</code>; server tự tính tổng tiền (thử sửa giá client gửi lên vẫn bị tính lại đúng)</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g3-6"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-6"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-6" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-6" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-6" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-7" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-7" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Integration test chạy trên DB test riêng; mỗi bug đã sửa đều có regression test đi kèm</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-7"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-7" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-7" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-7" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-8" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-8" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã ghi ngưỡng RPS và p95 latency mục tiêu trước khi bắn k6 lần đầu</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-8"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-8" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-8" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-8" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g3-9" data-stage="3" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g3-9" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã đọc và nhận xét một PR hoặc codebase lạ (chỉ đọc, không sửa) — ghi lại 3 rủi ro tìm thấy</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g3-9"> Hiểu</label><button type="button" class="timer-btn" data-timer="g3-9" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g3-9" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g3-9" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g3">đặt lại giai đoạn này</button></p>
+</details>
 </section>
 
 <!-- ================= 06 GĐ4 ================= -->
 <section class="sec" id="giai-doan-4">
-  <span class="kicker">06 · Giai đoạn 4 · Tuần 9–10</span>
-  <h2>Đóng gói &amp; đưa lên server thật<span class="h2line"></span></h2>
+<details class="stage" data-stage="4">
+<summary class="stage-sum"><span class="kicker">06 · Giai đoạn 4 · Tuần 9–10</span><span class="stage-title">Đóng gói &amp; đưa lên server thật</span><span class="stage-prog" data-stageprog="4">–</span></summary>
+  <p class="lab-link">🧪 <b>Lab của chặng:</b> <a href="lab/gd4-deploy.html">Lab GĐ4 · Deploy</a> — đọc từng dòng Dockerfile, /health 200/503, checklist env/secrets, diễn tập rollback. Học bằng tay trên lab này trước, rồi quay lại checklist bên dưới để gạch trạng thái.</p>
   <p class="lead"><strong>Mục tiêu:</strong> người khác vào bằng link thật trên mạng được — đăng ký, tạo link
   rút gọn, đặt hàng chạy trên điện thoại thật. Không còn cảnh “chạy trên máy tao”.</p>
 
@@ -792,10 +920,10 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
   <h3>Thói quen nghề của chặng — chuẩn production</h3>
   <ul>
     <li><strong>Structured logging:</strong> bỏ hẳn <code>console.log</code>, dùng logger chuyên nghiệp (Pino/Winston) xuất <strong>JSON</strong> gồm <code>timestamp</code>, <code>level</code> (info/warn/error), <code>message</code>, <code>requestId</code>, <code>userId</code>, <code>executionTime</code>. Cấu hình tự động <strong>masking</strong> các trường nhạy cảm (<code>password</code>, <code>token</code>, số thẻ...) nếu chúng lỡ xuất hiện trong request body.</li>
-    <li><strong>Docker chuẩn chỉnh:</strong> <code>Dockerfile</code> dùng <strong>multi-stage build</strong> để image cuối nhẹ nhất có thể và không chứa mã nguồn thừa; chạy app bằng user không phải root (<code>USER node</code>); có file <code>.dockerignore</code> loại trừ <code>node_modules</code>, <code>.git</code>, file test.</li>
+    <li><strong>Docker chuẩn chỉnh:</strong> <code>Dockerfile</code> dùng <strong>multi-stage build</strong> để image cuối nhẹ nhất có thể và không chứa mã nguồn thừa; <details class="more"><summary>Chi tiết</summary>chạy app bằng user không phải root (<code>USER node</code>); có file <code>.dockerignore</code> loại trừ <code>node_modules</code>, <code>.git</code>, file test.</details></li>
     <li><strong>CI/CD cơ bản bằng GitHub Actions:</strong> mỗi push hoặc Pull Request, GitHub tự chạy lint → integration test; đỏ thì <strong>báo đỏ và cấm merge</strong>.</li>
-    <li><strong>Tách cấu hình dev/production</strong> rõ ràng; không nhét secret vào Docker image — secret chỉ truyền qua biến môi trường lúc chạy.</li>
-    <li><strong>Hồ sơ minh chứng kiểu mới:</strong> README/demo có một case-study thật — chỗ nào AI (hoặc chính mình) sinh sai, phát hiện bằng cách nào, sửa và kiểm chứng ra sao. Khảo sát BairesDev (6/2026, 1.569 dev): senior xếp tư duy phản biện và kinh nghiệm dự án thật lên trên sự trôi chảy công cụ AI; kinh nghiệm dự án thật được 70% senior coi là dấu hiệu sẵn sàng đi làm mạnh nhất; chỉ 16% senior tin rằng junior hiểu hết code AI nộp lên.</li>
+    <li><strong>Tách cấu hình dev/production</strong> rõ ràng; <details class="more"><summary>Chi tiết</summary>không nhét secret vào Docker image — secret chỉ truyền qua biến môi trường lúc chạy.</details></li>
+    <li><strong>Hồ sơ minh chứng kiểu mới:</strong> README/demo có một case-study thật — chỗ nào AI (hoặc chính mình) sinh sai, phát hiện bằng cách nào, sửa và kiểm chứng ra sao. <details class="more"><summary>Chi tiết</summary>Khảo sát BairesDev (6/2026, 1.569 dev): senior xếp tư duy phản biện và kinh nghiệm dự án thật lên trên sự trôi chảy công cụ AI; kinh nghiệm dự án thật được 70% senior coi là dấu hiệu sẵn sàng đi làm mạnh nhất; chỉ 16% senior tin rằng junior hiểu hết code AI nộp lên.</details></li>
   </ul>
   <h3>Nghiệp vụ dễ sót — kiểm tra trước khi qua màn</h3>
   <ul>
@@ -807,23 +935,34 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
 
   <h3>Điều kiện qua màn — gạch khi đạt</h3>
   <ul class="check">
-    <li><input type="checkbox" id="g4-1" data-check="g4-1"><label for="g4-1">Mở điện thoại vào web thật: đăng ký được, tạo link rút gọn được, đặt hàng chạy mượt</label></li>
-    <li><input type="checkbox" id="g4-2" data-check="g4-2"><label for="g4-2">Máy khác clone repo về, gõ một lệnh <code>docker compose up</code> là chạy được</label></li>
-    <li><input type="checkbox" id="g4-3" data-check="g4-3"><label for="g4-3"><code>GET /health</code> trả <code>200</code> khi app + DB sống và báo rõ khi một trong hai chết</label></li>
-    <li><input type="checkbox" id="g4-4" data-check="g4-4"><label for="g4-4">Thử restore bản backup vào một DB trống và chạy thử được — backup chưa từng restore thành công thì coi như chưa có backup</label></li>
-    <li><input type="checkbox" id="g4-5" data-check="g4-5"><label for="g4-5">Log JSON đủ <code>timestamp/level/requestId/userId/executionTime</code>, tự masking <code>password</code>/<code>token</code></label></li>
-    <li><input type="checkbox" id="g4-6" data-check="g4-6"><label for="g4-6">Docker multi-stage build, chạy bằng <code>USER node</code> (không root), có <code>.dockerignore</code></label></li>
-    <li><input type="checkbox" id="g4-7" data-check="g4-7"><label for="g4-7">Helmet đã gắn header bảo mật; rate limit theo IP (login khoảng 5 req/phút)</label></li>
-    <li><input type="checkbox" id="g4-8" data-check="g4-8"><label for="g4-8">Pipeline Actions chạy lint + integration test, fail thì cấm merge; đã diễn tập rollback một lần</label></li>
-    <li><input type="checkbox" id="g4-9" data-check="g4-9"><label for="g4-9">README hoặc bài viết tổng kết có một case-study thật ("AI sinh sai chỗ nào — mình phát hiện, sửa, kiểm chứng thế nào") kèm link demo chạy thật</label></li>
+    <li class="task" data-id="g4-1" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-1" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Mở điện thoại vào web thật: đăng ký được, tạo link rút gọn được, đặt hàng chạy mượt</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g4-1"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-1"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-1" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-1" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-1" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-2" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-2" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Máy khác clone repo về, gõ một lệnh <code>docker compose up</code> là chạy được</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-2"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-2" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-2" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-2" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-3" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-3" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title"><code>GET /health</code> trả <code>200</code> khi app + DB sống và báo rõ khi một trong hai chết</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g4-3"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-3"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-3" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-3" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-3" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-4" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-4" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Thử restore bản backup vào một DB trống và chạy thử được — backup chưa từng restore thành công thì coi như chưa có backup</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g4-4"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-4"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-4" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-4" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-4" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-5" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-5" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Log JSON đủ <code>timestamp/level/requestId/userId/executionTime</code>, tự masking <code>password</code>/<code>token</code></span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-5"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-5" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-5" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-5" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-6" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-6" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Docker multi-stage build, chạy bằng <code>USER node</code> (không root), có <code>.dockerignore</code></span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-6"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-6" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-6" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-6" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-7" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-7" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Helmet đã gắn header bảo mật; rate limit theo IP (login khoảng 5 req/phút)</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-7"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-7" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-7" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-7" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-8" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-8" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Pipeline Actions chạy lint + integration test, fail thì cấm merge; đã diễn tập rollback một lần</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-8"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-8" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-8" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-8" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g4-9" data-stage="4" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g4-9" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">README hoặc bài viết tổng kết có một case-study thật ("AI sinh sai chỗ nào — mình phát hiện, sửa, kiểm chứng thế nào") kèm link demo chạy thật</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g4-9"> Hiểu</label><button type="button" class="timer-btn" data-timer="g4-9" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g4-9" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g4-9" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g4">đặt lại giai đoạn này</button></p>
+</details>
 </section>
 
 <!-- ================= 07 GĐ5 ================= -->
 <section class="sec" id="giai-doan-5">
-  <span class="kicker">07 · Giai đoạn 5 · Từ tuần 11 trở đi</span>
-  <h2>Hoàn thiện “web tổng hợp” &amp; mở rộng<span class="h2line"></span></h2>
+<details class="stage" data-stage="5">
+<summary class="stage-sum"><span class="kicker">07 · Giai đoạn 5 · Từ tuần 11 trở đi</span><span class="stage-title">Hoàn thiện “web tổng hợp” &amp; mở rộng</span><span class="stage-prog" data-stageprog="5">–</span></summary>
+  <p class="lab-link">🧪 <b>Lab của chặng:</b> <a href="lab/gd5-portal.html">Lab GĐ5 · Portal</a> — ranh giới module, cache-aside có TTL, job queue idempotent, viết acceptance criteria. Học bằng tay trên lab này trước, rồi quay lại checklist bên dưới để gạch trạng thái.</p>
   <p class="lead"><strong>Mục tiêu:</strong> lúc này mới bắt tay làm “cấu trúc chuẩn” và mở thêm web nhỏ —
   vì đã có đủ trải nghiệm thật để biết chỗ nào nên rút khung chung, chỗ nào không.</p>
 
@@ -845,11 +984,11 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
 
   <h3>Thói quen nghề của chặng</h3>
   <ul>
-    <li><strong>Clean monolith — ranh giới module rõ ràng:</strong> mỗi web nhỏ là một module độc lập trong <code>modules/</code>. Module <code>shop</code> không được trực tiếp query bảng của module <code>users</code>; cần thông tin user thì gọi hàm do <code>users.service</code> công khai ra.</li>
+    <li><strong>Clean monolith — ranh giới module rõ ràng:</strong> mỗi web nhỏ là một module độc lập trong <code>modules/</code>. <details class="more"><summary>Chi tiết</summary>Module <code>shop</code> không được trực tiếp query bảng của module <code>users</code>; cần thông tin user thì gọi hàm do <code>users.service</code> công khai ra.</details></li>
     <li><strong>Ghi ADR cho quyết định lớn:</strong> mỗi quyết định đáng kể (chọn session/JWT, chọn queue, tách microservice) ghi ngắn lý do vào một file ADR — 6 tháng sau còn hiểu vì sao đã chọn thế.</li>
     <li><strong>Nợ kỹ thuật ghi vào GitHub Issues</strong> thay vì nằm trong đầu hoặc comment code trôi nổi.</li>
-    <li><strong>Tài liệu API chuẩn OpenAPI:</strong> viết spec OpenAPI cho các endpoint chính; người khác mở Swagger UI là biết cần gửi header/body gì và nhận mã lỗi nào, không phải đi hỏi tác giả backend.</li>
-    <li><strong>Spec trước khi sinh code, ở quy mô vừa đủ:</strong> viết acceptance criteria 5–10 dòng cho mỗi tính năng (bắt buộc với auth, quyền, tiền), chia task nhỏ kiểm chứng được từng cái rồi mới để AI implement; soát lại bằng "con mắt tươi" (đọc diff sau một khoảng nghỉ, hoặc nhờ <code>backend-review</code> soát như người thứ hai). Quy trình spec nặng chỉ cần khi việc kéo dài nhiều phiên/nhiều người — việc nhỏ thì vài dòng criteria là đủ.</li>
+    <li><strong>Tài liệu API chuẩn OpenAPI:</strong> viết spec OpenAPI cho các endpoint chính; <details class="more"><summary>Chi tiết</summary>người khác mở Swagger UI là biết cần gửi header/body gì và nhận mã lỗi nào, không phải đi hỏi tác giả backend.</details></li>
+    <li><strong>Spec trước khi sinh code, ở quy mô vừa đủ:</strong> viết acceptance criteria 5–10 dòng cho mỗi tính năng (bắt buộc với auth, quyền, tiền), chia task nhỏ kiểm chứng được từng cái rồi mới để AI implement; <details class="more"><summary>Chi tiết</summary>soát lại bằng "con mắt tươi" (đọc diff sau một khoảng nghỉ, hoặc nhờ <code>backend-review</code> soát như người thứ hai). Quy trình spec nặng chỉ cần khi việc kéo dài nhiều phiên/nhiều người — việc nhỏ thì vài dòng criteria là đủ.</details></li>
   </ul>
   <h3>Nghiệp vụ dễ sót theo từng web mở rộng</h3>
   <ul>
@@ -863,15 +1002,23 @@ Không đổi text tiếng Việt, không thêm thư viện. Xong thì liệt k�
   <h3>Điều kiện qua màn — tự đặt, gạch khi đạt</h3>
   <p>Roadmap gốc không đặt sẵn mốc đóng cho GĐ5 vì đây là phần mở rộng dài hạn. Ba điều kiện tự đặt hợp lý:</p>
   <ul class="check">
-    <li><input type="checkbox" id="g5-1" data-check="g5-1"><label for="g5-1">Portal chạy thật: đăng nhập một lần ở trang chủ, vào mọi web nhỏ đều đã đăng nhập sẵn</label></li>
-    <li><input type="checkbox" id="g5-2" data-check="g5-2"><label for="g5-2">Ít nhất một web trong #3–#5 qua màn với checklist riêng kiểu GĐ1–4 (qua từ giao diện xuống DB)</label></li>
-    <li><input type="checkbox" id="g5-3" data-check="g5-3"><label for="g5-3">Đã tách thử 1 module thành server riêng, giao tiếp qua HTTP/Queue, hệ thống vẫn chạy ổn</label></li>
-    <li><input type="checkbox" id="g5-4" data-check="g5-4"><label for="g5-4">Ranh giới module sạch: <code>shop</code> không query trực tiếp bảng của <code>users</code>, chỉ gọi qua service công khai</label></li>
-    <li><input type="checkbox" id="g5-5" data-check="g5-5"><label for="g5-5">Có tài liệu OpenAPI/Swagger cho các API chính, mở link xem được header/body/mã lỗi từng endpoint</label></li>
-    <li><input type="checkbox" id="g5-6" data-check="g5-6"><label for="g5-6">Quyết định lớn có ADR ghi lý do; job chạy 2 lần vẫn cho đúng một kết quả</label></li>
-    <li><input type="checkbox" id="g5-7" data-check="g5-7"><label for="g5-7">Tính năng mới đều bắt đầu bằng acceptance criteria viết trước; không task nào tính là xong khi chưa kiểm chứng đúng các criteria đó</label></li>
+    <li class="task" data-id="g5-1" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-1" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Portal chạy thật: đăng nhập một lần ở trang chủ, vào mọi web nhỏ đều đã đăng nhập sẵn</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g5-1"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-1"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-1" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-1" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-1" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g5-2" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-2" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Ít nhất một web trong #3–#5 qua màn với checklist riêng kiểu GĐ1–4 (qua từ giao diện xuống DB)</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-2"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-2" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-2" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-2" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g5-3" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-3" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Đã tách thử 1 module thành server riêng, giao tiếp qua HTTP/Queue, hệ thống vẫn chạy ổn</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g5-3"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-3"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-3" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-3" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-3" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g5-4" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-4" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Ranh giới module sạch: <code>shop</code> không query trực tiếp bảng của <code>users</code>, chỉ gọi qua service công khai</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-4"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-4" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-4" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-4" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g5-5" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-5" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Có tài liệu OpenAPI/Swagger cho các API chính, mở link xem được header/body/mã lỗi từng endpoint</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-5"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-5" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-5" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-5" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g5-6" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-6" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Quyết định lớn có ADR ghi lý do; job chạy 2 lần vẫn cho đúng một kết quả</span><label class="tick" title="Code thật: chạy được, pass Bruno/Postman/smoke test"><input type="checkbox" data-tick="code" data-for="g5-6"> Code</label><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-6"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-6" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-6" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-6" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
+    <li class="task" data-id="g5-7" data-stage="5" data-status="todo"><button type="button" class="status-btn st-todo" data-cycle="g5-7" title="Trạng thái: Chưa làm → Đang làm/Kẹt → Xong — bấm để xoay vòng">Chưa làm</button><span class="task-title">Tính năng mới đều bắt đầu bằng acceptance criteria viết trước; không task nào tính là xong khi chưa kiểm chứng đúng các criteria đó</span><label class="tick" title="Hiểu thật: không nhìn AI vẫn giải thích lại được"><input type="checkbox" data-tick="understood" data-for="g5-7"> Hiểu</label><button type="button" class="timer-btn" data-timer="g5-7" title="⏱ 25 phút tự vật lộn — trong lúc này nút Copy prompt AI bị khóa">⏱ 25p</button><button type="button" class="note-btn" data-note-btn="g5-7" title="Ghi chú: link commit · phút làm thực tế · lỗi kẹt">📝</button></li>
+    <li class="task-note" data-note-for="g5-7" hidden><label>Link commit<input type="url" data-field="commit" placeholder="https://github.com/..."></label><label>Phút<input type="number" min="0" step="1" data-field="minutes" placeholder="45"></label><label class="wide">1 lỗi kẹt / ghi chú nhớ đời<input type="text" data-field="note" placeholder="VD: quên mã 409 khi Prisma ném P2002"></label></li>
   </ul>
   <p class="chk-cap">Tiến độ lưu tự động trên máy bạn · <button type="button" data-reset="g5">đặt lại giai đoạn này</button></p>
+</details>
 </section>
 
 <!-- ================= 08 NGUYÊN TẮC ================= -->
@@ -984,6 +1131,29 @@ và câu hỏi tự kiểm tra, để tôi tự tìm ra nguyên nhân.</code></p
     Chưa → ở lại đúng giai đoạn hiện tại, xử lý nốt, không mở thêm mặt trận mới.
   </div>
 
+      <details class="evidence-box" id="tai-sao-cam-debug-ho">
+    <summary>🔬 Tại sao cấm nhờ AI debug hộ? — bằng chứng 2025–2026 &amp; 5 cách dùng AI để học</summary>
+  <p class="lead">AI không làm lộ trình này lỗi thời, nhưng nó đổi thứ được tuyển chọn: từ "viết được CRUD" sang
+  <strong>đọc, phán đoán, kiểm chứng và chịu trách nhiệm với code — kể cả code AI sinh ra</strong>. Cách dùng AI
+  quyết định bạn học được thật hay chỉ trông như đã học:</p>
+  <ul>
+    <li><strong><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">Thí nghiệm ngẫu nhiên của Anthropic (1/2026, 52 kỹ sư)</a>:</strong> nhóm dùng AI đạt 50% ở bài kiểm tra hiểu bài ngay sau đó, nhóm tự code đạt 67% — khoảng cách lớn nhất ở câu hỏi debug. Người đạt điểm cao nhất là nhóm "sinh code xong quay lại truy vấn để hiểu" (86%); điểm thấp nhất thuộc về kiểu "cứ lỗi lại nhờ AI debug hộ" (24%, và còn chậm nhất). Dùng AI để hỏi khái niệm và đòi giải thích kèm code thì giữ được mức học như tự code.</li>
+    <li><strong><a href="https://www.pnas.org/doi/10.1073/pnas.2422633122" target="_blank" rel="noopener">Nghiên cứu PNAS (Bastani et al., 6/2025, ~1.000 học sinh)</a>:</strong> ChatGPT không rào chắn giúp điểm luyện tập tăng 48% nhưng điểm thi khi không có AI lại <em>giảm</em> 17% so với nhóm không dùng; bản "gia sư" bị cấm đưa đáp án thẳng, chỉ cho gợi ý thì không bị giảm. Học sinh không tự cảm nhận được sự sụt giảm này — cảm giác "làm được" không phải thước đo học thật.</li>
+    <li><strong><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR (2025)</a>:</strong> dev kinh nghiệm dùng công cụ AI đầu-2025 chậm hơn 19% trên chính repo quen thuộc của họ, dù trước và sau khi làm vẫn tin AI giúp nhanh hơn ~20%. Bản cập nhật 2/2026 ghi rõ kết quả cũ đã lỗi thời khi công cụ tốt lên — kết luận an toàn duy nhất: <strong>đừng tin cảm giác, hãy tự đo</strong> thời gian và kết quả kiểm thử của chính mình.</li>
+    <li><strong><a href="https://digitaleconomy.stanford.edu/app/uploads/2025/11/CanariesintheCoalMine_Nov25.pdf" target="_blank" rel="noopener">Stanford — "Canaries in the Coal Mine?" (2025, dữ liệu lương ADP)</a>:</strong> lao động 22–25 tuổi ở các nghề phơi nhiễm AI cao giảm tương đối ~16%, riêng software dev giảm ~20% so với đỉnh cuối 2022 — chủ yếu do tuyển ít junior đi hơn, không phải sa thải; nhóm lao động kinh nghiệm không giảm. Tác động tập trung ở chỗ AI dùng để <em>thay thế</em> việc, không phải chỗ AI dùng để <em>hỗ trợ</em> việc.</li>
+  </ul>
+  <div class="note">
+    <span class="nt">5 cách dùng AI để học của lộ trình này</span>
+    ① <b>Vật lộn trước, hỏi AI sau:</b> timebox 20–30 phút, ghi ra 3 giả thuyết và những gì đã thử trước khi dán lỗi cho AI.<br>
+    ② <b>Dùng AI để hiểu, không ủy quyền:</b> hỏi khái niệm, bắt AI giải thích kèm code; code AI sinh ra phải tự giải thích lại được từng đoạn.<br>
+    ③ <b>Đo bằng kiểm tra không AI:</b> cuối mỗi chặng, tự quiz/làm lại một phần mà không mở AI — đó mới là thước đo học thật.<br>
+    ④ <b>Đo năng suất thật:</b> ghi thời gian làm và kết quả test; cảm giác "nhanh hơn nhờ AI" là thước đo không đáng tin.<br>
+    ⑤ <b>Coi output của AI là đầu vào chưa tin cậy:</b> đọc diff, chạy test, kiểm chứng package tồn tại trước khi cài.
+  </div>
+
+  
+  </details>
+
     <h3>Bằng chứng tham khảo (2025–2026)</h3>
   <ul>
     <li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills" target="_blank" rel="noopener">Anthropic — How AI assistance impacts the formation of coding skills (1/2026)</a>: thử nghiệm ngẫu nhiên 52 kỹ sư; nhóm AI 50% vs tự code 67% ở bài kiểm tra sau đó; "sinh code rồi truy vấn để hiểu" đạt 86%, "nhờ AI debug hộ" đạt 24% và chậm nhất.</li>
@@ -1015,19 +1185,19 @@ và câu hỏi tự kiểm tra, để tôi tự tìm ra nguyên nhân.</code></p
   var $ = function(s,c){ return (c||document).querySelector(s); };
   var $$ = function(s,c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
 
-  /* ---------- progress bar ---------- */
+  /* ---------- thanh tiến độ đọc trang ---------- */
   var pbar = $("#pbar");
   function onScroll(){
     var h = document.documentElement;
     var max = h.scrollHeight - h.clientHeight;
-    var p = max > 0 ? (h.scrollTop / max) * 100 : 0;
-    pbar.style.width = p + "%";
+    var pc = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    pbar.style.width = pc + "%";
   }
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 
   /* ---------- mobile nav ---------- */
-  var burger = $("#burger"), backdrop = $("#backdrop"), sidebar = $("#sidebar");
+  var burger = $("#burger"), backdrop = $("#backdrop");
   function navClose(){ document.body.classList.remove("nav-open"); burger.setAttribute("aria-label","Mở mục lục"); }
   burger.addEventListener("click", function(){
     var open = document.body.classList.toggle("nav-open");
@@ -1047,44 +1217,255 @@ và câu hỏi tự kiểm tra, để tôi tự tìm ra nguyên nhân.</code></p
   window.addEventListener("scroll", spy, {passive:true});
   spy();
 
-  /* ---------- checkbox progress (localStorage) ---------- */
-  var KEY = "lotrinh-be-v3";
-  var store;
-  try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ store = {}; }
-  var boxes = $$("input[data-check]");
-  boxes.forEach(function(b){
-    if (store[b.dataset.check]) b.checked = true;
-    b.addEventListener("change", function(){
-      store[b.dataset.check] = b.checked;
-      try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
-    });
-  });
-  function resetPrefix(prefix){
-    boxes.forEach(function(b){
-      if (b.dataset.check.indexOf(prefix) === 0){ b.checked = false; delete store[b.dataset.check]; }
-    });
-    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+  /* ===== Tiến độ v2: một object duy nhất trong localStorage ===== */
+  var KEY = "nodeapi_progress_v2", OLDKEY = "lotrinh-be-v3";
+  var state = { focus:false, tasks:{}, struggleUntil:0 };
+  try {
+    var parsed = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (parsed && typeof parsed === "object") {
+      state.focus = !!parsed.focus;
+      if (parsed.tasks && typeof parsed.tasks === "object") state.tasks = parsed.tasks;
+      state.struggleUntil = +parsed.struggleUntil || 0;
+    }
+  } catch(e){}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+  function tk(id){ if(!state.tasks[id]) state.tasks[id] = { status:"todo" }; return state.tasks[id]; }
+
+  /* chuyển tiến độ cũ (checkbox v3) sang v2 nếu v2 đang trống */
+  try {
+    if (!Object.keys(state.tasks).length) {
+      var old = JSON.parse(localStorage.getItem(OLDKEY) || "{}");
+      var doneIds = Object.keys(old).filter(function(id){ return old[id]; });
+      doneIds.forEach(function(id){ state.tasks[id] = { status:"done" }; });
+      if (doneIds.length) { save(); localStorage.removeItem(OLDKEY); }
+    }
+  } catch(e){}
+
+  var ORDER = ["todo","doing","done"];
+  var LABEL = { todo:"Chưa làm", doing:"Đang làm", done:"Xong ✓" };
+
+  function renderTask(li){
+    var id = li.getAttribute("data-id"), t = state.tasks[id] || {}, st = t.status || "todo";
+    li.setAttribute("data-status", st);
+    var btn = li.querySelector("[data-cycle]");
+    if (btn) { btn.className = "status-btn st-" + st; btn.textContent = LABEL[st] || LABEL.todo; }
+    var u = li.querySelector('[data-tick="understood"]'); if (u) u.checked = !!t.understood;
+    var c = li.querySelector('[data-tick="code"]'); if (c) c.checked = !!t.code;
+    var nb = li.querySelector("[data-note-btn]");
+    if (nb) nb.classList.toggle("has-note", !!(t.commit || t.note || t.minutes));
+    var note = document.querySelector('.task-note[data-note-for="' + id + '"]');
+    if (note) {
+      note.querySelector('[data-field="commit"]').value = t.commit || "";
+      note.querySelector('[data-field="minutes"]').value = t.minutes || "";
+      note.querySelector('[data-field="note"]').value = t.note || "";
+    }
   }
-  $$("button[data-reset]").forEach(function(btn){
-    btn.addEventListener("click", function(){ resetPrefix(btn.dataset.reset + "-"); });
+
+  function renderProgress(){
+    var totalAll = 0, doneAll = 0;
+    [1,2,3,4,5].forEach(function(n){
+      var tasks = $$('.task[data-stage="' + n + '"]');
+      var done = 0;
+      tasks.forEach(function(li){ if (((state.tasks[li.getAttribute("data-id")] || {}).status) === "done") done++; });
+      totalAll += tasks.length; doneAll += done;
+      var cnt = document.querySelector('[data-count="' + n + '"]'); if (cnt) cnt.textContent = done + "/" + tasks.length;
+      var fill = document.querySelector('[data-fill="' + n + '"]'); if (fill) fill.style.width = (tasks.length ? Math.round(done/tasks.length*100) : 0) + "%";
+      var full = tasks.length > 0 && done === tasks.length;
+      var row = document.querySelector('[data-progrow="' + n + '"]'); if (row) row.classList.toggle("full", full);
+      var badge = document.querySelector('[data-stageprog="' + n + '"]');
+      if (badge) { badge.textContent = done + "/" + tasks.length + " · " + (tasks.length ? Math.round(done/tasks.length*100) : 0) + "%"; badge.classList.toggle("done", full); }
+    });
+    var of = $("#progOverallFill"), ot = $("#progOverallTxt");
+    if (of) of.style.width = (totalAll ? Math.round(doneAll/totalAll*100) : 0) + "%";
+    if (ot) ot.textContent = doneAll + "/" + totalAll;
+  }
+
+  function nextTaskEl(){
+    var list = $$(".task");
+    for (var i = 0; i < list.length; i++) {
+      var t = state.tasks[list[i].getAttribute("data-id")] || {};
+      if (t.status !== "done") return list[i];
+    }
+    return null;
+  }
+
+  function applyFocus(scroll){
+    var on = !!state.focus;
+    document.body.classList.toggle("focus-mode", on);
+    var btn = $("#focusToggle"); if (btn) btn.setAttribute("aria-pressed", on ? "true" : "false");
+    $$(".next-task").forEach(function(el){ el.classList.remove("next-task"); });
+    $$(".next-task-note").forEach(function(el){ el.classList.remove("next-task-note"); });
+    ["tong-quan","cau-truc","nguyen-tac"].forEach(function(id){
+      var el = document.getElementById(id); if (el) el.classList.toggle("fhide", on);
+    });
+    var msg = $("#focusMsg");
+    if (on) {
+      var nx = nextTaskEl(), activeSec = null;
+      if (nx) {
+        nx.classList.add("next-task");
+        var note = document.querySelector('.task-note[data-note-for="' + nx.getAttribute("data-id") + '"]');
+        if (note) note.classList.add("next-task-note");
+        activeSec = nx.closest("section");
+        var det = nx.closest("details.stage"); if (det) det.open = true;
+        if (msg) {
+          msg.hidden = false;
+          var tt = nx.querySelector(".task-title");
+          msg.textContent = "🎯 Việc tiếp theo: " + (tt ? tt.textContent.trim() : "") + "…";
+        }
+      } else if (msg) {
+        msg.hidden = false;
+        msg.textContent = "🎯 Đã xong toàn bộ 46 task — tắt Focus Mode để xem tổng kết.";
+      }
+      [1,2,3,4,5].forEach(function(n){
+        var sec = document.getElementById("giai-doan-" + n);
+        if (sec) sec.classList.toggle("fhide", !!activeSec && sec !== activeSec);
+      });
+      if (scroll && nx) nx.scrollIntoView({ behavior:"smooth", block:"center" });
+    } else {
+      [1,2,3,4,5].forEach(function(n){
+        var sec = document.getElementById("giai-doan-" + n);
+        if (sec) sec.classList.remove("fhide");
+      });
+      if (msg) msg.hidden = true;
+    }
+  }
+
+  function renderAll(){
+    $$(".task").forEach(renderTask);
+    renderProgress();
+    applyFocus(false);
+    renderTimer();
+  }
+  function saveRender(id){
+    save();
+    if (id) { var li = document.querySelector('.task[data-id="' + id + '"]'); if (li) renderTask(li); }
+    renderProgress();
+    if (state.focus) applyFocus(false);
+  }
+
+  /* ---------- tương tác task: xoay trạng thái / tick / ghi chú / timebox ---------- */
+  document.addEventListener("click", function(ev){
+    var t = ev.target, cyc, nb, tb, id, note;
+    cyc = t.closest ? t.closest("[data-cycle]") : null;
+    if (cyc) {
+      id = cyc.getAttribute("data-cycle");
+      var cur = tk(id), i = ORDER.indexOf(cur.status || "todo");
+      cur.status = ORDER[(i + 1) % 3];
+      saveRender(id);
+      return;
+    }
+    nb = t.closest ? t.closest("[data-note-btn]") : null;
+    if (nb) {
+      id = nb.getAttribute("data-note-btn");
+      note = document.querySelector('.task-note[data-note-for="' + id + '"]');
+      if (note) note.hidden = !note.hidden;
+      return;
+    }
+    tb = t.closest ? t.closest("[data-timer]") : null;
+    if (tb) toggleTimer();
+  });
+  document.addEventListener("change", function(ev){
+    var t = ev.target, tick = t.closest ? t.closest("[data-tick]") : null, f;
+    if (tick) { tk(tick.getAttribute("data-for"))[tick.getAttribute("data-tick")] = tick.checked; save(); return; }
+    f = t.closest ? t.closest("[data-field]") : null;
+    if (f) {
+      var nid = f.closest(".task-note").getAttribute("data-note-for");
+      var rec = tk(nid), field = f.getAttribute("data-field");
+      rec[field] = field === "minutes" ? (parseInt(f.value, 10) || "") : f.value;
+      save();
+      var li = document.querySelector('.task[data-id="' + nid + '"]'); if (li) renderTask(li);
+    }
+  });
+
+  /* ---------- đặt lại theo giai đoạn / toàn bộ ---------- */
+  $$("button[data-reset]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var pfx = b.getAttribute("data-reset") + "-";
+      if (confirm("Đặt lại toàn bộ task của giai đoạn này?")) {
+        Object.keys(state.tasks).forEach(function(id){ if (id.indexOf(pfx) === 0) delete state.tasks[id]; });
+        state.struggleUntil = 0; save(); renderAll();
+      }
+    });
   });
   var resetAll = $("#resetAll");
   if (resetAll) resetAll.addEventListener("click", function(){
-    boxes.forEach(function(b){ b.checked = false; delete store[b.dataset.check]; });
-    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+    if (confirm("Đặt lại toàn bộ tiến độ đã đánh dấu?")) { state.tasks = {}; state.struggleUntil = 0; save(); renderAll(); }
   });
 
-  /* ---------- copy prompt buttons ---------- */
+  /* ---------- timebox 25 phút: khóa nút Copy prompt AI ---------- */
+  function toggleTimer(){
+    var now = Date.now();
+    state.struggleUntil = state.struggleUntil > now ? 0 : now + 25*60*1000;
+    save(); renderTimer();
+  }
+  function fmtLeft(left){
+    var sec = Math.max(0, Math.ceil(left/1000));
+    var mm = Math.floor(sec/60), ss = sec % 60;
+    return (mm < 10 ? "0" + mm : mm) + ":" + (ss < 10 ? "0" + ss : ss);
+  }
+  function renderTimer(){
+    var left = state.struggleUntil - Date.now(), active = left > 0;
+    $$(".timer-btn").forEach(function(b){
+      b.textContent = active ? "⏱ " + fmtLeft(left) : "⏱ 25p";
+      b.classList.toggle("running", active);
+    });
+    var chip = $("#struggleChip");
+    if (chip) {
+      chip.hidden = !active;
+      if (active) chip.textContent = "⏱ Tự vật lộn: còn " + fmtLeft(left) + " — nút Copy prompt AI đang khóa (bấm lại ⏱ để hủy)";
+    }
+    $$(".prompt").forEach(function(pr){
+      pr.classList.toggle("locked", active);
+      var cp = pr.querySelector(".cp"); if (cp) cp.disabled = active;
+    });
+  }
+  setInterval(renderTimer, 500);
+
+  /* ---------- Focus Mode ---------- */
+  var focusToggle = $("#focusToggle");
+  if (focusToggle) focusToggle.addEventListener("click", function(){
+    state.focus = !state.focus; save(); applyFocus(true);
+  });
+
+  /* ---------- Export / Import JSON ---------- */
+  var btnExport = $("#btnExport"), btnImport = $("#btnImport"), fileImport = $("#fileImport");
+  if (btnExport) btnExport.addEventListener("click", function(){
+    var blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "nodeapi-progress.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+  if (btnImport && fileImport) {
+    btnImport.addEventListener("click", function(){ fileImport.click(); });
+    fileImport.addEventListener("change", function(){
+      var f = fileImport.files && fileImport.files[0]; if (!f) return;
+      var r = new FileReader();
+      r.onload = function(){
+        try {
+          var p2 = JSON.parse(r.result);
+          if (!p2 || typeof p2 !== "object" || !p2.tasks || typeof p2.tasks !== "object") throw new Error("bad file");
+          state = { focus:!!p2.focus, tasks:p2.tasks, struggleUntil:+p2.struggleUntil || 0 };
+          save(); renderAll();
+          alert("Đã nhập tiến độ từ file backup.");
+        } catch(e) { alert("File không hợp lệ — hãy chọn file nodeapi-progress.json đã Export từ trang này."); }
+        fileImport.value = "";
+      };
+      r.readAsText(f);
+    });
+  }
+
+  /* ---------- copy prompt (bị khóa trong giờ timebox) ---------- */
   $$(".prompt .cp").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if (btn.disabled) return;
       var pre = btn.parentElement.querySelector("pre");
       var txt = pre ? pre.innerText : "";
       function done(){
-        btn.textContent = "Đã copy";
-        btn.classList.add("okd");
+        btn.textContent = "Đã copy"; btn.classList.add("okd");
         setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("okd"); }, 1600);
       }
-      if (navigator.clipboard && navigator.clipboard.writeText){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).then(done, function(){ done(); });
       } else {
         var ta = document.createElement("textarea");
@@ -1094,6 +1475,8 @@ và câu hỏi tự kiểm tra, để tôi tự tìm ra nguyên nhân.</code></p
       }
     });
   });
+
+  renderAll();
 })();
 </script>
 </body>

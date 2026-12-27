@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab GĐ4 · Deploy — NodeAPI</title>
+<style>
+:root{--bg:#0a1628;--panel:#0f2038;--line:rgba(96,165,250,.16);--txt:#dce5f4;--mut:#8fa3c4;--acc:#60a5fa;--accdeep:#2563eb;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--r:14px;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:radial-gradient(1100px 600px at 80% -10%,#12325e 0%,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+.back{display:inline-block;margin:0 8px 8px 0;border:1px solid var(--line);color:var(--acc);text-decoration:none;border-radius:99px;padding:6px 14px;font-size:.85rem;font-weight:700;background:rgba(15,32,56,.7)}
+.back:hover{border-color:var(--acc)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+.lead{color:var(--mut);margin:0 0 6px}
+.card{background:linear-gradient(175deg,rgba(15,32,56,.92),rgba(12,26,48,.92));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:1.15rem}
+.card .hint{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+code{font-family:var(--mono);background:rgba(96,165,250,.12);padding:1px 6px;border-radius:6px;font-size:.88em}
+input,select,textarea{background:#0b1c33;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;font-size:.92rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accdeep)}
+.btn{background:var(--accdeep);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:#1d4ed8}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.log{background:#081426;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;min-height:44px;line-height:1.7}
+.log .ok{color:var(--ok)} .log .bad{color:var(--bad)} .log .warn{color:var(--warn)} .log .mut{color:var(--mut)}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:800;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.ok{background:rgba(74,222,128,.15);color:var(--ok);border-color:rgba(74,222,128,.5)}
+.badge.warn{background:rgba(251,191,36,.12);color:var(--warn);border-color:rgba(251,191,36,.5)}
+.badge.bad{background:rgba(248,113,113,.12);color:var(--bad);border-color:rgba(248,113,113,.5)}
+.dl-line{display:block;width:100%;text-align:left;background:#081426;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 12px;margin:5px 0;cursor:pointer;font-family:var(--mono);font-size:.84rem}
+.dl-line:hover{border-color:var(--acc)}
+.dl-line.on{border-color:var(--acc);background:rgba(37,99,235,.25)}
+.bar{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accdeep),var(--acc));transition:width .3s}
+.bar>i.full{background:var(--ok)}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:.9rem}
+.chk input{width:auto}
+.env-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.env-item input{margin-top:4px}
+.drill-step{opacity:.45;margin:8px 0;font-size:.92rem}
+.drill-step.done{opacity:1;color:var(--ok)}
+.quiz .opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;background:#0b1c33;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.opt:hover{border-color:var(--acc)}
+.opt.correct{border-color:var(--ok);background:rgba(74,222,128,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.why{font-size:.88rem;color:var(--mut);display:none;border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:8px 0}
+.why.show{display:block}
+footer{color:var(--mut);font-size:.88rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../lo-trinh-backend-api-12-thang.html#giai-doan-4">← Lộ trình NodeAPI · GĐ4</a>
+<a class="back" href="../../../index.html">🚀 WebHub</a>
+<h1>🧪 Lab GĐ4 · Đóng gói &amp; Deploy thật</h1>
+<p class="lead">Bốn trạm trước khi đưa web lên VPS: <b>đọc hiểu từng dòng Dockerfile</b>, <b>/health phải biết xấu hổ khi DB chết</b>, <b>checklist env/secrets</b> và <b>diễn tập rollback</b>. Checklist liên quan: <code>g4-2</code>, <code>g4-3</code>, <code>g4-6</code>, <code>g4-8</code>.</p>
+
+<section class="card">
+  <h2>1 · Mổ xẻ Dockerfile từng dòng</h2>
+  <p class="hint">Bấm vào từng dòng để xem nó làm gì và vì sao. Thứ tự dòng không phải ngẫu nhiên — nó tối ưu cache của Docker build.</p>
+  <div id="dlLines"></div>
+  <div class="log" id="dlWhy">Bấm một dòng Dockerfile ở trên.</div>
+  <p class="hint" style="margin-top:12px">Multi-stage build: giai đoạn đầu cài thư viện (<code>AS deps</code>), image cuối chỉ copy <code>node_modules</code> production + code — không mang npm cache và devDependencies theo. Đừng quên <code>.dockerignore</code> loại <code>.env</code> ngay từ cửa.</p>
+</section>
+
+<section class="card">
+  <h2>2 · /health: sống thì 200, chết thì báo rõ</h2>
+  <p class="hint">Tắt thử App hoặc DB rồi gọi <code>GET /health</code>. Endpoint này là thứ load balancer và chính bạn nhìn vào trước tiên khi sự cố xảy ra (checklist <code>g4-3</code>).</p>
+  <div class="row">
+    <label class="chk"><input type="checkbox" id="hcApp" checked> App đang chạy</label>
+    <label class="chk"><input type="checkbox" id="hcDb" checked> DB kết nối được</label>
+    <button class="btn" id="btnHealth" type="button">Gọi GET /health</button>
+    <span class="badge" id="healthBadge">chưa gọi</span>
+  </div>
+  <div class="log" id="healthOut">Chưa gọi /health lần nào. Thử tắt DB rồi gọi lại.</div>
+</section>
+
+<section class="card">
+  <h2>3 · Checklist env &amp; secrets trước ngày deploy</h2>
+  <p class="hint">Tick từng mục khi đã làm thật trên project của mình. Thiếu một mục là đủ để nửa đêm dậy gỡ sự cố.</p>
+  <div id="envList"></div>
+  <div class="bar"><i id="envBar"></i></div>
+  <p class="hint" id="envPct" style="margin:0">0/6 mục đã đạt.</p>
+</section>
+
+<section class="card">
+  <h2>4 · Diễn tập rollback 4 bước</h2>
+  <p class="hint">Chạy thử kịch bản ngay trên lab: deploy bản lỗi → quay về bản cũ → xác minh. Ngoài đời, bước này làm trên server thật trước khi có sự cố thật (checklist <code>g4-8</code>).</p>
+  <div id="drillSteps"></div>
+  <div class="row"><button class="btn" id="btnDrill" type="button">Chạy diễn tập rollback</button></div>
+  <div class="log" id="drillLog">Chưa diễn tập.</div>
+  <div class="quiz" style="margin-top:16px">
+    <p><b>Câu hỏi nhanh.</b> <code>npm audit</code> báo 3 lỗ hổng (1 critical ở một package phụ). Hành động đầu tiên đúng là?</p>
+    <div class="opts" id="auditOpts"></div>
+    <p class="why" id="auditWhy"></p>
+  </div>
+</section>
+
+<footer>
+  Xong lab này → quay lại <a href="../lo-trinh-backend-api-12-thang.html#giai-doan-4">checklist GĐ4</a> và làm thật trên VPS: <code>docker compose up</code> trên máy khác (<code>g4-2</code>), mở web bằng điện thoại (<code>g4-1</code>).
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- 1 · Dockerfile anatomy ---------- */
+  var LINES = [
+    ["FROM node:20-alpine AS deps", "Base image cho bước deps. Node LTS + Alpine rất nhẹ — image cuối nhỏ, deploy nhanh. Giai đoạn AS deps chỉ để cài thư viện."],
+    ["WORKDIR /app", "Mọi lệnh sau chạy trong /app. Không WORKDIR thì dễ ghi file lạc chỗ rồi không tìm thấy."],
+    ["COPY package*.json ./", "Copy riêng manifest TRƯỚC khi copy code: Docker cache lớp này. Chỉ khi package.json/lockfile đổi mới phải npm install lại — sửa code JS không làm mất cache."],
+    ["RUN npm ci", "Cài đúng y hệt lockfile bằng npm ci (không tự nâng version như npm install): máy bạn chạy được thì server chạy y hệt."],
+    ["COPY . .", "Giờ mới copy toàn bộ code. .dockerignore ở ngoài đã lọc sẵn .env, node_modules, .git — secret không lọt vào image."],
+    ["USER node", "Chuyển sang user node không phải root: container có bị chiếm cũng khó leo thang quyền trong hệ thống. Checklist g4-6."],
+    ["EXPOSE 3000", "Khai báo port ứng dụng lắng nghe. Chỉ là tài liệu cho người đọc + tooling, Docker không tự mở port vì dòng này."],
+    ["CMD [\"node\", \"src/index.js\"]", "Lệnh chạy khi container start. Dạng mảng JSON: node thành tiến trình chính, nhận trực tiếp tín hiệu dừng (SIGTERM) từ Docker."]
+  ];
+  var dlBox = $("#dlLines");
+  LINES.forEach(function(ln){
+    var b = document.createElement("button"); b.type = "button"; b.className = "dl-line"; b.textContent = ln[0];
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(dlBox.children, function(x){ x.classList.remove("on"); });
+      b.classList.add("on");
+      $("#dlWhy").textContent = ln[1];
+    });
+    dlBox.appendChild(b);
+  });
+
+  /* ---------- 2 · /health ---------- */
+  $("#btnHealth").addEventListener("click", function(){
+    var app = $("#hcApp").checked, db = $("#hcDb").checked;
+    var badge = $("#healthBadge"), out = $("#healthOut");
+    if (app && db) {
+      badge.className = "badge ok"; badge.textContent = "200 OK";
+      out.innerHTML = "<span class='ok'>200</span> { \"success\": true, \"data\": { \"status\": \"ok\", \"db\": \"up\", \"uptimeSec\": 3600 } }";
+    } else {
+      var dead = !app && !db ? "app + DB" : (!app ? "app" : "DB");
+      badge.className = "badge bad"; badge.textContent = "503";
+      out.innerHTML = "<span class='bad'>503</span> { \"success\": false, \"error\": { \"code\": \"SERVICE_UNAVAILABLE\", \"message\": \"" + dead + " không sẵn sàng\" } }\n<span class='mut'>Load balancer/Uptime sẽ thấy 503 và ngừng đưa traffic vào — thà báo chết rõ ràng còn hơn treo request.</span>";
+    }
+  });
+
+  /* ---------- 3 · Env checklist ---------- */
+  var ENV = [
+    ".env nằm trong .gitignore — push GitHub không bao giờ lộ secret",
+    ".env.example đủ mọi biến cần thiết, giá trị để trống (người clone biết phải điền gì)",
+    "Không hardcode secret, connection string hay port trong code — đọc từ process.env",
+    "npm audit: đã xử lý các lỗi critical/high (fix hoặc thay package, có test lại)",
+    "Đã backup DB — và restore thử lên một DB trống thành công (backup chưa restore = chưa có backup)",
+    "Log JSON đã masking password/token, không log secret ra file"
+  ];
+  var envBox = $("#envList");
+  ENV.forEach(function(text){
+    var lab = document.createElement("label"); lab.className = "env-item";
+    var cb = document.createElement("input"); cb.type = "checkbox";
+    cb.addEventListener("change", renderEnv);
+    lab.appendChild(cb);
+    var sp = document.createElement("span"); sp.textContent = text;
+    lab.appendChild(sp); envBox.appendChild(lab);
+  });
+  function renderEnv(){
+    var boxes = envBox.querySelectorAll("input");
+    var done = 0;
+    boxes.forEach(function(b){ if (b.checked) done++; });
+    var pct = Math.round(done / boxes.length * 100);
+    var bar = $("#envBar"); bar.style.width = pct + "%"; bar.className = done === boxes.length ? "full" : "";
+    $("#envPct").innerHTML = done + "/" + boxes.length + " mục đã đạt" + (done === boxes.length ? " — <b style='color:var(--ok)'>sẵn sàng deploy.</b>" : ".");
+  }
+  renderEnv();
+
+  /* ---------- 4 · Rollback drill ---------- */
+  var STEPS = [
+    "Deploy image v2 lên VPS. Vài phút sau /health bắt đầu trả 500, log đầy lỗi từ bản mới.",
+    "Image v1 vẫn còn nguyên trên server (mỗi lần build tag rõ ràng: app:v1, app:v2).",
+    "docker compose up -d với image v1 (hoặc trỏ Nginx về container cũ): traffic quay về bản ổn định trong vài chục giây.",
+    "Gọi lại /health + mở web thật làm một luồng chính (đăng nhập, tạo link). Xanh hết mới quay lại máy dev điều tra lỗi v2."
+  ];
+  var drillBox = $("#drillSteps");
+  STEPS.forEach(function(t, i){
+    var d = document.createElement("div"); d.className = "drill-step";
+    d.innerHTML = "<b>Bước " + (i+1) + ".</b> " + t;
+    drillBox.appendChild(d);
+  });
+  $("#btnDrill").addEventListener("click", function(){
+    var steps = drillBox.children, out = $("#drillLog");
+    Array.prototype.forEach.call(steps, function(s){ s.classList.remove("done"); });
+    out.innerHTML = "";
+    steps[0] && null;
+    var msgs = [
+      "Deploy v2 xong. /health: 500 tăng vọt — có gì đó sai ở bản mới.",
+      "Kiểm tra server: image app:v1 vẫn còn đó. May mà không xóa image cũ khi build v2.",
+      "Rollback: app chạy lại từ image v1. Traffic ổn định trở lại.",
+      "/health → 200. Mở điện thoại làm thử luồng chính: xanh. Sự cố đóng lại, nguyên nhân để điều tra sau trên máy dev."
+    ];
+    for (var i = 0; i < steps.length; i++) {
+      (function(idx){
+        setTimeout(function(){
+          steps[idx].classList.add("done");
+          var d = document.createElement("div");
+          d.className = idx === steps.length-1 ? "ok" : (idx === 0 ? "bad" : "warn");
+          d.textContent = "Bước " + (idx+1) + ": " + msgs[idx];
+          out.appendChild(d);
+        }, 550 * (idx+1));
+      })(i);
+    }
+  });
+
+  /* quiz npm audit */
+  var OPTS = [
+    "Bỏ qua — chỉ là package phụ, không ảnh hưởng gì",
+    "npm audit fix + chạy lại test; nếu phải thay package thì làm như một thay đổi code có kiểm chứng",
+    "Xóa node_modules cho sạch rồi cài lại từ đầu"
+  ];
+  var AUDIT_A = 1;
+  var AUDIT_WHY = "Lỗ hổng critical trong package phụ vẫn có thể bị khai thác qua chuỗi phụ thuộc. Đúng quy trình: audit fix, chạy lại lint + test, và nếu cần thay package thì commit như thay đổi code bình thường (checklist g4-8: pipeline fail thì cấm merge).";
+  var oBox = $("#auditOpts");
+  OPTS.forEach(function(op, oi){
+    var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = op;
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(oBox.children, function(x){ x.classList.remove("correct","wrong"); });
+      b.classList.add(oi === AUDIT_A ? "correct" : "wrong");
+      if (oi !== AUDIT_A) oBox.children[AUDIT_A].classList.add("correct");
+      var w = $("#auditWhy"); w.classList.add("show");
+      w.textContent = (oi === AUDIT_A ? "✓ Đúng. " : "✗ Chưa đúng. ") + AUDIT_WHY;
+    });
+    oBox.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

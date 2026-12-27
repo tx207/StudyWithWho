@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab GĐ3 · Mini Shop — NodeAPI</title>
+<style>
+:root{--bg:#0a1628;--panel:#0f2038;--line:rgba(96,165,250,.16);--txt:#dce5f4;--mut:#8fa3c4;--acc:#60a5fa;--accdeep:#2563eb;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--r:14px;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:radial-gradient(1100px 600px at 80% -10%,#12325e 0%,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+.back{display:inline-block;margin:0 8px 8px 0;border:1px solid var(--line);color:var(--acc);text-decoration:none;border-radius:99px;padding:6px 14px;font-size:.85rem;font-weight:700;background:rgba(15,32,56,.7)}
+.back:hover{border-color:var(--acc)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+.lead{color:var(--mut);margin:0 0 6px}
+.card{background:linear-gradient(175deg,rgba(15,32,56,.92),rgba(12,26,48,.92));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:1.15rem}
+.card .hint{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+code{font-family:var(--mono);background:rgba(96,165,250,.12);padding:1px 6px;border-radius:6px;font-size:.88em}
+input,select,textarea{background:#0b1c33;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;font-size:.92rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accdeep)}
+.btn{background:var(--accdeep);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:#1d4ed8}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.log{background:#081426;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;min-height:44px;line-height:1.7}
+.log .ok{color:var(--ok)} .log .bad{color:var(--bad)} .log .warn{color:var(--warn)} .log .mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:800;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.ok{background:rgba(74,222,128,.15);color:var(--ok);border-color:rgba(74,222,128,.5)}
+.badge.warn{background:rgba(251,191,36,.12);color:var(--warn);border-color:rgba(251,191,36,.5)}
+.badge.bad{background:rgba(248,113,113,.12);color:var(--bad);border-color:rgba(248,113,113,.5)}
+.sm{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.state{border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-family:var(--mono);font-size:.8rem;color:var(--mut)}
+.state.on{background:var(--accdeep);border-color:var(--accdeep);color:#fff;font-weight:800}
+.arrow{color:var(--mut)}
+.chk{display:inline-flex;gap:8px;align-items:center;cursor:pointer;font-size:.9rem}
+.chk input{width:auto}
+footer{color:var(--mut);font-size:.88rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../lo-trinh-backend-api-12-thang.html#giai-doan-3">← Lộ trình NodeAPI · GĐ3</a>
+<a class="back" href="../../../index.html">🚀 WebHub</a>
+<h1>🧪 Lab GĐ3 · Mini Shop &amp; Flash Sale</h1>
+<p class="lead">Bốn thí nghiệm cho bài toán backend “đắt giá”: <b>transaction trừ kho có rollback</b>, <b>idempotency chống đặt đơn trùng</b>, <b>tiền tính bằng số nguyên</b> và <b>state machine đơn hàng</b>. Checklist liên quan: <code>g3-1</code>, <code>g3-5</code>, <code>g3-6</code>.</p>
+
+<section class="card">
+  <h2>1 · Transaction: trừ kho và ghi đơn là một khối duy nhất</h2>
+  <p class="hint">Giữa chừng mà lỗi (tick ô dưới) thì toàn bộ khối phải quay lại như chưa từng xảy ra — đó là <code>ROLLBACK</code>. Đặt quá số tồn cũng bị chặn trong transaction, kho không bao giờ âm.</p>
+  <table>
+    <thead><tr><th>Sản phẩm</th><th>Giá (VNĐ)</th><th>Tồn kho</th></tr></thead>
+    <tbody id="prodRows"></tbody>
+  </table>
+  <div class="row">
+    <select id="prodSel"></select>
+    <input id="qty" type="number" value="2" min="1" style="width:80px">
+    <button class="btn" id="btnOrder" type="button">Đặt hàng</button>
+    <label class="chk"><input type="checkbox" id="failMid"> Giả lập lỗi giữa chừng</label>
+  </div>
+  <div class="log" id="txLog">Chưa có transaction nào.</div>
+</section>
+
+<section class="card">
+  <h2>2 · Bấm thanh toán 2 lần có tạo 2 đơn không?</h2>
+  <p class="hint">Mỗi lần thanh toán gửi kèm một <code>idempotency-key</code>. Server tra key trước: đã thấy rồi thì trả lại đúng đơn cũ, không trừ tiền lần hai. Bỏ tick khóa để xem khi không có key.</p>
+  <div class="row">
+    <button class="btn" id="btnPay" type="button">Bấm Thanh toán 2 lần liên tiếp</button>
+    <button class="btn ghost" id="btnNewKey" type="button">Key mới (đơn hàng thật mới)</button>
+    <label class="chk"><input type="checkbox" id="noKey"> Tắt idempotency-key</label>
+  </div>
+  <div class="log" id="idemLog">Chưa thanh toán lần nào.</div>
+  <div class="log" id="idemOrders" style="margin-top:10px">Đơn hàng đã tạo: (chưa có)</div>
+</section>
+
+<section class="card">
+  <h2>3 · Tiền không dùng float — và server tự tính</h2>
+  <p class="hint">Máy tính nhị phân không biểu diễn chính xác số thập phân: <code>0.1 + 0.2 = 0.30000000000000004</code>. Quy ước của lộ trình: lưu tiền bằng số nguyên xu (cents), <strong>server</strong> lấy giá trong DB để tính — giá client gửi lên không đáng tin.</p>
+  <div class="row">
+    <label>Giá trong DB ($): <input id="priceDb" type="number" step="0.01" value="19.99" style="width:110px"></label>
+    <label>Số lượng: <input id="qtyM" type="number" value="3" min="1" style="width:80px"></label>
+    <label class="chk"><input type="checkbox" id="fakePrice"> Client gửi giá giả $0.01</label>
+    <button class="btn" id="btnMoney" type="button">Server tính tiền</button>
+  </div>
+  <div class="log" id="moneyOut">Chưa tính gì cả.</div>
+</section>
+
+<section class="card">
+  <h2>4 · State machine của đơn hàng</h2>
+  <p class="hint">Đơn chỉ được đi theo các mũi tên hợp lệ. Thử bấm “Giao hàng” khi đơn còn <code>PENDING</code>, hoặc “Hủy đơn” hai lần — hệ thống phải chặn và <b>hoàn kho đúng một lần</b>.</p>
+  <div class="sm" id="smStates"></div>
+  <div class="row">
+    <button class="btn" type="button" data-ev="pay">Thanh toán</button>
+    <button class="btn ghost" type="button" data-ev="ship">Giao hàng</button>
+    <button class="btn ghost" type="button" data-ev="deliver">Đã giao</button>
+    <button class="btn ghost" type="button" data-ev="cancel">Hủy đơn</button>
+    <button class="btn ghost" type="button" data-ev="refund">Hoàn tiền</button>
+    <button class="btn ghost" type="button" id="btnNewOrder">Đơn mới</button>
+  </div>
+  <div class="log" id="smLog">Đơn đang ở PENDING.</div>
+</section>
+
+<footer>
+  Xong lab này → quay lại <a href="../lo-trinh-backend-api-12-thang.html#giai-doan-3">checklist GĐ3</a>: chứng minh thật bằng API (đặt trùng, hủy 2 lần, sửa giá client) trước khi tick Code cho <code>g3-1</code>, <code>g3-5</code>, <code>g3-6</code>.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  function logTo(el, msg, cls){
+    var d = document.createElement("div"); if (cls) d.className = cls;
+    d.textContent = msg; el.appendChild(d);
+  }
+  function fmtVnd(n){ return n.toLocaleString("vi-VN") + "₫"; }
+
+  /* ---------- 1 · Transaction ---------- */
+  var products = [
+    { id:1, name:"Áo thun", price:199000, stock:10 },
+    { id:2, name:"Giày chạy bộ", price:1490000, stock:3 },
+    { id:3, name:"Mũ lưỡi trai", price:99000, stock:0 }
+  ];
+  var orderSeq = 0;
+  function renderProducts(){
+    var tb = $("#prodRows"); tb.innerHTML = "";
+    products.forEach(function(p){
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>" + p.name + "</td><td>" + fmtVnd(p.price) + "</td><td>" + (p.stock > 0 ? "<b>" + p.stock + "</b>" : "<span class='badge bad'>Hết hàng</span>") + "</td>";
+      tb.appendChild(tr);
+    });
+    var sel = $("#prodSel"), cur = sel.value;
+    sel.innerHTML = "";
+    products.forEach(function(p){
+      var o = document.createElement("option"); o.value = p.id; o.textContent = p.name + " (tồn " + p.stock + ")";
+      sel.appendChild(o);
+    });
+    if (cur) sel.value = cur;
+  }
+  renderProducts();
+  $("#btnOrder").addEventListener("click", function(){
+    var p = null;
+    products.forEach(function(x){ if (x.id === +$("#prodSel").value) p = x; });
+    var qty = parseInt($("#qty").value, 10) || 0;
+    var out = $("#txLog"); out.innerHTML = "";
+    if (!p || qty < 1) { logTo(out, "Chọn sản phẩm và số lượng hợp lệ đã.", "warn"); return; }
+    logTo(out, "BEGIN TRANSACTION;", "mut");
+    if (qty > p.stock) {
+      logTo(out, "Kiểm tra tồn: cần " + qty + " nhưng chỉ còn " + p.stock + " → dừng, không trừ kho âm. Trả 400/409 cho client.", "bad");
+      logTo(out, "ROLLBACK (không có gì thay đổi).", "mut");
+      return;
+    }
+    p.stock -= qty;
+    logTo(out, "UPDATE products SET stock = stock - " + qty + " WHERE id = " + p.id + " → tồn còn " + p.stock);
+    if ($("#failMid").checked) {
+      p.stock += qty;
+      logTo(out, "LỖI mất kết nối tới DB ngay đoạn ghi đơn…", "bad");
+      logTo(out, "ROLLBACK → khôi phục stock = " + p.stock + ", đơn bị hủy. Khách không mất tiền, kho không lệch.", "bad");
+    } else {
+      orderSeq += 1;
+      logTo(out, "INSERT orders (product_id=" + p.id + ", qty=" + qty + ", total=" + fmtVnd(p.price*qty) + ")");
+      logTo(out, "COMMIT → đơn #" + orderSeq + " thành công.", "ok");
+    }
+    renderProducts();
+  });
+
+  /* ---------- 2 · Idempotency ---------- */
+  var curKey = "key-" + Math.random().toString(16).slice(2,8);
+  var keySeen = {}, idemOrders = [], idemSeq = 0;
+  function renderIdem(){
+    $("#idemOrders").textContent = "Đơn hàng đã tạo: " + (idemOrders.length ? idemOrders.join(", ") : "(chưa có)") + "  |  key hiện tại: " + curKey;
+  }
+  function payOnce(out, n){
+    if ($("#noKey").checked) {
+      idemSeq += 1; idemOrders.push("ORD-" + idemSeq);
+      logTo(out, "Lần bấm " + n + ": (không key) tạo luôn đơn ORD-" + idemSeq + " — trừ tiền nữa!", "bad");
+      return;
+    }
+    if (keySeen[curKey]) {
+      logTo(out, "Lần bấm " + n + ": key '" + curKey + "' đã có → trả lại đơn cũ " + keySeen[curKey] + ", KHÔNG tạo đơn mới, KHÔNG trừ tiền lần 2.", "warn");
+      return;
+    }
+    idemSeq += 1;
+    var oid = "ORD-" + idemSeq;
+    keySeen[curKey] = oid; idemOrders.push(oid);
+    logTo(out, "Lần bấm " + n + ": tạo đơn " + oid + " với idempotency-key '" + curKey + "'.", "ok");
+  }
+  $("#btnPay").addEventListener("click", function(){
+    var out = $("#idemLog"); out.innerHTML = "";
+    payOnce(out, 1); payOnce(out, 2);
+    renderIdem();
+  });
+  $("#btnNewKey").addEventListener("click", function(){
+    curKey = "key-" + Math.random().toString(16).slice(2,8);
+    renderIdem();
+    logTo($("#idemLog"), "Đã đổi sang key mới '" + curKey + "': lần thanh toán tới sẽ là đơn hàng thật sự mới.", "mut");
+  });
+  renderIdem();
+
+  /* ---------- 3 · Tiền ---------- */
+  $("#btnMoney").addEventListener("click", function(){
+    var price = parseFloat($("#priceDb").value), qty = parseInt($("#qtyM").value, 10) || 0;
+    var out = $("#moneyOut");
+    if (isNaN(price) || qty < 1) { out.innerHTML = "<span class='warn'>Giá trong DB phải là số tiền hợp lệ (vd 19.99) và số lượng ≥ 1.</span>"; return; }
+    var cents = Math.round(price * 100), total = cents * qty;
+    var html = "Giá DB $" + price.toFixed(2) + " → đổi sang số nguyên " + cents + " cents (hết lỗi float 0.1+0.2).\n" +
+      cents + " cents × " + qty + " = <b>" + total + " cents = $" + (total/100).toFixed(2) + "</b>";
+    if ($("#fakePrice").checked) html += "\n<span class='warn'>Client gửi kèm giá giả $0.01 — server bỏ qua, tính lại bằng giá DB. Đây là checklist g3-6.</span>";
+    out.innerHTML = html;
+  });
+
+  /* ---------- 4 · State machine ---------- */
+  var STATES = ["PENDING","PAID","SHIPPED","DELIVERED","CANCELLED","REFUNDED"];
+  var TRANS = {
+    pay:     { from:["PENDING"],               to:"PAID",      label:"Thanh toán" },
+    ship:    { from:["PAID"],                  to:"SHIPPED",   label:"Giao hàng" },
+    deliver: { from:["SHIPPED"],               to:"DELIVERED", label:"Đã giao hàng" },
+    cancel:  { from:["PENDING","PAID"],        to:"CANCELLED", label:"Hủy đơn" },
+    refund:  { from:["PAID","DELIVERED"],      to:"REFUNDED",  label:"Hoàn tiền" }
+  };
+  var curState = "PENDING", refundDone = 0;
+  function renderSM(){
+    var box = $("#smStates"); box.innerHTML = "";
+    STATES.forEach(function(st, i){
+      var s = document.createElement("span");
+      s.className = "state" + (st === curState ? " on" : "");
+      s.textContent = st;
+      box.appendChild(s);
+      if (i === 0 || i === 3) { var a = document.createElement("span"); a.className = "arrow"; a.textContent = "→"; box.appendChild(a); }
+    });
+  }
+  function smLog(msg, cls){ logTo($("#smLog"), msg, cls); }
+  document.querySelectorAll("[data-ev]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var ev = b.getAttribute("data-ev"), tr = TRANS[ev];
+      if (tr.from.indexOf(curState) < 0) {
+        smLog("✗ Không thể “" + tr.label + "” từ trạng thái " + curState + ". Chuyển đổi bị chặn ở tầng service (state machine), không phải chờ DB báo lỗi.", "bad");
+        return;
+      }
+      var moneyBack = (ev === "cancel" && curState === "PAID") || ev === "refund";
+      curState = tr.to;
+      if (moneyBack) refundDone += 1;
+      smLog("✓ " + tr.label + " → " + tr.to + (moneyBack ? " (đã hoàn tiền/kho lượt " + refundDone + ")" : ""), moneyBack ? "warn" : "ok");
+      renderSM();
+    });
+  });
+  $("#btnNewOrder").addEventListener("click", function(){
+    curState = "PENDING"; refundDone = 0; renderSM();
+    smLog("Đơn mới ở PENDING. Thử Thanh toán → Hủy đơn → Hủy đơn lần nữa: lần hai phải bị chặn, hoàn kho đúng 1 lần.", "mut");
+  });
+  smLog("Invariant cần giữ: hủy đơn hoàn kho đúng một lần, kể cả khi khách bấm hủy 2 lần liên tiếp (g3-5).", "mut");
+  renderSM();
+})();
+</script>
+</body>
+</html>

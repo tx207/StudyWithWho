@@ -153,9 +153,9 @@
       <div class="eyebrow">WebHub</div>
       <h1>Mọi web học tập,<br><span class="grad">ở một nơi.</span></h1>
       <p class="intro">Mở trang này là vào thẳng hub — chọn một web để học ngay. Tìm bằng tên (gõ không dấu cũng được),
-        lọc theo chuyên mục, ghim web hay dùng bằng dấu ★, hoặc bấm phím <kbd>1</kbd>–<kbd>5</kbd>.</p>
+        lọc theo chuyên mục, ghim web hay dùng bằng dấu ★, hoặc bấm phím <kbd>1</kbd>–<kbd>0</kbd>.</p>
       <div class="hero-chips">
-        <span><b>5</b> web học tập</span>
+        <span><b>10</b> web học tập</span>
         <span>Trang tĩnh — chạy trên GitHub Pages</span>
         <span>Không cần bật server</span>
       </div>
@@ -168,8 +168,8 @@
         <kbd aria-hidden="true">/</kbd>
       </label>
       <div class="filters" role="group" aria-label="Lọc theo chuyên mục" id="filters">
-        <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">Tất cả<span class="n">5</span></button>
-        <button type="button" class="chip-btn" data-filter="backend" aria-pressed="false">Backend<span class="n">2</span></button>
+        <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">Tất cả<span class="n">10</span></button>
+        <button type="button" class="chip-btn" data-filter="backend" aria-pressed="false">Backend<span class="n">7</span></button>
         <button type="button" class="chip-btn" data-filter="frontend" aria-pressed="false">Frontend<span class="n">1</span></button>
         <button type="button" class="chip-btn" data-filter="du-lieu" aria-pressed="false">Dữ liệu<span class="n">1</span></button>
         <button type="button" class="chip-btn" data-filter="ngon-ngu" aria-pressed="false">Ngôn ngữ<span class="n">1</span></button>
@@ -177,8 +177,8 @@
     </div>
 
     <div class="meta">
-      <span>Hiện <strong id="visible-count">5</strong> / 5 web</span>
-      <span>Phím <kbd>1</kbd>–<kbd>5</kbd> mở web · <kbd>/</kbd> tìm kiếm · <kbd>Esc</kbd> xóa lọc</span>
+      <span>Hiện <strong id="visible-count">10</strong> / 10 web</span>
+      <span>Phím <kbd>1</kbd>–<kbd>0</kbd> mở nhanh web · <kbd>/</kbd> tìm kiếm · <kbd>Esc</kbd> xóa lọc</span>
     </div>
 
     <div id="recent-row" aria-label="Mở gần đây">
@@ -214,7 +214,72 @@
         </a>
       </article>
 
-      <article class="card" data-id="kanjimichi" data-cat="ngon-ngu" data-idx="2" style="--card1:#f43f5e;--card2:#be123c">
+            <article class="card" data-id="nodeapi-lab-gd1" data-cat="backend" data-idx="2" style="--card1:#0ea5e9;--card2:#0369a1">
+        <button type="button" class="fav-btn" data-fav="nodeapi-lab-gd1" aria-pressed="false" aria-label="Ghim Lab GĐ1 · Auth" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/backend-api%28Nodejs%29/lab/gd1-auth.html">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🔐</span>
+            <span class="card-title"><h2>Lab GĐ1 · Auth<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Lab thực hành</span></span>
+          </span>
+          <span class="card-desc">Băm mật khẩu với salt, đoán response register/login và mô phỏng session cookie bị hủy khi logout.</span>
+          <span class="tags"><span>bcrypt · Salt</span><span>Session Cookie</span><span>409 / 401</span></span>
+          <span class="card-foot"><span class="path">web/backend-api(Nodejs)/lab/</span><kbd>3</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="nodeapi-lab-gd2" data-cat="backend" data-idx="3" style="--card1:#14b8a6;--card2:#0f766e">
+        <button type="button" class="fav-btn" data-fav="nodeapi-lab-gd2" aria-pressed="false" aria-label="Ghim Lab GĐ2 · Shortener" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/backend-api%28Nodejs%29/lab/gd2-shortener.html">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🔗</span>
+            <span class="card-title"><h2>Lab GĐ2 · Shortener<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Lab thực hành</span></span>
+          </span>
+          <span class="card-desc">Sinh code base62, chặn URL javascript:, redirect 302 và đếm click nguyên tử ngay trong SQL.</span>
+          <span class="tags"><span>Base62</span><span>302 Redirect</span><span>401 vs 403</span></span>
+          <span class="card-foot"><span class="path">web/backend-api(Nodejs)/lab/</span><kbd>4</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="nodeapi-lab-gd3" data-cat="backend" data-idx="4" style="--card1:#f97316;--card2:#c2410c">
+        <button type="button" class="fav-btn" data-fav="nodeapi-lab-gd3" aria-pressed="false" aria-label="Ghim Lab GĐ3 · Mini Shop" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/backend-api%28Nodejs%29/lab/gd3-shop.html">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🛒</span>
+            <span class="card-title"><h2>Lab GĐ3 · Mini Shop<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Lab thực hành</span></span>
+          </span>
+          <span class="card-desc">Transaction trừ kho có rollback, idempotency chống thanh toán trùng và state machine đơn hàng.</span>
+          <span class="tags"><span>Transaction</span><span>Idempotency</span><span>State Machine</span></span>
+          <span class="card-foot"><span class="path">web/backend-api(Nodejs)/lab/</span><kbd>5</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="nodeapi-lab-gd4" data-cat="backend" data-idx="5" style="--card1:#6366f1;--card2:#4338ca">
+        <button type="button" class="fav-btn" data-fav="nodeapi-lab-gd4" aria-pressed="false" aria-label="Ghim Lab GĐ4 · Deploy" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/backend-api%28Nodejs%29/lab/gd4-deploy.html">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🚀</span>
+            <span class="card-title"><h2>Lab GĐ4 · Deploy<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Lab thực hành</span></span>
+          </span>
+          <span class="card-desc">Mổ xẻ Dockerfile từng dòng, /health 200/503, checklist env/secrets và diễn tập rollback.</span>
+          <span class="tags"><span>Docker</span><span>/health</span><span>Rollback</span></span>
+          <span class="card-foot"><span class="path">web/backend-api(Nodejs)/lab/</span><kbd>6</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="nodeapi-lab-gd5" data-cat="backend" data-idx="6" style="--card1:#ec4899;--card2:#be185d">
+        <button type="button" class="fav-btn" data-fav="nodeapi-lab-gd5" aria-pressed="false" aria-label="Ghim Lab GĐ5 · Portal" title="Ghim web này lên đầu">☆</button>
+        <a class="card-link" href="web/backend-api%28Nodejs%29/lab/gd5-portal.html">
+          <span class="card-top">
+            <span class="site-icon" aria-hidden="true">🧭</span>
+            <span class="card-title"><h2>Lab GĐ5 · Portal<span class="pinned-badge">★ Đã ghim</span></h2><span class="cat">Backend · Lab thực hành</span></span>
+          </span>
+          <span class="card-desc">Ranh giới module, cache-aside có TTL, job queue idempotent và viết acceptance criteria trước khi code.</span>
+          <span class="tags"><span>Module Boundary</span><span>Cache-Aside</span><span>Job Queue</span></span>
+          <span class="card-foot"><span class="path">web/backend-api(Nodejs)/lab/</span><kbd>7</kbd><span class="open" aria-hidden="true">↗</span></span>
+        </a>
+      </article>
+
+      <article class="card" data-id="kanjimichi" data-cat="ngon-ngu" data-idx="7" style="--card1:#f43f5e;--card2:#be123c">
         <button type="button" class="fav-btn" data-fav="kanjimichi" aria-pressed="false" aria-label="Ghim KanjiMichi" title="Ghim web này lên đầu">☆</button>
         <a class="card-link" href="web/kanjistudy/main/">
           <span class="card-top">
@@ -223,11 +288,11 @@
           </span>
           <span class="card-desc">Học Kanji theo Minna no Nihongo: flashcard SRS, luyện viết tay, ngân hàng câu hỏi kiểm tra JLPT.</span>
           <span class="tags"><span>JLPT</span><span>Minna no Nihongo</span><span>Luyện viết</span></span>
-          <span class="card-foot"><span class="path">web/kanjistudy/main/</span><kbd>3</kbd><span class="open" aria-hidden="true">↗</span></span>
+          <span class="card-foot"><span class="path">web/kanjistudy/main/</span><kbd>8</kbd><span class="open" aria-hidden="true">↗</span></span>
         </a>
       </article>
 
-      <article class="card" data-id="reacthub" data-cat="frontend" data-idx="3" style="--card1:#06b6d4;--card2:#0369a1">
+      <article class="card" data-id="reacthub" data-cat="frontend" data-idx="8" style="--card1:#06b6d4;--card2:#0369a1">
         <button type="button" class="fav-btn" data-fav="reacthub" aria-pressed="false" aria-label="Ghim ReactHub" title="Ghim web này lên đầu">☆</button>
         <a class="card-link" href="web/react-learning-hub/">
           <span class="card-top">
@@ -236,11 +301,11 @@
           </span>
           <span class="card-desc">Học ReactJS từ nền tảng tới thực hành, kèm quy tắc UI/UX và chuyên mục Material UI (MUI).</span>
           <span class="tags"><span>ReactJS</span><span>MUI</span><span>UI/UX</span></span>
-          <span class="card-foot"><span class="path">web/react-learning-hub/</span><kbd>4</kbd><span class="open" aria-hidden="true">↗</span></span>
+          <span class="card-foot"><span class="path">web/react-learning-hub/</span><kbd>9</kbd><span class="open" aria-hidden="true">↗</span></span>
         </a>
       </article>
 
-      <article class="card" data-id="sqlguide" data-cat="du-lieu" data-idx="4" style="--card1:#8b5cf6;--card2:#6d28d9">
+      <article class="card" data-id="sqlguide" data-cat="du-lieu" data-idx="9" style="--card1:#8b5cf6;--card2:#6d28d9">
         <button type="button" class="fav-btn" data-fav="sqlguide" aria-pressed="false" aria-label="Ghim SQL Field Guide" title="Ghim web này lên đầu">☆</button>
         <a class="card-link" href="web/sql-postgresql-learning-site/">
           <span class="card-top">
@@ -249,7 +314,7 @@
           </span>
           <span class="card-desc">SQL/PostgreSQL thực chiến: schema, truy vấn, index, transaction, backup và monitoring production.</span>
           <span class="tags"><span>PostgreSQL</span><span>Index</span><span>Vận hành</span></span>
-          <span class="card-foot"><span class="path">web/sql-postgresql-learning-site/</span><kbd>5</kbd><span class="open" aria-hidden="true">↗</span></span>
+          <span class="card-foot"><span class="path">web/sql-postgresql-learning-site/</span><kbd>0</kbd><span class="open" aria-hidden="true">↗</span></span>
         </a>
       </article>
 
@@ -267,7 +332,7 @@
       </div>
       <div class="tip">
         <strong>➕ Thêm một web mới</strong>
-        <p>Tạo thư mục <code>web/&lt;tên-web&gt;/index.html</code>, rồi thêm một thẻ dự án vào lưới ở trang này (số thứ tự trên phím <kbd>1</kbd>–<kbd>5</kbd> đi theo vị trí thẻ). Không còn bước quét thư mục tự động như bản server cũ.</p>
+        <p>Tạo thư mục <code>web/&lt;tên-web&gt;/index.html</code>, rồi thêm một thẻ dự án vào lưới ở trang này (số thứ tự trên phím <kbd>1</kbd>–<kbd>0</kbd> đi theo vị trí thẻ). Không còn bước quét thư mục tự động như bản server cũ.</p>
       </div>
     </section>
 
@@ -405,9 +470,9 @@
       if (typing) return;
       if (e.key === "/") {
         e.preventDefault(); search.focus(); search.select();
-      } else if (e.key >= "1" && e.key <= "5") {
+      } else if (/^[0-9]$/.test(e.key)) {
         var vis = visibleCards();
-        var target = vis[Number(e.key) - 1];
+        var target = vis[e.key === "0" ? 9 : Number(e.key) - 1];
         if (target) {
           rememberRecent(target.dataset.id);
           window.location.href = $(".card-link", target).getAttribute("href");

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab GĐ1 · Auth — NodeAPI</title>
+<style>
+:root{--bg:#0a1628;--panel:#0f2038;--line:rgba(96,165,250,.16);--txt:#dce5f4;--mut:#8fa3c4;--acc:#60a5fa;--accdeep:#2563eb;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--r:14px;--mono:ui-monospace,"SF Mono",Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:radial-gradient(1100px 600px at 80% -10%,#12325e 0%,var(--bg) 55%);color:var(--txt);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:22px 18px 60px}
+.back{display:inline-block;margin:0 8px 8px 0;border:1px solid var(--line);color:var(--acc);text-decoration:none;border-radius:99px;padding:6px 14px;font-size:.85rem;font-weight:700;background:rgba(15,32,56,.7)}
+.back:hover{border-color:var(--acc)}
+h1{font-size:1.7rem;line-height:1.25;margin:10px 0 6px}
+.lead{color:var(--mut);margin:0 0 6px}
+.card{background:linear-gradient(175deg,rgba(15,32,56,.92),rgba(12,26,48,.92));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:16px 0}
+.card h2{margin:0 0 4px;font-size:1.15rem}
+.card .hint{color:var(--mut);font-size:.9rem;margin:0 0 12px}
+code{font-family:var(--mono);background:rgba(96,165,250,.12);padding:1px 6px;border-radius:6px;font-size:.88em}
+input,select,textarea{background:#0b1c33;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:9px 11px;font-size:.92rem;font-family:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--accdeep)}
+.btn{background:var(--accdeep);color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:800;font-size:.88rem;cursor:pointer;font-family:inherit}
+.btn:hover{background:#1d4ed8}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn.ghost:hover{border-color:var(--acc)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.log{background:#081426;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:.82rem;white-space:pre-wrap;word-break:break-word;min-height:44px;line-height:1.7}
+.log .ok{color:var(--ok)} .log .bad{color:var(--bad)} .log .warn{color:var(--warn)} .log .mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.badge{display:inline-block;border-radius:99px;padding:2px 10px;font-size:.72rem;font-weight:800;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.badge.ok{background:rgba(74,222,128,.15);color:var(--ok);border-color:rgba(74,222,128,.5)}
+.badge.warn{background:rgba(251,191,36,.12);color:var(--warn);border-color:rgba(251,191,36,.5)}
+.badge.bad{background:rgba(248,113,113,.12);color:var(--bad);border-color:rgba(248,113,113,.5)}
+.quiz .opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;background:#0b1c33;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:.9rem;font-family:inherit}
+.opt:hover{border-color:var(--acc)}
+.opt.correct{border-color:var(--ok);background:rgba(74,222,128,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.why{font-size:.88rem;color:var(--mut);display:none;border-left:3px solid var(--acc);padding:4px 0 4px 12px;margin:8px 0}
+.why.show{display:block}
+.hash{font-family:var(--mono);font-size:.8rem;word-break:break-all}
+.q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.q:first-child{border-top:none;padding-top:0;margin-top:0}
+footer{color:var(--mut);font-size:.88rem;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../lo-trinh-backend-api-12-thang.html#giai-doan-1">← Lộ trình NodeAPI · GĐ1</a>
+<a class="back" href="../../../index.html">🚀 WebHub</a>
+<h1>🧪 Lab GĐ1 · Auth nền</h1>
+<p class="lead">Ba thí nghiệm để thuộc 3 bài học đắt nhất của GĐ1: <b>hash mật khẩu có salt</b>, <b>format response + mã lỗi</b>, và <b>session cookie bị vô hiệu ở server khi logout</b>. Làm xong lab này rồi quay lại checklist GĐ1 để tick Code/Hiểu.</p>
+
+<section class="card">
+  <h2>1 · Salt: cùng một mật khẩu, hai hash khác nhau</h2>
+  <p class="hint">Nhập thử một mật khẩu <b>giả</b> (đừng nhập mật khẩu thật vào trang web nào). Lab băm bằng SHA-256 kèm salt ngẫu nhiên để minh họa nguyên lý — production dùng <code>bcrypt</code>/<code>argon2</code> với cost cố ý chậm, demo này chỉ để nhìn thấy tác dụng của salt.</p>
+  <div class="row">
+    <input id="pw" type="text" value="matkhau123" size="24" placeholder="Mật khẩu giả...">
+    <button class="btn" id="btnHash" type="button">Băm với 2 salt ngẫu nhiên</button>
+    <button class="btn ghost" id="btnHashSame" type="button">Salt cũ, băm lại</button>
+  </div>
+  <div class="log" id="hashOut">Chưa băm gì cả. Bấm nút trên để xem.</div>
+  <table>
+    <thead><tr><th>Cách lưu</th><th>Chuyện gì xảy ra</th><th>Đánh giá</th></tr></thead>
+    <tbody>
+      <tr><td>Lưu mật khẩu thô</td><td>DB lộ ra là mất hết tài khoản, kể cả user dùng lại mật khẩu ở nơi khác.</td><td><span class="badge bad">Cấm</span></td></tr>
+      <tr><td>SHA-256 không salt</td><td>Cùng mật khẩu → cùng hash cho mọi user; rainbow table tra ngược trong giây lát.</td><td><span class="badge bad">Không đủ</span></td></tr>
+      <tr><td>bcrypt/argon2 + salt riêng từng user, cost 10–12</td><td>Mỗi user một salt ngẫu nhiên; bẻ 1 mật khẩu tốn CPU có chủ đích.</td><td><span class="badge ok">Chuẩn GĐ1</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>2 · Đoán response trước khi code</h2>
+  <p class="hint">Đoán mã HTTP + format cho từng tình huống auth cốt lõi. Đoán sai thì đọc giải thích ở dưới — đây chính là các ô <code>g1-1</code>, <code>g1-2</code>, <code>g1-3</code>, <code>g1-10</code> trên lộ trình.</p>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="card">
+  <h2>3 · Session cookie: logout phải hủy ở server</h2>
+  <p class="hint">Mô phỏng chu trình login → gọi <code>/me</code> → logout. Chú ý nút cuối: cookie cũ (giả sử bị đánh cắp) còn giá trị hay không sau khi logout.</p>
+  <div class="log" id="jarOut"></div>
+  <div class="row">
+    <button class="btn" id="btnLogin" type="button">Đăng nhập</button>
+    <button class="btn ghost" id="btnMe" type="button">Gọi GET /api/auth/me</button>
+    <button class="btn ghost" id="btnLogout" type="button">Đăng xuất</button>
+    <button class="btn ghost" id="btnStolen" type="button">Dùng cookie cũ bị đánh cắp</button>
+  </div>
+  <div class="log" id="sesLog"></div>
+</section>
+
+<footer>
+  Xong 3 thí nghiệm này → quay lại <a href="../lo-trinh-backend-api-12-thang.html#giai-doan-1">checklist GĐ1</a> và tự hỏi: nếu đóng lab này, mình có vẽ lại được luồng register/login/logout/me trên giấy không?
+  Được thì tick <b>Hiểu</b>; code thật chạy qua Bruno/Postman rồi mới tick <b>Code</b>.
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- 1 · Salt demo ---------- */
+  function hex(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join(""); }
+  function rndSalt(){ var a = new Uint8Array(8); crypto.getRandomValues(a); return hex(a.buffer).slice(0,16); }
+  function sha(txt){
+    if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("no-subtle"));
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)).then(hex);
+  }
+  function noSubtle(){ $("#hashOut").innerHTML = "<span class='warn'>Trình duyệt không mở WebCrypto (thường do mở file:// bằng trình duyệt cũ) — vẫn đọc bảng lý thuyết ở dưới. Mở trang qua https (GitHub Pages) hoặc Live Server để chạy demo.</span>"; }
+  var lastSalt = null;
+  $("#btnHash").addEventListener("click", function(){
+    var pw = $("#pw").value || "", s1 = rndSalt(), s2 = rndSalt();
+    Promise.all([sha(s1+pw), sha(s2+pw), sha(pw)]).then(function(h){
+      lastSalt = s1;
+      $("#hashOut").innerHTML =
+        "Không salt:    <span class='hash'>" + h[2].slice(0,32) + "…</span> <span class='warn'>(cùng mật khẩu → cùng hash, tra rainbow table được)</span>\n" +
+        "Salt " + s1 + ": <span class='hash'>" + h[0].slice(0,32) + "…</span>\n" +
+        "Salt " + s2 + ": <span class='hash'>" + h[1].slice(0,32) + "…</span> <span class='ok'>(khác hẳn!)</span>\n" +
+        "→ DB lưu <b>salt + hash</b>. Login: băm lại mật khẩu nhập vào với salt đã lưu rồi so sánh. Salt ngẫu nhiên riêng từng user.";
+    }).catch(noSubtle);
+  });
+  $("#btnHashSame").addEventListener("click", function(){
+    if (!lastSalt) { $("#hashOut").textContent = "Bấm nút “Băm với 2 salt ngẫu nhiên” trước đã."; return; }
+    var pw = $("#pw").value || "";
+    sha(lastSalt + pw).then(function(h){
+      $("#hashOut").textContent = "Băm lại với salt " + lastSalt + " → " + h.slice(0,32) + "…\nGiống hệt lần đầu: deterministic — đó là cách bước login kiểm tra mật khẩu.";
+    }).catch(noSubtle);
+  });
+
+  /* ---------- 2 · Quiz đoán response ---------- */
+  var QUIZ = [
+    { q:"Đăng ký thành công với email mới. Response đúng chuẩn của lộ trình là?",
+      opts:["200 + trả cả password_hash cho tiện xem","201 + { success:true, data:{ id, email, createdAt } }","500 vì chưa gắn middleware"],
+      a:1, why:"Tạo mới thành công = 201. Data chỉ chứa trường public — password_hash không bao giờ rời server (checklist g1-2)." },
+    { q:"Đăng ký bằng email đã tồn tại trong DB?",
+      opts:["400 EMAIL_INVALID","409 EMAIL_TAKEN","Tạo tài khoản trùng luôn cho nhanh"],
+      a:1, why:"Xung đột trạng thái hiện tại = 409 (g1-1). Controller map lỗi UNIQUE của DB (Prisma P2002) thành 409, không văng 500 ra ngoài." },
+    { q:"Login sai mật khẩu (email có tồn tại). Thông báo đúng là?",
+      opts:["“Sai mật khẩu”","“Email không tồn tại”","“Sai email hoặc mật khẩu” cho mọi trường hợp sai"],
+      a:2, why:"Báo chung chung để không tiết lộ email nào có trong hệ thống — kẻ tấn công không dò được tài khoản tồn tại (g1-10)." },
+    { q:"Chưa login gọi GET /api/auth/me?",
+      opts:["403 Forbidden","401 Unauthorized","200 với data rỗng"],
+      a:1, why:"Chưa xác thực = 401; đã login nhưng không đủ quyền sở hữu mới là 403 (g1-3). Nhầm 401/403 là lỗi kinh điển ở GĐ2." }
+  ];
+  var box = $("#quiz");
+  QUIZ.forEach(function(item, qi){
+    var div = document.createElement("div"); div.className = "q";
+    div.innerHTML = "<p><b>Câu " + (qi+1) + ".</b> " + item.q + "</p>";
+    var opts = document.createElement("div"); opts.className = "opts";
+    var why = document.createElement("p"); why.className = "why";
+    item.opts.forEach(function(op, oi){
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = op;
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(opts.children, function(x){ x.classList.remove("correct","wrong"); });
+        b.classList.add(oi === item.a ? "correct" : "wrong");
+        if (oi !== item.a) opts.children[item.a].classList.add("correct");
+        why.classList.add("show");
+        why.textContent = (oi === item.a ? "✓ Đúng. " : "✗ Chưa đúng. ") + item.why;
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts); div.appendChild(why); box.appendChild(div);
+  });
+
+  /* ---------- 3 · Session cookie mô phỏng ---------- */
+  var sessions = {}, cookie = null, stolen = "";
+  function renderSession(){
+    var list = Object.keys(sessions);
+    $("#jarOut").innerHTML =
+      "Cookie trong trình duyệt: " + (cookie ? "<code>session_id=" + cookie + "</code> <span class='badge ok'>HttpOnly</span> <span class='badge ok'>SameSite=Lax</span>" : "<span class='mut'>(trống — chưa login)</span>") +
+      "\nSession còn sống ở server: " + (list.length ? list.join(", ") : "<span class='mut'>(không có)</span>");
+  }
+  function log(msg, cls){
+    var el = $("#sesLog"), span = document.createElement("div");
+    if (cls) span.className = cls;
+    span.textContent = msg; el.appendChild(span);
+  }
+  $("#btnLogin").addEventListener("click", function(){
+    var id = "sess_" + Math.random().toString(16).slice(2,10);
+    sessions[id] = { user:"a@x.com" }; cookie = id; stolen = id; renderSession();
+    log("POST /api/auth/login → 200, Set-Cookie: session_id=" + id + " (HttpOnly) — server lưu mapping session → user.", "ok");
+  });
+  $("#btnMe").addEventListener("click", function(){
+    if (cookie && sessions[cookie]) log("GET /api/auth/me (kèm cookie) → 200 { success:true, data:{ email:'a@x.com' } }", "ok");
+    else log("GET /api/auth/me → 401 { success:false, error:{ code:'UNAUTHORIZED', message:'...' } }", "bad");
+  });
+  $("#btnLogout").addEventListener("click", function(){
+    if (cookie && sessions[cookie]) { delete sessions[cookie]; log("POST /api/auth/logout → xóa session ở SERVER + xóa cookie ở client.", "warn"); }
+    else log("Chưa login mà đòi logout? Bấm Đăng nhập trước.");
+    cookie = null; renderSession();
+  });
+  $("#btnStolen").addEventListener("click", function(){
+    if (!stolen) { log("Chưa có cookie cũ nào — bấm Đăng nhập trước."); return; }
+    if (sessions[stolen]) log("Cookie cũ bị đánh cắp gửi tới /me → 200 (session vẫn sống!). Đó là lý do logout buộc phải hủy ở server, không chỉ xóa cookie.", "warn");
+    else log("Cookie cũ bị đánh cắp gửi tới /me → 401. Session đã bị hủy ở server nên cookie cũ vô giá trị rồi.", "ok");
+  });
+  renderSession();
+})();
+</script>
+</body>
+</html>
