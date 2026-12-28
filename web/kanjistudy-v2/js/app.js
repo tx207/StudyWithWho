@@ -263,6 +263,23 @@
     const src = $("#cfgSource").value;
     picker.hidden = !(src === "minna" || src === "all");
     $("#selectedLessonCount").textContent = selectedLessons.size;
+    const sumEl = $("#selectedLessonSummary");
+    if (sumEl) {
+      const sorted = Array.from(selectedLessons).sort((a, b) => a - b);
+      if (!sorted.length) {
+        sumEl.textContent = "Chưa chọn bài nào — hãy bấm chọn hoặc nhập nhanh ở trên.";
+      } else {
+        const ranges = [];
+        let start = sorted[0], prev = sorted[0];
+        for (let i = 1; i <= sorted.length; i++) {
+          const cur = sorted[i];
+          if (cur === prev + 1) { prev = cur; continue; }
+          ranges.push(start === prev ? `Bài ${start}` : `Bài ${start}–${prev}`);
+          start = prev = cur;
+        }
+        sumEl.innerHTML = `<strong>Đề sẽ gồm câu hỏi từ:</strong> ${ranges.join(", ")}`;
+      }
+    }
     $("#lessonPills").innerHTML = Array.from({ length: 50 }, (_, i) => {
       const n = i + 1;
       return `<button class="lesson-pill ${selectedLessons.has(n) ? "active" : ""}" type="button" data-lnum="${n}">B${n}</button>`;
@@ -404,6 +421,7 @@
     const lvlCls = (q.jlptLevel || "n5").toLowerCase();
     $("#qMeta").innerHTML = `
       <span class="tag ${lvlCls}">${escapeHtml(q.jlptLevel)}</span>
+      ${q.lesson ? `<span class="tag">Bài ${q.lesson}</span>` : ""}
       <span class="tag jp">${escapeHtml(q.typeLabel)}</span>
       ${q.source === "v2" ? '<span class="tag" style="background:var(--accent-soft);color:var(--accent);">V2 Chuẩn đề</span>' : ""}
     `;

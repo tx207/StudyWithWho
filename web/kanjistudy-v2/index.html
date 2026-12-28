@@ -154,7 +154,7 @@
                 <option value="v2_plus_qb">Đề chuẩn JLPT (V2 + 162 câu ngữ cảnh)</option>
                 <option value="v2">Chỉ bộ V2 mới biên soạn (bẫy sát đề)</option>
                 <option value="qb">Ngân hàng JLPT 162 câu (có đọc/nghe)</option>
-                <option value="minna">Minna no Nihongo (1.000 câu · 50 bài)</option>
+                <option value="minna" selected>Minna no Nihongo (1.000 câu · 50 bài)</option>
                 <option value="all">Tổng hợp tất cả</option>
               </select>
             </div>
@@ -208,7 +208,7 @@
             </div>
           </div>
 
-          <div id="lessonPicker" class="lesson-picker" hidden>
+          <div id="lessonPicker" class="lesson-picker">
             <div class="lesson-picker-head">
               <strong style="font-size:13.5px;">Chọn bài Minna no Nihongo (<span id="selectedLessonCount">50</span>/50 bài)</strong>
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -223,6 +223,7 @@
               <button class="btn btn-sm btn-primary" type="button" id="applyLessonRangeBtn">Áp dụng</button>
             </div>
             <div class="lesson-pills" id="lessonPills"></div>
+            <div id="selectedLessonSummary" class="muted" style="font-size:12.5px;margin-top:8px;"></div>
           </div>
 
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;">

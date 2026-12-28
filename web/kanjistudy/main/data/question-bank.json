@@ -2767,7 +2767,7 @@
       "questionType": "V01",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 毎日【新聞】を読みます。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 毎日【新聞】を読みます。",
       "targetWord": "新聞",
       "segments": [
         {
@@ -2819,7 +2819,7 @@
       "questionType": "V01",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 駅まで【歩】いて行きます。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 駅まで【歩】いて行きます。",
       "targetWord": "歩",
       "options": [
         "ある",
@@ -2853,7 +2853,7 @@
       "questionType": "V01",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 今日はとても【元気】です。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 今日はとても【元気】です。",
       "targetWord": "元気",
       "options": [
         "げんき",
@@ -2881,7 +2881,7 @@
       "questionType": "V01",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 【電気】を消してください。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 【電気】を消してください。",
       "targetWord": "電気",
       "options": [
         "でんき",
@@ -2914,7 +2914,7 @@
       "questionType": "V01",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 友達に【住所】を教えました。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 友達に【住所】を教えました。",
       "targetWord": "住所",
       "options": [
         "じゅうしょ",
@@ -2942,7 +2942,7 @@
       "questionType": "V01",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 会議の【準備】ができました。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 会議の【準備】ができました。",
       "targetWord": "準備",
       "options": [
         "じゅんび",
@@ -2975,7 +2975,7 @@
       "questionType": "V01",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 部屋を【片付】けました。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 部屋を【片付】けました。",
       "targetWord": "片付",
       "options": [
         "かたづ",
@@ -3003,7 +3003,7 @@
       "questionType": "V01",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 弟は【将来】医者になりたいと言っています。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 弟は【将来】医者になりたいと言っています。",
       "targetWord": "将来",
       "options": [
         "しょうらい",
@@ -3031,7 +3031,7 @@
       "questionType": "V01",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 自然な【笑顔】がすてきですね。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 自然な【笑顔】がすてきですね。",
       "targetWord": "笑顔",
       "options": [
         "えがお",
@@ -3059,7 +3059,7 @@
       "questionType": "V01",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: この問題について【議論】しましょう。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 この問題について【議論】しましょう。",
       "targetWord": "議論",
       "options": [
         "ぎろん",
@@ -3087,7 +3087,7 @@
       "questionType": "V01",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 天気が【回復】してきました。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 天気が【回復】してきました。",
       "targetWord": "回復",
       "options": [
         "かいふく",
@@ -3115,7 +3115,7 @@
       "questionType": "V01",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: バスが【混雑】しています。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 バスが【混雑】しています。",
       "targetWord": "混雑",
       "options": [
         "こんざつ",
@@ -3143,7 +3143,7 @@
       "questionType": "V01",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 政府は新しい政策を【実施】した。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 政府は新しい政策を【実施】した。",
       "targetWord": "実施",
       "options": [
         "じっし",
@@ -3171,7 +3171,7 @@
       "questionType": "V01",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 【慎重】に計画を進める必要がある。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 【慎重】に計画を進める必要がある。",
       "targetWord": "慎重",
       "options": [
         "しんちょう",
@@ -3199,7 +3199,7 @@
       "questionType": "V01",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 予算を【削減】することになった。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 予算を【削減】することになった。",
       "targetWord": "削減",
       "options": [
         "さくげん",
@@ -3227,7 +3227,7 @@
       "questionType": "V01",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 彼の説明は【矛盾】している。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 彼の説明は【矛盾】している。",
       "targetWord": "矛盾",
       "options": [
         "むじゅん",
@@ -3255,7 +3255,7 @@
       "questionType": "V01",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 事態の悪化を【懸念】している。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 事態の悪化を【懸念】している。",
       "targetWord": "懸念",
       "options": [
         "けねん",
@@ -3283,7 +3283,7 @@
       "questionType": "V01",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 事実を【隠蔽】することは許されない。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 事実を【隠蔽】することは許されない。",
       "targetWord": "隠蔽",
       "options": [
         "いんぺい",
@@ -3311,7 +3311,7 @@
       "questionType": "V01",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 彼女は困難な状況を【克服】した。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 彼女は困難な状況を【克服】した。",
       "targetWord": "克服",
       "options": [
         "こくふく",
@@ -3339,7 +3339,7 @@
       "questionType": "V01",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn cách đọc đúng của từ được gạch chân: 証拠が【曖昧】で判断できない。",
+      "prompt": "＿＿のことばはひらがなでどうかきますか。 証拠が【曖昧】で判断できない。",
       "targetWord": "曖昧",
       "options": [
         "あいまい",
@@ -3367,7 +3367,7 @@
       "questionType": "V02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: きのう新しい【くつ】を【かいました】。",
+      "prompt": "＿＿のことばはどうかきますか。 きのう新しい【くつ】を【かいました】。",
       "options": [
         "買いました",
         "売りました",
@@ -3396,7 +3396,7 @@
       "questionType": "V02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 駅まで【あるいて】行きます。",
+      "prompt": "＿＿のことばはどうかきますか。 駅まで【あるいて】行きます。",
       "options": [
         "歩いて",
         "止いて",
@@ -3425,7 +3425,7 @@
       "questionType": "V02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 兄は【ぎんこう】で働いています。",
+      "prompt": "＿＿のことばはどうかきますか。 兄は【ぎんこう】で働いています。",
       "options": [
         "銀行",
         "眼行",
@@ -3454,7 +3454,7 @@
       "questionType": "V02",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 友達に荷物を【おく】りました。",
+      "prompt": "＿＿のことばはどうかきますか。 友達に荷物を【おく】りました。",
       "options": [
         "送",
         "遅",
@@ -3483,7 +3483,7 @@
       "questionType": "V02",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: この道は夜になると【きけん】です。",
+      "prompt": "＿＿のことばはどうかきますか。 この道は夜になると【きけん】です。",
       "options": [
         "危険",
         "危検",
@@ -3512,7 +3512,7 @@
       "questionType": "V02",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 日本の文化に【きょうみ】があります。",
+      "prompt": "＿＿のことばはどうかきますか。 日本の文化に【きょうみ】があります。",
       "options": [
         "興味",
         "意味",
@@ -3539,7 +3539,7 @@
       "questionType": "V02",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 仕事が【いそが】しくて休めません。",
+      "prompt": "＿＿のことばはどうかきますか。 仕事が【いそが】しくて休めません。",
       "options": [
         "忙",
         "忘",
@@ -3568,7 +3568,7 @@
       "questionType": "V02",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 新しい製品の【かいはつ】に成功した。",
+      "prompt": "＿＿のことばはどうかきますか。 新しい製品の【かいはつ】に成功した。",
       "options": [
         "開発",
         "開拓",
@@ -3595,7 +3595,7 @@
       "questionType": "V02",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 相手の意見を【そんちょう】するべきだ。",
+      "prompt": "＿＿のことばはどうかきますか。 相手の意見を【そんちょう】するべきだ。",
       "options": [
         "尊重",
         "尊敬",
@@ -3622,7 +3622,7 @@
       "questionType": "V03",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn từ thích hợp điền vào chỗ trống: この薬は子どもには（　　）効果が強すぎる。",
+      "prompt": "この薬は子どもには（　　）効果が強すぎる。",
       "options": [
         "少々",
         "大変",
@@ -3649,7 +3649,7 @@
       "questionType": "V03",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn tiền tố/hậu tố đúng tạo thành từ hợp nghĩa: 駅の周辺は（　　）開発が進んでいる。",
+      "prompt": "駅の周辺は（　　）開発が進んでいる。",
       "options": [
         "再",
         "未",
@@ -3676,7 +3676,7 @@
       "questionType": "V03",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn hậu tố đúng: この店の料理は見た（　　）がきれいだ。",
+      "prompt": "この店の料理は見た（　　）がきれいだ。",
       "options": [
         "目",
         "手",
@@ -3703,7 +3703,7 @@
       "questionType": "V03",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn tiền tố đúng: この書類は（　　）公開の情報なので、外に出さないでください。",
+      "prompt": "この書類は（　　）公開の情報なので、外に出さないでください。",
       "options": [
         "非",
         "不",
@@ -3730,7 +3730,7 @@
       "questionType": "V04",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn từ thích hợp nhất: テストの（　　）、静かにしてください。",
+      "prompt": "テストの（　　）、静かにしてください。",
       "options": [
         "あいだ",
         "まえ",
@@ -3757,7 +3757,7 @@
       "questionType": "V04",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn từ thích hợp nhất: このシャツは少し高いですから、（　　）シャツを見せてください。",
+      "prompt": "このシャツは少し高いですから、（　　）シャツを見せてください。",
       "options": [
         "ほかの",
         "あつい",
@@ -3784,7 +3784,7 @@
       "questionType": "V04",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn từ thích hợp nhất: パソコンの（　　）が悪くて、動きません。",
+      "prompt": "パソコンの（　　）が悪くて、動きません。",
       "options": [
         "調子",
         "気持",
@@ -3811,7 +3811,7 @@
       "questionType": "V04",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn từ thích hợp nhất: 雨が急に降ってきたので、木の下で（　　）雨宿りをした。",
+      "prompt": "雨が急に降ってきたので、木の下で（　　）雨宿りをした。",
       "options": [
         "しばらく",
         "めったに",
@@ -3838,7 +3838,7 @@
       "questionType": "V04",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn từ thích hợp nhất: 長年の努力がついに（　　）、優勝を果たした。",
+      "prompt": "長年の努力がついに（　　）、優勝を果たした。",
       "options": [
         "実って",
         "育って",
@@ -3865,7 +3865,7 @@
       "questionType": "V04",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn từ thích hợp nhất: 調査の結果、当初の予想を（　　）事実が明らかになった。",
+      "prompt": "調査の結果、当初の予想を（　　）事実が明らかになった。",
       "options": [
         "覆す",
         "揺らす",
@@ -3892,7 +3892,7 @@
       "questionType": "V05",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: わたしの部屋は【きたなくない】です。",
+      "prompt": "わたしの部屋は【きたなくない】です。",
       "options": [
         "きれいです",
         "ひろいです",
@@ -3924,7 +3924,7 @@
       "questionType": "V05",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 会議は【まもなく】始まります。",
+      "prompt": "会議は【まもなく】始まります。",
       "options": [
         "もうすぐ",
         "さっき",
@@ -3951,7 +3951,7 @@
       "questionType": "V05",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 彼の話はいつも【大げさ】だ。",
+      "prompt": "彼の話はいつも【大げさ】だ。",
       "options": [
         "実際より大きく言う",
         "とても短い",
@@ -3978,7 +3978,7 @@
       "questionType": "V05",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 彼女は仕事に対してとても【熱心】だ。",
+      "prompt": "彼女は仕事に対してとても【熱心】だ。",
       "options": [
         "まじめに頑張っている",
         "すぐに飽きてしまう",
@@ -4005,7 +4005,7 @@
       "questionType": "V05",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn từ/cụm từ gần nghĩa nhất với phần gạch chân: 今回の計画は【無謀】だと言わざるを得ない。",
+      "prompt": "今回の計画は【無謀】だと言わざるを得ない。",
       "options": [
         "深く考えずに危険を冒す",
         "緻密に計算されている",
@@ -4032,7 +4032,7 @@
       "questionType": "V06",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn câu sử dụng từ「予定 (よてい)」đúng cách nhất:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "来月、京都へ旅行する予定です。",
         "きのう、雨が降る予定でした。",
@@ -4059,7 +4059,7 @@
       "questionType": "V06",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn câu sử dụng từ「せっかく」đúng cách nhất:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "せっかく日本へ来たのだから、富士山を見たい。",
         "せっかく雨が降ったので、傘を買いました。",
@@ -4086,7 +4086,7 @@
       "questionType": "V06",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn câu sử dụng từ「手頃 (てごろ)」đúng cách nhất:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "この辺りは家賃が手頃で住みやすい。",
         "彼の性格はとても手頃だ。",
@@ -4113,7 +4113,7 @@
       "questionType": "V06",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Chọn câu sử dụng từ「踏まえる (ふまえる)」đúng cách nhất:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "これまでの経験を踏まえて、新しい方針を決定した。",
         "階段を踏み外して、足を踏まえてしまった。",
@@ -4440,7 +4440,7 @@
       "questionType": "G02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nわたしは ＿＿ ＿＿ ★ ＿＿ います。",
+      "prompt": "＿★＿に入るものはどれですか。\nわたしは ＿＿ ＿＿ ★ ＿＿ います。",
       "compositionParts": [
         "が",
         "日本",
@@ -4474,7 +4474,7 @@
       "questionType": "G02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nこの ＿＿ ＿＿ ★ ＿＿ とても おいしいです。",
+      "prompt": "＿★＿に入るものはどれですか。\nこの ＿＿ ＿＿ ★ ＿＿ とても おいしいです。",
       "compositionParts": [
         "ケーキ",
         "は",
@@ -4507,7 +4507,7 @@
       "questionType": "G02",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\n来週の旅行の ＿＿ ＿＿ ★ ＿＿ 決めましょう。",
+      "prompt": "＿★＿に入るものはどれですか。\n来週の旅行の ＿＿ ＿＿ ★ ＿＿ 決めましょう。",
       "compositionParts": [
         "について",
         "みんなで",
@@ -4540,7 +4540,7 @@
       "questionType": "G02",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\n母が ＿＿ ＿＿ ★ ＿＿ つもりだ。",
+      "prompt": "＿★＿に入るものはどれですか。\n母が ＿＿ ＿＿ ★ ＿＿ つもりだ。",
       "compositionParts": [
         "手紙を",
         "くれた",
@@ -4573,7 +4573,7 @@
       "questionType": "G02",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\n今回の失敗は ＿＿ ＿＿ ★ ＿＿ 起きないだろう。",
+      "prompt": "＿★＿に入るものはどれですか。\n今回の失敗は ＿＿ ＿＿ ★ ＿＿ 起きないだろう。",
       "compositionParts": [
         "気をつければ",
         "二度と",
@@ -4607,7 +4607,7 @@
       "questionType": "G02",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nこの計画は ＿＿ ＿＿ ★ ＿＿ ざるを得ない。",
+      "prompt": "＿★＿に入るものはどれですか。\nこの計画は ＿＿ ＿＿ ★ ＿＿ ざるを得ない。",
       "compositionParts": [
         "見直しを",
         "現状を",
@@ -4643,7 +4643,7 @@
       "status": "published",
       "passageId": "GP-N5-01",
       "blankIndex": 1,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "行きました",
         "行きます",
@@ -4665,7 +4665,7 @@
       "status": "published",
       "passageId": "GP-N5-01",
       "blankIndex": 2,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "ありました",
         "いました",
@@ -4687,7 +4687,7 @@
       "status": "published",
       "passageId": "GP-N5-01",
       "blankIndex": 3,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 3 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "が",
         "から",
@@ -4709,7 +4709,7 @@
       "status": "published",
       "passageId": "GP-N4-01",
       "blankIndex": 1,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "困りました",
         "困ります",
@@ -4731,7 +4731,7 @@
       "status": "published",
       "passageId": "GP-N4-01",
       "blankIndex": 2,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "くれた",
         "あげた",
@@ -4753,7 +4753,7 @@
       "status": "published",
       "passageId": "GP-N4-01",
       "blankIndex": 3,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 3 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "なりました",
         "しました",
@@ -4775,7 +4775,7 @@
       "status": "published",
       "passageId": "GP-N3-01",
       "blankIndex": 1,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "と言われている",
         "と言われてみる",
@@ -4797,7 +4797,7 @@
       "status": "published",
       "passageId": "GP-N3-01",
       "blankIndex": 2,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "伴って",
         "対して",
@@ -4819,7 +4819,7 @@
       "status": "published",
       "passageId": "GP-N3-01",
       "blankIndex": 3,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 3 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "はずだ",
         "せいだ",
@@ -4841,7 +4841,7 @@
       "status": "published",
       "passageId": "GP-N2-01",
       "blankIndex": 1,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "一方で",
         "おかげで",
@@ -4863,7 +4863,7 @@
       "status": "published",
       "passageId": "GP-N2-01",
       "blankIndex": 2,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "上でも",
         "どころか",
@@ -4885,7 +4885,7 @@
       "status": "published",
       "passageId": "GP-N1-01",
       "blankIndex": 1,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 1 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "ゆえに",
         "のみならず",
@@ -4907,7 +4907,7 @@
       "status": "published",
       "passageId": "GP-N1-01",
       "blankIndex": 2,
-      "prompt": "Chọn đáp án đúng điền vào vị trí 【 2 】 trong đoạn văn:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "にとどまらず",
         "にいたっては",
@@ -4928,7 +4928,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "で",
-      "prompt": "Chọn trợ từ đúng: 図書館（　　）日本語を勉強します。",
+      "prompt": "図書館（　　）日本語を勉強します。",
       "options": [
         "で",
         "に",
@@ -4949,7 +4949,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "particleFocus": "までに",
-      "prompt": "Chọn trợ từ đúng: 金曜日（　　）レポートを出してください。",
+      "prompt": "金曜日（　　）レポートを出してください。",
       "options": [
         "までに",
         "まで",
@@ -4969,7 +4969,7 @@
       "questionType": "G05",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chia động từ「待つ (まつ)」sang thể て:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "待って",
         "待いて",
@@ -4989,7 +4989,7 @@
       "questionType": "G05",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chia động từ「読む」sang thể bị động sai khiến (使役受身):",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "読ませられる",
         "読まれる",
@@ -5009,7 +5009,7 @@
       "questionType": "G06",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chia tính từ đuôi い「いい (tốt)」sang dạng phủ định quá khứ:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "よくなかった",
         "いくなかった",
@@ -5029,7 +5029,7 @@
       "questionType": "G06",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chuyển tính từ đuôi な「静かだ」sang trạng từ bổ nghĩa động từ: 部屋が（　　）なりました。",
+      "prompt": "部屋が（　　）なりました。",
       "options": [
         "静かに",
         "静かで",
@@ -5049,7 +5049,7 @@
       "questionType": "G07",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Phân biệt「うちに」và「あいだに」: 子どもが寝ている（　　）、掃除をしてしまおう。",
+      "prompt": "子どもが寝ている（　　）、掃除をしてしまおう。",
       "options": [
         "あいだに",
         "ながら",
@@ -5069,7 +5069,7 @@
       "questionType": "G07",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Phân biệt「わけがない」và「わけではない」: こんな簡単な漢字が読めない（　　）。",
+      "prompt": "こんな簡単な漢字が読めない（　　）。",
       "options": [
         "わけがない",
         "わけではない",
@@ -5089,7 +5089,7 @@
       "questionType": "G08",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Tìm câu SAI ngữ pháp trong các câu sau:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "きのう、雨が降ったそうですか。",
         "明日は雨が降るそうです。",
@@ -5109,7 +5109,7 @@
       "questionType": "G08",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Tìm câu SAI ngữ pháp trong các câu sau:",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "先生、お荷物をお運びしましょうか。",
         "明日、社長が東京へおいでになります。",
@@ -5129,7 +5129,7 @@
       "questionType": "G09",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn câu tương đương nghĩa với:「毎日練習すれば、上手になりますよ。」",
+      "prompt": "「毎日練習すれば、上手になりますよ。」",
       "options": [
         "毎日練習しない限り、上手になりませんよ。",
         "毎日練習したせいで、上手になりましたよ。",
@@ -5149,7 +5149,7 @@
       "questionType": "G09",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn câu có ý nghĩa tương đương:「その知らせを聞いて、思わず涙が出た。」",
+      "prompt": "「その知らせを聞いて、思わず涙が出た。」",
       "options": [
         "その知らせを聞いたとたん、涙が出ずにはいられなかった。",
         "その知らせを聞いても、涙が出るはずがなかった。",
@@ -5169,7 +5169,7 @@
       "questionType": "G10",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Ngữ cảnh: Bạn muốn mượn bút của tiền bối ở công ty. Câu nào tự nhiên và lịch sự nhất?",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "すみません、ペンをお借りしてもよろしいでしょうか。",
         "すみません、ペンを貸してください。",
@@ -5189,7 +5189,7 @@
       "questionType": "G10",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Ngữ cảnh: Nhân viên trả lời khách hàng khi sản phẩm tạm hết hàng.",
+      "prompt": "次の文の（　　）に入れるのに最もよいものを一つ選びなさい。",
       "options": [
         "申し訳ございませんが、ただいま在庫を切らしております。",
         "すみません、今その商品は売り切れちゃいました。",
@@ -5209,7 +5209,7 @@
       "questionType": "G11",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn kết hợp ngữ pháp đúng: この薬は（　　）、子どもには飲ませないほうがいい。",
+      "prompt": "この薬は（　　）、子どもには飲ませないほうがいい。",
       "options": [
         "苦いだけでなく、強すぎるため",
         "苦いうちに、強すぎるから",
@@ -5229,7 +5229,7 @@
       "questionType": "G11",
       "jlptLevel": "N2",
       "status": "published",
-      "prompt": "Chọn kết hợp ngữ pháp đúng: 仕事が忙しい（　　）、健康管理をおろそかに（　　）。",
+      "prompt": "仕事が忙しい（　　）、健康管理をおろそかに（　　）。",
       "options": [
         "からといって ／ するわけにはいかない",
         "からには ／ しないはずがない",
@@ -5249,7 +5249,7 @@
       "questionType": "G12",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn dạng điều kiện đúng: 春に（　　）、桜が咲きます。",
+      "prompt": "春に（　　）、桜が咲きます。",
       "options": [
         "なると",
         "なるなら",
@@ -5269,7 +5269,7 @@
       "questionType": "G12",
       "jlptLevel": "N3",
       "status": "published",
-      "prompt": "Chọn dạng điều kiện đúng khi đưa lời khuyên dựa trên điều người nghe vừa nói: A「来月京都へ行くんです。」 B「京都へ行く（　　）、清水寺がおすすめですよ。」",
+      "prompt": "A「来月京都へ行くんです。」 B「京都へ行く（　　）、清水寺がおすすめですよ。」",
       "options": [
         "なら",
         "と",
@@ -5290,7 +5290,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "を",
-      "prompt": "Chọn trợ từ thích hợp: 毎朝、７時にパン（　　）食べます。",
+      "prompt": "毎朝、７時にパン（　　）食べます。",
       "options": [
         "を",
         "に",
@@ -5312,7 +5312,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "も",
-      "prompt": "Chọn trợ từ thích hợp: 田中さんは学生です。ミラーさん（　　）学生です。",
+      "prompt": "田中さんは学生です。ミラーさん（　　）学生です。",
       "options": [
         "も",
         "を",
@@ -5334,7 +5334,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "の",
-      "prompt": "Chọn trợ từ thích hợp: これはわたし（　　）日本語の辞書です。",
+      "prompt": "これはわたし（　　）日本語の辞書です。",
       "options": [
         "の",
         "を",
@@ -5356,7 +5356,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "ね",
-      "prompt": "Chọn trợ từ cuối câu (nhấn mạnh đồng cảm/xác nhận): 今日はとても寒いですね。― ええ、本当に寒い（　　）。",
+      "prompt": "今日はとても寒いですね。― ええ、本当に寒い（　　）。",
       "options": [
         "ですね",
         "を",
@@ -5378,7 +5378,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "よ",
-      "prompt": "Chọn trợ từ cuối câu khi thông báo thông tin người nghe chưa biết: A「この電車は新宿へ行きますか。」 B「いいえ、行きません（　　）。」",
+      "prompt": "A「この電車は新宿へ行きますか。」 B「いいえ、行きません（　　）。」",
       "options": [
         "よ",
         "か",
@@ -5400,7 +5400,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "particleFocus": "でも",
-      "prompt": "Chọn trợ từ gợi ý nhẹ nhàng: ちょっと疲れましたね。コーヒー（　　）飲みませんか。",
+      "prompt": "ちょっと疲れましたね。コーヒー（　　）飲みませんか。",
       "options": [
         "でも",
         "しか",
@@ -5422,7 +5422,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "particleFocus": "より",
-      "prompt": "Chọn trợ từ so sánh hơn: 飛行機は新幹線（　　）速いです。",
+      "prompt": "飛行機は新幹線（　　）速いです。",
       "options": [
         "より",
         "ほど",
@@ -5444,7 +5444,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "particleFocus": "ほど",
-      "prompt": "Chọn trợ từ so sánh không bằng: 今年の冬は去年（　　）寒くないです。",
+      "prompt": "今年の冬は去年（　　）寒くないです。",
       "options": [
         "ほど",
         "より",
@@ -5466,7 +5466,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "particleFocus": "について",
-      "prompt": "Chọn trợ từ đúng: 日本の経済（　　）本を読んでいます。",
+      "prompt": "日本の経済（　　）本を読んでいます。",
       "options": [
         "についての",
         "だけの",
@@ -5488,7 +5488,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "particleFocus": "によって",
-      "prompt": "Chọn cụm trợ từ đúng: 習慣は国（　　）異なります。",
+      "prompt": "習慣は国（　　）異なります。",
       "options": [
         "によって",
         "にとって",
@@ -5510,7 +5510,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "particleFocus": "にとって",
-      "prompt": "Chọn cụm trợ từ đúng: 留学生（　　）、敬語はとても難しい。",
+      "prompt": "留学生（　　）、敬語はとても難しい。",
       "options": [
         "にとって",
         "に対して",
@@ -5532,7 +5532,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "particleFocus": "に対して",
-      "prompt": "Chọn cụm trợ từ đúng: お客様（　　）丁寧な言葉を使うべきだ。",
+      "prompt": "お客様（　　）丁寧な言葉を使うべきだ。",
       "options": [
         "に対して",
         "にとって",
@@ -5554,7 +5554,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "particleFocus": "として",
-      "prompt": "Chọn cụm trợ từ đúng: 彼はボランティア（　　）地域で活動している。",
+      "prompt": "彼はボランティア（　　）地域で活動している。",
       "options": [
         "として",
         "にとって",
@@ -5576,7 +5576,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "particleFocus": "に関して",
-      "prompt": "Chọn cụm trợ từ đúng: この計画（　　）質問がある方は手を挙げてください。",
+      "prompt": "この計画（　　）質問がある方は手を挙げてください。",
       "options": [
         "に関して",
         "にとって",
@@ -5598,7 +5598,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "particleFocus": "に比べて",
-      "prompt": "Chọn cụm trợ từ đúng: 都会（　　）、田舎は物価が安いです。",
+      "prompt": "都会（　　）、田舎は物価が安いです。",
       "options": [
         "に比べて",
         "にとって",
@@ -5622,7 +5622,7 @@
       "contrastPair": "wa-ga",
       "particleFocus": "が",
       "disambiguatingContext": "Từ để hỏi ở vị trí chủ ngữ bắt buộc dùng が.",
-      "prompt": "Phân biệt は / が: A「明日のパーティーに誰（　　）来ますか。」 B「山田さんが来ます。」",
+      "prompt": "A「明日のパーティーに誰（　　）来ますか。」 B「山田さんが来ます。」",
       "options": [
         "が",
         "は",
@@ -5646,7 +5646,7 @@
       "contrastPair": "wa-ga",
       "particleFocus": "は",
       "disambiguatingContext": "So sánh đối lập hai đối tượng rõ ràng: tôi thích A, nhưng không thích B.",
-      "prompt": "Phân biệt は / が (Đối chiếu): コーヒーは飲みますが、紅茶（　　）飲みません。",
+      "prompt": "コーヒーは飲みますが、紅茶（　　）飲みません。",
       "options": [
         "は",
         "が",
@@ -5670,7 +5670,7 @@
       "contrastPair": "ni-de",
       "particleFocus": "に",
       "disambiguatingContext": "Động từ tồn tại います chỉ vị trí tĩnh.",
-      "prompt": "Phân biệt に / で: 教室の中（　　）学生が十人います。",
+      "prompt": "教室の中（　　）学生が十人います。",
       "options": [
         "に",
         "で",
@@ -5694,7 +5694,7 @@
       "contrastPair": "ni-he",
       "particleFocus": "に",
       "disambiguatingContext": "Chỉ mục đích trước động từ di chuyển Vます+に行く.",
-      "prompt": "Phân biệt に / へ: 午後、スーパーへ野菜を買い（　　）行きます。",
+      "prompt": "午後、スーパーへ野菜を買い（　　）行きます。",
       "options": [
         "に",
         "へ",
@@ -5718,7 +5718,7 @@
       "contrastPair": "wo-ga",
       "particleFocus": "が",
       "disambiguatingContext": "Tự động từ 開く (cửa tự mở / mở sẵn).",
-      "prompt": "Phân biệt を / が: あっ、ドア（　　）開きましたよ。",
+      "prompt": "あっ、ドア（　　）開きましたよ。",
       "options": [
         "が",
         "を",
@@ -5742,7 +5742,7 @@
       "contrastPair": "to-ya",
       "particleFocus": "や",
       "disambiguatingContext": "Có từ など (vân vân) đi kèm liệt kê không đầy đủ.",
-      "prompt": "Phân biệt と / や: 机の上にペン（　　）ノートなどがあります。",
+      "prompt": "机の上にペン（　　）ノートなどがあります。",
       "options": [
         "や",
         "と",
@@ -5766,7 +5766,7 @@
       "contrastPair": "kara-node",
       "particleFocus": "から",
       "disambiguatingContext": "Vế sau là câu mệnh lệnh mạnh 早く帰りなさい.",
-      "prompt": "Phân biệt から / ので: もう遅い（　　）、早く帰りなさい。",
+      "prompt": "もう遅い（　　）、早く帰りなさい。",
       "options": [
         "から",
         "ので",
@@ -5790,7 +5790,7 @@
       "contrastPair": "made-madeni",
       "particleFocus": "まで",
       "disambiguatingContext": "Động từ kéo dài liên tục 待っています.",
-      "prompt": "Phân biệt まで / までに: 友達が来る（　　）、ここでずっと待っています。",
+      "prompt": "友達が来る（　　）、ここでずっと待っています。",
       "options": [
         "まで",
         "までに",
@@ -5814,7 +5814,7 @@
       "contrastPair": "dake-shika",
       "particleFocus": "しか",
       "disambiguatingContext": "Động từ cuối câu ở dạng phủ định いません.",
-      "prompt": "Phân biệt だけ / しか: 教室に田中さん（　　）いません。",
+      "prompt": "教室に田中さん（　　）いません。",
       "options": [
         "しか",
         "だけ",
@@ -5838,7 +5838,7 @@
       "contrastPair": "dake-shika",
       "particleFocus": "だけ",
       "disambiguatingContext": "Động từ cuối câu ở dạng khẳng định あります.",
-      "prompt": "Phân biệt だけ / しか: 時間が少し（　　）ありますから、急ぎましょう。",
+      "prompt": "時間が少し（　　）ありますから、急ぎましょう。",
       "options": [
         "だけ",
         "しか",
@@ -5860,7 +5860,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "particleFocus": "で",
-      "prompt": "Hoàn thành câu theo ngữ cảnh: Bạn hỏi bạn mình đi đến trường bằng phương tiện gì và trả lời \"đi bằng xe buýt\".\n毎日バス（　　）学校へ行きます。",
+      "prompt": "毎日バス（　　）学校へ行きます。",
       "options": [
         "で",
         "に",
@@ -5882,7 +5882,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "particleFocus": "までに",
-      "prompt": "Hoàn thành câu theo ngữ cảnh: Giáo viên dặn học sinh hạn chót nộp bài là thứ Sáu.\n今週の金曜日（　　）作文を出してください。",
+      "prompt": "今週の金曜日（　　）作文を出してください。",
       "options": [
         "までに",
         "まで",
@@ -5905,14 +5905,14 @@
       "status": "published",
       "passageId": "PP-N5-01",
       "particleFocus": "で",
-      "prompt": "Trong đoạn văn trên, trợ từ 【で】 ở câu 1 (喫茶店【で】コーヒーを飲みます) đóng vai trò gì?",
+      "prompt": "次の文の「で」の使い方として最もよいものを一つ選びなさい。\nカフェでコーヒーを飲みます。",
       "options": [
-        "Chỉ địa điểm diễn ra hành động uống cà phê",
-        "Chỉ phương tiện di chuyển đến quán",
-        "Chỉ thời điểm uống cà phê",
-        "Chỉ người đi cùng"
+        "動作を行う場所を表す",
+        "移動の手段を表す",
+        "時間を表す",
+        "一緒にする人を表す"
       ],
-      "answer": "Chỉ địa điểm diễn ra hành động uống cà phê",
+      "answer": "動作を行う場所を表す",
       "explanation": "喫茶店で đánh dấu nơi xảy ra hành động 飲みます (uống).",
       "skillTags": [
         "particle",
@@ -5928,14 +5928,14 @@
       "status": "published",
       "passageId": "PP-N5-01",
       "particleFocus": "や",
-      "prompt": "Trong câu 3, trợ từ 【や】 (雑誌【や】漫画など) có chức năng gì?",
+      "prompt": "次の文の「や」の使い方として最もよいものを一つ選びなさい。\n机の上に雑誌や漫画があります。",
       "options": [
-        "Liệt kê ví dụ tiêu biểu (ngoài tạp chí, truyện tranh còn có sách khác)",
-        "Liệt kê đầy đủ chỉ có đúng 2 loại sách",
-        "Chỉ nguyên nhân có nhiều sách",
-        "Nhấn mạnh sự đối lập"
+        "例として一部を挙げる",
+        "全部で二つだけ挙げる",
+        "原因・理由を表す",
+        "逆接・対比を表す"
       ],
-      "answer": "Liệt kê ví dụ tiêu biểu (ngoài tạp chí, truyện tranh còn có sách khác)",
+      "answer": "例として一部を挙げる",
       "explanation": "や đi với など liệt kê đại diện các món tiêu biểu chứ không phải tất cả.",
       "skillTags": [
         "particle",
@@ -6450,7 +6450,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "audioId": "AU-L04-N5",
-      "prompt": "Chọn câu diễn đạt phù hợp nhất với tình huống vừa nghe:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "どうぞ、お座りください。",
         "すみません、そこに座らないで。",
@@ -6472,7 +6472,7 @@
       "jlptLevel": "N4",
       "status": "published",
       "audioId": "AU-L04-N4",
-      "prompt": "Chọn câu diễn đạt phù hợp nhất với tình huống vừa nghe:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "すみません、傘を貸していただけませんか。",
         "傘を貸してあげましょうか。",
@@ -6494,7 +6494,7 @@
       "jlptLevel": "N5",
       "status": "published",
       "audioId": "AU-L05-N5",
-      "prompt": "Chọn câu phản hồi tự nhiên nhất:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "3時15分です。",
         "はい、そうです。",
@@ -6516,7 +6516,7 @@
       "jlptLevel": "N3",
       "status": "published",
       "audioId": "AU-L05-N3",
-      "prompt": "Chọn câu phản hồi tự nhiên nhất của trưởng phòng:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "うん、助かるよ。よろしく頼むね。",
         "どういたしまして、よくできました。",
@@ -6538,7 +6538,7 @@
       "jlptLevel": "N1",
       "status": "published",
       "audioId": "AU-L05-N1",
-      "prompt": "Chọn câu phản hồi tự nhiên nhất:",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "ええ、見直しが必要かもしれませんね。",
         "はい、無理をしてでも遊びに行きましょう。",
@@ -6560,7 +6560,7 @@
       "jlptLevel": "N2",
       "status": "published",
       "audioId": "AU-L06-N2",
-      "prompt": "Câu 1 (Tích hợp): Người nam dự định chọn khóa đào tạo nào?",
+      "prompt": "次の質問に最もよいものを一つ選びなさい。",
       "options": [
         "C: ビジネス英語",
         "A: プレゼン基礎",
@@ -6582,14 +6582,14 @@
       "jlptLevel": "N2",
       "status": "published",
       "audioId": "AU-L06-N2",
-      "prompt": "Câu 2 (Tích hợp): Vì sao người nữ chọn khóa B (データ分析)?",
+      "prompt": "男の人が講座に申し込んだ理由として最もよいものを一つ選びなさい。",
       "options": [
-        "Vì từ tháng sau công việc xử lý số liệu ở phòng kế hoạch sẽ tăng",
-        "Vì muốn thuyết trình bằng tiếng Anh",
-        "Vì phòng nhân sự bắt buộc",
-        "Vì bạn nam rủ học cùng"
+        "来月から企画部でデータ処理の仕事が増えるから",
+        "英語でプレゼンをしたいから",
+        "人事部から必須だと言われたから",
+        "女の人に誘われたから"
       ],
-      "answer": "Vì từ tháng sau công việc xử lý số liệu ở phòng kế hoạch sẽ tăng",
+      "answer": "来月から企画部でデータ処理の仕事が増えるから",
       "explanation": "Người nữ giải thích: 来月から企画部で数字を扱う仕事が増えるから.",
       "skillTags": [
         "listening",
