@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Tài liệu học SQL và PostgreSQL: thiết kế database, tối ưu truy vấn, transaction, toàn vẹn dữ liệu và vận hành production.">
+  <meta name="description" content="Tài liệu học SQL, PostgreSQL và Prisma ORM: thiết kế database, tối ưu truy vấn, transaction, Prisma Client/migration, toàn vẹn dữ liệu và vận hành production.">
   <meta name="theme-color" content="#101a25">
-  <title>SQL Field Guide — Học và vận hành SQL / PostgreSQL</title>
+  <title>SQL Field Guide — Học SQL / PostgreSQL &amp; Prisma ORM</title>
   <style>
     :root {
       color-scheme: dark;
@@ -171,7 +171,7 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="Về đầu trang">
-      <span class="brand-mark">{;}</span><span>DATA FIELD GUIDE<small>SQL · POSTGRESQL</small></span>
+      <span class="brand-mark">{;}</span><span>DATA FIELD GUIDE<small>SQL · POSTGRESQL · PRISMA</small></span>
     </a>
     <div class="top-meta"><span class="status"><i class="dot"></i> Tài liệu học tập độc lập</span><span>FOUNDATIONS → PRODUCTION</span></div>
     <button class="mobile-menu" id="menuToggle" aria-label="Mở mục lục" aria-expanded="false">☰ Mục lục</button>
@@ -188,11 +188,13 @@
       <a class="nav-link" href="#integrity"><span class="nav-num">04</span> Toàn vẹn dữ liệu</a>
       <a class="nav-link" href="#performance"><span class="nav-num">05</span> Tối ưu truy vấn</a>
       <a class="nav-link" href="#transactions"><span class="nav-num">06</span> Transaction & locking</a>
+      <div class="side-label">Học song song</div>
+      <a class="nav-link" href="#prisma"><span class="nav-num">07</span> Prisma ORM &amp; syntax Node.js</a>
       <div class="side-label">Production</div>
-      <a class="nav-link" href="#operations"><span class="nav-num">07</span> Vận hành production</a>
-      <a class="nav-link" href="#workflow"><span class="nav-num">08</span> Quy trình thực chiến</a>
-      <a class="nav-link" href="#glossary"><span class="nav-num">09</span> Tra cứu nhanh</a>
-      <div class="side-note"><strong>Nguyên tắc xuyên suốt</strong>Đo lường trước khi tối ưu. Đặt ràng buộc ở database. Kiểm thử khả năng phục hồi, không chỉ kiểm thử lúc hệ thống chạy tốt.</div>
+      <a class="nav-link" href="#operations"><span class="nav-num">08</span> Vận hành production</a>
+      <a class="nav-link" href="#workflow"><span class="nav-num">09</span> Quy trình thực chiến</a>
+      <a class="nav-link" href="#glossary"><span class="nav-num">10</span> Tra cứu nhanh</a>
+      <div class="side-note"><strong>Nguyên tắc xuyên suốt</strong>Đo lường trước khi tối ưu. Đặt ràng buộc ở database. Kiểm thử khả năng phục hồi, không chỉ kiểm thử lúc hệ thống chạy tốt. Mỗi chương SQL đều có khối “Song song” Prisma/Node.js tương ứng — học hai cú pháp cho cùng một bài toán.</div>
     </aside>
 
     <main>
@@ -200,23 +202,34 @@
         <section class="hero" id="overview">
           <div class="eyebrow">A practical learning path</div>
           <h1>Hiểu dữ liệu.<br><span class="accent">Làm chủ SQL.</span></h1>
-          <p class="hero-desc">Cẩm nang từ SQL nền tảng đến PostgreSQL trong môi trường thực tế. Học cách mô hình hóa dữ liệu, đọc execution plan, kiểm soát đồng thời và xây dựng một database đáng tin cậy khi chạy production.</p>
+          <p class="hero-desc">Cẩm nang từ SQL nền tảng đến PostgreSQL trong môi trường thực tế. Học cách mô hình hóa dữ liệu, đọc execution plan, kiểm soát đồng thời và xây dựng một database đáng tin cậy khi chạy production. Song song với từng chương SQL, bạn ánh xạ schema đó sang Prisma Client và migration trong Node.js / TypeScript, đối chiếu cú pháp hai bên cho cùng một bài toán.</p>
           <div class="hero-actions">
             <a class="btn primary" href="#sql-basics">Bắt đầu học <span aria-hidden="true">↘</span></a>
             <a class="btn" href="#workflow">Xem checklist production <span aria-hidden="true">→</span></a>
           </div>
-          <div class="hero-foot"><span><b>10</b> chương</span><span><b>SQL</b> nền tảng</span><span><b>PostgreSQL</b> chuyên sâu</span><span><b>0</b> backend cần thiết</span></div>
+          <div class="hero-foot"><span><b>11</b> chương</span><span><b>SQL</b> nền tảng</span><span><b>PostgreSQL</b> chuyên sâu</span><span><b>Prisma</b> từ đầu</span><span><b>0</b> backend cần thiết</span></div>
         </section>
 
         <section class="section" aria-labelledby="roadmap-title">
           <div class="section-head"><div class="section-index">PATH</div><div><h2 id="roadmap-title">Lộ trình học</h2><span class="section-kicker">Từ câu lệnh đầu tiên đến hệ thống production</span></div></div>
-          <p class="lead">Học theo thứ tự, vì kỹ năng vận hành database phụ thuộc vào hiểu biết về mô hình dữ liệu, ràng buộc, execution plan và hành vi transaction.</p>
+          <p class="lead">Học theo thứ tự, vì kỹ năng vận hành database phụ thuộc vào hiểu biết về mô hình dữ liệu, ràng buộc, execution plan và hành vi transaction. Từ nay học theo cặp song song ở bảng dưới: mỗi chủ đề SQL/PostgreSQL có khối “Song song” Prisma/Node.js tương ứng ngay trong chương.</p>
           <div class="grid-3">
             <article class="card"><span class="tag">01 — 02 / Foundation</span><h4>Nắm ngôn ngữ và hệ quản trị</h4><p>Phân biệt SQL với PostgreSQL, hiểu schema, kiểu dữ liệu, JOIN, aggregate và MVCC.</p></article>
             <article class="card"><span class="tag">03 — 06 / Engineering</span><h4>Thiết kế và kiểm soát</h4><p>Chuẩn hóa mô hình, đặt constraint, tối ưu index, đọc plan và xử lý tranh chấp dữ liệu.</p></article>
-            <article class="card"><span class="tag">07 — 09 / Operations</span><h4>Vận hành có trách nhiệm</h4><p>Backup, restore, giám sát, bảo mật, migration, incident response và checklist triển khai.</p></article>
+            <article class="card"><span class="tag">07 — 10 / Prisma &amp; Operations</span><h4>Prisma rồi mới vận hành</h4><p>Dùng Prisma Client và migration trên PostgreSQL, sau đó backup, restore, giám sát, bảo mật và checklist triển khai.</p></article>
           </div>
-          <div class="search-box"><input id="topicSearch" type="search" placeholder="Tìm chủ đề: index, ACID, backup, EXPLAIN..." aria-label="Tìm trong mục lục"><span>⌕</span></div>
+          <h3>Học song song: một bài toán, hai cú pháp</h3>
+          <p>Thay vì học xong SQL/PostgreSQL rồi mới dùng Prisma, mỗi chương đều có khối <strong>“Song song”</strong> đưa cùng bài toán sang Prisma/Node.js ngay bên cạnh — đối chiếu cú pháp hai bên giúp hiểu ORM sinh ra SQL gì và khi nào cần quay lại SQL thuần. Chương 07 vẫn là bản đầy đủ để dựng project từ đầu và tra cứu.</p>
+          <div class="table-wrap"><table><thead><tr><th>Bước</th><th>SQL / PostgreSQL</th><th>Prisma / Node.js song song</th></tr></thead><tbody>
+            <tr><td>1 · Cú pháp &amp; truy vấn đầu tiên</td><td><a href="#sql-syntax">Syntax SQL cốt lõi</a> — SELECT, JOIN, ghi dữ liệu</td><td><a href="#prisma">Chương 07, mục 5–6</a> — <code>findMany</code>, <code>select</code>, <code>groupBy</code></td></tr>
+            <tr><td>2 · Đặc thù PostgreSQL</td><td><a href="#pg-syntax">Syntax riêng của PostgreSQL</a> — enum, jsonb, <code>RETURNING</code>, psql</td><td>Chương 07, mục 2 — kiểu dữ liệu trong <code>schema.prisma</code></td></tr>
+            <tr><td>3 · Thiết kế schema</td><td><a href="#design">DDL, khóa, chuẩn hóa</a></td><td>Chương 07, mục 2–3 — model + migration thay <code>CREATE TABLE</code> viết tay</td></tr>
+            <tr><td>4 · Toàn vẹn dữ liệu</td><td><a href="#integrity">Constraint, <code>ON CONFLICT</code></a></td><td>Chương 07, mục 6.4 — <code>@unique</code>, <code>onDelete</code>, <code>upsert</code></td></tr>
+            <tr><td>5 · Hiệu năng</td><td><a href="#performance">Index, EXPLAIN, keyset pagination</a></td><td>Chương 07, mục 6.3 — <code>@@index</code>, <code>cursor</code>, log SQL để EXPLAIN</td></tr>
+            <tr><td>6 · Đồng thời</td><td><a href="#transactions"><code>BEGIN…COMMIT</code>, khóa, deadlock</a></td><td>Chương 07, mục 7 — <code>$transaction</code> callback</td></tr>
+            <tr><td>7 · Vận hành</td><td colspan="2">Chương 08 dùng chung cho cả hai đường — Prisma vẫn chạy trên PostgreSQL nên backup, monitoring, migration an toàn áp dụng nguyên vẹn.</td></tr>
+          </tbody></table></div>
+          <div class="search-box"><input id="topicSearch" type="search" placeholder="Tìm chủ đề: index, ACID, syntax Prisma, backup, EXPLAIN..." aria-label="Tìm trong mục lục"><span>⌕</span></div>
           <div class="topic-index" id="topicIndex">
             <a class="topic-link" href="#sql-basics"><span>SELECT, JOIN, GROUP BY</span><small>SQL</small></a>
             <a class="topic-link" href="#postgres"><span>MVCC, schema, JSONB</span><small>PG</small></a>
@@ -224,6 +237,9 @@
             <a class="topic-link" href="#integrity"><span>PK, FK, CHECK, UNIQUE</span><small>DATA</small></a>
             <a class="topic-link" href="#performance"><span>Index, EXPLAIN, pagination</span><small>PERF</small></a>
             <a class="topic-link" href="#transactions"><span>ACID, isolation, deadlock</span><small>TX</small></a>
+            <a class="topic-link" href="#prisma"><span>Syntax Prisma Client, migrate, CRUD, seed</span><small>PRISMA</small></a>
+            <a class="topic-link" href="#sql-syntax"><span>Cú pháp SQL cốt lõi</span><small>SQL SYNTAX</small></a>
+            <a class="topic-link" href="#pg-syntax"><span>Cú pháp riêng PostgreSQL</span><small>PG SYNTAX</small></a>
             <a class="topic-link" href="#operations"><span>Backup, WAL, monitoring</span><small>OPS</small></a>
             <a class="topic-link" href="#workflow"><span>Pre-release checklist</span><small>RUNBOOK</small></a>
           </div>
@@ -271,6 +287,77 @@
         <span class="kw">ORDER BY</span> created_at <span class="kw">DESC</span>, id <span class="kw">DESC</span>
     ) <span class="kw">AS</span> order_rank
 <span class="kw">FROM</span> orders;</code></pre></div>
+                  <h3>Song song: đọc dữ liệu bằng Prisma Client (Node.js)</h3>
+          <p>Cùng bài toán ở đầu chương — lấy khách hàng kèm các đơn <code>paid</code> và đếm số đơn — viết bằng Prisma Client trông như sau. Hãy đối chiếu hai cú pháp cho cùng một kết quả:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Prisma tương ứng SELECT + LEFT JOIN + GROUP BY</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// include ≈ LEFT JOIN: lấy khách kèm đơn; khách chưa có đơn paid vẫn xuất hiện, orders rỗng</span>
+<span class="cm">// orders.some ≈ EXISTS: chỉ giữ khách có ít nhất một đơn paid</span>
+<span class="kw">const</span> customers = <span class="kw">await</span> prisma.customer.<span class="fn">findMany</span>({
+  where: { orders: { some: { status: <span class="str">"paid"</span> } } },
+  select: {
+    id: <span class="kw">true</span>,
+    fullName: <span class="kw">true</span>,
+    orders: { <span class="cm">// quan hệ lồng nhau: lọc và chỉ lấy cột cần</span>
+      where: { status: <span class="str">"paid"</span> },
+      select: { id: <span class="kw">true</span>, total: <span class="kw">true</span> },
+    },
+    _count: { select: { orders: <span class="kw">true</span> } }, <span class="cm">// COUNT(o.id) tương ứng</span>
+  },
+  orderBy: { createdAt: <span class="str">"desc"</span> },
+  take: <span class="num">20</span>,
+});
+
+<span class="cm">// GROUP BY + SUM tương ứng bằng groupBy (chi tiết ở mục 6.5 chương 07)</span>
+<span class="kw">const</span> byStatus = <span class="kw">await</span> prisma.order.<span class="fn">groupBy</span>({
+  by: [<span class="str">"status"</span>],
+  _count: { _all: <span class="kw">true</span> },
+  _sum: { total: <span class="kw">true</span> },
+});</code></pre></div>
+          <div class="callout"><span class="symbol">⇄</span><p><strong>Điểm khác biệt tư duy:</strong> SQL cho phép chọn INNER/LEFT/RIGHT/FULL JOIN tường minh; Prisma không có cú pháp JOIN — mọi quan hệ kéo về đều theo kiểu "LEFT JOIN" (bản ghi cha luôn xuất hiện, quan hệ con rỗng khi không có), còn điều kiện "phải có bản ghi con khớp" diễn đạt bằng bộ lọc quan hệ <code>some</code>. Muốn kiểm soát join chặt chẽ như SQL, raw SQL ở mục 8 chương 07 là đường thoát. Học đầy đủ cú pháp đọc ở <a href="#prisma">chương 07 Prisma ORM, mục 5–6</a>.</p></div>
+
+          <h3 id="sql-syntax">Syntax SQL cốt lõi cần thuộc lòng</h3>
+          <p>Trước khi đi vào đặc thù PostgreSQL (mục dưới và chương 02), đây là khung cú pháp SQL chuẩn mà mọi truy vấn đều dựa vào. Thứ tự <em>viết</em> khác thứ tự <em>thực thi</em>: máy thực thi theo <code>FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</code>, dù bạn viết <code>SELECT</code> ở đầu.</p>
+          <div class="code-wrap"><div class="code-head"><span>SQL · Khung SELECT đầy đủ</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">SELECT</span> c.id, c.full_name, <span class="fn">COUNT</span>(o.id) <span class="kw">AS</span> order_count
+<span class="kw">FROM</span> customers c
+<span class="kw">LEFT JOIN</span> orders o <span class="kw">ON</span> o.customer_id = c.id
+<span class="kw">WHERE</span> c.created_at &gt;= <span class="str">'2026-01-01'</span>        <span class="cm">-- lọc trước khi gom nhóm</span>
+<span class="kw">GROUP BY</span> c.id, c.full_name
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(o.id) &gt;= <span class="num">2</span>              <span class="cm">-- lọc sau khi gom nhóm</span>
+<span class="kw">ORDER BY</span> order_count <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">20</span> <span class="kw">OFFSET</span> <span class="num">0</span>;</code></pre></div>
+          <div class="code-wrap"><div class="code-head"><span>SQL · Ghi dữ liệu: INSERT / UPDATE / DELETE</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">-- Thêm nhiều dòng trong một lệnh</span>
+<span class="kw">INSERT INTO</span> customers (email, full_name) <span class="kw">VALUES</span>
+    (<span class="str">'an@example.com'</span>, <span class="str">'Nguyễn Văn An'</span>),
+    (<span class="str">'binh@example.com'</span>, <span class="str">'Trần Bình'</span>);
+
+<span class="cm">-- Cập nhật có JOIN bằng mệnh đề FROM (đặc thù phía PostgreSQL, SQL chuẩn dùng UPDATE...FROM tương tự)</span>
+<span class="kw">UPDATE</span> orders o
+<span class="kw">SET</span> status = <span class="str">'paid'</span>
+<span class="kw">FROM</span> customers c
+<span class="kw">WHERE</span> o.customer_id = c.id <span class="kw">AND</span> c.email <span class="kw">LIKE</span> <span class="str">'%@example.com'</span>;
+
+<span class="cm">-- Xóa theo danh sách id lấy từ một SELECT khác</span>
+<span class="kw">DELETE FROM</span> order_items
+<span class="kw">WHERE</span> order_id <span class="kw">IN</span> (<span class="kw">SELECT</span> id <span class="kw">FROM</span> orders <span class="kw">WHERE</span> status = <span class="str">'expired'</span>);</code></pre></div>
+          <h4>Các loại JOIN và khi nào dùng</h4>
+          <div class="table-wrap"><table><thead><tr><th>JOIN</th><th>Giữ dòng nào?</th><th>Ứng dụng điển hình</th></tr></thead><tbody>
+            <tr><td>INNER JOIN</td><td>Chỉ dòng khớp ở cả hai bảng.</td><td>Đơn hàng phải có khách hàng; dòng đơn phải có sản phẩm.</td></tr>
+            <tr><td>LEFT JOIN</td><td>Mọi dòng bảng trái; dòng phải khớp nếu có, ngược lại là NULL.</td><td>"Liệt kê khách kèm đơn gần nhất" kể cả khách chưa từng mua.</td></tr>
+            <tr><td>RIGHT JOIN</td><td>Mọi dòng bảng phải — đổi chiều LEFT JOIN.</td><td>Thường viết lại thành LEFT JOIN cho dễ đọc.</td></tr>
+            <tr><td>FULL JOIN</td><td>Mọi dòng của cả hai phía, phần thiếu là NULL.</td><td>Đối chiếu hai tập dữ liệu tìm phần lệch nhau.</td></tr>
+            <tr><td>CROSS JOIN</td><td>Tích Descartes: mỗi dòng trái × mỗi dòng phải.</td><td>Sinh tổ hợp (mọi cỡ × mọi màu); quên điều kiện ON là tai nạn kinh điển.</td></tr>
+          </tbody></table></div>
+          <div class="code-wrap"><div class="code-head"><span>SQL · CASE, EXISTS, CTE — ba cấu trúc hay gặp</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">WITH</span> paid_orders <span class="kw">AS</span> (                                <span class="cm">-- CTE: đặt tên cho truy vấn con</span>
+    <span class="kw">SELECT</span> * <span class="kw">FROM</span> orders <span class="kw">WHERE</span> status = <span class="str">'paid'</span>
+)
+<span class="kw">SELECT</span>
+    c.id,
+    <span class="kw">CASE WHEN</span> c.created_at &lt; <span class="str">'2025-01-01'</span> <span class="kw">THEN</span> <span class="str">'old'</span>
+         <span class="kw">WHEN</span> c.created_at &lt; <span class="str">'2026-01-01'</span> <span class="kw">THEN</span> <span class="str">'mid'</span>
+         <span class="kw">ELSE</span> <span class="str">'new'</span> <span class="kw">END</span> <span class="kw">AS</span> cohort,
+    <span class="fn">EXISTS</span> (<span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> paid_orders p <span class="kw">WHERE</span> p.customer_id = c.id) <span class="kw">AS</span> has_paid_order
+<span class="kw">FROM</span> customers c;</code></pre></div>
+          <p>Hàm tổng hợp cần thuộc: <code>COUNT</code> (kèm <code>COUNT(DISTINCT ...)</code>), <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>. Hàm xử lý giá trị hay dùng: <code>COALESCE</code> (thay NULL), <code>NULLIF</code> (biến giá trị thành NULL), <code>CAST(x AS kiểu)</code>, <code>CASE</code> như trên. Phần ghi có điều kiện nâng cao (upsert nguyên tử) nằm ở chương 04.</p>
+
         </section>
 
         <section class="section" id="postgres">
@@ -297,6 +384,66 @@
             <tr><td>Index</td><td>B-tree, GIN, GiST, BRIN, hash</td><td>Chọn theo toán tử truy vấn và phân bố dữ liệu.</td></tr>
             <tr><td>Vận hành</td><td>WAL, streaming replication, logical replication</td><td>Khôi phục, sao chép hoặc tích hợp dữ liệu.</td></tr>
           </tbody></table></div>
+                  <h3 id="pg-syntax">Syntax riêng của PostgreSQL</h3>
+          <p>PostgreSQL tuân theo SQL chuẩn nhưng có nhiều cú pháp riêng rất đáng thuộc, vì chính những phần này tạo khác biệt khi tối ưu và viết truy vấn khó. Ba nhóm gặp thường xuyên nhất:</p>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · Kiểu riêng, enum, mảng và JSONB</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">-- Kiểu ENUM riêng: chặt hơn text, thêm giá trị phải qua ALTER TYPE</span>
+<span class="kw">CREATE TYPE</span> order_status <span class="kw">AS ENUM</span> (<span class="str">'pending'</span>, <span class="str">'paid'</span>, <span class="str">'cancelled'</span>);
+
+<span class="kw">CREATE TABLE</span> orders (
+    id          bigint <span class="kw">GENERATED ALWAYS AS IDENTITY PRIMARY KEY</span>,
+    customer_id bigint <span class="kw">NOT NULL REFERENCES</span> customers(id),
+    status      order_status <span class="kw">NOT NULL DEFAULT</span> <span class="str">'pending'</span>,
+    total       numeric(<span class="num">12</span>, <span class="num">2</span>) <span class="kw">NOT NULL</span>,
+    tags        text[] <span class="kw">NOT NULL DEFAULT</span> <span class="str">'{}'</span>,
+    meta        jsonb  <span class="kw">NOT NULL DEFAULT</span> <span class="str">'{}'::jsonb</span>,
+    created_at  timestamptz <span class="kw">NOT NULL DEFAULT</span> <span class="fn">now</span>()
+);</code></pre></div>
+          <div class="code-wrap"><div class="code-head"><span>PostgreSQL · RETURNING, ON CONFLICT, DISTINCT ON, toán tử riêng</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">-- Upsert nguyên tử: trùng email thì cập nhật, rồi trả id vừa xử lý</span>
+<span class="kw">INSERT INTO</span> customers (email, full_name) <span class="kw">VALUES</span> (<span class="str">'an@example.com'</span>, <span class="str">'Nguyễn Văn An'</span>)
+<span class="kw">ON CONFLICT</span> (email) <span class="kw">DO UPDATE SET</span> full_name = <span class="fn">EXCLUDED</span>.full_name
+<span class="kw">RETURNING</span> id;
+
+<span class="cm">-- DISTINCT ON: bản ghi "mới nhất cho mỗi khách hàng"</span>
+<span class="kw">SELECT DISTINCT ON</span> (customer_id) id, customer_id, total, created_at
+<span class="kw">FROM</span> orders
+<span class="kw">ORDER BY</span> customer_id, created_at <span class="kw">DESC</span>, id <span class="kw">DESC</span>;
+
+<span class="cm">-- Toán tử riêng: ILIKE (không hoa thường), :: (ép kiểu), @&gt; (chứa, cho jsonb/mảng)</span>
+<span class="kw">SELECT</span> id <span class="kw">FROM</span> customers <span class="kw">WHERE</span> email <span class="kw">ILIKE</span> <span class="str">'%@EXAMPLE.COM'</span>;
+<span class="kw">SELECT</span> id, total::<span class="fn">numeric</span>(<span class="num">12</span>,<span class="num">2</span>) <span class="kw">AS</span> total_fmt
+<span class="kw">FROM</span> orders <span class="kw">WHERE</span> meta @&gt; <span class="str">'{"tier":"vip"}'</span>::jsonb;
+
+<span class="cm">-- UPDATE có tính nguyên tử + RETURNING: quản lý kho an toàn (chi tiết ở chương 06)</span>
+<span class="kw">UPDATE</span> products <span class="kw">SET</span> stock = stock - <span class="num">1</span>
+<span class="kw">WHERE</span> id = <span class="num">1</span> <span class="kw">AND</span> stock &gt; <span class="num">0</span>
+<span class="kw">RETURNING</span> id, stock;</code></pre></div>
+          <h4>Lệnh meta của psql — "syntax" khi làm việc bằng dòng lệnh</h4>
+          <div class="table-wrap"><table><thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead><tbody>
+            <tr><td><code>\l</code></td><td>Liệt kê database trên server.</td></tr>
+            <tr><td><code>\c shopdb</code></td><td>Chuyển sang database khác trong cùng phiên psql.</td></tr>
+            <tr><td><code>\d orders</code></td><td>Mô tả một bảng: cột, kiểu, ràng buộc, index — cách nhanh nhất để "đọc schema" khi vào một DB lạ.</td></tr>
+            <tr><td><code>\dt</code> / <code>\di</code> / <code>\du</code></td><td>Liệt kê bảng / index / role.</td></tr>
+            <tr><td><code>\x</code></td><td>Bật chế độ hiển thị theo chiều dọc cho dòng nhiều cột.</td></tr>
+            <tr><td><code>\timing on</code></td><td>Đo thời gian thực thi của từng lệnh — bước đầu khi nghi ngờ một query chậm.</td></tr>
+          </tbody></table></div>
+          <p>Extension cũng có cú pháp riêng: <code>CREATE EXTENSION IF NOT EXISTS pg_stat_statements;</code> rồi hàm như <code>gen_random_uuid()</code> cho khóa UUID dùng được ngay. Đừng quên đối chiếu cú pháp với đúng phiên bản PostgreSQL đang chạy, vì vài tính năng (như <code>MERGE</code>) chỉ có từ phiên bản mới.</p>
+
+          <h3>Song song: kiểu PostgreSQL khai báo trong schema.prisma</h3>
+          <p>Mọi kiểu riêng của chương này đều có cách khai báo trong <code>schema.prisma</code>; Prisma dịch chúng thành đúng kiểu PostgreSQL ở trên khi chạy migration:</p>
+          <div class="code-wrap"><div class="code-head"><span>Prisma Schema · Kiểu dữ liệu song song với PostgreSQL</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">model</span> Order {
+  id         Int       @id @default(autoincrement())
+  customerId Int       @map(<span class="str">"customer_id"</span>)
+  customer   Customer  @relation(fields: [customerId], references: [id])
+  status     OrderStatus @default(pending)        <span class="cm">// enum ↔ CREATE TYPE ... AS ENUM</span>
+  total      Decimal   @db.Decimal(<span class="num">12</span>, <span class="num">2</span>)        <span class="cm">// số tiền chính xác</span>
+  createdAt  DateTime  @default(now()) @db.Timestamptz(<span class="num">6</span>) @map(<span class="str">"created_at"</span>)
+  meta       Json      @default(<span class="str">"{}"</span>)              <span class="cm">// Json ↔ jsonb</span>
+
+  @@index([customerId, createdAt(sort: Desc)])
+  @@map(<span class="str">"orders"</span>)
+}</code></pre></div>
+          <p>Quy tắc dịch: <code>@db.Timestamptz(6)</code> ép cột thành <code>timestamptz</code> thay vì <code>timestamp</code> mặc định; <code>enum</code> trong Prisma tạo kiểu ENUM thật trong PostgreSQL; <code>Json</code> tạo cột <code>jsonb</code>. Bảng ánh xạ đầy đủ ở <a href="#prisma">chương 07, mục 2</a>.</p>
+
         </section>
 
         <section class="section" id="design">
@@ -342,6 +489,19 @@
             <article class="card"><span class="tag">Natural</span><h4>Khóa nghiệp vụ</h4><p>Ví dụ mã quốc gia hoặc số định danh domain. Có ý nghĩa nghiệp vụ nhưng cần đánh giá tính ổn định, uniqueness và dữ liệu nhạy cảm.</p></article>
           </div>
           <p>Không có lựa chọn đúng cho mọi hệ thống. Có thể dùng surrogate primary key và thêm <code>UNIQUE</code> cho natural key để bảo toàn uniqueness nghiệp vụ.</p>
+                  <h3>Song song: từ DDL viết tay sang schema.prisma + migration</h3>
+          <p>Quy trình thiết kế ở chương này (entity → khóa → kiểu → ràng buộc) chính là nội dung của <code>schema.prisma</code>; khác biệt chỉ là thay vì chạy <code>CREATE TABLE</code> bằng tay, bạn khai báo model rồi để Prisma sinh và áp dụng migration:</p>
+          <div class="code-wrap"><div class="code-head"><span>Prisma Schema · Cùng bảng customers ở chương này</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">model</span> Customer {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  fullName  String   @map(<span class="str">"full_name"</span>)
+  createdAt DateTime @default(now()) @map(<span class="str">"created_at"</span>)
+  orders    Order[]
+
+  @@map(<span class="str">"customers"</span>)
+}</code></pre></div>
+          <p>Rồi chạy <code>npx prisma migrate dev --name init</code>: Prisma sinh file <code>migration.sql</code> tương đương DDL mẫu phía trên để bạn đọc qua trước khi áp. Đây chính là vòng lặp "sửa schema → migration → áp dụng" sẽ dùng trong mọi tính năng (chi tiết ở <a href="#prisma">chương 07, mục 2–3</a>).</p>
+
         </section>
 
         <section class="section" id="integrity">
@@ -377,6 +537,19 @@
             <li><strong>Soft delete:</strong> cột <code>deleted_at</code> không tự giải quyết mọi ràng buộc. Cần xác định uniqueness có áp dụng cho bản ghi đã xóa hay không.</li>
           </ul>
           <div class="callout warn"><span class="symbol">!</span><p><strong>Toàn vẹn xuyên nhiều dòng cần thiết kế concurrency.</strong> Dùng unique/exclusion/FK khi có thể; nếu invariant phức tạp, cần transaction, khóa phù hợp hoặc cơ chế kiểm soát chuyên biệt. Chỉ validate ở application có thể không đủ khi hai transaction chạy đồng thời.</p></div>
+                  <h3>Song song: ràng buộc và upsert bằng Prisma</h3>
+          <p>Các ràng buộc ở chương này vẫn nằm trong database khi dùng Prisma — schema chỉ là nơi khai báo chúng:</p>
+          <div class="code-wrap"><div class="code-head"><span>Prisma · Ràng buộc trong schema + upsert phía client</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// Trong schema.prisma: khóa ngoại + hành vi khi xóa bản ghi cha</span>
+<span class="cm">// customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)</span>
+
+<span class="cm">// Phía client: upsert nguyên tử thay cho INSERT ... ON CONFLICT của PostgreSQL</span>
+<span class="kw">await</span> prisma.customer.<span class="fn">upsert</span>({
+  where: { email: <span class="str">"an@example.com"</span> },          <span class="cm">// @unique làm điểm tựa</span>
+  update: { fullName: <span class="str">"Nguyễn Văn An"</span> },
+  create: { email: <span class="str">"an@example.com"</span>, fullName: <span class="str">"Nguyễn Văn An"</span> },
+});</code></pre></div>
+          <p>Chặn trùng vẫn do <code>UNIQUE</code> trong database đảm nhiệm (vi phạm sẽ ném lỗi <code>P2002</code> cần dịch thành lỗi nghiệp vụ — xem mục 10 chương 07). Học thêm cú pháp upsert, <code>createMany</code> và nested write ở <a href="#prisma">chương 07, mục 6.4</a>.</p>
+
         </section>
 
         <section class="section" id="performance">
@@ -431,6 +604,21 @@
             <li>Index nhiều cột cần thiết kế theo query shape; không tồn tại công thức “cột có cardinality cao luôn đứng đầu” áp dụng cho mọi workload.</li>
             <li>Sau khi nạp hoặc thay đổi lượng dữ liệu lớn, thống kê planner cần được cập nhật; autovacuum/autoanalyze thường đảm nhiệm việc này, nhưng cần kiểm tra thực tế.</li>
           </ul>
+                  <h3>Song song: index, cursor và log SQL bằng Prisma</h3>
+          <p>Index khai báo trong schema (<code>@@index</code>) được sinh thành <code>CREATE INDEX</code> khi chạy migration — đúng index của chương này. Khi truy vấn bằng Prisma, hai thói quen cần giữ nguyên:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Cursor pagination + bật log để EXPLAIN</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// Bật log ở dev để nhìn SQL sinh ra rồi EXPLAIN (ANALYZE, BUFFERS) như đầu chương</span>
+<span class="cm">// new PrismaClient({ adapter, log: ["query"] })</span>
+
+<span class="cm">// Cursor ≈ keyset pagination: ổn định, không trả giá OFFSET sâu</span>
+<span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  where: { customerId: <span class="num">42</span> },
+  orderBy: [{ createdAt: <span class="str">"desc"</span> }, { id: <span class="str">"desc"</span> }],
+  cursor: { id: lastIdOfPreviousPage },
+  skip: <span class="num">1</span>,
+  take: <span class="num">50</span>,
+});</code></pre></div>
+          <p>Query chậm viết bằng Prisma vẫn phải đo bằng <code>EXPLAIN</code> trên SQL mà log in ra; Prisma không tự sinh index cho cột tham chiếu phía child — vẫn phải khai báo <code>@@index</code> như khuyến nghị ở chương này. Chi tiết cú pháp ở <a href="#prisma">chương 07, mục 6.3</a>.</p>
+
         </section>
 
         <section class="section" id="transactions">
@@ -476,10 +664,573 @@
             <article class="card"><h4>Xử lý</h4><p>Bắt lỗi deadlock/serialization ở application, rollback và retry toàn bộ transaction với số lần giới hạn và backoff có jitter.</p></article>
           </div>
           <div class="callout warn"><span class="symbol">!</span><p><strong>Retry phải an toàn.</strong> Không retry mù quáng một thao tác có side effect ngoài database. Dùng idempotency key, unique constraint hoặc transactional outbox khi cần phối hợp thay đổi DB với việc phát sự kiện.</p></div>
+                  <h3>Song song: <code>$transaction</code> thay cho BEGIN…COMMIT</h3>
+          <p>Transaction callback của Prisma là cách viết lại mẫu transaction của chương này trong Node.js — lệnh qua biến <code>tx</code>, lỗi ném ra thì rollback toàn bộ:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · $transaction tương ứng BEGIN…COMMIT</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">await</span> prisma.$<span class="fn">transaction</span>(<span class="kw">async</span> (tx) =&gt; {
+  <span class="cm">// Cập nhật có điều kiện nguyên tử như chương này – chỉ trừ kho khi còn đủ</span>
+  <span class="kw">const</span> updated = <span class="kw">await</span> tx.product.<span class="fn">updateMany</span>({
+    where: { id: <span class="num">1</span>, stock: { gte: <span class="num">2</span> } },
+    data: { stock: { decrement: <span class="num">2</span> } },
+  });
+  <span class="kw">if</span> (updated.count === <span class="num">0</span>) {
+    <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">"Không đủ hàng tồn kho"</span>); <span class="cm">// rollback toàn bộ</span>
+  }
+});</code></pre></div>
+          <p>Lưu ý: <code>Promise.all</code> chỉ chạy song song các query độc lập, <em>không</em> tạo transaction. Quy tắc giữ transaction ngắn, retry khi deadlock/serialization ở mục 6 của chương này áp dụng nguyên vẹn cho <code>$transaction</code> (chi tiết ở <a href="#prisma">chương 07, mục 7</a>).</p>
+
+        </section>
+
+        <section class="section" id="prisma">
+          <div class="section-head"><div class="section-index">07</div><div><h2>Prisma ORM: học từ đầu</h2><span class="section-kicker">ORM for PostgreSQL · Schema-first · Type-safe client · Prisma 7</span></div></div>
+          <p class="lead">Sau khi hiểu SQL và cách PostgreSQL vận hành ở các chương trên, bước hợp lý tiếp theo là dùng <strong>Prisma</strong> — một ORM (Object-Relational Mapping) cho Node.js/TypeScript — để truy vấn và thay đổi schema bằng code thay vì gõ SQL tay khắp ứng dụng. Cần nhớ: Prisma vẫn sinh ra SQL chạy trên PostgreSQL, nên mọi kiến thức về index, transaction và execution plan vẫn áp dụng nguyên vẹn.</p>
+          <div class="grid-2">
+            <article class="card"><span class="tag">Nửa 1 · Schema + Migrate</span><h4>Mô tả dữ liệu một lần, sinh migration</h4><p><code>prisma/schema.prisma</code> mô tả model, quan hệ và ràng buộc. Prisma Migrate biến thay đổi trong file này thành các file <code>migration.sql</code> có thể đọc và kiểm tra trước khi áp vào database — nối trực tiếp với tư duy thiết kế ở chương 03–04.</p></article>
+            <article class="card"><span class="tag">Nửa 2 · Prisma Client</span><h4>Truy vấn type-safe trong code</h4><p><code>prisma generate</code> sinh ra một client có đúng các model của bạn: <code>create</code>, <code>findMany</code>, <code>update</code>… được kiểm tra kiểu bởi TypeScript. Dưới lớp vỏ đó vẫn là SELECT / INSERT / UPDATE của chương 01.</p></article>
+          </div>
+          <div class="callout warn"><span class="symbol">!</span><p><strong>Bài này viết theo Prisma 7 đi cùng PostgreSQL.</strong> Khi cài, hãy pin bản <code>7</code> (<code>prisma@7</code>, <code>@prisma/client@7</code>) thay vì để npm tự lấy major mới nhất — mỗi major có thể đổi cách cấu hình kết nối và lệnh CLI. Khi nâng major, đọc migration guide của nhà phát hành và kiểm tra lại <code>generate</code> + <code>migrate</code> trên database nháp.</p></div>
+
+          <h3>1. Cài đặt từ đầu</h3>
+          <div class="steps">
+            <div class="step"><div><strong>Chuẩn bị môi trường</strong><p>Node.js từ 20.19 trở lên (yêu cầu của Prisma 7), npm, và một PostgreSQL chạy được. Chưa cài PostgreSQL có thể dùng Docker như lệnh mẫu bên dưới.</p></div></div>
+            <div class="step"><div><strong>Tạo project TypeScript tối thiểu</strong><p>Dùng ESM: thêm <code>"type": "module"</code> vào <code>package.json</code>, và trong <code>tsconfig.json</code> đặt <code>"module": "ESNext"</code>, <code>"moduleResolution": "bundler"</code>, <code>"strict": true</code>.</p></div></div>
+            <div class="step"><div><strong>Cài các gói cần thiết</strong><p><code>prisma</code> là CLI (dev), <code>@prisma/client</code> là runtime truy vấn, <code>@prisma/adapter-pg</code> + <code>pg</code> là driver adapter kết nối tới PostgreSQL (Prisma 7 bắt buộc truyền adapter khi khởi tạo client), <code>dotenv</code> đọc file <code>.env</code>.</p></div></div>
+            <div class="step"><div><strong>Khởi tạo Prisma và đặt <code>DATABASE_URL</code></strong><p>Lệnh <code>prisma init</code> tạo thư mục <code>prisma/</code>, file <code>.env</code> và file cấu hình. Sửa <code>DATABASE_URL</code> thành connection string của database thật, và đưa <code>.env</code> vào <code>.gitignore</code>.</p></div></div>
+          </div>
+          <div class="code-wrap"><div class="code-head"><span>Shell · Cài đặt từ đầu</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm"># 1) Project TypeScript tối thiểu</span>
+mkdir shop-api &amp;&amp; cd shop-api
+npm init -y
+npm i -D typescript tsx @types/node prisma@7 @types/pg
+npm i @prisma/client@7 @prisma/adapter-pg pg dotenv
+
+<span class="cm"># 2) PostgreSQL local bằng Docker (bỏ qua nếu đã có DB riêng)</span>
+docker run --name shop-pg \
+  -e POSTGRES_PASSWORD=secret -e POSTGRES_DB=shopdb \
+  -p 5432:5432 -d postgres:17
+
+<span class="cm"># 3) Khởi tạo Prisma: tạo prisma/schema.prisma, .env, prisma.config.ts</span>
+npx prisma init --datasource-provider postgresql --output ../generated/prisma</code></pre></div>
+          <div class="code-wrap"><div class="code-head"><span>.env · Chuỗi kết nối</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm"># postgresql://&lt;user&gt;:&lt;password&gt;@&lt;host&gt;:&lt;port&gt;/&lt;database&gt;?schema=public</span>
+DATABASE_URL="postgresql://postgres:secret@localhost:5432/shopdb?schema=public"</code></pre></div>
+          <p>Từ Prisma 7, <code>DATABASE_URL</code> không còn nằm trong <code>schema.prisma</code>. File <code>prisma.config.ts</code> ở thư mục gốc là nơi CLI đọc schema, thư mục migration và chuỗi kết nối (mặc định kết nối này dùng cho migrate — phải là kết nối <strong>trực tiếp</strong>, không đi qua pooler ở chế độ transaction):</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · prisma.config.ts</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">import</span> <span class="str">"dotenv/config"</span>;
+<span class="kw">import</span> { defineConfig, env } <span class="kw">from</span> <span class="str">"prisma/config"</span>;
+
+<span class="kw">export default</span> <span class="fn">defineConfig</span>({
+  schema: <span class="str">"prisma/schema.prisma"</span>,
+  migrations: {
+    path: <span class="str">"prisma/migrations"</span>,
+    seed: <span class="str">"tsx prisma/seed.ts"</span>, <span class="cm">// dùng cho `prisma db seed` (mục 9)</span>
+  },
+  datasource: { url: <span class="fn">env</span>(<span class="str">"DATABASE_URL"</span>) },
+});</code></pre></div>
+
+          <h3>2. Định nghĩa schema</h3>
+          <p>Mỗi <code>model</code> tương ứng một bảng, mỗi field là một cột (đối chiếu chương 03). Tên model/field viết theo quy ước TypeScript, còn <code>@map</code> / <code>@@map</code> giữ tên <code>snake_case</code> ở tầng database. Đường dẫn <code>output</code> của generator quyết định chỗ import Prisma Client ở mục 4.</p>
+          <div class="code-wrap"><div class="code-head"><span>Prisma Schema · prisma/schema.prisma</span><button class="copy-btn">Copy</button></div><pre><code>generator client {
+  provider = <span class="str">"prisma-client"</span>
+  output   = <span class="str">"../generated/prisma"</span>
+}
+
+datasource db {
+  provider = <span class="str">"postgresql"</span>
+}
+
+<span class="kw">enum</span> OrderStatus {
+  pending
+  paid
+  cancelled
+}
+
+<span class="kw">model</span> Customer {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  fullName  String   @map(<span class="str">"full_name"</span>)
+  createdAt DateTime @default(now()) @map(<span class="str">"created_at"</span>)
+  orders    Order[]
+
+  @@map(<span class="str">"customers"</span>)
+}
+
+<span class="kw">model</span> Product {
+  id    Int         @id @default(autoincrement())
+  name  String
+  price Decimal     @db.Decimal(<span class="num">12</span>, <span class="num">2</span>)
+  stock Int         @default(<span class="num">0</span>)
+  items OrderItem[]
+
+  @@map(<span class="str">"products"</span>)
+}
+
+<span class="kw">model</span> Order {
+  id         Int         @id @default(autoincrement())
+  customerId Int         @map(<span class="str">"customer_id"</span>)
+  customer   Customer    @relation(fields: [customerId], references: [id])
+  status     OrderStatus @default(pending)
+  total      Decimal     @db.Decimal(<span class="num">12</span>, <span class="num">2</span>)
+  createdAt  DateTime    @default(now()) @map(<span class="str">"created_at"</span>)
+  updatedAt  DateTime    @updatedAt @map(<span class="str">"updated_at"</span>)
+  items      OrderItem[]
+
+  <span class="cm">// Khớp truy vấn "đơn của khách X, mới nhất trước" ở chương 05</span>
+  @@index([customerId, createdAt(sort: Desc)])
+  @@map(<span class="str">"orders"</span>)
+}
+
+<span class="kw">model</span> OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int     @map(<span class="str">"order_id"</span>)
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int     @map(<span class="str">"product_id"</span>)
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  unitPrice Decimal @map(<span class="str">"unit_price"</span>) @db.Decimal(<span class="num">12</span>, <span class="num">2</span>)
+
+  @@index([orderId])
+  @@index([productId])
+  @@map(<span class="str">"order_items"</span>)
+}</code></pre></div>
+          <div class="callout"><span class="symbol">i</span><p><strong>Đọc quan hệ theo chương 04:</strong> <code>OrderItem</code> là bảng trung gian có dữ liệu riêng (<code>quantity</code>, <code>unitPrice</code>) nên tách thành model riêng thay vì many-to-many ẩn. <code>onDelete: Cascade</code> ở <code>Order → OrderItem</code> là chủ đích (xóa đơn thì xóa dòng đơn), còn quan hệ sang <code>Product</code> không khai báo nên mặc định bị chặn xóa khi sản phẩm đã được bán — đúng tinh thần "đừng cascade chỉ vì tiện". Lưu ý <code>enum</code> trong Prisma tạo kiểu ENUM thật trong PostgreSQL; thêm giá trị mới phải qua migration riêng, khác với <code>text + CHECK</code> ở chương 03–04.</p></div>
+          <h3>Ánh xạ kiểu dữ liệu Prisma → PostgreSQL</h3>
+          <div class="table-wrap"><table><thead><tr><th>Prisma</th><th>PostgreSQL</th><th>Lưu ý</th></tr></thead><tbody>
+            <tr><td>String</td><td><code>text</code></td><td>Không có VARCHAR cần độ dài — dùng text như khuyến nghị ở chương 03.</td></tr>
+            <tr><td>Int / BigInt</td><td><code>integer</code> / <code>bigint</code></td><td><code>@default(autoincrement())</code> tạo identity/sequence. BigInt vượt <code>Number.MAX_SAFE_INTEGER</code> sẽ lỗi khi serialize JSON, cần xử lý riêng.</td></tr>
+            <tr><td>Decimal</td><td><code>decimal(p, s)</code></td><td>Dùng cho tiền tệ; khai báo <code>@db.Decimal(12, 2)</code> để khóa precision. Client trả về đối tượng Decimal — truyền vào bằng chuỗi để tránh lỗi float.</td></tr>
+            <tr><td>Boolean</td><td><code>boolean</code></td><td>—</td></tr>
+            <tr><td>DateTime</td><td><code>timestamp(6)</code></td><td>Thêm <code>@db.Timestamptz(6)</code> khi cần mốc thời gian thực có múi giờ, theo khuyến nghị chương 02.</td></tr>
+            <tr><td>Json</td><td><code>jsonb</code></td><td>Hữu ích cho dữ liệu phụ; dữ liệu quan hệ chính vẫn nên là bảng/cột riêng.</td></tr>
+            <tr><td>Bytes / enum</td><td><code>bytea</code> / kiểu ENUM</td><td>Kiểu PostgreSQL đặc thù không có trong danh sách (INET, range…) dùng annotation <code>@unsupported("...")</code> và thường phải truy vấn bằng raw SQL.</td></tr>
+          </tbody></table></div>
+          <h3>Các thuộc tính thường dùng</h3>
+          <div class="table-wrap"><table><thead><tr><th>Thuộc tính</th><th>Ý nghĩa</th></tr></thead><tbody>
+            <tr><td><code>@id</code>, <code>@default(...)</code></td><td>Khóa chính và giá trị mặc định: <code>autoincrement()</code>, <code>now()</code>, <code>uuid()</code>, <code>cuid()</code> hoặc hằng số.</td></tr>
+            <tr><td><code>@unique</code> / <code>@@unique([...])</code></td><td>Ràng buộc duy nhất một cột hoặc một tổ hợp cột — cơ chế chống trùng ở chương 04, kể cả dưới race condition.</td></tr>
+            <tr><td><code>@updatedAt</code></td><td>Client tự cập nhật thành thời điểm hiện tại mỗi lần <code>update</code> (chỉ là tiện ích phía client, không phải trigger của database).</td></tr>
+            <tr><td><code>@map</code> / <code>@@map</code></td><td>Ánh xạ tên field/model trong code sang tên cột/bảng thật trong database.</td></tr>
+            <tr><td><code>@@index([...])</code></td><td>Khai báo index ngay trong schema; migration sẽ sinh <code>CREATE INDEX</code> tương ứng (chương 05).</td></tr>
+            <tr><td><code>@db.*</code></td><td>Ép kiểu native của PostgreSQL khi mặc định chưa đúng ý nghĩa domain, ví dụ <code>@db.Decimal(12, 2)</code>, <code>@db.Timestamptz(6)</code>, <code>@db.VarChar(255)</code>.</td></tr>
+          </tbody></table></div>
+
+          <h3>3. Biến schema thành bảng bằng migration</h3>
+          <p>Trước khi áp thay đổi, chạy <code>prisma format</code> (định dạng lại file) và <code>prisma validate</code> (kiểm tra cú pháp). Lệnh <code>migrate dev</code> so sánh schema với database, sinh file <code>migration.sql</code> mới trong <code>prisma/migrations/&lt;timestamp&gt;_&lt;tên&gt;</code>, áp dụng nó và tự động chạy <code>generate</code>. <strong>Mở file SQL vừa sinh ra đọc trước</strong> — đó là cách học Prisma sinh SQL gì và bắt lỗi nguy hiểm (drop cột, khóa bảng dài) trước khi chạy thật.</p>
+          <div class="code-wrap"><div class="code-head"><span>Shell · Migration đầu tiên</span><button class="copy-btn">Copy</button></div><pre><code>npx prisma format
+npx prisma validate
+npx prisma migrate dev --name init</code></pre></div>
+          <div class="callout danger"><span class="symbol">!</span><p><strong>Đừng đồng ý reset database một cách vô thức.</strong> Khi lịch sử migration lệch với database, <code>migrate dev</code> có thể đề nghị reset — tức xóa toàn bộ dữ liệu dev để tạo lại. Chỉ đồng ý trên database nháp có thể mất dữ liệu; trên database có dữ liệu thật hãy dừng và xử lý lệch lịch sử thay vì reset.</p></div>
+          <div class="table-wrap"><table><thead><tr><th>Lệnh</th><th>Dùng khi nào</th></tr></thead><tbody>
+            <tr><td><code>prisma migrate dev --name &lt;tên&gt;</code></td><td>Đang phát triển: tạo migration mới từ thay đổi schema, áp dụng và generate client.</td></tr>
+            <tr><td><code>prisma migrate deploy</code></td><td>CI/CD và production: chỉ áp các migration chưa áp, không tạo/sửa file, không reset. Chạy bước này trong pipeline trước khi khởi động bản app mới.</td></tr>
+            <tr><td><code>prisma migrate status</code></td><td>Kiểm tra database đang ở migration nào, còn migration nào chưa áp hoặc lịch sử có lệch không.</td></tr>
+            <tr><td><code>prisma db push</code></td><td>Đồng bộ schema nhanh cho prototype/database dùng một lần; không tạo lịch sử migration nên <strong>không dùng cho production</strong>.</td></tr>
+            <tr><td><code>prisma db pull</code></td><td>Introspection: đọc cấu trúc database sẵn có (đã có bảng từ trước) để sinh ngược ra schema, rồi tạo migration baseline để quản lý từ đó.</td></tr>
+            <tr><td><code>prisma generate</code></td><td>Sinh lại Prisma Client sau khi đổi schema. Nên chạy trong bước build/CI (hoặc <code>postinstall</code>) để môi trường mới luôn có client khớp schema.</td></tr>
+            <tr><td><code>prisma studio</code></td><td>Giao diện web duyệt và sửa dữ liệu bằng tay — tiện khi học và debug ở local (mục 9).</td></tr>
+          </tbody></table></div>
+
+          <h3>4. Kết nối Prisma Client và query đầu tiên</h3>
+          <p>Từ Prisma 7, client kết nối trực tiếp tới PostgreSQL phải được truyền một driver adapter. Tạo <strong>một instance dùng chung</strong> cho toàn bộ tiến trình trong <code>lib/prisma.ts</code> — đừng tạo mới mỗi request vì mỗi instance lại giữ pool kết nối riêng:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · lib/prisma.ts</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">import</span> <span class="str">"dotenv/config"</span>;
+<span class="kw">import</span> { PrismaPg } <span class="kw">from</span> <span class="str">"@prisma/adapter-pg"</span>;
+<span class="kw">import</span> { PrismaClient } <span class="kw">from</span> <span class="str">"../generated/prisma/client"</span>;
+
+<span class="kw">const</span> adapter = <span class="kw">new</span> <span class="fn">PrismaPg</span>({ connectionString: process.env.DATABASE_URL });
+<span class="kw">const</span> prisma = <span class="kw">new</span> <span class="fn">PrismaClient</span>({ adapter });
+
+<span class="kw">export</span> { prisma };</code></pre></div>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · script.ts — query đầu tiên</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">import</span> { prisma } <span class="kw">from</span> <span class="str">"./lib/prisma"</span>;
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="kw">const</span> customer = <span class="kw">await</span> prisma.customer.<span class="fn">create</span>({
+    data: { email: <span class="str">"an@example.com"</span>, fullName: <span class="str">"Nguyễn Văn An"</span> },
+  });
+  console.<span class="fn">log</span>(customer);
+}
+
+<span class="fn">main</span>()
+  .<span class="fn">finally</span>(<span class="kw">async</span> () =&gt; <span class="kw">await</span> prisma.$<span class="fn">disconnect</span>());</code></pre></div>
+          <p>Chạy bằng <code>npx tsx script.ts</code>. Trong ứng dụng chạy dài (server), bỏ qua <code>$disconnect()</code> ở cuối — client được tái sử dụng cho mọi request; chỉ script chạy-một-lần mới cần đóng kết nối để tiến trình thoát.</p>
+          <div class="callout"><span class="symbol">i</span><p><strong>Bật <code>log: ["query"]</code> khi học:</strong> thêm tùy chọn này vào <code>PrismaClient</code> ở môi trường dev để nhìn câu SQL Prisma sinh ra, đối chiếu với chương 01 và giải thích <code>EXPLAIN</code> ở chương 05. Đừng bật ở production — log query có thể chứa dữ liệu nhạy cảm và tốn tài nguyên.</p></div>
+
+          <h3>5. CRUD và các truy vấn thường dùng</h3>
+          <p>Mọi thao tác đều là <code>async</code> và tương ứng một (hoặc một nhóm) câu SQL. Ba nhóm cần thuộc nằm lòng: <strong>tạo</strong> (kể cả tạo lồng quan hệ), <strong>đọc</strong> có lọc/chọn cột/phân trang, và <strong>ghi</strong> có điều kiện:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Tạo lồng quan hệ + đọc có điều kiện</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// Tạo khách hàng kèm đơn hàng và dòng đơn trong một lệnh nested write</span>
+<span class="kw">const</span> created = <span class="kw">await</span> prisma.customer.<span class="fn">create</span>({
+  data: {
+    email: <span class="str">"an@example.com"</span>,
+    fullName: <span class="str">"Nguyễn Văn An"</span>,
+    orders: {
+      create: {
+        total: <span class="str">"1500000.00"</span>,
+        items: {
+          create: [
+            { productId: <span class="num">1</span>, quantity: <span class="num">2</span>, unitPrice: <span class="str">"500000.00"</span> },
+            { productId: <span class="num">2</span>, quantity: <span class="num">1</span>, unitPrice: <span class="str">"500000.00"</span> },
+          ],
+        },
+      },
+    },
+  },
+  include: { orders: { include: { items: <span class="kw">true</span> } } },
+});
+
+<span class="cm">// findUnique: chỉ theo khóa duy nhất (id, email…) — trả null nếu không có</span>
+<span class="kw">const</span> byEmail = <span class="kw">await</span> prisma.customer.<span class="fn">findUnique</span>({ where: { email: <span class="str">"an@example.com"</span> } });
+
+<span class="cm">// findMany: lọc + chỉ lấy cột cần (select) thay vì kéo cả bản ghi</span>
+<span class="kw">const</span> bigPaidOrders = <span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  where: {
+    status: <span class="str">"paid"</span>,
+    total: { gte: <span class="str">"1000000"</span> },
+    customer: { email: { contains: <span class="str">"@example.com"</span>, mode: <span class="str">"insensitive"</span> } },
+  },
+  select: {
+    id: <span class="kw">true</span>,
+    total: <span class="kw">true</span>,
+    createdAt: <span class="kw">true</span>,
+    customer: { select: { email: <span class="kw">true</span> } },
+  },
+  orderBy: [{ createdAt: <span class="str">"desc"</span> }, { id: <span class="str">"desc"</span> }],
+  take: <span class="num">20</span>,
+});</code></pre></div>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Cập nhật, upsert, xóa theo điều kiện</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// update theo khóa duy nhất; tăng/giảm số bằng toán tử gọn hơn tự cộng</span>
+<span class="kw">await</span> prisma.product.<span class="fn">update</span>({
+  where: { id: <span class="num">1</span> },
+  data: { stock: { decrement: <span class="num">2</span> } },
+});
+
+<span class="cm">// upsert: có thì cập nhật, chưa có thì tạo — giải pháp nguyên tử cho</span>
+<span class="cm">// bài toán "kiểm tra tồn tại rồi mới insert" ở chương 04</span>
+<span class="kw">await</span> prisma.customer.<span class="fn">upsert</span>({
+  where: { email: <span class="str">"an@example.com"</span> },
+  update: { fullName: <span class="str">"Nguyễn Văn An"</span> },
+  create: { email: <span class="str">"an@example.com"</span>, fullName: <span class="str">"Nguyễn Văn An"</span> },
+});
+
+<span class="cm">// updateMany / deleteMany: tác động theo điều kiện, trả về { count }</span>
+<span class="kw">const</span> cancelled = <span class="kw">await</span> prisma.order.<span class="fn">updateMany</span>({
+  where: { status: <span class="str">"pending"</span>, createdAt: { lt: <span class="kw">new</span> <span class="fn">Date</span>(<span class="str">"2026-01-01"</span>) } },
+  data: { status: <span class="str">"cancelled"</span> },
+});
+console.<span class="fn">log</span>(<span class="str">`Đã hủy ${cancelled.count} đơn quá hạn`</span>);</code></pre></div>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Phân trang bằng cursor + thống kê</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// Cursor pagination: tương ứng keyset pagination ở chương 05.</span>
+<span class="cm">// Thứ tự sắp xếp phải ổn định — luôn thêm id làm cột quyết định cuối.</span>
+<span class="kw">const</span> page2 = <span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  orderBy: [{ createdAt: <span class="str">"desc"</span> }, { id: <span class="str">"desc"</span> }],
+  take: <span class="num">20</span>,
+  cursor: { id: lastIdOfPreviousPage },
+  skip: <span class="num">1</span>, <span class="cm">// bỏ qua chính bản ghi cursor</span>
+});
+
+<span class="cm">// groupBy / aggregate: tương ứng GROUP BY + hàm tổng hợp chương 01</span>
+<span class="kw">const</span> stats = <span class="kw">await</span> prisma.order.<span class="fn">groupBy</span>({
+  by: [<span class="str">"status"</span>],
+  _count: { _all: <span class="kw">true</span> },
+  _sum: { total: <span class="kw">true</span> },
+});</code></pre></div>
+          <ul class="clean">
+            <li><strong><code>select</code> vs <code>include</code>:</strong> <code>select</code> chỉ lấy cột/quan hệ được liệt kê (ít dữ liệu, ít round-trip hơn); <code>include</code> kéo thêm quan hệ. Mặc định Prisma lấy mọi cột scalar của model — trên đường nóng hãy thu hẹp bằng <code>select</code> như khuyến nghị <code>SELECT *</code> ở chương 05.</li>
+            <li><strong>Toán tử lọc:</strong> <code>equals</code>, <code>in</code>, <code>gt/gte/lt/lte</code>, <code>contains</code> (kèm <code>mode: "insensitive"</code>), cùng <code>AND</code>/<code>OR</code>/<code>NOT</code> và bộ lọc quan hệ <code>some</code>/<code>every</code>/<code>none</code>.</li>
+            <li><strong>Tránh lặp query trong vòng lặp (N+1):</strong> dùng một <code>findMany</code> với điều kiện <code>where: { id: { in: [...] } }</code>, hoặc nested write / <code>createMany</code>, thay vì gọi query cho từng phần tử.</li>
+          </ul>
+
+          <h3>6. Tra cứu syntax Prisma Client cho Node.js</h3>
+          <p>Phần này là bảng tra nhanh cú pháp để dùng hằng ngày trong Node.js/TypeScript. Khung chung luôn là <code>prisma.&lt;model&gt;.&lt;phương_thức&gt;(tham_số)</code> — tên model viết thường chữ đầu (<code>Customer</code> → <code>prisma.customer</code>) — và mọi lời gọi đều trả <code>Promise</code>, nên luôn <code>await</code> (instance <code>prisma</code> lấy từ mục 4):</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Khung tham số chung của một query đọc</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">const</span> orders = <span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  where: { status: <span class="str">"paid"</span> },                                   <span class="cm">// điều kiện lọc</span>
+  select: { id: <span class="kw">true</span>, total: <span class="kw">true</span>, createdAt: <span class="kw">true</span> },        <span class="cm">// cột trả về</span>
+  orderBy: [{ createdAt: <span class="str">"desc"</span> }, { id: <span class="str">"desc"</span> }],            <span class="cm">// sắp xếp</span>
+  take: <span class="num">20</span>, skip: <span class="num">0</span>, cursor: <span class="kw">undefined</span>, distinct: [<span class="str">"status"</span>], <span class="cm">// phân trang</span>
+});</code></pre></div>
+          <div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Phương thức</th><th>Trả về / ghi chú</th></tr></thead><tbody>
+            <tr><td>Đọc một bản ghi</td><td><code>findUnique</code>, <code>findUniqueOrThrow</code>, <code>findFirst</code>, <code>findFirstOrThrow</code></td><td><code>findUnique</code> chỉ lọc theo trường <code>@unique</code>/<code>@id</code> và trả <code>null</code> khi không có; bản <code>OrThrow</code> ném lỗi thay vì trả <code>null</code>; <code>findFirst</code> lọc theo điều kiện tùy ý và lấy bản ghi đầu tiên.</td></tr>
+            <tr><td>Đọc nhiều bản ghi</td><td><code>findMany</code></td><td>Mảng kết quả theo <code>where</code> / <code>orderBy</code> / phân trang.</td></tr>
+            <tr><td>Tạo</td><td><code>create</code>, <code>createMany</code>, <code>createManyAndReturn</code></td><td><code>createMany</code> nhận <code>data: [...]</code> và trả <code>{ count }</code> — không hỗ trợ nested write; bản <code>AndReturn</code> trả luôn các bản ghi vừa tạo (PostgreSQL hỗ trợ qua RETURNING).</td></tr>
+            <tr><td>Sửa</td><td><code>update</code>, <code>updateMany</code>, <code>updateManyAndReturn</code></td><td>Bản <code>Many</code> thường trả <code>{ count }</code>; bản <code>AndReturn</code> trả mảng bản ghi sau khi sửa.</td></tr>
+            <tr><td>Upsert / xóa</td><td><code>upsert</code>, <code>delete</code>, <code>deleteMany</code></td><td><code>upsert</code> theo khóa duy nhất; lệnh <code>Many</code> tác động theo <code>where</code>.</td></tr>
+            <tr><td>Đếm / tổng hợp</td><td><code>count</code>, <code>aggregate</code>, <code>groupBy</code></td><td>Xem mục 6.5. Các lệnh ghi hàng loạt tự chạy như một transaction: thành công cùng nhau hoặc rollback cùng nhau.</td></tr>
+            <tr><td>Cấp client</td><td><code>$transaction</code>, <code>$queryRaw</code>, <code>$executeRaw</code>, <code>$connect</code>, <code>$disconnect</code></td><td>Transaction ở mục 7, raw SQL ở mục 8; <code>$connect/$disconnect</code> ở mục 6.6.</td></tr>
+          </tbody></table></div>
+
+          <h4>6.1 <code>select</code> / <code>include</code> / <code>omit</code>: chọn phần dữ liệu trả về</h4>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Ba cách chọn dữ liệu trả về</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// select: whitelist — chỉ lấy cột/quan hệ được liệt kê (chọn quan hệ lồng nhau)</span>
+<span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  select: {
+    id: <span class="kw">true</span>, total: <span class="kw">true</span>,
+    customer: { select: { email: <span class="kw">true</span> } },
+    _count: { select: { items: <span class="kw">true</span> } }, <span class="cm">// đếm quan hệ kèm theo</span>
+  },
+  take: <span class="num">20</span>,
+});
+
+<span class="cm">// include: lấy mọi cột của bản ghi + thêm quan hệ được chỉ định</span>
+<span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  include: { customer: <span class="kw">true</span>, items: { include: { product: <span class="kw">true</span> } } },
+  take: <span class="num">20</span>,
+});
+
+<span class="cm">// omit: blacklist — lấy tất cả trừ các cột liệt kê</span>
+<span class="kw">await</span> prisma.customer.<span class="fn">findMany</span>({ omit: { createdAt: <span class="kw">true</span> }, take: <span class="num">20</span> });</code></pre></div>
+          <div class="callout warn"><span class="symbol">!</span><p><strong>Ba quy tắc XOR cần nhớ:</strong> không dùng <code>select</code> và <code>include</code> cùng cấp; không dùng <code>select</code> và <code>omit</code> trong cùng một query (hai mục đích ngược nhau). <code>omit</code> dùng để loại cột nhạy cảm và còn đặt được toàn cục khi khởi tạo client — <code>new PrismaClient({ adapter, omit: { customer: { passwordHash: true } } })</code> (khi model có cột đó) — để không bao giờ vô tình trả cột nhạy cảm ra ngoài.</p></div>
+
+          <h4>6.2 <code>where</code>: toán tử theo kiểu dữ liệu</h4>
+          <div class="table-wrap"><table><thead><tr><th>Nhóm toán tử</th><th>Cú pháp</th><th>Áp dụng cho</th></tr></thead><tbody>
+            <tr><td>Bằng / khác / thuộc danh sách</td><td><code>equals</code>, <code>not</code>, <code>in</code>, <code>notIn</code> — truyền thẳng giá trị là viết gọn của <code>equals</code></td><td>Mọi kiểu; <code>not</code> nhận cả giá trị lẫn object điều kiện: <code>{ not: { in: [...] } }</code>.</td></tr>
+            <tr><td>So sánh thứ tự</td><td><code>lt</code>, <code>lte</code>, <code>gt</code>, <code>gte</code></td><td>Số, Decimal, <code>DateTime</code> (truyền <code>new Date(...)</code>). Khoảng giá trị viết bằng cặp <code>gte + lte</code> — Prisma không có toán tử <code>between</code> riêng.</td></tr>
+            <tr><td>Chuỗi</td><td><code>contains</code>, <code>startsWith</code>, <code>endsWith</code>, kèm <code>mode: "insensitive"</code></td><td>Chỉ <code>String</code>; <code>mode: "insensitive"</code> được PostgreSQL hỗ trợ để tìm không phân biệt hoa thường.</td></tr>
+            <tr><td>Giá trị NULL</td><td><code>{ equals: null }</code>, <code>{ not: null }</code></td><td>Cột nullable — đối chiếu quy tắc <code>IS NULL</code> ở chương 01.</td></tr>
+            <tr><td>Logic</td><td><code>AND</code>, <code>OR</code>, <code>NOT</code> (mảng hoặc một object)</td><td>Nhiều trường cùng cấp được hiểu ngầm là AND với nhau.</td></tr>
+            <tr><td>Quan hệ to-one (1–1, N–1)</td><td><code>is</code>, <code>isNot</code></td><td>Lọc theo bản ghi cha/được tham chiếu: <code>customer: { is: { email: "..." } }</code>.</td></tr>
+            <tr><td>Quan hệ to-many (1–N)</td><td><code>some</code>, <code>every</code>, <code>none</code></td><td><code>some</code>: có ít nhất một bản ghi con khớp; <code>every</code>: mọi bản ghi con khớp; <code>none</code>: không con nào khớp.</td></tr>
+            <tr><td>JSON (PostgreSQL)</td><td><code>path</code> + <code>equals</code> / <code>string_contains</code>…</td><td>Chỉ cho cột <code>Json</code>; truy vấn phức tạp trên JSONB cân nhắc raw SQL (mục 8).</td></tr>
+          </tbody></table></div>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · where: toán tử + logic + bộ lọc quan hệ</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// Đơn hàng: trạng thái thuộc danh sách, tổng trong khoảng, từ đầu 2026,</span>
+<span class="cm">// khách hàng ở domain example.com, HOẶC đơn pending.</span>
+<span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  where: {
+    status: { in: [<span class="str">"pending"</span>, <span class="str">"paid"</span>] },
+    total: { gte: <span class="str">"1000000"</span>, lte: <span class="str">"5000000"</span> },
+    createdAt: { gte: <span class="kw">new</span> <span class="fn">Date</span>(<span class="str">"2026-01-01T00:00:00Z"</span>) },
+    customer: { is: { email: { contains: <span class="str">"@example.com"</span>, mode: <span class="str">"insensitive"</span> } } },
+    OR: [{ status: <span class="str">"pending"</span> }, { total: { gt: <span class="str">"10000000"</span> } }],
+    NOT: { customerId: { in: [<span class="num">99</span>] } },
+  },
+});
+
+<span class="cm">// Khách hàng: có ít nhất một đơn paid, KHÔNG có đơn cancelled nào.</span>
+<span class="cm">// Lưu ý "every" khớp cả khi chưa có bản ghi con — "some" thì không.</span>
+<span class="kw">await</span> prisma.customer.<span class="fn">findMany</span>({
+  where: {
+    orders: {
+      some: { status: <span class="str">"paid"</span> },
+      none: { status: <span class="str">"cancelled"</span> },
+    },
+  },
+});</code></pre></div>
+
+          <h4>6.3 <code>orderBy</code>, <code>distinct</code> và phân trang</h4>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Sắp xếp, loại trùng, phân trang</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// Nhiều cột sắp xếp: mảng theo thứ tự ưu tiên, luôn chèn id làm chốt cuối</span>
+<span class="kw">await</span> prisma.order.<span class="fn">findMany</span>({
+  orderBy: [{ createdAt: <span class="str">"desc"</span> }, { id: <span class="str">"desc"</span> }],
+  distinct: [<span class="str">"customerId"</span>], <span class="cm">// loại bản ghi trùng theo các cột này</span>
+  take: <span class="num">20</span>, skip: <span class="num">20</span>,     <span class="cm">// kiểu OFFSET — chỉ hợp trang nhỏ</span>
+});
+
+<span class="cm">// Sắp xếp theo số lượng quan hệ con (đếm bằng _count)</span>
+<span class="kw">await</span> prisma.customer.<span class="fn">findMany</span>({
+  orderBy: { orders: { _count: <span class="str">"desc"</span> } },
+  select: { id: <span class="kw">true</span>, email: <span class="kw">true</span>, _count: { select: { orders: <span class="kw">true</span> } } },
+});
+
+<span class="cm">// take âm: lấy bớt bản ghi ở cuối danh sách đã sắp xếp — hữu ích khi</span>
+<span class="cm">// muốn "20 bản ghi cũ nhất" mà vẫn giữ cách sắp xếp desc ở trên.</span></code></pre></div>
+          <p>Phân trang bằng <code>cursor</code> + <code>skip: 1</code> đã trình bày ở mục 5 và tương ứng keyset pagination của chương 05 — dùng cho trang sâu thay vì <code>skip</code> lớn. <code>cursor</code> phải là trường duy nhất (thường là <code>id</code>) và thứ tự sắp xếp phải ổn định.</p>
+
+          <h4>6.4 Ghi hàng loạt và nested write</h4>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Hàng loạt + ghi lồng quan hệ</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// createMany: một INSERT nhiều giá trị; skipDuplicates bỏ qua bản ghi</span>
+<span class="cm">// trùng khóa duy nhất thay vì ném lỗi P2002.</span>
+<span class="kw">const</span> inserted = <span class="kw">await</span> prisma.product.<span class="fn">createMany</span>({
+  data: [
+    { name: <span class="str">"Áo thun"</span>, price: <span class="str">"150000.00"</span>, stock: <span class="num">10</span> },
+    { name: <span class="str">"Quần jean"</span>, price: <span class="str">"350000.00"</span>, stock: <span class="num">5</span> },
+  ],
+  skipDuplicates: <span class="kw">true</span>,
+});
+console.<span class="fn">log</span>(inserted.count);
+
+<span class="cm">// createManyAndReturn / updateManyAndReturn: như trên nhưng trả bản ghi</span>
+<span class="kw">const</span> cancelledOrders = <span class="kw">await</span> prisma.order.<span class="fn">updateManyAndReturn</span>({
+  where: { status: <span class="str">"pending"</span> },
+  data: { status: <span class="str">"cancelled"</span> },
+  select: { id: <span class="kw">true</span>, customerId: <span class="kw">true</span> },
+});
+
+<span class="cm">// connectOrCreate (quan hệ to-one): gắn khách cũ theo email, chưa có thì tạo</span>
+<span class="kw">await</span> prisma.order.<span class="fn">create</span>({
+  data: {
+    total: <span class="str">"500000.00"</span>,
+    customer: {
+      connectOrCreate: {
+        where: { email: <span class="str">"an@example.com"</span> },
+        create: { email: <span class="str">"an@example.com"</span>, fullName: <span class="str">"Nguyễn Văn An"</span> },
+      },
+    },
+    items: { create: [{ productId: <span class="num">1</span>, quantity: <span class="num">1</span>, unitPrice: <span class="str">"500000.00"</span> }] },
+  },
+});
+
+<span class="cm">// Nested write trong update: thêm đơn mới + hủy các đơn pending của khách</span>
+<span class="kw">await</span> prisma.customer.<span class="fn">update</span>({
+  where: { id: <span class="num">1</span> },
+  data: {
+    orders: {
+      create: { total: <span class="str">"200000.00"</span> },
+      updateMany: { where: { status: <span class="str">"pending"</span> }, data: { status: <span class="str">"cancelled"</span> } },
+    },
+  },
+});</code></pre></div>
+          <div class="table-wrap"><table><thead><tr><th>Thao tác nested</th><th>Ý nghĩa</th></tr></thead><tbody>
+            <tr><td><code>create</code> / <code>createMany</code></td><td>Tạo mới bản ghi liên quan (createMany chỉ cho quan hệ to-many và không lồng sâu thêm).</td></tr>
+            <tr><td><code>connect</code></td><td>Gắn bản ghi đã có vào quan hệ, nhận diện theo khóa duy nhất: <code>connect: { id: 11 }</code> hoặc <code>connect: [{ id: 8 }, { id: 9 }]</code>.</td></tr>
+            <tr><td><code>connectOrCreate</code></td><td>Gắn nếu đã có, tạo mới nếu chưa — chuẩn <code>{ where, create }</code> như ví dụ trên.</td></tr>
+            <tr><td><code>update</code> / <code>updateMany</code> / <code>upsert</code></td><td>Sửa bản ghi liên quan theo khóa duy nhất (<code>update</code>) hoặc theo <code>where</code> (<code>updateMany</code>).</td></tr>
+            <tr><td><code>delete</code> / <code>deleteMany</code></td><td>Xóa bản ghi liên quan theo khóa duy nhất hoặc theo điều kiện.</td></tr>
+            <tr><td><code>disconnect</code> / <code>set</code></td><td>Gỡ liên kết (đặt khóa ngoại về NULL) hoặc thay toàn bộ danh sách liên kết — chỉ áp dụng cho quan hệ <strong>không bắt buộc</strong>/<code>to-many</code>; quan hệ bắt buộc như <code>OrderItem.order</code> thì dùng <code>delete</code>.</td></tr>
+          </tbody></table></div>
+          <p>Toàn bộ nested write chạy như một transaction nguyên tử: một phần tử lỗi (khóa ngoại sai, trùng unique) thì mọi phần đã ghi trước đó đều bị rollback — cùng đảm bảo như <code>BEGIN…COMMIT</code> ở chương 06. Ngược lại, <code>createMany</code> ở cấp cao nhất không hỗ trợ nested write: nó chỉ nhận dữ liệu scalar và khóa ngoại đặt trực tiếp (ví dụ <code>customerId</code>), muốn gắn nhiều quan hệ lồng nhau hãy dùng <code>create</code> hoặc <code>$transaction</code>.</p>
+
+          <h4>6.5 <code>count</code>, <code>aggregate</code>, <code>groupBy</code></h4>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Đếm và hàm tổng hợp</span><button class="copy-btn">Copy</button></div><pre><code><span class="cm">// count: đếm bản ghi khớp where (từ khóa _all đếm mọi dòng)</span>
+<span class="kw">const</span> paidCount = <span class="kw">await</span> prisma.order.<span class="fn">count</span>({ where: { status: <span class="str">"paid"</span> } });
+
+<span class="cm">// aggregate: _count / _sum / _avg / _min / _max trên tập đã lọc</span>
+<span class="kw">const</span> summary = <span class="kw">await</span> prisma.product.<span class="fn">aggregate</span>({
+  where: { stock: { gt: <span class="num">0</span> } },
+  _count: { _all: <span class="kw">true</span> },
+  _avg: { stock: <span class="kw">true</span> },
+  _min: { price: <span class="kw">true</span> },
+  _max: { price: <span class="kw">true</span> },
+});
+
+<span class="cm">// groupBy: gom theo trường + aggregate từng nhóm, có thể lọc nhóm bằng having</span>
+<span class="kw">const</span> revenueByStatus = <span class="kw">await</span> prisma.order.<span class="fn">groupBy</span>({
+  by: [<span class="str">"status"</span>],
+  where: { createdAt: { gte: <span class="kw">new</span> <span class="fn">Date</span>(<span class="str">"2026-01-01T00:00:00Z"</span>) } },
+  _count: { _all: <span class="kw">true</span> },
+  _sum: { total: <span class="kw">true</span> },
+  having: { total: { _sum: { gt: <span class="str">"1000000"</span> } } },
+  orderBy: { status: <span class="str">"asc"</span> },
+});</code></pre></div>
+          <p>Lưu ý kiểu trả về: <code>_sum</code>/<code>_min</code>/<code>_max</code> trên cột <code>Decimal</code> trả đối tượng Decimal (chuyển sang chuỗi/số khi cần); <code>_avg</code> trên cột số nguyên trả số thực. Đây là bản "code" của <code>COUNT/SUM/AVG</code> và <code>GROUP BY/HAVING</code> ở chương 01.</p>
+
+          <h4>6.6 Mẫu dùng trong Node.js (Express) và vòng đời client</h4>
+          <p>Trong ứng dụng Node.js thật, client được import từ module dùng chung ở mục 4 và tái sử dụng cho mọi request. Route nên thu hẹp dữ liệu bằng <code>select</code>, giới hạn <code>take</code> theo tham số truy vấn, và dịch mã lỗi Prisma thành mã HTTP nghiệp vụ:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Express + Prisma Client</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">import</span> express <span class="kw">from</span> <span class="str">"express"</span>;
+<span class="kw">import</span> { prisma } <span class="kw">from</span> <span class="str">"./lib/prisma"</span>; <span class="cm">// đường dẫn theo cấu hình chạy của bạn</span>
+<span class="kw">import</span> { Prisma } <span class="kw">from</span> <span class="str">"../generated/prisma/client"</span>;
+
+<span class="kw">const</span> app = <span class="fn">express</span>();
+app.<span class="fn">use</span>(express.<span class="fn">json</span>());
+
+app.<span class="fn">get</span>(<span class="str">"/customers"</span>, <span class="kw">async</span> (req, res, next) =&gt; {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> take = Math.<span class="fn">min</span>(Number(req.query.take ?? <span class="num">20</span>) || <span class="num">20</span>, <span class="num">100</span>);
+    <span class="kw">const</span> skip = Math.<span class="fn">max</span>(Number(req.query.skip ?? <span class="num">0</span>) || <span class="num">0</span>, <span class="num">0</span>);
+    <span class="kw">const</span> customers = <span class="kw">await</span> prisma.customer.<span class="fn">findMany</span>({
+      select: { id: <span class="kw">true</span>, email: <span class="kw">true</span>, fullName: <span class="kw">true</span> },
+      orderBy: { createdAt: <span class="str">"desc"</span> },
+      take, skip,
+    });
+    res.<span class="fn">json</span>(customers);
+  } <span class="kw">catch</span> (err) { next(err); }
+});
+
+app.<span class="fn">post</span>(<span class="str">"/customers"</span>, <span class="kw">async</span> (req, res, next) =&gt; {
+  <span class="kw">const</span> { email, fullName } = req.body ?? {};
+  <span class="kw">try</span> {
+    <span class="kw">const</span> customer = <span class="kw">await</span> prisma.customer.<span class="fn">create</span>({
+      data: { email, fullName },
+      select: { id: <span class="kw">true</span>, email: <span class="kw">true</span>, fullName: <span class="kw">true</span> },
+    });
+    res.<span class="fn">status</span>(<span class="num">201</span>).<span class="fn">json</span>(customer);
+  } <span class="kw">catch</span> (err) {
+    <span class="kw">if</span> (err <span class="kw">instanceof</span> Prisma.PrismaClientKnownRequestError &amp;&amp; err.code === <span class="str">"P2002"</span>) {
+      <span class="kw">return</span> res.<span class="fn">status</span>(<span class="num">409</span>).<span class="fn">json</span>({ error: <span class="str">"Email đã tồn tại"</span> });
+    }
+    next(err);
+  }
+});</code></pre></div>
+          <ul class="clean">
+            <li><strong>Client tự kết nối khi query đầu tiên chạy</strong> nên thường không cần <code>$connect()</code>; gọi tường minh ở bước khởi động khi muốn fail-fast (app không lên nếu database chết) thay vì lỗi truy cập đầu tiên mới lộ diện.</li>
+            <li><strong>Đóng kết nối khi process tắt:</strong> đăng ký <code>process.on("SIGTERM", ...)</code> / <code>SIGINT</code> và <code>await prisma.$disconnect()</code> trong một server chạy dài; script chạy-một-lần thì <code>$disconnect()</code> ở <code>finally</code> như mục 4.</li>
+            <li><strong><code>Promise.all</code> chỉ song song hóa truy vấn độc lập</strong> — không tạo transaction. Nhiều bước cần cùng thành công/hủy thì dùng <code>$transaction</code> ở mục 7, đừng thay bằng <code>Promise.all</code>.</li>
+            <li><strong>Validate input trước khi vào Prisma:</strong> Client kiểm tra kiểu và ràng buộc ở database, nhưng định dạng nghiệp vụ (email hợp lệ, số lượng dương) vẫn thuộc về tầng ứng dụng như chương 04 đã nhấn mạnh.</li>
+          </ul>
+
+          <h3>7. Transaction với Prisma</h3>
+          <p>Một query đơn lẻ đã nguyên tử; vấn đề ở chương 06 xuất hiện khi nhiều bước phụ thuộc nhau. Dùng dạng callback — mọi lệnh qua biến <code>tx</code> nằm trong cùng một transaction, lỗi ném ra sẽ rollback toàn bộ:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · $transaction dạng callback</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">await</span> prisma.$<span class="fn">transaction</span>(<span class="kw">async</span> (tx) =&gt; {
+  <span class="kw">const</span> order = <span class="kw">await</span> tx.order.<span class="fn">create</span>({
+    data: { customerId: <span class="num">1</span>, total: <span class="str">"500000.00"</span> },
+  });
+
+  <span class="cm">// Cập nhật có điều kiện nguyên tử (chương 06): chỉ trừ kho nếu còn đủ</span>
+  <span class="kw">const</span> updated = <span class="kw">await</span> tx.product.<span class="fn">updateMany</span>({
+    where: { id: <span class="num">1</span>, stock: { gte: <span class="num">2</span> } },
+    data: { stock: { decrement: <span class="num">2</span> } },
+  });
+  <span class="kw">if</span> (updated.count === <span class="num">0</span>) {
+    <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">"Không đủ hàng tồn kho"</span>); <span class="cm">// → rollback cả đơn vừa tạo</span>
+  }
+});</code></pre></div>
+          <p>Bản chất vẫn là BEGIN/COMMIT của chương 06: giữ transaction ngắn, không gọi API mạng bên trong, và nếu cần mức cô lập khác mặc định có thể truyền <code>{ isolationLevel: "Serializable" }</code> kèm chiến lược retry ở tầng ứng dụng (chương 06). Với các lệnh độc lập không phụ thuộc kết quả của nhau, còn có dạng mảng <code>prisma.$transaction([q1, q2, ...])</code> — ngắn gọn hơn khi chỉ cần "cùng thành công hoặc cùng hủy".</p>
+
+          <h3>8. Raw SQL khi ORM chưa đủ</h3>
+          <p>Window function, CTE hay câu lệnh đặc thù PostgreSQL ở chương 01–02 có thể vượt quá khả năng biểu đạt của Client. Khi đó dùng <code>$queryRaw</code> với tagged template — giá trị nội suy được tham số hóa ($1, $2…) nên an toàn trước injection, khác hẳn nối chuỗi:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · $queryRaw có tham số hóa</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">const</span> status = <span class="str">"paid"</span>;
+
+<span class="kw">const</span> rows = <span class="kw">await</span> prisma.$queryRaw<span class="cm">`</span>
+  <span class="kw">SELECT</span>
+    c.id,
+    c.full_name,
+    <span class="fn">COUNT</span>(o.id) <span class="kw">AS</span> order_count,
+    <span class="fn">COALESCE</span>(<span class="fn">SUM</span>(o.total), <span class="num">0</span>)::text <span class="kw">AS</span> lifetime_value
+  <span class="kw">FROM</span> customers c
+  <span class="kw">LEFT JOIN</span> orders o <span class="kw">ON</span> o.customer_id = c.id <span class="kw">AND</span> o.status = ${status}
+  <span class="kw">GROUP BY</span> c.id, c.full_name
+  <span class="kw">ORDER BY</span> lifetime_value <span class="kw">DESC</span>
+  <span class="kw">LIMIT</span> <span class="num">20</span>
+<span class="cm">`</span>;</code></pre></div>
+          <p>Với lệnh ghi không cần dữ liệu trả về, dùng <code>$executeRaw</code> (nhận số dòng bị ảnh hưởng). Kết quả raw không được kiểm tra kiểu tự động như Client — hãy coi như biên không an toàn kiểu và validate/ép kiểu khi ra khỏi tầng dữ liệu.</p>
+          <div class="callout danger"><span class="symbol">!</span><p><strong>Tuyệt đối không nối chuỗi input của người dùng vào SQL.</strong> Các hàm <code>$queryRawUnsafe</code> / <code>$executeRawUnsafe</code> chỉ nên dùng khi thật sự cần và dữ liệu đã được validate chặt — chúng là cửa ngõ SQL injection, đúng nguyên tắc "Safe SQL" ở chương 08 Vận hành.</p></div>
+
+          <h3>9. Seed dữ liệu mẫu và Prisma Studio</h3>
+          <p>Seed giúp database trống có dữ liệu mẫu nhất quán cho mọi thành viên và CI. Viết seed bằng chính Prisma Client, ưu tiên <code>upsert</code> để chạy lại không nhân bản dữ liệu; cấu hình lệnh chạy đã khai báo ở mục 1 (<code>migrations.seed</code> trong <code>prisma.config.ts</code>) nên chỉ cần <code>npx prisma db seed</code> — hoặc chạy trực tiếp <code>npx tsx prisma/seed.ts</code>:</p>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · prisma/seed.ts</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">import</span> { prisma } <span class="kw">from</span> <span class="str">"../lib/prisma"</span>;
+
+<span class="kw">async function</span> <span class="fn">main</span>() {
+  <span class="kw">await</span> prisma.customer.<span class="fn">upsert</span>({
+    where: { email: <span class="str">"an@example.com"</span> },
+    update: {},
+    create: { email: <span class="str">"an@example.com"</span>, fullName: <span class="str">"Nguyễn Văn An"</span> },
+  });
+}
+
+<span class="fn">main</span>()
+  .<span class="fn">finally</span>(<span class="kw">async</span> () =&gt; <span class="kw">await</span> prisma.$<span class="fn">disconnect</span>());</code></pre></div>
+          <p><code>npx prisma studio</code> mở giao diện web (mặc định cổng 5555) để duyệt và sửa dữ liệu bằng tay — rất tiện để học cấu trúc bảng và debug. Studio chỉ dành cho môi trường phát triển: sửa dữ liệu production bằng tay là cách tạo "schema drift" và dữ liệu không qua được bất kỳ quy tắc nghiệp vụ nào.</p>
+
+          <h3>10. Lỗi thường gặp và cách xử lý</h3>
+          <div class="code-wrap"><div class="code-head"><span>TypeScript · Bắt lỗi theo mã của Prisma</span><button class="copy-btn">Copy</button></div><pre><code><span class="kw">import</span> { Prisma } <span class="kw">from</span> <span class="str">"../generated/prisma/client"</span>;
+
+<span class="kw">try</span> {
+  <span class="kw">await</span> prisma.customer.<span class="fn">create</span>({ data: { email, fullName } });
+} <span class="kw">catch</span> (err) {
+  <span class="kw">if</span> (err <span class="kw">instanceof</span> Prisma.PrismaClientKnownRequestError &amp;&amp; err.code === <span class="str">"P2002"</span>) {
+    <span class="cm">// Trùng giá trị UNIQUE (vd email) → trả lỗi nghiệp vụ thân thiện</span>
+  }
+  <span class="kw">throw</span> err;
+}</code></pre></div>
+          <div class="table-wrap"><table><thead><tr><th>Mã / tình huống</th><th>Ý nghĩa</th><th>Xử lý</th></tr></thead><tbody>
+            <tr><td><code>P2002</code></td><td>Vi phạm ràng buộc UNIQUE.</td><td>Bắt ở ranh giới ứng dụng và dịch thành lỗi nghiệp vụ; hoặc dùng <code>upsert</code> như chương 04. Đừng "kiểm tra trước bằng findUnique" làm chốt chặn duy nhất vì vẫn có race condition.</td></tr>
+            <tr><td><code>P2003</code></td><td>Vi phạm khóa ngoại (ví dụ xóa cha đang còn con tham chiếu).</td><td>Xử lý đúng theo <code>onDelete</code> đã định nghĩa trong schema; kiểm tra logic nghiệp vụ xem nên chặn, xóa kèm hay chuyển tham chiếu.</td></tr>
+            <tr><td><code>P2025</code></td><td>Không tìm thấy bản ghi cho <code>update</code>/<code>delete</code>.</td><td>Khác <code>findUnique</code> (trả <code>null</code> êm), các lệnh ghi ném lỗi này — bắt và chuyển thành 404 hoặc thông điệp phù hợp.</td></tr>
+            <tr><td>Lỗi kết nối / migrate thất bại</td><td>Sai <code>DATABASE_URL</code>, PostgreSQL chưa chạy, sai mật khẩu/cổng, hoặc migrate qua pooler transaction-mode.</td><td>Kiểm tra lại chuỗi kết nối và trạng thái server; migrate luôn dùng kết nối trực tiếp (mục 1, 4).</td></tr>
+            <tr><td>Drift / migration bị sửa sau khi áp</td><td>Lịch sử trong <code>prisma/migrations</code> không còn khớp database ở các môi trường.</td><td>Không bao giờ sửa file migration đã áp ở nơi khác — tạo migration mới. Chẩn đoán bằng <code>prisma migrate status</code>.</td></tr>
+          </tbody></table></div>
+
+          <h3>11. Quy tắc vàng khi dùng Prisma</h3>
+          <ul class="clean">
+            <li><strong>Schema là nguồn sự thật, migration là dấu vết thay đổi:</strong> đọc file <code>migration.sql</code> sinh ra trước khi áp; sửa tay database ngoài migration sẽ gây drift và rắc rối khi triển khai (chương 08).</li>
+            <li><strong>Production chỉ dùng <code>migrate deploy</code>:</strong> <code>db push</code> và <code>migrate dev</code> là công cụ phát triển, không đưa vào pipeline production.</li>
+            <li><strong>Một client cho mỗi tiến trình, pool có giới hạn:</strong> tái sử dụng instance qua driver adapter, và tính tổng connection theo số instance ứng dụng × kích thước pool (chương 08) — Prisma sinh nhiều kết nối không tự nó giải quyết bài toán connection exhaustion.</li>
+            <li><strong>Thu hẹp dữ liệu lấy về:</strong> ưu tiên <code>select</code> đúng cột cần, tránh lặp query trong vòng lặp; bật <code>log: ["query"]</code> ở dev để phát hiện N+1 và đối chiếu SQL.</li>
+            <li><strong>Tôn trọng kiểu domain:</strong> tiền dùng <code>Decimal</code> và truyền bằng chuỗi, cẩn thận khi serialize <code>BigInt</code> ra JSON, và cân nhắc <code>enum</code> so với <code>text + CHECK</code> như chương 03–04.</li>
+            <li><strong>ORM không thay thế hiểu biết SQL:</strong> query chậm bằng Prisma vẫn phải đo và <code>EXPLAIN</code> như chương 05; workflow cũ như backup/restore bằng <code>pg_dump</code> ở chương 08 áp dụng nguyên vẹn vì bên dưới vẫn là PostgreSQL.</li>
+          </ul>
+          <div class="callout"><span class="symbol">✓</span><p><strong>Định nghĩa "xong" một tính năng với Prisma:</strong> không chỉ là code chạy được lần đầu, mà là migration áp sạch trên database trống bằng <code>migrate deploy</code>, query đã được soi SQL sinh ra, lỗi P2002/P2025 đã có đường xử lý, và dữ liệu mẫu seed chạy lại được mà không nhân bản.</p></div>
         </section>
 
         <section class="section" id="operations">
-          <div class="section-head"><div class="section-index">07</div><div><h2>Vận hành PostgreSQL trong production</h2><span class="section-kicker">Reliability · observability · backup · security</span></div></div>
+          <div class="section-head"><div class="section-index">08</div><div><h2>Vận hành PostgreSQL trong production</h2><span class="section-kicker">Reliability · observability · backup · security</span></div></div>
           <p class="lead">Production không chỉ là database đang “UP”. Hệ thống tốt phải phát hiện suy giảm trước khi người dùng bị ảnh hưởng, phục hồi được sau sự cố, triển khai schema an toàn và giới hạn thiệt hại khi credential hoặc service bị xâm phạm.</p>
           <h3>1. Backup và phục hồi</h3>
           <div class="grid-2">
@@ -549,10 +1300,10 @@ pg_verifybackup /path/to/base-backup</code></pre></div>
         </section>
 
         <section class="section" id="workflow">
-          <div class="section-head"><div class="section-index">08</div><div><h2>Quy trình thực chiến</h2><span class="section-kicker">Checklist trước khi release và trong vận hành</span></div></div>
+          <div class="section-head"><div class="section-index">09</div><div><h2>Quy trình thực chiến</h2><span class="section-kicker">Checklist trước khi release và trong vận hành</span></div></div>
           <p class="lead">Dùng checklist này như một điểm kiểm tra khi thiết kế tính năng hoặc chuẩn bị đưa thay đổi database lên production. Đánh dấu trực tiếp để theo dõi tiến độ trên trang hiện tại.</p>
           <div class="progress-shell">
-            <div class="progress-row"><strong>Tiến độ checklist</strong><span id="checkProgress">0 / 15 hoàn tất</span></div>
+            <div class="progress-row"><strong>Tiến độ checklist</strong><span id="checkProgress">0 / 19 hoàn tất</span></div>
             <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
           </div>
           <h3>Schema & data integrity</h3>
@@ -571,6 +1322,13 @@ pg_verifybackup /path/to/base-backup</code></pre></div>
             <label class="check"><input type="checkbox"><span>Transaction ngắn, có quy tắc isolation/locking và xử lý retry/idempotency khi cần.</span></label>
             <label class="check"><input type="checkbox"><span>Đã kiểm thử race condition cho các thao tác cập nhật tài nguyên dùng chung.</span></label>
           </div>
+          <h3>Prisma ORM (chương 07)</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox"><span>Schema đã chạy <code>prisma format</code> và <code>prisma validate</code>; migration đầu tiên áp sạch trên database trống bằng <code>migrate deploy</code>, và không sửa các migration đã áp ở production.</span></label>
+            <label class="check"><input type="checkbox"><span><code>DATABASE_URL</code> cho migrate là kết nối trực tiếp, nằm ngoài Git; version của <code>prisma</code> và <code>@prisma/client</code> được pin cùng một major.</span></label>
+            <label class="check"><input type="checkbox"><span>Ứng dụng tái sử dụng một <code>PrismaClient</code> khởi tạo qua driver adapter thay vì tạo mới mỗi request; thao tác nhiều bước nằm trong <code>$transaction</code>.</span></label>
+            <label class="check"><input type="checkbox"><span>Đã xử lý các mã lỗi Prisma (P2002, P2025…) thành lỗi nghiệp vụ, và biết bật log query ở môi trường dev để đối chiếu SQL sinh ra.</span></label>
+          </div>
           <h3>Production readiness</h3>
           <div class="checklist">
             <label class="check"><input type="checkbox"><span>Backup có lịch chạy, lưu trữ độc lập và đã kiểm thử restore gần đây.</span></label>
@@ -583,7 +1341,7 @@ pg_verifybackup /path/to/base-backup</code></pre></div>
         </section>
 
         <section class="section" id="glossary">
-          <div class="section-head"><div class="section-index">09</div><div><h2>Tra cứu nhanh</h2><span class="section-kicker">Thuật ngữ và tài liệu tham khảo chính thức</span></div></div>
+          <div class="section-head"><div class="section-index">10</div><div><h2>Tra cứu nhanh</h2><span class="section-kicker">Thuật ngữ và tài liệu tham khảo chính thức</span></div></div>
           <div class="table-wrap"><table><thead><tr><th>Thuật ngữ</th><th>Giải thích ngắn</th></tr></thead><tbody>
             <tr><td>Cardinality</td><td>Số lượng hoặc quan hệ số lượng giữa các bản ghi; trong query planning còn liên quan số dòng ước tính/trả về.</td></tr>
             <tr><td>MVCC</td><td>Cơ chế đồng thời đa phiên bản, giúp transaction đọc theo snapshot.</td></tr>
@@ -593,6 +1351,16 @@ pg_verifybackup /path/to/base-backup</code></pre></div>
             <tr><td>Idempotency</td><td>Lặp lại cùng một yêu cầu không tạo thêm hiệu ứng ngoài ý muốn.</td></tr>
             <tr><td>RPO / RTO</td><td>Recovery Point Objective / Recovery Time Objective: mục tiêu mất dữ liệu và thời gian phục hồi.</td></tr>
             <tr><td>Connection pool</td><td>Tái sử dụng và giới hạn số kết nối database để kiểm soát tài nguyên.</td></tr>
+            <tr><td>ORM</td><td>Object-Relational Mapping; thư viện ánh xạ bảng/cột trong database sang model và truy vấn trong code (ví dụ Prisma Client).</td></tr>
+            <tr><td>Prisma Schema</td><td>File <code>prisma/schema.prisma</code> mô tả model, quan hệ và datasource — nguồn sự thật mà migration và client được sinh ra từ đó.</td></tr>
+            <tr><td>Migration (Prisma)</td><td>File SQL có đánh số trong <code>prisma/migrations</code> ghi lại một thay đổi schema; áp dụng theo thứ tự bằng <code>migrate dev</code> (dev) hoặc <code>migrate deploy</code> (production).</td></tr>
+            <tr><td>Introspection</td><td>Đọc cấu trúc database sẵn có để sinh schema; Prisma thực hiện bằng <code>prisma db pull</code>.</td></tr>
+            <tr><td>Driver adapter</td><td>Cầu nối giữa Prisma Client và driver của database (PostgreSQL dùng <code>@prisma/adapter-pg</code> kèm <code>pg</code>); từ Prisma 7 là bắt buộc khi kết nối trực tiếp.</td></tr>
+            <tr><td>Nested write</td><td>Ghi dữ liệu quan hệ lồng nhau trong một lời gọi Prisma Client (ví dụ <code>create</code> kèm <code>orders: { create: [...] }</code>); toàn bộ chạy như một transaction nguyên tử.</td></tr>
+            <tr><td><code>select</code> / <code>include</code> / <code>omit</code></td><td>Ba cách chọn phần dữ liệu trả về: lấy đúng cột liệt kê, lấy kèm quan hệ, hoặc loại trừ cột liệt kê.</td></tr>
+            <tr><td>Cursor pagination</td><td>Phân trang theo khóa duy nhất (thường là <code>id</code>) bằng <code>cursor</code> + <code>skip: 1</code>; tương ứng keyset pagination, hiệu quả ở trang sâu.</td></tr>
+            <tr><td>Upsert</td><td>"Insert nếu chưa có, update nếu đã có": SQL dùng <code>ON CONFLICT ... DO UPDATE</code> (PostgreSQL), Prisma dùng <code>upsert</code> theo khóa duy nhất.</td></tr>
+            <tr><td>RETURNING</td><td>Mệnh đề của PostgreSQL trả về các dòng vừa INSERT/UPDATE/DELETE, tránh thêm một round-trip SELECT lại.</td></tr>
             <tr><td>Backfill</td><td>Điền hoặc chuyển đổi dữ liệu cũ theo schema/logic mới.</td></tr>
           </tbody></table></div>
           <h3>Tài liệu nên đọc tiếp</h3>
@@ -609,10 +1377,18 @@ pg_verifybackup /path/to/base-backup</code></pre></div>
             <article class="card"><h4>Monitoring Database Activity</h4><p>Statistics views, activity monitoring và cách quan sát trạng thái server.</p><p><a href="https://www.postgresql.org/docs/current/monitoring.html" target="_blank" rel="noopener">Mở Monitoring ↗</a></p></article>
             <article class="card"><h4>Routine Vacuuming</h4><p>Vacuum, analyze, autovacuum và quản lý tuple cũ.</p><p><a href="https://www.postgresql.org/docs/current/routine-vacuuming.html" target="_blank" rel="noopener">Mở Routine Vacuuming ↗</a></p></article>
           </div>
+          <div class="grid-2">
+            <article class="card"><span class="tag">PRISMA 7 · QUICKSTART</span><h4>Prisma ORM với PostgreSQL</h4><p>Cài đặt từ đầu: init project TypeScript, kết nối PostgreSQL, tạo migration đầu tiên và viết query đầu tiên.</p><p><a href="https://www.prisma.io/docs/v7/prisma-orm/quickstart/postgresql" target="_blank" rel="noopener">Mở Prisma Quickstart ↗</a></p></article>
+            <article class="card"><span class="tag">PRISMA 7 · SCHEMA</span><h4>Prisma Schema &amp; Migrate</h4><p>Model, thuộc tính như <code>@map</code>, <code>@@index</code>, quan hệ và quy trình migration theo phiên bản Prisma 7.</p><p><a href="https://www.prisma.io/docs/orm/v7/prisma-schema/overview" target="_blank" rel="noopener">Mở Prisma Schema ↗</a></p></article>
+          </div>
+          <div class="grid-2">
+            <article class="card"><span class="tag">PRISMA 7 · CLIENT API</span><h4>Prisma Client Reference</h4><p>Tra cứu toàn bộ phương thức của Client (<code>findMany</code>, <code>createManyAndReturn</code>, <code>omit</code>…) và tham số của chúng.</p><p><a href="https://www.prisma.io/docs/orm/v7/reference/prisma-client-reference" target="_blank" rel="noopener">Mở Client Reference ↗</a></p></article>
+            <article class="card"><span class="tag">PRISMA 7 · RELATIONS</span><h4>Relation Queries &amp; Nested Writes</h4><p>Nested write, <code>connect</code>/<code>connectOrCreate</code> và bộ lọc quan hệ <code>some</code>/<code>every</code>/<code>none</code>, <code>is</code>/<code>isNot</code>.</p><p><a href="https://www.prisma.io/docs/orm/v7/prisma-client/queries/relation-queries" target="_blank" rel="noopener">Mở Relation Queries ↗</a></p></article>
+          </div>
         </section>
 
         <footer class="footer">
-          <div class="footer-row"><span>SQL / PostgreSQL Field Guide · Nội dung học tập, không thay thế runbook của hệ thống cụ thể.</span><a class="back-top" href="#top">Lên đầu trang ↑</a></div>
+          <div class="footer-row"><span>SQL / PostgreSQL Field Guide · Prisma ORM · Nội dung học tập, không thay thế runbook của hệ thống cụ thể.</span><a class="back-top" href="#top">Lên đầu trang ↑</a></div>
           <p class="muted">Khi áp dụng vào production, luôn đối chiếu hành vi và cú pháp với phiên bản PostgreSQL, cấu hình triển khai, workload và yêu cầu nghiệp vụ thực tế.</p>
         </footer>
       </div>

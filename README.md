@@ -14,7 +14,7 @@ Mỗi web có một **tên ngắn** để dễ nhắc và phân biệt (đây l�
 | 🧪 **NodeAPI Lab ×5** | `web/backend-api(Nodejs)/lab` | Web phụ thực hành theo từng giai đoạn của NodeAPI — Auth, Shortener, Mini Shop, Deploy, Portal: băm mật khẩu, base62, transaction, Dockerfile, cache-aside. Có link trong từng chặng của lộ trình. |
 | あ **KanjiMichi** | `web/kanjistudy` | Công cụ học Kanji theo JLPT, kèm đánh giá, viết tay và ngân hàng câu hỏi. |
 | ⚛️ **ReactHub** | `web/react-learning-hub` | Học ReactJS từ nền tảng đến thực hành, kèm quy tắc UI/UX và chuyên mục Material UI (MUI). |
-| 🗄️ **SQL Field Guide** | `web/sql-postgresql-learning-site` | Hướng dẫn SQL / PostgreSQL: schema, truy vấn, index, transaction, backup, monitoring, production readiness. |
+| 🗄️ **SQL Field Guide** | `web/sql-postgresql-learning-site` | Hướng dẫn SQL / PostgreSQL và Prisma ORM: schema, truy vấn, index, transaction, Prisma Client/migration, backup, monitoring, production readiness. |
 
 ## Cách chạy
 
