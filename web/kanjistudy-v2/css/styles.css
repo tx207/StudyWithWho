@@ -615,6 +615,62 @@ h3 { font-size: 15.5px; margin: 0 0 6px; }
 }
 .unit-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
 
+/* Furigana */
+ruby { ruby-align: center; ruby-position: over; }
+rt {
+  font-size: 0.52em;
+  font-weight: 600;
+  color: var(--primary);
+  letter-spacing: 0;
+  user-select: none;
+}
+.furi-toggle.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Minna lesson picker */
+.lesson-picker {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.lesson-picker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.lesson-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 5px;
+  max-height: 156px;
+  overflow-y: auto;
+}
+.lesson-pill {
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+}
+.lesson-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 700;
+}
+
 .flashcard {
   background: var(--surface);
   border: 1.5px solid var(--border);

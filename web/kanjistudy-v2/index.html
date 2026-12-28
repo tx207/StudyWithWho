@@ -208,8 +208,31 @@
             </div>
           </div>
 
+          <div id="lessonPicker" class="lesson-picker" hidden>
+            <div class="lesson-picker-head">
+              <strong style="font-size:13.5px;">Chọn bài Minna no Nihongo (<span id="selectedLessonCount">50</span>/50 bài)</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" type="button" id="lpAll">Tất cả</button>
+                <button class="btn btn-sm" type="button" id="lpBook1">Quyển I (1–25)</button>
+                <button class="btn btn-sm" type="button" id="lpBook2">Quyển II (26–50)</button>
+                <button class="btn btn-sm" type="button" id="lpNone">Bỏ chọn</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+              <input type="text" id="lessonRangeInput" placeholder="Nhập nhanh: ví dụ 1, 5, 7 hoặc 34-36" style="flex:1;min-width:220px;padding:7px 10px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font:inherit;font-size:13px;">
+              <button class="btn btn-sm btn-primary" type="button" id="applyLessonRangeBtn">Áp dụng</button>
+            </div>
+            <div class="lesson-pills" id="lessonPills"></div>
+          </div>
+
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;">
-            <span class="muted" id="cfgPoolInfo">Đang tải ngân hàng câu hỏi…</span>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+              <label style="display:inline-flex;align-items:center;gap:7px;font-size:13.5px;cursor:pointer;font-weight:600;">
+                <input type="checkbox" id="cfgFurigana">
+                Hiển thị Furigana (tự ẩn ở từ đang hỏi đọc)
+              </label>
+              <span class="muted" id="cfgPoolInfo">Đang tải ngân hàng câu hỏi…</span>
+            </div>
             <button class="btn btn-primary" type="button" id="startExamBtn">Bắt đầu làm bài →</button>
           </div>
         </div>
@@ -223,6 +246,7 @@
                   <span class="muted" id="runnerLabel">Câu 1 / 20</span>
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-sm furi-toggle" type="button" id="furiToggleBtn" title="Bật/tắt Furigana">ふ Furigana</button>
                   <button class="btn btn-sm" type="button" id="flagBtn" title="Phím tắt F">⚑ Đánh dấu</button>
                   <div class="exam-timer" id="examTimer">--:--</div>
                 </div>
