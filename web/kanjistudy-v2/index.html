@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3a5f">
+  <meta name="description" content="KanjiMichi v2 — Luyện thi JLPT chuẩn format thực tế, câu hỏi giàu ngữ cảnh, giải thích bẫy đáp án, lộ trình 50 unit Kanji & luyện viết KanjiVG.">
+  <title>KanjiMichi v2 — Luyện thi JLPT & Kanji</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <div class="brand-seal" aria-hidden="true">道</div>
+        <div class="brand-text">
+          <strong>KanjiMichi <span class="brand-badge">v2</span></strong>
+          <span>Luyện thi JLPT chuẩn thật</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Đóng menu">×</button>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Học tập &amp; Thi</div>
+        <nav class="main-nav">
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span class="nav-icon">⌂</span> Tổng quan
+          </button>
+          <button class="nav-item" type="button" data-view="exam">
+            <span class="nav-icon">✦</span> Phòng thi JLPT
+          </button>
+          <button class="nav-item" type="button" data-view="kanji">
+            <span class="nav-icon">漢</span> Lộ trình 50 Unit
+          </button>
+          <button class="nav-item" type="button" data-view="lookup">
+            <span class="nav-icon">✎</span> Tra cứu &amp; Viết
+          </button>
+        </nav>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Ôn tập</div>
+        <nav class="main-nav">
+          <button class="nav-item" type="button" data-view="mistakes">
+            <span class="nav-icon">⚑</span> Sổ tay câu sai
+            <span class="nav-pill" id="mistakeBadge" hidden>0</span>
+          </button>
+          <button class="nav-item" type="button" data-view="history">
+            <span class="nav-icon">◷</span> Lịch sử thi
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <a class="back-hub" href="../../index.html">← Quay về WebHub</a>
+        <a class="back-hub" href="../kanjistudy/main/index.html">↗ Mở bản v1 (cũ)</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu" id="mobileMenu" type="button" aria-label="Mở menu">☰</button>
+          <div class="breadcrumb">
+            <span>KanjiMichi v2</span><span>/</span><strong id="pageTitle">Tổng quan</strong>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-primary" type="button" id="quickExamBtn">Thi thử nhanh</button>
+          <button class="icon-btn" id="themeToggle" type="button" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện">◐</button>
+        </div>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero-v2">
+          <div>
+            <div class="eyebrow">KANJIMICHI V2 · EXAM-FOCUSED EDITION</div>
+            <h1>Câu hỏi <em>giống đề thi thật</em>,<br>phân tích bẫy rõ ràng.</h1>
+            <p class="muted" style="max-width:560px;margin:8px 0 0;">
+              Tích hợp ngân hàng câu hỏi V2 mới biên soạn (bẫy âm đục, trường âm, âm ngắt, chữ gần hình, câu sắp xếp ★),
+              162 câu JLPT kèm đọc hiểu &amp; nghe hiểu, 1.000 câu Minna 50 bài và lộ trình 50 Unit Kanji.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" data-goto="exam">Vào Phòng thi JLPT →</button>
+              <button class="btn" type="button" data-goto="kanji">Học Kanji 50 Unit</button>
+            </div>
+          </div>
+          <div class="hero-stat-ring" id="dashRing" style="--pct:0">
+            <div class="hero-ring-label">
+              <strong id="dashAccuracy">0%</strong>
+              <span>độ chính xác</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="num" id="statBankTotal">—</div>
+            <div class="lbl">Tổng câu hỏi sẵn sàng</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statAnswered">0</div>
+            <div class="lbl">Lượt câu đã luyện</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statKanjiKnown">0 / 535</div>
+            <div class="lbl">Kanji đã thuộc (SRS)</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="statMistakes">0</div>
+            <div class="lbl">Câu trong sổ tay sai</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <div class="eyebrow">ĐỘ VỮNG THEO DẠNG</div>
+            <h2>Phân tích điểm yếu</h2>
+            <p class="muted" style="margin-bottom:14px;">Hệ thống tự theo dõi độ chính xác từng dạng câu chuẩn JLPT.</p>
+            <div id="dashBreakdown">
+              <div class="empty-state" style="padding:20px 0;">Chưa có dữ liệu. Hãy làm một đề thi thử để xem phân tích.</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="eyebrow">ĐIỂM MỚI TRONG V2</div>
+            <h2>Nâng cấp cốt lõi so với v1</h2>
+            <ul class="muted" style="padding-left:18px;margin:10px 0 0;display:grid;gap:8px;">
+              <li><strong>Câu hỏi chuẩn đề thật:</strong> ưu tiên câu có ngữ cảnh, bẫy đồng âm/âm đục/trường âm và phân tích vì sao 3 đáp án kia sai.</li>
+              <li><strong>Phòng thi mô phỏng thật:</strong> phiếu trả lời (Answer Sheet), đồng hồ đếm ngược, đánh dấu cờ <span class="kbd">F</span>, phím tắt <span class="kbd">1</span>–<span class="kbd">4</span>.</li>
+              <li><strong>Chấm điểm theo phần:</strong> hiển thị rõ tỷ lệ đúng từng dạng câu và lọc nhanh câu sai / bỏ trống / đã gắn cờ.</li>
+              <li><strong>Sổ tay câu sai tự động:</strong> mọi câu làm sai đều được lưu lại để luyện lại 1 chạm.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: EXAM -->
+      <section class="view" id="view-exam">
+        <!-- Config state -->
+        <div id="examConfig" class="panel">
+          <div class="eyebrow">PHÒNG THI &amp; LUYỆN CHUYÊN ĐỀ</div>
+          <h1>Thiết lập bài thi JLPT</h1>
+          <p class="muted">Chọn nguồn câu hỏi, cấp độ và chế độ làm bài. Chế độ <strong>Thi thử</strong> ẩn đáp án đến khi nộp bài; <strong>Luyện tập</strong> giải thích ngay sau mỗi câu.</p>
+
+          <div class="config-grid">
+            <div class="field">
+              <label for="cfgSource">Nguồn ngân hàng</label>
+              <select id="cfgSource">
+                <option value="v2_plus_qb">Đề chuẩn JLPT (V2 + 162 câu ngữ cảnh)</option>
+                <option value="v2">Chỉ bộ V2 mới biên soạn (bẫy sát đề)</option>
+                <option value="qb">Ngân hàng JLPT 162 câu (có đọc/nghe)</option>
+                <option value="minna">Minna no Nihongo (1.000 câu · 50 bài)</option>
+                <option value="all">Tổng hợp tất cả</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgLevel">Cấp độ JLPT</label>
+              <select id="cfgLevel">
+                <option value="ALL">Tất cả cấp độ</option>
+                <option value="N5">N5 — Sơ cấp</option>
+                <option value="N4">N4 — Sơ trung cấp</option>
+                <option value="N3">N3 — Trung cấp</option>
+                <option value="N2">N2 — Trung cao cấp</option>
+                <option value="N1">N1 — Cao cấp</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgModule">Phần thi (Module)</label>
+              <select id="cfgModule">
+                <option value="ALL">Tất cả các phần</option>
+                <option value="kanji">Kanji (問題1・2)</option>
+                <option value="vocabulary">Từ vựng (問題3・4・5)</option>
+                <option value="grammar">Ngữ pháp &amp; Sắp xếp ★</option>
+                <option value="reading">Đọc hiểu (読解)</option>
+                <option value="listening">Nghe hiểu (聴解)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgMode">Chế độ làm bài</label>
+              <select id="cfgMode">
+                <option value="exam">Thi thử (ẩn đáp án đến khi nộp)</option>
+                <option value="practice">Luyện tập (giải thích ngay)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgCount">Số lượng câu</label>
+              <select id="cfgCount">
+                <option value="10">10 câu (nhanh)</option>
+                <option value="20" selected>20 câu (chuẩn)</option>
+                <option value="30">30 câu (chuyên sâu)</option>
+                <option value="50">50 câu (mô phỏng)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cfgTimer">Thời gian (phút)</label>
+              <select id="cfgTimer">
+                <option value="0">Không giới hạn</option>
+                <option value="15">15 phút</option>
+                <option value="25" selected>25 phút</option>
+                <option value="45">45 phút</option>
+                <option value="60">60 phút</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;">
+            <span class="muted" id="cfgPoolInfo">Đang tải ngân hàng câu hỏi…</span>
+            <button class="btn btn-primary" type="button" id="startExamBtn">Bắt đầu làm bài →</button>
+          </div>
+        </div>
+
+        <!-- Runner state -->
+        <div id="examRunner" hidden>
+          <div class="exam-layout">
+            <div class="panel">
+              <div class="exam-header">
+                <div>
+                  <span class="muted" id="runnerLabel">Câu 1 / 20</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <button class="btn btn-sm" type="button" id="flagBtn" title="Phím tắt F">⚑ Đánh dấu</button>
+                  <div class="exam-timer" id="examTimer">--:--</div>
+                </div>
+              </div>
+              <div class="progress-bar"><span id="examProgressBar" style="width:0%"></span></div>
+
+              <div class="question-meta" id="qMeta"></div>
+              <div id="qPassage"></div>
+              <div id="qAudio"></div>
+              <div class="question-prompt" id="qPrompt"></div>
+              <div class="options-list" id="qOptions"></div>
+              <div id="qExplanation"></div>
+
+              <div class="exam-nav-bar">
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm" type="button" id="prevQBtn">← Câu trước</button>
+                  <button class="btn btn-sm" type="button" id="nextQBtn">Câu sau →</button>
+                </div>
+                <button class="btn btn-sm btn-accent" type="button" id="submitExamBtn">Nộp bài</button>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="eyebrow">PHIẾU TRẢ LỜI</div>
+              <h3 id="sheetSummary">0 / 20 đã chọn</h3>
+              <div class="sheet-grid" id="sheetGrid"></div>
+              <div class="muted" style="font-size:12px;margin-top:10px;display:grid;gap:4px;">
+                <span>Phím tắt: <span class="kbd">1</span>–<span class="kbd">4</span> chọn đáp án</span>
+                <span><span class="kbd">←</span> <span class="kbd">→</span> đổi câu · <span class="kbd">F</span> gắn cờ</span>
+              </div>
+              <button class="btn btn-sm btn-ghost" style="width:100%;margin-top:10px;" type="button" id="abortExamBtn">Thoát bài thi</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Result state -->
+        <div id="examResult" hidden>
+          <div class="panel" style="margin-bottom:16px;">
+            <div class="eyebrow">KẾT QUẢ BÀI THI</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+              <div>
+                <h1 id="resScore">0 / 0</h1>
+                <p class="muted" id="resSub">—</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <button class="btn btn-accent" type="button" id="retryWrongBtn">Luyện lại câu sai</button>
+                <button class="btn btn-primary" type="button" id="newExamBtn">Tạo đề mới</button>
+              </div>
+            </div>
+            <div id="resBreakdown" style="margin-top:16px;"></div>
+          </div>
+
+          <div class="panel">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+              <h2 style="margin:0;">Chi tiết đáp án &amp; giải thích</h2>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" type="button" data-res-filter="all">Tất cả</button>
+                <button class="btn btn-sm" type="button" data-res-filter="wrong">Chỉ câu sai</button>
+                <button class="btn btn-sm" type="button" data-res-filter="flagged">Đã đánh dấu</button>
+              </div>
+            </div>
+            <div id="resList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: KANJI 50 UNIT -->
+      <section class="view" id="view-kanji">
+        <div class="panel" style="margin-bottom:16px;">
+          <div class="eyebrow">MINNA NO NIHONGO KANJI EIGOBAN · 50 UNIT</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <h1 style="margin:0;">Lộ trình học Kanji</h1>
+            <span class="tag" id="unitInfoBadge">Unit 1</span>
+          </div>
+          <div class="unit-pills" id="unitPills"></div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Lật thẻ Kanji">
+              <div class="kanji-big" id="fcChar">一</div>
+              <div id="fcDetails" class="muted">Nhấn để lật xem âm On / Kun, nghĩa và số nét</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;">
+              <button class="btn btn-sm" type="button" id="fcPrev">← Trước</button>
+              <button class="btn btn-sm" type="button" id="fcHard">Cần ôn lại</button>
+              <button class="btn btn-sm btn-primary" type="button" id="fcKnown">Đã thuộc ✓</button>
+              <button class="btn btn-sm" type="button" id="fcNext">Sau →</button>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Danh sách Kanji trong Unit</h3>
+            <p class="muted" style="font-size:13px;">Chấm xanh là các chữ bạn đã đánh dấu thuộc.</p>
+            <div class="kanji-grid" id="unitKanjiGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: LOOKUP & WRITING -->
+      <section class="view" id="view-lookup">
+        <div class="grid-2">
+          <div class="panel">
+            <div class="eyebrow">TRA CỨU TỪ ĐIỂN KANJI</div>
+            <h2>535 ký tự cốt lõi</h2>
+            <div class="field" style="margin:12px 0;">
+              <input type="text" id="lookupInput" placeholder="Nhập Kanji, âm đọc (か, わる) hoặc nghĩa tiếng Anh…">
+            </div>
+            <div class="kanji-grid" id="lookupResults" style="max-height:360px;overflow-y:auto;"></div>
+          </div>
+
+          <div class="panel" style="text-align:center;">
+            <div class="eyebrow">LUYỆN VIẾT TAY</div>
+            <h2 id="writeTargetLabel" class="jp">Chọn một chữ bên trái</h2>
+            <p class="muted" id="writeMeta" style="font-size:13px;margin-bottom:12px;">—</p>
+            <div class="canvas-wrap">
+              <div class="canvas-ghost" id="canvasGhost"></div>
+              <canvas id="writeCanvas" width="280" height="280"></canvas>
+            </div>
+            <div style="display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap;">
+              <button class="btn btn-sm" type="button" id="toggleGhostBtn">Ẩn/Hiện mẫu</button>
+              <button class="btn btn-sm" type="button" id="clearCanvasBtn">Xóa bảng</button>
+            </div>
+            <div id="strokePreview" style="margin-top:14px;display:flex;justify-content:center;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: MISTAKES -->
+      <section class="view" id="view-mistakes">
+        <div class="panel">
+          <div class="eyebrow">SPACED REVIEW</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <h1 style="margin:0;">Sổ tay câu sai</h1>
+              <p class="muted">Các câu bạn từng trả lời sai trong Phòng thi được gom tự động tại đây.</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-primary" type="button" id="practiceMistakesBtn">Luyện lại tất cả</button>
+              <button class="btn" type="button" id="clearMistakesBtn">Xóa sổ tay</button>
+            </div>
+          </div>
+          <div id="mistakesList"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: HISTORY -->
+      <section class="view" id="view-history">
+        <div class="panel">
+          <div class="eyebrow">LỊCH SỬ LUYỆN THI</div>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <h1 style="margin:0;">Các lần làm bài gần đây</h1>
+            <button class="btn btn-sm" type="button" id="clearHistoryBtn">Xóa lịch sử</button>
+          </div>
+          <div id="historyList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

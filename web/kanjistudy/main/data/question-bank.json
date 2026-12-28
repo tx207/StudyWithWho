@@ -3,7 +3,7 @@
     "version": "1.0.0",
     "totalPassages": 17,
     "totalAudios": 12,
-    "totalQuestions": 162,
+    "totalQuestions": 156,
     "lastUpdated": "2026-11-30T13:55:44.631Z",
     "modules": [
       "vocabulary",
@@ -2823,12 +2823,12 @@
       "targetWord": "歩",
       "options": [
         "ある",
-        "はし",
-        "とま",
-        "のぼ"
+        "はる",
+        "あら",
+        "おる"
       ],
       "answer": "ある",
-      "explanation": "歩く (あるく) nghĩa là đi bộ; dạng thể て là 歩いて (あるいて).",
+      "explanation": "歩く đọc là あるく (đi bộ), nên thể て là 歩いて (あるいて).",
       "relatedVocab": [
         {
           "word": "歩く",
@@ -2844,7 +2844,8 @@
       "skillTags": [
         "vocabulary",
         "kanji_reading"
-      ]
+      ],
+      "distractorNotes": "Các đáp án nhiễu đánh vào bẫy nhầm phụ âm/nguyên âm gần giống (はる / あら / おる) thay vì khác động từ."
     },
     {
       "id": "V01-N5-03",
@@ -3366,15 +3367,15 @@
       "questionType": "V02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: きのう新しい【くつ】を買いました。",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: きのう新しい【くつ】を【かいました】。",
       "options": [
-        "靴",
-        "鞄",
-        "傘",
-        "帽子"
+        "買いました",
+        "売りました",
+        "貝いました",
+        "書いました"
       ],
-      "answer": "靴",
-      "explanation": "くつ là 靴 (giày). 鞄 (かばん - cặp), 傘 (かさ - ô), 帽子 (ぼうし - mũ).",
+      "answer": "買いました",
+      "explanation": "買いました (かいました) = đã mua. 売 = bán (うります), 貝 = vỏ sò, 書 = viết (かきます).",
       "relatedVocab": [
         {
           "word": "靴",
@@ -3385,7 +3386,9 @@
       "skillTags": [
         "vocabulary",
         "orthography"
-      ]
+      ],
+      "targetWord": "かいました",
+      "distractorNotes": "Thay bộ 4 danh từ rời rạc (靴/鞄/傘/帽子) bằng cặp bẫy mặt chữ kinh điển của JLPT N5: 買 / 売 / 貝 / 書."
     },
     {
       "id": "V02-N5-02",
@@ -3393,15 +3396,15 @@
       "questionType": "V02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 来週の【げつようび】にテストがあります。",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 駅まで【あるいて】行きます。",
       "options": [
-        "月曜日",
-        "火曜日",
-        "水曜日",
-        "木曜日"
+        "歩いて",
+        "止いて",
+        "走いて",
+        "上いて"
       ],
-      "answer": "月曜日",
-      "explanation": "げつようび là 月曜日 (thứ Hai).",
+      "answer": "歩いて",
+      "explanation": "歩いて (あるいて) = đi bộ. 止 = dừng lại, 走 = chạy, 上 = lên.",
       "relatedVocab": [
         {
           "word": "月曜日",
@@ -3412,7 +3415,9 @@
       "skillTags": [
         "vocabulary",
         "orthography"
-      ]
+      ],
+      "targetWord": "あるいて",
+      "distractorNotes": "Thay bộ 4 thứ trong tuần dễ đoán bằng các chữ Kanji chỉ động tác có bộ nét gần giống 歩 (止 nằm ngay trong chữ 歩)."
     },
     {
       "id": "V02-N5-03",
@@ -3423,12 +3428,12 @@
       "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 兄は【ぎんこう】で働いています。",
       "options": [
         "銀行",
-        "学校",
-        "病院",
-        "郵便局"
+        "眼行",
+        "根行",
+        "限行"
       ],
       "answer": "銀行",
-      "explanation": "ぎんこう là 銀行 (ngân hàng).",
+      "explanation": "銀行 đọc là ぎんこう (ngân hàng). 眼 (mắt), 根 (gốc rễ), 限 (giới hạn) cùng có phần 艮 giống 銀.",
       "relatedVocab": [
         {
           "word": "銀行",
@@ -3439,7 +3444,9 @@
       "skillTags": [
         "vocabulary",
         "orthography"
-      ]
+      ],
+      "targetWord": "ぎんこう",
+      "distractorNotes": "Bẫy chữ Kanji cùng phần phải 艮 (銀 / 眼 / 根 / 限) — chuẩn format 表記 của đề thi JLPT."
     },
     {
       "id": "V02-N4-01",
@@ -3447,15 +3454,15 @@
       "questionType": "V02",
       "jlptLevel": "N4",
       "status": "published",
-      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 荷物を【おく】りました。",
+      "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: 友達に荷物を【おく】りました。",
       "options": [
         "送",
-        "届",
-        "渡",
-        "運"
+        "遅",
+        "逆",
+        "退"
       ],
       "answer": "送",
-      "explanation": "おくる là 送る (gửi đi). 届ける (とどける), 渡す (わたす), 運ぶ (はこぶ).",
+      "explanation": "送りました (おくりました) = đã gửi. 遅 = muộn (おくれる), 逆 = ngược lại, 退 = lui lại.",
       "relatedVocab": [
         {
           "word": "送る",
@@ -3466,7 +3473,9 @@
       "skillTags": [
         "vocabulary",
         "orthography"
-      ]
+      ],
+      "targetWord": "おく",
+      "distractorNotes": "Cả 4 lựa chọn đều chung bộ xước 辶 để kiểm tra khả năng nhận diện đúng mặt chữ."
     },
     {
       "id": "V02-N4-02",
@@ -3477,12 +3486,12 @@
       "prompt": "Chọn chữ Kanji đúng cho từ trong ngoặc: この道は夜になると【きけん】です。",
       "options": [
         "危険",
-        "安全",
-        "安心",
-        "不便"
+        "危検",
+        "奇険",
+        "寄険"
       ],
       "answer": "危険",
-      "explanation": "きけん là 危険 (nguy hiểm).",
+      "explanation": "危険 đọc là きけん (nguy hiểm). 検 trong 検査 (kiểm tra), 奇 = kỳ lạ, 寄 = ghé vào.",
       "relatedVocab": [
         {
           "word": "危険",
@@ -3493,7 +3502,9 @@
       "skillTags": [
         "vocabulary",
         "orthography"
-      ]
+      ],
+      "targetWord": "きけん",
+      "distractorNotes": "Đáp án nhiễu dùng các chữ đồng âm き / けん (検 / 奇 / 寄) thay vì bộ từ trái nghĩa quá dễ đoán (安全/安心/不便)."
     },
     {
       "id": "V02-N3-01",
@@ -3532,11 +3543,11 @@
       "options": [
         "忙",
         "忘",
-        "怒",
-        "悲"
+        "忍",
+        "忌"
       ],
       "answer": "忙",
-      "explanation": "いそがしい là 忙しい (bận rộn). 忘れる (わすれる - quên), 怒る (おこる - giận), 悲しい (かなしい - buồn).",
+      "explanation": "忙しい (いそがしい) = bận rộn. 忘 = quên (わすれる), 忍 = nhẫn nhịn, 忌 = kiêng kỵ.",
       "relatedVocab": [
         {
           "word": "忙しい",
@@ -3547,7 +3558,9 @@
       "skillTags": [
         "vocabulary",
         "orthography"
-      ]
+      ],
+      "targetWord": "いそが",
+      "distractorNotes": "Cả 4 chữ đều có bộ tâm 心/忄, đặc biệt cặp 忙 (亡 bên phải) và 忘 (亡 bên trên) rất dễ nhầm khi đọc nhanh."
     },
     {
       "id": "V02-N2-01",
@@ -4427,7 +4440,7 @@
       "questionType": "G02",
       "jlptLevel": "N5",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nわたしは ＿＿ ＿＿ ★ ＿＿ あります。",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nわたしは ＿＿ ＿＿ ★ ＿＿ います。",
       "compositionParts": [
         "が",
         "日本",
@@ -4448,11 +4461,12 @@
         "に"
       ],
       "answer": "友達",
-      "explanation": "Câu hoàn chỉnh: わたしは【日本】【に】【友達】【が】あります。(Tôi có bạn ở Nhật). Vị trí ★ (thứ 3) là「友達」.",
+      "explanation": "Câu hoàn chỉnh: わたしは ①日本 ②に ③★友達 ④が います。(Tôi có bạn ở Nhật.) Vì 友達 là người nên bắt buộc dùng います, KHÔNG dùng あります.",
       "skillTags": [
         "grammar",
         "sentence_composition"
-      ]
+      ],
+      "distractorNotes": "Sửa lỗi ngữ pháp nghiêm trọng của đề cũ (dùng あります cho người → います)."
     },
     {
       "id": "G02-N5-02",
@@ -4574,17 +4588,18 @@
         "二度と"
       ],
       "options": [
-        "気をつければ",
+        "きちんと",
         "二度と",
         "原因さえ",
-        "はっきりすれば"
+        "対策すれば"
       ],
-      "answer": "気をつければ",
-      "explanation": "Câu hoàn chỉnh: 今回の失敗は【原因さえ】【はっきりすれば】【気をつければ】【二度と】起きないだろう. ★ là「気をつければ」.",
+      "answer": "対策すれば",
+      "explanation": "Câu hoàn chỉnh: 今回の失敗は ①原因さえ ②きちんと ③★対策すれば ④二度と 起きないだろう。(Thất bại lần này chỉ cần khắc phục nguyên nhân cẩn thận thì chắc sẽ không tái diễn nữa.)",
       "skillTags": [
         "grammar",
         "sentence_composition"
-      ]
+      ],
+      "distractorNotes": "Sửa lỗi lặp 2 lần thể ～ば gượng ép (はっきりすれば 気をつければ) ở câu gốc."
     },
     {
       "id": "G02-N1-01",
@@ -4592,7 +4607,7 @@
       "questionType": "G02",
       "jlptLevel": "N1",
       "status": "published",
-      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nこの計画は ＿＿ ＿＿ ★ ＿＿ 得ない。",
+      "prompt": "Sắp xếp 4 mảnh vào vị trí ＿ ＿ ★ ＿ và chọn mảnh nằm ở dấu ★:\nこの計画は ＿＿ ＿＿ ★ ＿＿ ざるを得ない。",
       "compositionParts": [
         "見直しを",
         "現状を",
@@ -4607,17 +4622,18 @@
         "余儀なくされ"
       ],
       "options": [
-        "見直しを",
+        "見直さ",
         "現状を",
-        "余儀なくされ",
-        "踏まえれば"
+        "抜本的に",
+        "踏まえると"
       ],
-      "answer": "見直しを",
-      "explanation": "Câu hoàn chỉnh: この計画は【現状を】【踏まえれば】【見直しを】【余儀なくされ】得ない. ★ là「見直しを」.",
+      "answer": "抜本的に",
+      "explanation": "Câu hoàn chỉnh: この計画は ①現状を ②踏まえると ③★抜本的に ④見直さ ざるを得ない。(Xét theo tình hình hiện tại thì kế hoạch này buộc phải xem xét lại tận gốc.)",
       "skillTags": [
         "grammar",
         "sentence_composition"
-      ]
+      ],
+      "distractorNotes": "Sửa lỗi ngữ pháp nghiêm trọng ở câu gốc (余儀なくされ得ない là cấu trúc sai)."
     },
     {
       "id": "G03-N5-01",
@@ -5598,90 +5614,6 @@
       ]
     },
     {
-      "id": "P02-N5-01",
-      "module": "particle",
-      "questionType": "P02",
-      "jlptLevel": "N5",
-      "status": "published",
-      "interaction": "multi_blank",
-      "prompt": "Điền các trợ từ thích hợp vào 3 chỗ trống:\n毎日、9時 [1] 5時 [2] 会社 [3] 働きます。",
-      "blanks": [
-        {
-          "id": 1,
-          "options": [
-            "から",
-            "まで",
-            "に",
-            "を"
-          ],
-          "answer": "から"
-        },
-        {
-          "id": 2,
-          "options": [
-            "まで",
-            "から",
-            "で",
-            "へ"
-          ],
-          "answer": "まで"
-        },
-        {
-          "id": 3,
-          "options": [
-            "で",
-            "に",
-            "を",
-            "へ"
-          ],
-          "answer": "で"
-        }
-      ],
-      "explanation": "9時【から】5時【まで】= từ 9 giờ đến 5 giờ; 会社【で】働きます = làm việc TẠI công ty (địa điểm hành động dùng で).",
-      "skillTags": [
-        "particle",
-        "P02",
-        "N5"
-      ]
-    },
-    {
-      "id": "P02-N4-01",
-      "module": "particle",
-      "questionType": "P02",
-      "jlptLevel": "N4",
-      "status": "published",
-      "interaction": "multi_blank",
-      "prompt": "Điền các trợ từ thích hợp vào 2 chỗ trống:\n会議 [1] ついての資料は、明日 [2] 出してください。",
-      "blanks": [
-        {
-          "id": 1,
-          "options": [
-            "に",
-            "を",
-            "で",
-            "へ"
-          ],
-          "answer": "に"
-        },
-        {
-          "id": 2,
-          "options": [
-            "までに",
-            "まで",
-            "から",
-            "より"
-          ],
-          "answer": "までに"
-        }
-      ],
-      "explanation": "会議【に】ついて (về cuộc họp) và 明日【までに】出してください (nộp trước hạn chót ngày mai).",
-      "skillTags": [
-        "particle",
-        "P02",
-        "N4"
-      ]
-    },
-    {
       "id": "P03-wa-ga-01",
       "module": "particle",
       "questionType": "P03",
@@ -5922,56 +5854,6 @@
       ]
     },
     {
-      "id": "P04-N5-01",
-      "module": "particle",
-      "questionType": "P04",
-      "jlptLevel": "N5",
-      "status": "published",
-      "interaction": "error_spot",
-      "particleFocus": "で",
-      "prompt": "Chạm vào phần có trợ từ bị dùng SAI trong câu sau:",
-      "segments": [
-        "きのう",
-        "デパートに",
-        "友達と",
-        "靴を",
-        "買いました。"
-      ],
-      "errorSegmentIndex": 1,
-      "correction": "デパートで",
-      "explanation": "買いました (mua) là hành động diễn ra tại cửa hàng bách hóa, phải dùng で (デパートで), không dùng に.",
-      "skillTags": [
-        "particle",
-        "P04",
-        "ni-de"
-      ]
-    },
-    {
-      "id": "P04-N4-01",
-      "module": "particle",
-      "questionType": "P04",
-      "jlptLevel": "N4",
-      "status": "published",
-      "interaction": "error_spot",
-      "particleFocus": "しか",
-      "prompt": "Chạm vào phần có trợ từ bị dùng SAI trong câu sau:",
-      "segments": [
-        "私の財布には",
-        "千円しか",
-        "あります。",
-        "だから",
-        "買えません。"
-      ],
-      "errorSegmentIndex": 1,
-      "correction": "千円しかありません / 千円だけあります",
-      "explanation": "しか luôn đi kèm động từ phủ định (ありません). Với động từ khẳng định あります phải sửa thành 千円だけ hoặc đổi thành ありません.",
-      "skillTags": [
-        "particle",
-        "P04",
-        "dake-shika"
-      ]
-    },
-    {
       "id": "P05-N5-01",
       "module": "particle",
       "questionType": "P05",
@@ -6012,62 +5894,6 @@
       "skillTags": [
         "particle",
         "P05",
-        "N4"
-      ]
-    },
-    {
-      "id": "P06-N5-01",
-      "module": "particle",
-      "questionType": "P06",
-      "jlptLevel": "N5",
-      "status": "published",
-      "interaction": "tile_order",
-      "particleFocus": "に・で・を",
-      "prompt": "Sắp xếp các thẻ từ và trợ từ sau thành câu hoàn chỉnh: \"Tôi uống cà phê ở quán giải khát lúc 3 giờ.\"",
-      "tiles": [
-        "３時に",
-        "カフェで",
-        "コーヒーを",
-        "飲みます。"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "explanation": "Trật tự tự nhiên: Thời gian (3時に) → Địa điểm hành động (カフェで) → Tân ngữ (コーヒーを) → Động từ (飲みます).",
-      "skillTags": [
-        "particle",
-        "P06",
-        "N5"
-      ]
-    },
-    {
-      "id": "P06-N4-01",
-      "module": "particle",
-      "questionType": "P06",
-      "jlptLevel": "N4",
-      "status": "published",
-      "interaction": "tile_order",
-      "particleFocus": "しか",
-      "prompt": "Sắp xếp các thẻ thành câu đúng: \"Trong lớp chỉ có 3 học sinh đến thôi.\"",
-      "tiles": [
-        "教室には",
-        "学生が",
-        "三人しか",
-        "来ていません。"
-      ],
-      "correctOrder": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "explanation": "教室には学生が三人しか来ていません。(しか đi với phủ định ていません).",
-      "skillTags": [
-        "particle",
-        "P06",
         "N4"
       ]
     },

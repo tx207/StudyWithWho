@@ -52,11 +52,12 @@
             "わたります"
           ],
           "answer": "わたし",
-          "explanation": "私 đọc là わたし.",
+          "explanation": "Trong bài 1 (Minna no Nihongo), 「私」 đọc là 「わたし」. Cần phân biệt với các cách đọc dễ nhầm khác: わたしたち, ざっし, わたります.",
           "sourceRefs": [
             1,
             "LESSON 1 / 第1課 (BÀI 1)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ わたしたち, ざっし, わたります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「私」."
         },
         {
           "id": "MN-L01-R02",
@@ -75,11 +76,12 @@
             "ついたち"
           ],
           "answer": "わたしたち",
-          "explanation": "私達 đọc là わたしたち.",
+          "explanation": "Trong bài 1 (Minna no Nihongo), 「私達」 đọc là 「わたしたち」. Cần phân biệt với các cách đọc dễ nhầm khác: わたし, わたります, ついたち.",
           "sourceRefs": [
             2,
             "LESSON 1 / 第1課 (BÀI 1)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ わたし, わたります, ついたち — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「私達」."
         },
         {
           "id": "MN-L01-R03",
@@ -98,11 +100,12 @@
             "おとこのひと"
           ],
           "answer": "あのひと",
-          "explanation": "あの人 đọc là あのひと.",
+          "explanation": "Trong bài 1 (Minna no Nihongo), 「あの人」 đọc là 「あのひと」. Cần phân biệt với các cách đọc dễ nhầm khác: あのかた, おんなのひと, おとこのひと.",
           "sourceRefs": [
             4,
             "LESSON 1 / 第1課 (BÀI 1)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あのかた, おんなのひと, おとこのひと — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「あの人」."
         },
         {
           "id": "MN-L01-R04",
@@ -121,11 +124,12 @@
             "あのう"
           ],
           "answer": "あのかた",
-          "explanation": "あの方 đọc là あのかた.",
+          "explanation": "Trong bài 1 (Minna no Nihongo), 「あの方」 đọc là 「あのかた」. Cần phân biệt với các cách đọc dễ nhầm khác: あのひと, ふりかた, あのう.",
           "sourceRefs": [
             5,
             "LESSON 1 / 第1課 (BÀI 1)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あのひと, ふりかた, あのう — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「あの方」."
         },
         {
           "id": "MN-L01-O01",
@@ -144,10 +148,11 @@
             "皆さん"
           ],
           "answer": "皆さん",
-          "explanation": "「みなさん」の表記は「皆さん」です。",
+          "explanation": "Trong bài 1 (Minna no Nihongo), cách viết đúng của 「みなさん」 là 「皆さん」. Các phương án còn lại (あの人, あの方, 会社員) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「皆さん」 với あの人, あの方, 会社員 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L01-O02",
@@ -166,10 +171,11 @@
             "～君"
           ],
           "answer": "～君",
-          "explanation": "「～くん」の表記は「～君」です。",
+          "explanation": "Trong bài 1 (Minna no Nihongo), cách viết đúng của 「～くん」 là 「～君」. Các phương án còn lại (電気, 医者, ～人) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「～君」 với 電気, 医者, ～人 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L01-O03",
@@ -188,10 +194,11 @@
             "電気"
           ],
           "answer": "～人",
-          "explanation": "「～じん」の表記は「～人」です。",
+          "explanation": "Trong bài 1 (Minna no Nihongo), cách viết đúng của 「～じん」 là 「～人」. Các phương án còn lại (医者, ～君, 電気) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「～人」 với 医者, ～君, 電気 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L01-CX11",
@@ -504,11 +511,12 @@
             "ほんや"
           ],
           "answer": "ほん",
-          "explanation": "本 đọc là ほん.",
+          "explanation": "Trong bài 2 (Minna no Nihongo), 「本」 đọc là 「ほん」. Cần phân biệt với các cách đọc dễ nhầm khác: ほんとう, ほんとうに, ほんや.",
           "sourceRefs": [
             7,
             "LESSON 2 / 第2課 (BÀI 2)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ほんとう, ほんとうに, ほんや — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「本」."
         },
         {
           "id": "MN-L02-R02",
@@ -527,11 +535,12 @@
             "じゅうしょ"
           ],
           "answer": "じしょ",
-          "explanation": "辞書 đọc là じしょ.",
+          "explanation": "Trong bài 2 (Minna no Nihongo), 「辞書」 đọc là 「じしょ」. Cần phân biệt với các cách đọc dễ nhầm khác: でんしじしょ, じむしょ, じゅうしょ.",
           "sourceRefs": [
             8,
             "LESSON 2 / 第2課 (BÀI 2)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ でんしじしょ, じむしょ, じゅうしょ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「辞書」."
         },
         {
           "id": "MN-L02-R03",
@@ -550,11 +559,12 @@
             "めいし"
           ],
           "answer": "ざっし",
-          "explanation": "雑誌 đọc là ざっし.",
+          "explanation": "Trong bài 2 (Minna no Nihongo), 「雑誌」 đọc là 「ざっし」. Cần phân biệt với các cách đọc dễ nhầm khác: ことし, わたし, めいし.",
           "sourceRefs": [
             9,
             "LESSON 2 / 第2課 (BÀI 2)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ことし, わたし, めいし — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「雑誌」."
         },
         {
           "id": "MN-L02-R04",
@@ -573,11 +583,12 @@
             "たぶん"
           ],
           "answer": "しんぶん",
-          "explanation": "新聞 đọc là しんぶん.",
+          "explanation": "Trong bài 2 (Minna no Nihongo), 「新聞」 đọc là 「しんぶん」. Cần phân biệt với các cách đọc dễ nhầm khác: しんごう, しんせつ, たぶん.",
           "sourceRefs": [
             10,
             "LESSON 2 / 第2課 (BÀI 2)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しんごう, しんせつ, たぶん — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「新聞」."
         },
         {
           "id": "MN-L02-O01",
@@ -596,10 +607,11 @@
             "新聞"
           ],
           "answer": "手帳",
-          "explanation": "「てちょう」の表記は「手帳」です。",
+          "explanation": "Trong bài 2 (Minna no Nihongo), cách viết đúng của 「てちょう」 là 「手帳」. Các phương án còn lại (鉛筆, 辞書, 新聞) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             12
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「手帳」 với 鉛筆, 辞書, 新聞 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L02-O02",
@@ -618,10 +630,11 @@
             "時計"
           ],
           "answer": "名刺",
-          "explanation": "「めいし」の表記は「名刺」です。",
+          "explanation": "Trong bài 2 (Minna no Nihongo), cách viết đúng của 「めいし」 là 「名刺」. Các phương án còn lại (雑誌, 辞書, 時計) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             13
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「名刺」 với 雑誌, 辞書, 時計 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L02-O03",
@@ -640,10 +653,11 @@
             "新聞"
           ],
           "answer": "鉛筆",
-          "explanation": "「えんぴつ」の表記は「鉛筆」です。",
+          "explanation": "Trong bài 2 (Minna no Nihongo), cách viết đúng của 「えんぴつ」 là 「鉛筆」. Các phương án còn lại (辞書, 手帳, 新聞) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             15
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「鉛筆」 với 辞書, 手帳, 新聞 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L02-CX01",
@@ -956,11 +970,12 @@
             "きょう"
           ],
           "answer": "きょうしつ",
-          "explanation": "教室 đọc là きょうしつ.",
+          "explanation": "Trong bài 3 (Minna no Nihongo), 「教室」 đọc là 「きょうしつ」. Cần phân biệt với các cách đọc dễ nhầm khác: きょうし, きょうだい, きょう.",
           "sourceRefs": [
             9,
             "LESSON 3 / 第3課 (BÀI 3)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きょうし, きょうだい, きょう — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「教室」."
         },
         {
           "id": "MN-L03-R02",
@@ -979,11 +994,12 @@
             "しょうがつ"
           ],
           "answer": "しょくどう",
-          "explanation": "食堂 đọc là しょくどう.",
+          "explanation": "Trong bài 3 (Minna no Nihongo), 「食堂」 đọc là 「しょくどう」. Cần phân biệt với các cách đọc dễ nhầm khác: どう, しょくじします, しょうがつ.",
           "sourceRefs": [
             10,
             "LESSON 3 / 第3課 (BÀI 3)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ どう, しょくじします, しょうがつ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「食堂」."
         },
         {
           "id": "MN-L03-R03",
@@ -1002,11 +1018,12 @@
             "しやくしょ"
           ],
           "answer": "じむしょ",
-          "explanation": "事務所 đọc là じむしょ.",
+          "explanation": "Trong bài 3 (Minna no Nihongo), 「事務所」 đọc là 「じむしょ」. Cần phân biệt với các cách đọc dễ nhầm khác: じゅうしょ, じしょ, しやくしょ.",
           "sourceRefs": [
             11,
             "LESSON 3 / 第3課 (BÀI 3)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ じゅうしょ, じしょ, しやくしょ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「事務所」."
         },
         {
           "id": "MN-L03-R04",
@@ -1025,11 +1042,12 @@
             "かいしゃ"
           ],
           "answer": "かいぎしつ",
-          "explanation": "会議室 đọc là かいぎしつ.",
+          "explanation": "Trong bài 3 (Minna no Nihongo), 「会議室」 đọc là 「かいぎしつ」. Cần phân biệt với các cách đọc dễ nhầm khác: きょうしつ, かいだん, かいしゃ.",
           "sourceRefs": [
             12,
             "LESSON 3 / 第3課 (BÀI 3)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きょうしつ, かいだん, かいしゃ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「会議室」."
         },
         {
           "id": "MN-L03-O01",
@@ -1048,10 +1066,11 @@
             "受付"
           ],
           "answer": "受付",
-          "explanation": "「うけつけ」の表記は「受付」です。",
+          "explanation": "Trong bài 3 (Minna no Nihongo), cách viết đúng của 「うけつけ」 là 「受付」. Các phương án còn lại (階段, 会社, 何階) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             13
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「受付」 với 階段, 会社, 何階 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L03-O02",
@@ -1070,10 +1089,11 @@
             "部屋"
           ],
           "answer": "部屋",
-          "explanation": "「へや」の表記は「部屋」です。",
+          "explanation": "Trong bài 3 (Minna no Nihongo), cách viết đúng của 「へや」 là 「部屋」. Các phương án còn lại (地下, お国, 電話) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             15
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「部屋」 với 地下, お国, 電話 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L03-O03",
@@ -1092,10 +1112,11 @@
             "会議室"
           ],
           "answer": "お手洗い",
-          "explanation": "「トイレ」の表記は「お手洗い」です。",
+          "explanation": "Trong bài 3 (Minna no Nihongo), cách viết đúng của 「トイレ」 là 「お手洗い」. Các phương án còn lại (事務所, 売り場, 会議室) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             16
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「お手洗い」 với 事務所, 売り場, 会議室 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L03-P01",
@@ -1406,11 +1427,12 @@
             "おきます"
           ],
           "answer": "おきます",
-          "explanation": "起きます đọc là おきます.",
+          "explanation": "Trong bài 4 (Minna no Nihongo), 「起きます」 đọc là 「おきます」. Cần phân biệt với các cách đọc dễ nhầm khác: いきます, ききます, かきます.",
           "sourceRefs": [
             1,
             "LESSON 4 / 第4課 (BÀI 4)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ いきます, ききます, かきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「起きます」."
         },
         {
           "id": "MN-L04-R02",
@@ -1429,11 +1451,12 @@
             "します"
           ],
           "answer": "ねます",
-          "explanation": "寝ます đọc là ねます.",
+          "explanation": "Trong bài 4 (Minna no Nihongo), 「寝ます」 đọc là 「ねます」. Cần phân biệt với các cách đọc dễ nhầm khác: きます, みます, します.",
           "sourceRefs": [
             2,
             "LESSON 4 / 第4課 (BÀI 4)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きます, みます, します — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「寝ます」."
         },
         {
           "id": "MN-L04-R03",
@@ -1452,11 +1475,12 @@
             "はたらきます"
           ],
           "answer": "はたらきます",
-          "explanation": "働きます đọc là はたらきます.",
+          "explanation": "Trong bài 4 (Minna no Nihongo), 「働きます」 đọc là 「はたらきます」. Cần phân biệt với các cách đọc dễ nhầm khác: もってきます, もっていきます, つれてきます.",
           "sourceRefs": [
             3,
             "LESSON 4 / 第4課 (BÀI 4)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もってきます, もっていきます, つれてきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「働きます」."
         },
         {
           "id": "MN-L04-R04",
@@ -1475,11 +1499,12 @@
             "すみます"
           ],
           "answer": "やすみます",
-          "explanation": "休みます đọc là やすみます.",
+          "explanation": "Trong bài 4 (Minna no Nihongo), 「休みます」 đọc là 「やすみます」. Cần phân biệt với các cách đọc dễ nhầm khác: のみます, よみます, すみます.",
           "sourceRefs": [
             4,
             "LESSON 4 / 第4課 (BÀI 4)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ のみます, よみます, すみます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「休みます」."
         },
         {
           "id": "MN-L04-O01",
@@ -1498,10 +1523,11 @@
             "勉強します"
           ],
           "answer": "勉強します",
-          "explanation": "「べんきょうします」の表記は「勉強します」です。",
+          "explanation": "Trong bài 4 (Minna no Nihongo), cách viết đúng của 「べんきょうします」 là 「勉強します」. Các phương án còn lại (働きます, 終わります, 休みます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「勉強します」 với 働きます, 終わります, 休みます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L04-O02",
@@ -1520,10 +1546,11 @@
             "終わります"
           ],
           "answer": "終わります",
-          "explanation": "「おわります」の表記は「終わります」です。",
+          "explanation": "Trong bài 4 (Minna no Nihongo), cách viết đúng của 「おわります」 là 「終わります」. Các phương án còn lại (起きます, 休みます, 勉強します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「終わります」 với 起きます, 休みます, 勉強します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L04-O03",
@@ -1542,10 +1569,11 @@
             "何分"
           ],
           "answer": "銀行",
-          "explanation": "「ぎんこう」の表記は「銀行」です。",
+          "explanation": "Trong bài 4 (Minna no Nihongo), cách viết đúng của 「ぎんこう」 là 「銀行」. Các phương án còn lại (今晩, 毎朝, 何分) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「銀行」 với 今晩, 毎朝, 何分 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L04-CX12",
@@ -1858,11 +1886,12 @@
             "もっていきます"
           ],
           "answer": "いきます",
-          "explanation": "行きます đọc là いきます.",
+          "explanation": "Trong bài 5 (Minna no Nihongo), 「行きます」 đọc là 「いきます」. Cần phân biệt với các cách đọc dễ nhầm khác: つれていきます, おきます, もっていきます.",
           "sourceRefs": [
             1,
             "LESSON 5 / 第5課 (BÀI 5)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つれていきます, おきます, もっていきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「行きます」."
         },
         {
           "id": "MN-L05-R02",
@@ -1881,11 +1910,12 @@
             "ききます"
           ],
           "answer": "きます",
-          "explanation": "来ます đọc là きます.",
+          "explanation": "Trong bài 5 (Minna no Nihongo), 「来ます」 đọc là 「きます」. Cần phân biệt với các cách đọc dễ nhầm khác: おきます, いきます, ききます.",
           "sourceRefs": [
             2,
             "LESSON 5 / 第5課 (BÀI 5)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おきます, いきます, ききます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「来ます」."
         },
         {
           "id": "MN-L05-R03",
@@ -1904,11 +1934,12 @@
             "おくります"
           ],
           "answer": "かえります",
-          "explanation": "帰ります đọc là かえります.",
+          "explanation": "Trong bài 5 (Minna no Nihongo), 「帰ります」 đọc là 「かえります」. Cần phân biệt với các cách đọc dễ nhầm khác: おわります, わかります, おくります.",
           "sourceRefs": [
             3,
             "LESSON 5 / 第5課 (BÀI 5)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おわります, わかります, おくります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「帰ります」."
         },
         {
           "id": "MN-L05-R04",
@@ -1927,11 +1958,12 @@
             "くうこう"
           ],
           "answer": "がっこう",
-          "explanation": "学校 đọc là がっこう.",
+          "explanation": "Trong bài 5 (Minna no Nihongo), 「学校」 đọc là 「がっこう」. Cần phân biệt với các cách đọc dễ nhầm khác: こうこう, ぎんこう, くうこう.",
           "sourceRefs": [
             4,
             "LESSON 5 / 第5課 (BÀI 5)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ こうこう, ぎんこう, くうこう — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「学校」."
         },
         {
           "id": "MN-L05-O01",
@@ -1950,10 +1982,11 @@
             "駅"
           ],
           "answer": "駅",
-          "explanation": "「えき」の表記は「駅」です。",
+          "explanation": "Trong bài 5 (Minna no Nihongo), cách viết đúng của 「えき」 là 「駅」. Các phương án còn lại (彼, 船, 人) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「駅」 với 彼, 船, 人 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L05-O02",
@@ -1972,10 +2005,11 @@
             "来ます"
           ],
           "answer": "飛行機",
-          "explanation": "「ひこうき」の表記は「飛行機」です。",
+          "explanation": "Trong bài 5 (Minna no Nihongo), cách viết đúng của 「ひこうき」 là 「飛行機」. Các phương án còn lại (地下鉄, 歩いて, 来ます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「飛行機」 với 地下鉄, 歩いて, 来ます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L05-O03",
@@ -1994,10 +2028,11 @@
             "船"
           ],
           "answer": "船",
-          "explanation": "「ふね」の表記は「船」です。",
+          "explanation": "Trong bài 5 (Minna no Nihongo), cách viết đúng của 「ふね」 là 「船」. Các phương án còn lại (人, 駅, 彼) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「船」 với 人, 駅, 彼 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L05-CX09",
@@ -2310,11 +2345,12 @@
             "しらべます"
           ],
           "answer": "たべます",
-          "explanation": "食べます đọc là たべます.",
+          "explanation": "Trong bài 6 (Minna no Nihongo), 「食べます」 đọc là 「たべます」. Cần phân biệt với các cách đọc dễ nhầm khác: すいます, のみます, しらべます.",
           "sourceRefs": [
             1,
             "LESSON 6 / 第6課 (BÀI 6)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ すいます, のみます, しらべます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「食べます」."
         },
         {
           "id": "MN-L06-R02",
@@ -2333,11 +2369,12 @@
             "みます"
           ],
           "answer": "のみます",
-          "explanation": "飲みます đọc là のみます.",
+          "explanation": "Trong bài 6 (Minna no Nihongo), 「飲みます」 đọc là 「のみます」. Cần phân biệt với các cách đọc dễ nhầm khác: すみます, よみます, みます.",
           "sourceRefs": [
             2,
             "LESSON 6 / 第6課 (BÀI 6)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ すみます, よみます, みます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「飲みます」."
         },
         {
           "id": "MN-L06-R03",
@@ -2356,11 +2393,12 @@
             "かいます"
           ],
           "answer": "すいます",
-          "explanation": "吸います đọc là すいます.",
+          "explanation": "Trong bài 6 (Minna no Nihongo), 「吸います」 đọc là 「すいます」. Cần phân biệt với các cách đọc dễ nhầm khác: あいます, いいます, かいます.",
           "sourceRefs": [
             3,
             "LESSON 6 / 第6課 (BÀI 6)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あいます, いいます, かいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「吸います」."
         },
         {
           "id": "MN-L06-R04",
@@ -2379,11 +2417,12 @@
             "のみます"
           ],
           "answer": "みます",
-          "explanation": "見ます đọc là みます.",
+          "explanation": "Trong bài 6 (Minna no Nihongo), 「見ます」 đọc là 「みます」. Cần phân biệt với các cách đọc dễ nhầm khác: よみます, すみます, のみます.",
           "sourceRefs": [
             4,
             "LESSON 6 / 第6課 (BÀI 6)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ よみます, すみます, のみます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「見ます」."
         },
         {
           "id": "MN-L06-O01",
@@ -2402,10 +2441,11 @@
             "聞きます"
           ],
           "answer": "聞きます",
-          "explanation": "「ききます」の表記は「聞きます」です。",
+          "explanation": "Trong bài 6 (Minna no Nihongo), cách viết đúng của 「ききます」 là 「聞きます」. Các phương án còn lại (吸います, 食べます, 飲みます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「聞きます」 với 吸います, 食べます, 飲みます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L06-O02",
@@ -2424,10 +2464,11 @@
             "吸います"
           ],
           "answer": "読みます",
-          "explanation": "「よみます」の表記は「読みます」です。",
+          "explanation": "Trong bài 6 (Minna no Nihongo), cách viết đúng của 「よみます」 là 「読みます」. Các phương án còn lại (飲みます, 食べます, 吸います) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「読みます」 với 飲みます, 食べます, 吸います để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L06-O03",
@@ -2446,10 +2487,11 @@
             "吸います"
           ],
           "answer": "書きます",
-          "explanation": "「かきます」の表記は「書きます」です。",
+          "explanation": "Trong bài 6 (Minna no Nihongo), cách viết đúng của 「かきます」 là 「書きます」. Các phương án còn lại (食べます, 飲みます, 吸います) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「書きます」 với 食べます, 飲みます, 吸います để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L06-C01",
@@ -2760,11 +2802,12 @@
             "あります"
           ],
           "answer": "きります",
-          "explanation": "切ります đọc là きります.",
+          "explanation": "Trong bài 7 (Minna no Nihongo), 「切ります」 đọc là 「きります」. Cần phân biệt với các cách đọc dễ nhầm khác: かります, とります, あります.",
           "sourceRefs": [
             1,
             "LESSON 7 / 第7課 (BÀI 7)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かります, とります, あります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「切ります」."
         },
         {
           "id": "MN-L07-R02",
@@ -2783,11 +2826,12 @@
             "おわります"
           ],
           "answer": "おくります",
-          "explanation": "送ります đọc là おくります.",
+          "explanation": "Trong bài 7 (Minna no Nihongo), 「送ります」 đọc là 「おくります」. Cần phân biệt với các cách đọc dễ nhầm khác: かえります, つくります, おわります.",
           "sourceRefs": [
             2,
             "LESSON 7 / 第7課 (BÀI 7)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かえります, つくります, おわります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「送ります」."
         },
         {
           "id": "MN-L07-R03",
@@ -2806,11 +2850,12 @@
             "かします"
           ],
           "answer": "かします",
-          "explanation": "貸します đọc là かします.",
+          "explanation": "Trong bài 7 (Minna no Nihongo), 「貸します」 đọc là 「かします」. Cần phân biệt với các cách đọc dễ nhầm khác: けします, だします, おします.",
           "sourceRefs": [
             5,
             "LESSON 7 / 第7課 (BÀI 7)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ けします, だします, おします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「貸します」."
         },
         {
           "id": "MN-L07-R04",
@@ -2829,11 +2874,12 @@
             "きります"
           ],
           "answer": "かります",
-          "explanation": "借ります đọc là かります.",
+          "explanation": "Trong bài 7 (Minna no Nihongo), 「借ります」 đọc là 「かります」. Cần phân biệt với các cách đọc dễ nhầm khác: わかります, かかります, きります.",
           "sourceRefs": [
             6,
             "LESSON 7 / 第7課 (BÀI 7)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ わかります, かかります, きります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「借ります」."
         },
         {
           "id": "MN-L07-O01",
@@ -2852,10 +2898,11 @@
             "教えます"
           ],
           "answer": "教えます",
-          "explanation": "「おしえます」の表記は「教えます」です。",
+          "explanation": "Trong bài 7 (Minna no Nihongo), cách viết đúng của 「おしえます」 là 「教えます」. Các phương án còn lại (習います, 送ります, お父さん) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「教えます」 với 習います, 送ります, お父さん để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L07-O02",
@@ -2874,10 +2921,11 @@
             "習います"
           ],
           "answer": "習います",
-          "explanation": "「ならいます」の表記は「習います」です。",
+          "explanation": "Trong bài 7 (Minna no Nihongo), cách viết đúng của 「ならいます」 là 「習います」. Các phương án còn lại (お父さん, 教えます, 送ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「習います」 với お父さん, 教えます, 送ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L07-O03",
@@ -2896,10 +2944,11 @@
             "父"
           ],
           "answer": "手",
-          "explanation": "「て」の表記は「手」です。",
+          "explanation": "Trong bài 7 (Minna no Nihongo), cách viết đúng của 「て」 là 「手」. Các phương án còn lại (紙, 花, 父) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「手」 với 紙, 花, 父 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L07-C01",
@@ -3211,11 +3260,12 @@
             "しごと"
           ],
           "answer": "しずか",
-          "explanation": "静か đọc là しずか.",
+          "explanation": "Trong bài 8 (Minna no Nihongo), 「静か」 đọc là 「しずか」. Cần phân biệt với các cách đọc dễ nhầm khác: ふつか, しろい, しごと.",
           "sourceRefs": [
             3,
             "LESSON 8 / 第8課 (BÀI 8)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふつか, しろい, しごと — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「静か」."
         },
         {
           "id": "MN-L08-R02",
@@ -3234,11 +3284,12 @@
             "ちいさい"
           ],
           "answer": "ゆうめい",
-          "explanation": "有名 đọc là ゆうめい.",
+          "explanation": "Trong bài 8 (Minna no Nihongo), 「有名」 đọc là 「ゆうめい」. Cần phân biệt với các cách đọc dễ nhầm khác: おおきい, ゆうびんきょく, ちいさい.",
           "sourceRefs": [
             5,
             "LESSON 8 / 第8課 (BÀI 8)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おおきい, ゆうびんきょく, ちいさい — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「有名」."
         },
         {
           "id": "MN-L08-R03",
@@ -3257,11 +3308,12 @@
             "しんせつ"
           ],
           "answer": "しんせつ",
-          "explanation": "親切 đọc là しんせつ.",
+          "explanation": "Trong bài 8 (Minna no Nihongo), 「親切」 đọc là 「しんせつ」. Cần phân biệt với các cách đọc dễ nhầm khác: しんごう, しんぶん, たいせつ.",
           "sourceRefs": [
             6,
             "LESSON 8 / 第8課 (BÀI 8)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しんごう, しんぶん, たいせつ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「親切」."
         },
         {
           "id": "MN-L08-R04",
@@ -3280,11 +3332,12 @@
             "でんき"
           ],
           "answer": "げんき",
-          "explanation": "元気 đọc là げんき.",
+          "explanation": "Trong bài 8 (Minna no Nihongo), 「元気」 đọc là 「げんき」. Cần phân biệt với các cách đọc dễ nhầm khác: げんきん, てんき, でんき.",
           "sourceRefs": [
             7,
             "LESSON 8 / 第8課 (BÀI 8)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ げんきん, てんき, でんき — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「元気」."
         },
         {
           "id": "MN-L08-O01",
@@ -3303,10 +3356,11 @@
             "暇"
           ],
           "answer": "暇",
-          "explanation": "「ひま」の表記は「暇」です。",
+          "explanation": "Trong bài 8 (Minna no Nihongo), cách viết đúng của 「ひま」 là 「暇」. Các phương án còn lại (山, 町, 桜) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「暇」 với 山, 町, 桜 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L08-O02",
@@ -3325,10 +3379,11 @@
             "静か"
           ],
           "answer": "便利",
-          "explanation": "「べんり」の表記は「便利」です。",
+          "explanation": "Trong bài 8 (Minna no Nihongo), cách viết đúng của 「べんり」 là 「便利」. Các phương án còn lại (元気, 古い, 静か) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「便利」 với 元気, 古い, 静か để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L08-O03",
@@ -3347,10 +3402,11 @@
             "小さい"
           ],
           "answer": "大きい",
-          "explanation": "「おおきい」の表記は「大きい」です。",
+          "explanation": "Trong bài 8 (Minna no Nihongo), cách viết đúng của 「おおきい」 là 「大きい」. Các phương án còn lại (易しい, 冷たい, 小さい) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             11
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「大きい」 với 易しい, 冷たい, 小さい để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L08-CX35",
@@ -3663,11 +3719,12 @@
             "かかります"
           ],
           "answer": "わかります",
-          "explanation": "分かります đọc là わかります.",
+          "explanation": "Trong bài 9 (Minna no Nihongo), 「分かります」 đọc là 「わかります」. Cần phân biệt với các cách đọc dễ nhầm khác: おわります, かります, かかります.",
           "sourceRefs": [
             1,
             "LESSON 9 / 第9課 (BÀI 9)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おわります, かります, かかります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「分かります」."
         },
         {
           "id": "MN-L09-R02",
@@ -3686,11 +3743,12 @@
             "あき"
           ],
           "answer": "すき",
-          "explanation": "好き đọc là すき.",
+          "explanation": "Trong bài 9 (Minna no Nihongo), 「好き」 đọc là 「すき」. Cần phân biệt với các cách đọc dễ nhầm khác: すきやき, えき, あき.",
           "sourceRefs": [
             3,
             "LESSON 9 / 第9課 (BÀI 9)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ すきやき, えき, あき — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「好き」."
         },
         {
           "id": "MN-L09-R03",
@@ -3709,11 +3767,12 @@
             "どのくらい"
           ],
           "answer": "きらい",
-          "explanation": "嫌い đọc là きらい.",
+          "explanation": "Trong bài 9 (Minna no Nihongo), 「嫌い」 đọc là 「きらい」. Cần phân biệt với các cách đọc dễ nhầm khác: くらい, からい, どのくらい.",
           "sourceRefs": [
             4,
             "LESSON 9 / 第9課 (BÀI 9)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ くらい, からい, どのくらい — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「嫌い」."
         },
         {
           "id": "MN-L09-R04",
@@ -3732,11 +3791,12 @@
             "じむしょ"
           ],
           "answer": "じょうず",
-          "explanation": "上手 đọc là じょうず.",
+          "explanation": "Trong bài 9 (Minna no Nihongo), 「上手」 đọc là 「じょうず」. Cần phân biệt với các cách đọc dễ nhầm khác: じぶんで, じゅんび, じむしょ.",
           "sourceRefs": [
             5,
             "LESSON 9 / 第9課 (BÀI 9)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ じぶんで, じゅんび, じむしょ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「上手」."
         },
         {
           "id": "MN-L09-O01",
@@ -3755,10 +3815,11 @@
             "下手"
           ],
           "answer": "下手",
-          "explanation": "「へた」の表記は「下手」です。",
+          "explanation": "Trong bài 9 (Minna no Nihongo), cách viết đúng của 「へた」 là 「下手」. Các phương án còn lại (嫌い, 漢字, 好き) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「下手」 với 嫌い, 漢字, 好き để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L09-O02",
@@ -3777,10 +3838,11 @@
             "音楽"
           ],
           "answer": "料理",
-          "explanation": "「りょうり」の表記は「料理」です。",
+          "explanation": "Trong bài 9 (Minna no Nihongo), cách viết đúng của 「りょうり」 là 「料理」. Các phương án còn lại (野球, 上手, 音楽) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「料理」 với 野球, 上手, 音楽 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L09-O03",
@@ -3799,10 +3861,11 @@
             "子ども"
           ],
           "answer": "飲み物",
-          "explanation": "「のみもの」の表記は「飲み物」です。",
+          "explanation": "Trong bài 9 (Minna no Nihongo), cách viết đúng của 「のみもの」 là 「飲み物」. Các phương án còn lại (奥さん, 歌舞伎, 子ども) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「飲み物」 với 奥さん, 歌舞伎, 子ども để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L09-CX12",
@@ -4115,11 +4178,12 @@
             "おとこのこ"
           ],
           "answer": "おとこのひと",
-          "explanation": "男の人 đọc là おとこのひと.",
+          "explanation": "Trong bài 10 (Minna no Nihongo), 「男の人」 đọc là 「おとこのひと」. Cần phân biệt với các cách đọc dễ nhầm khác: あのひと, おんなのひと, おとこのこ.",
           "sourceRefs": [
             4,
             "LESSON 10 / 第10課 (BÀI 10)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あのひと, おんなのひと, おとこのこ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「男の人」."
         },
         {
           "id": "MN-L10-R02",
@@ -4138,11 +4202,12 @@
             "おんなのひと"
           ],
           "answer": "おんなのひと",
-          "explanation": "女の人 đọc là おんなのひと.",
+          "explanation": "Trong bài 10 (Minna no Nihongo), 「女の人」 đọc là 「おんなのひと」. Cần phân biệt với các cách đọc dễ nhầm khác: おんなのこ, おとこのひと, あのひと.",
           "sourceRefs": [
             5,
             "LESSON 10 / 第10課 (BÀI 10)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おんなのこ, おとこのひと, あのひと — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「女の人」."
         },
         {
           "id": "MN-L10-R03",
@@ -4161,11 +4226,12 @@
             "おとこのひと"
           ],
           "answer": "おとこのこ",
-          "explanation": "男の子 đọc là おとこのこ.",
+          "explanation": "Trong bài 10 (Minna no Nihongo), 「男の子」 đọc là 「おとこのこ」. Cần phân biệt với các cách đọc dễ nhầm khác: おんなのこ, おとうさん, おとこのひと.",
           "sourceRefs": [
             6,
             "LESSON 10 / 第10課 (BÀI 10)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おんなのこ, おとうさん, おとこのひと — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「男の子」."
         },
         {
           "id": "MN-L10-R04",
@@ -4184,11 +4250,12 @@
             "おとこのこ"
           ],
           "answer": "おんなのこ",
-          "explanation": "女の子 đọc là おんなのこ.",
+          "explanation": "Trong bài 10 (Minna no Nihongo), 「女の子」 đọc là 「おんなのこ」. Cần phân biệt với các cách đọc dễ nhầm khác: おんがく, おんなのひと, おとこのこ.",
           "sourceRefs": [
             7,
             "LESSON 10 / 第10課 (BÀI 10)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おんがく, おんなのひと, おとこのこ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「女の子」."
         },
         {
           "id": "MN-L10-O01",
@@ -4207,10 +4274,11 @@
             "犬"
           ],
           "answer": "犬",
-          "explanation": "「いぬ」の表記は「犬」です。",
+          "explanation": "Trong bài 10 (Minna no Nihongo), cách viết đúng của 「いぬ」 là 「犬」. Các phương án còn lại (物, 猫, 象) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「犬」 với 物, 猫, 象 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L10-O02",
@@ -4229,10 +4297,11 @@
             "物"
           ],
           "answer": "猫",
-          "explanation": "「ねこ」の表記は「猫」です。",
+          "explanation": "Trong bài 10 (Minna no Nihongo), cách viết đúng của 「ねこ」 là 「猫」. Các phương án còn lại (象, 犬, 物) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「猫」 với 象, 犬, 物 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L10-O03",
@@ -4251,10 +4320,11 @@
             "象"
           ],
           "answer": "象",
-          "explanation": "「ぞう」の表記は「象」です。",
+          "explanation": "Trong bài 10 (Minna no Nihongo), cách viết đúng của 「ぞう」 là 「象」. Các phương án còn lại (猫, 物, 犬) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             11
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「象」 với 猫, 物, 犬 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L10-CX12",
@@ -4567,11 +4637,12 @@
             "ひとり"
           ],
           "answer": "ひとり",
-          "explanation": "１人 đọc là ひとり.",
+          "explanation": "Trong bài 11 (Minna no Nihongo), 「１人」 đọc là 「ひとり」. Cần phân biệt với các cách đọc dễ nhầm khác: ふたり, ひと, ひとつ.",
           "sourceRefs": [
             16,
             "LESSON 11 / 第11課 (BÀI 11)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふたり, ひと, ひとつ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「１人」."
         },
         {
           "id": "MN-L11-R03",
@@ -4590,11 +4661,12 @@
             "ひとり"
           ],
           "answer": "ふたり",
-          "explanation": "２人 đọc là ふたり.",
+          "explanation": "Trong bài 11 (Minna no Nihongo), 「２人」 đọc là 「ふたり」. Cần phân biệt với các cách đọc dễ nhầm khác: ふたつ, ふつか, ひとり.",
           "sourceRefs": [
             17,
             "LESSON 11 / 第11課 (BÀI 11)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふたつ, ふつか, ひとり — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「２人」."
         },
         {
           "id": "MN-L11-R04",
@@ -4613,11 +4685,12 @@
             "きって"
           ],
           "answer": "きって",
-          "explanation": "切手 đọc là きって.",
+          "explanation": "Trong bài 11 (Minna no Nihongo), 「切手」 đọc là 「きって」. Cần phân biệt với các cách đọc dễ nhầm khác: きっぷ, あさって, きっと.",
           "sourceRefs": [
             27,
             "LESSON 11 / 第11課 (BÀI 11)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きっぷ, あさって, きっと — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「切手」."
         },
         {
           "id": "MN-L11-O01",
@@ -4636,10 +4709,11 @@
             "１人"
           ],
           "answer": "―人",
-          "explanation": "「―にん」の表記は「―人」です。",
+          "explanation": "Trong bài 11 (Minna no Nihongo), cách viết đúng của 「―にん」 là 「―人」. Các phương án còn lại (―台, ２人, １人) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             18
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「―人」 với ―台, ２人, １人 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L11-O02",
@@ -4658,10 +4732,11 @@
             "１人"
           ],
           "answer": "―台",
-          "explanation": "「―だい」の表記は「―台」です。",
+          "explanation": "Trong bài 11 (Minna no Nihongo), cách viết đúng của 「―だい」 là 「―台」. Các phương án còn lại (２人, ―人, １人) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             19
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「―台」 với ２人, ―人, １人 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L11-O03",
@@ -4680,10 +4755,11 @@
             "―枚"
           ],
           "answer": "―枚",
-          "explanation": "「―まい」の表記は「―枚」です。",
+          "explanation": "Trong bài 11 (Minna no Nihongo), cách viết đúng của 「―まい」 là 「―枚」. Các phương án còn lại (１人, ２人, ―人) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             20
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「―枚」 với １人, ２人, ―人 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L11-C01",
@@ -5016,11 +5092,12 @@
             "かんがえます"
           ],
           "answer": "かんたん",
-          "explanation": "簡単 đọc là かんたん.",
+          "explanation": "Trong bài 12 (Minna no Nihongo), 「簡単」 đọc là 「かんたん」. Cần phân biệt với các cách đọc dễ nhầm khác: かんじ, みなさん, かんがえます.",
           "sourceRefs": [
             1,
             "LESSON 12 / 第12課 (BÀI 12)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かんじ, みなさん, かんがえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「簡単」."
         },
         {
           "id": "MN-L12-R02",
@@ -5039,11 +5116,12 @@
             "せかい"
           ],
           "answer": "ちかい",
-          "explanation": "近い đọc là ちかい.",
+          "explanation": "Trong bài 12 (Minna no Nihongo), 「近い」 đọc là 「ちかい」. Cần phân biệt với các cách đọc dễ nhầm khác: たかい, あかい, せかい.",
           "sourceRefs": [
             2,
             "LESSON 12 / 第12課 (BÀI 12)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ たかい, あかい, せかい — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「近い」."
         },
         {
           "id": "MN-L12-R03",
@@ -5062,11 +5140,12 @@
             "あおい"
           ],
           "answer": "とおい",
-          "explanation": "遠い đọc là とおい.",
+          "explanation": "Trong bài 12 (Minna no Nihongo), 「遠い」 đọc là 「とおい」. Cần phân biệt với các cách đọc dễ nhầm khác: おおい, とおか, あおい.",
           "sourceRefs": [
             3,
             "LESSON 12 / 第12課 (BÀI 12)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おおい, とおか, あおい — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「遠い」."
         },
         {
           "id": "MN-L12-R04",
@@ -5085,11 +5164,12 @@
             "ちかい"
           ],
           "answer": "はやい",
-          "explanation": "早い, 速い đọc là はやい.",
+          "explanation": "Trong bài 12 (Minna no Nihongo), 「早い, 速い」 đọc là 「はやい」. Cần phân biệt với các cách đọc dễ nhầm khác: とおい, はやく, ちかい.",
           "sourceRefs": [
             4,
             "LESSON 12 / 第12課 (BÀI 12)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ とおい, はやく, ちかい — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「早い, 速い」."
         },
         {
           "id": "MN-L12-O01",
@@ -5108,10 +5188,11 @@
             "遠い"
           ],
           "answer": "遅い",
-          "explanation": "「おそい」の表記は「遅い」です。",
+          "explanation": "Trong bài 12 (Minna no Nihongo), cách viết đúng của 「おそい」 là 「遅い」. Các phương án còn lại (近い, 多い, 遠い) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「遅い」 với 近い, 多い, 遠い để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L12-O02",
@@ -5130,10 +5211,11 @@
             "多い"
           ],
           "answer": "多い",
-          "explanation": "「おおい」の表記は「多い」です。",
+          "explanation": "Trong bài 12 (Minna no Nihongo), cách viết đúng của 「おおい」 là 「多い」. Các phương án còn lại (近い, 遅い, 遠い) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「多い」 với 近い, 遅い, 遠い để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L12-O03",
@@ -5152,10 +5234,11 @@
             "少ない"
           ],
           "answer": "少ない",
-          "explanation": "「すくない」の表記は「少ない」です。",
+          "explanation": "Trong bài 12 (Minna no Nihongo), cách viết đúng của 「すくない」 là 「少ない」. Các phương án còn lại (生け花, 天ぷら, 涼しい) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「少ない」 với 生け花, 天ぷら, 涼しい để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L12-C01",
@@ -5467,11 +5550,12 @@
             "あびます"
           ],
           "answer": "あそびます",
-          "explanation": "遊びます đọc là あそびます.",
+          "explanation": "Trong bài 13 (Minna no Nihongo), 「遊びます」 đọc là 「あそびます」. Cần phân biệt với các cách đọc dễ nhầm khác: およぎます, よびます, あびます.",
           "sourceRefs": [
             1,
             "LESSON 13 / 第13課 (BÀI 13)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ およぎます, よびます, あびます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「遊びます」."
         },
         {
           "id": "MN-L13-R02",
@@ -5490,11 +5574,12 @@
             "あそびます"
           ],
           "answer": "およぎます",
-          "explanation": "泳ぎます đọc là およぎます.",
+          "explanation": "Trong bài 13 (Minna no Nihongo), 「泳ぎます」 đọc là 「およぎます」. Cần phân biệt với các cách đọc dễ nhầm khác: ぬぎます, いそぎます, あそびます.",
           "sourceRefs": [
             2,
             "LESSON 13 / 第13課 (BÀI 13)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ぬぎます, いそぎます, あそびます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「泳ぎます」."
         },
         {
           "id": "MN-L13-R03",
@@ -5513,11 +5598,12 @@
             "のりかえます"
           ],
           "answer": "むかえます",
-          "explanation": "迎えます đọc là むかえます.",
+          "explanation": "Trong bài 13 (Minna no Nihongo), 「迎えます」 đọc là 「むかえます」. Cần phân biệt với các cách đọc dễ nhầm khác: かえます, おしえます, のりかえます.",
           "sourceRefs": [
             3,
             "LESSON 13 / 第13課 (BÀI 13)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かえます, おしえます, のりかえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「迎えます」."
         },
         {
           "id": "MN-L13-R04",
@@ -5536,11 +5622,12 @@
             "つかれました"
           ],
           "answer": "つかれました",
-          "explanation": "疲れました đọc là つかれました.",
+          "explanation": "Trong bài 13 (Minna no Nihongo), 「疲れました」 đọc là 「つかれました」. Cần phân biệt với các cách đọc dễ nhầm khác: つかいます, した, あした.",
           "sourceRefs": [
             4,
             "LESSON 13 / 第13課 (BÀI 13)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つかいます, した, あした — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「疲れました」."
         },
         {
           "id": "MN-L13-O01",
@@ -5559,10 +5646,11 @@
             "散歩します"
           ],
           "answer": "結婚します",
-          "explanation": "「けっこんします」の表記は「結婚します」です。",
+          "explanation": "Trong bài 13 (Minna no Nihongo), cách viết đúng của 「けっこんします」 là 「結婚します」. Các phương án còn lại (食事します, 疲れました, 散歩します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「結婚します」 với 食事します, 疲れました, 散歩します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L13-O02",
@@ -5581,10 +5669,11 @@
             "食事します"
           ],
           "answer": "買い物します",
-          "explanation": "「かいものします」の表記は「買い物します」です。",
+          "explanation": "Trong bài 13 (Minna no Nihongo), cách viết đúng của 「かいものします」 là 「買い物します」. Các phương án còn lại (散歩します, 結婚します, 食事します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「買い物します」 với 散歩します, 結婚します, 食事します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L13-O03",
@@ -5603,10 +5692,11 @@
             "食事します"
           ],
           "answer": "食事します",
-          "explanation": "「しょくじします」の表記は「食事します」です。",
+          "explanation": "Trong bài 13 (Minna no Nihongo), cách viết đúng của 「しょくじします」 là 「食事します」. Các phương án còn lại (疲れました, 結婚します, 散歩します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「食事します」 với 疲れました, 結婚します, 散歩します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L13-C01",
@@ -5917,11 +6007,12 @@
             "だします"
           ],
           "answer": "けします",
-          "explanation": "消します đọc là けします.",
+          "explanation": "Trong bài 14 (Minna no Nihongo), 「消します」 đọc là 「けします」. Cần phân biệt với các cách đọc dễ nhầm khác: かします, おします, だします.",
           "sourceRefs": [
             2,
             "LESSON 14 / 第14課 (BÀI 14)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かします, おします, だします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「消します」."
         },
         {
           "id": "MN-L14-R02",
@@ -5940,11 +6031,12 @@
             "まけます"
           ],
           "answer": "あけます",
-          "explanation": "開けます đọc là あけます.",
+          "explanation": "Trong bài 14 (Minna no Nihongo), 「開けます」 đọc là 「あけます」. Cần phân biệt với các cách đọc dễ nhầm khác: つけます, かけます, まけます.",
           "sourceRefs": [
             3,
             "LESSON 14 / 第14課 (BÀI 14)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つけます, かけます, まけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「開けます」."
         },
         {
           "id": "MN-L14-R03",
@@ -5963,11 +6055,12 @@
             "しめます"
           ],
           "answer": "しめます",
-          "explanation": "閉めます đọc là しめます.",
+          "explanation": "Trong bài 14 (Minna no Nihongo), 「閉めます」 đọc là 「しめます」. Cần phân biệt với các cách đọc dễ nhầm khác: やめます, はめます, とめます.",
           "sourceRefs": [
             4,
             "LESSON 14 / 第14課 (BÀI 14)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ やめます, はめます, とめます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「閉めます」."
         },
         {
           "id": "MN-L14-R04",
@@ -5986,11 +6079,12 @@
             "いそぎます"
           ],
           "answer": "いそぎます",
-          "explanation": "急ぎます đọc là いそぎます.",
+          "explanation": "Trong bài 14 (Minna no Nihongo), 「急ぎます」 đọc là 「いそぎます」. Cần phân biệt với các cách đọc dễ nhầm khác: ぬぎます, およぎます, はなします.",
           "sourceRefs": [
             5,
             "LESSON 14 / 第14課 (BÀI 14)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ぬぎます, およぎます, はなします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「急ぎます」."
         },
         {
           "id": "MN-L14-O01",
@@ -6009,10 +6103,11 @@
             "閉めます"
           ],
           "answer": "待ちます",
-          "explanation": "「まちます」の表記は「待ちます」です。",
+          "explanation": "Trong bài 14 (Minna no Nihongo), cách viết đúng của 「まちます」 là 「待ちます」. Các phương án còn lại (消します, 開けます, 閉めます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「待ちます」 với 消します, 開けます, 閉めます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L14-O02",
@@ -6031,10 +6126,11 @@
             "持ちます"
           ],
           "answer": "持ちます",
-          "explanation": "「もちます」の表記は「持ちます」です。",
+          "explanation": "Trong bài 14 (Minna no Nihongo), cách viết đúng của 「もちます」 là 「持ちます」. Các phương án còn lại (閉めます, 開けます, 消します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「持ちます」 với 閉めます, 開けます, 消します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L14-O03",
@@ -6053,10 +6149,11 @@
             "開けます"
           ],
           "answer": "取ります",
-          "explanation": "「とります」の表記は「取ります」です。",
+          "explanation": "Trong bài 14 (Minna no Nihongo), cách viết đúng của 「とります」 là 「取ります」. Các phương án còn lại (閉めます, 消します, 開けます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「取ります」 với 閉めます, 消します, 開けます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L14-C01",
@@ -6367,11 +6464,12 @@
             "おきます"
           ],
           "answer": "おきます",
-          "explanation": "置きます đọc là おきます.",
+          "explanation": "Trong bài 15 (Minna no Nihongo), 「置きます」 đọc là 「おきます」. Cần phân biệt với các cách đọc dễ nhầm khác: ききます, かきます, いきます.",
           "sourceRefs": [
             1,
             "LESSON 15 / 第15課 (BÀI 15)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ききます, かきます, いきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「置きます」."
         },
         {
           "id": "MN-L15-R02",
@@ -6390,11 +6488,12 @@
             "おくります"
           ],
           "answer": "つくります",
-          "explanation": "作ります, 造ります đọc là つくります.",
+          "explanation": "Trong bài 15 (Minna no Nihongo), 「作ります, 造ります」 đọc là 「つくります」. Cần phân biệt với các cách đọc dễ nhầm khác: かえります, おわります, おくります.",
           "sourceRefs": [
             2,
             "LESSON 15 / 第15課 (BÀI 15)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かえります, おわります, おくります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「作ります, 造ります」."
         },
         {
           "id": "MN-L15-R03",
@@ -6413,11 +6512,12 @@
             "うります"
           ],
           "answer": "うります",
-          "explanation": "売ります đọc là うります.",
+          "explanation": "Trong bài 15 (Minna no Nihongo), 「売ります」 đọc là 「うります」. Cần phân biệt với các cách đọc dễ nhầm khác: きります, とります, しります.",
           "sourceRefs": [
             3,
             "LESSON 15 / 第15課 (BÀI 15)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きります, とります, しります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「売ります」."
         },
         {
           "id": "MN-L15-R04",
@@ -6436,11 +6536,12 @@
             "しります"
           ],
           "answer": "しります",
-          "explanation": "知ります đọc là しります.",
+          "explanation": "Trong bài 15 (Minna no Nihongo), 「知ります」 đọc là 「しります」. Cần phân biệt với các cách đọc dễ nhầm khác: うります, とります, きります.",
           "sourceRefs": [
             4,
             "LESSON 15 / 第15課 (BÀI 15)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ うります, とります, きります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「知ります」."
         },
         {
           "id": "MN-L15-O01",
@@ -6459,10 +6560,11 @@
             "売ります"
           ],
           "answer": "住みます",
-          "explanation": "「すみます」の表記は「住みます」です。",
+          "explanation": "Trong bài 15 (Minna no Nihongo), cách viết đúng của 「すみます」 là 「住みます」. Các phương án còn lại (置きます, 知ります, 売ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「住みます」 với 置きます, 知ります, 売ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L15-O02",
@@ -6481,10 +6583,11 @@
             "思い出します"
           ],
           "answer": "研究します",
-          "explanation": "「けんきゅうします」の表記は「研究します」です。",
+          "explanation": "Trong bài 15 (Minna no Nihongo), cách viết đúng của 「けんきゅうします」 là 「研究します」. Các phương án còn lại (置きます, 電子辞書, 思い出します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「研究します」 với 置きます, 電子辞書, 思い出します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L15-O03",
@@ -6503,10 +6606,11 @@
             "高校"
           ],
           "answer": "資料",
-          "explanation": "「しりょう」の表記は「資料」です。",
+          "explanation": "Trong bài 15 (Minna no Nihongo), cách viết đúng của 「しりょう」 là 「資料」. Các phương án còn lại (製品, 経済, 高校) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「資料」 với 製品, 経済, 高校 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L15-P01",
@@ -6817,11 +6921,12 @@
             "とります"
           ],
           "answer": "のります",
-          "explanation": "乗ります đọc là のります.",
+          "explanation": "Trong bài 16 (Minna no Nihongo), 「乗ります」 đọc là 「のります」. Cần phân biệt với các cách đọc dễ nhầm khác: きります, おります, とります.",
           "sourceRefs": [
             1,
             "LESSON 16 / 第16課 (BÀI 16)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きります, おります, とります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「乗ります」."
         },
         {
           "id": "MN-L16-R02",
@@ -6840,11 +6945,12 @@
             "おります"
           ],
           "answer": "おります",
-          "explanation": "降ります đọc là おります.",
+          "explanation": "Trong bài 16 (Minna no Nihongo), 「降ります」 đọc là 「おります」. Cần phân biệt với các cách đọc dễ nhầm khác: のります, きります, とります.",
           "sourceRefs": [
             2,
             "LESSON 16 / 第16課 (BÀI 16)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ のります, きります, とります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「降ります」."
         },
         {
           "id": "MN-L16-R03",
@@ -6863,11 +6969,12 @@
             "かんがえます"
           ],
           "answer": "のりかえます",
-          "explanation": "乗り換えます đọc là のりかえます.",
+          "explanation": "Trong bài 16 (Minna no Nihongo), 「乗り換えます」 đọc là 「のりかえます」. Cần phân biệt với các cách đọc dễ nhầm khác: むかえます, かえます, かんがえます.",
           "sourceRefs": [
             3,
             "LESSON 16 / 第16課 (BÀI 16)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ むかえます, かえます, かんがえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「乗り換えます」."
         },
         {
           "id": "MN-L16-R04",
@@ -6886,11 +6993,12 @@
             "あびます"
           ],
           "answer": "あびます",
-          "explanation": "浴びます đọc là あびます.",
+          "explanation": "Trong bài 16 (Minna no Nihongo), 「浴びます」 đọc là 「あびます」. Cần phân biệt với các cách đọc dễ nhầm khác: のります, あそびます, よびます.",
           "sourceRefs": [
             4,
             "LESSON 16 / 第16課 (BÀI 16)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ のります, あそびます, よびます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「浴びます」."
         },
         {
           "id": "MN-L16-O01",
@@ -6909,10 +7017,11 @@
             "入れます"
           ],
           "answer": "入れます",
-          "explanation": "「いれます」の表記は「入れます」です。",
+          "explanation": "Trong bài 16 (Minna no Nihongo), cách viết đúng của 「いれます」 là 「入れます」. Các phương án còn lại (降ります, 乗ります, 浴びます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「入れます」 với 降ります, 乗ります, 浴びます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L16-O02",
@@ -6931,10 +7040,11 @@
             "乗ります"
           ],
           "answer": "出します",
-          "explanation": "「だします」の表記は「出します」です。",
+          "explanation": "Trong bài 16 (Minna no Nihongo), cách viết đúng của 「だします」 là 「出します」. Các phương án còn lại (降ります, 浴びます, 乗ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「出します」 với 降ります, 浴びます, 乗ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L16-O03",
@@ -6953,10 +7063,11 @@
             "入ります"
           ],
           "answer": "下ろします",
-          "explanation": "「おろします」の表記は「下ろします」です。",
+          "explanation": "Trong bài 16 (Minna no Nihongo), cách viết đúng của 「おろします」 là 「下ろします」. Các phương án còn lại (電話します, 始めます, 入ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「下ろします」 với 電話します, 始めます, 入ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L16-C01",
@@ -7267,11 +7378,12 @@
             "おしえます"
           ],
           "answer": "おぼえます",
-          "explanation": "覚えます đọc là おぼえます.",
+          "explanation": "Trong bài 17 (Minna no Nihongo), 「覚えます」 đọc là 「おぼえます」. Cần phân biệt với các cách đọc dễ nhầm khác: のりかえます, むかえます, おしえます.",
           "sourceRefs": [
             1,
             "LESSON 17 / 第17課 (BÀI 17)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ のりかえます, むかえます, おしえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「覚えます」."
         },
         {
           "id": "MN-L17-R02",
@@ -7290,11 +7402,12 @@
             "いれます"
           ],
           "answer": "わすれます",
-          "explanation": "忘れます đọc là わすれます.",
+          "explanation": "Trong bài 17 (Minna no Nihongo), 「忘れます」 đọc là 「わすれます」. Cần phân biệt với các cách đọc dễ nhầm khác: うまれます, くれます, いれます.",
           "sourceRefs": [
             2,
             "LESSON 17 / 第17課 (BÀI 17)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ うまれます, くれます, いれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「忘れます」."
         },
         {
           "id": "MN-L17-R03",
@@ -7313,11 +7426,12 @@
             "だします"
           ],
           "answer": "だします",
-          "explanation": "出します đọc là だします.",
+          "explanation": "Trong bài 17 (Minna no Nihongo), 「出します」 đọc là 「だします」. Cần phân biệt với các cách đọc dễ nhầm khác: おもいだします, かします, けします.",
           "sourceRefs": [
             4,
             "LESSON 17 / 第17課 (BÀI 17)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おもいだします, かします, けします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「出します」."
         },
         {
           "id": "MN-L17-R04",
@@ -7336,11 +7450,12 @@
             "はらいます"
           ],
           "answer": "はらいます",
-          "explanation": "払います đọc là はらいます.",
+          "explanation": "Trong bài 17 (Minna no Nihongo), 「払います」 đọc là 「はらいます」. Cần phân biệt với các cách đọc dễ nhầm khác: もらいます, あらいます, ならいます.",
           "sourceRefs": [
             5,
             "LESSON 17 / 第17課 (BÀI 17)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もらいます, あらいます, ならいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「払います」."
         },
         {
           "id": "MN-L17-O01",
@@ -7359,10 +7474,11 @@
             "返します"
           ],
           "answer": "返します",
-          "explanation": "「かえします」の表記は「返します」です。",
+          "explanation": "Trong bài 17 (Minna no Nihongo), cách viết đúng của 「かえします」 là 「返します」. Các phương án còn lại (払います, 覚えます, 忘れます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「返します」 với 払います, 覚えます, 忘れます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L17-O02",
@@ -7381,10 +7497,11 @@
             "残業します"
           ],
           "answer": "出かけます",
-          "explanation": "「でかけます」の表記は「出かけます」です。",
+          "explanation": "Trong bài 17 (Minna no Nihongo), cách viết đúng của 「でかけます」 là 「出かけます」. Các phương án còn lại (心配します, 出張します, 残業します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「出かけます」 với 心配します, 出張します, 残業します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L17-O03",
@@ -7403,10 +7520,11 @@
             "飲みます"
           ],
           "answer": "脱ぎます",
-          "explanation": "「ぬぎます」の表記は「脱ぎます」です。",
+          "explanation": "Trong bài 17 (Minna no Nihongo), cách viết đúng của 「ぬぎます」 là 「脱ぎます」. Các phương án còn lại (出します, 2、3日, 飲みます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「脱ぎます」 với 出します, 2、3日, 飲みます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L17-C01",
@@ -7717,11 +7835,12 @@
             "もらいます"
           ],
           "answer": "あらいます",
-          "explanation": "洗います đọc là あらいます.",
+          "explanation": "Trong bài 18 (Minna no Nihongo), 「洗います」 đọc là 「あらいます」. Cần phân biệt với các cách đọc dễ nhầm khác: ならいます, はらいます, もらいます.",
           "sourceRefs": [
             2,
             "LESSON 18 / 第18課 (BÀI 18)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ならいます, はらいます, もらいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「洗います」."
         },
         {
           "id": "MN-L18-R02",
@@ -7740,11 +7859,12 @@
             "ひきます"
           ],
           "answer": "ひきます",
-          "explanation": "引きます đọc là ひきます.",
+          "explanation": "Trong bài 18 (Minna no Nihongo), 「引きます」 đọc là 「ひきます」. Cần phân biệt với các cách đọc dễ nhầm khác: いきます, できます, おきます.",
           "sourceRefs": [
             3,
             "LESSON 18 / 第18課 (BÀI 18)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ いきます, できます, おきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「引きます」."
         },
         {
           "id": "MN-L18-R03",
@@ -7763,11 +7883,12 @@
             "はじめます"
           ],
           "answer": "あつめます",
-          "explanation": "集めます đọc là あつめます.",
+          "explanation": "Trong bài 18 (Minna no Nihongo), 「集めます」 đọc là 「あつめます」. Cần phân biệt với các cách đọc dễ nhầm khác: しめます, とめます, はじめます.",
           "sourceRefs": [
             5,
             "LESSON 18 / 第18課 (BÀI 18)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しめます, とめます, はじめます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「集めます」."
         },
         {
           "id": "MN-L18-R04",
@@ -7786,11 +7907,12 @@
             "ひきます"
           ],
           "answer": "すてます",
-          "explanation": "捨てます đọc là すてます.",
+          "explanation": "Trong bài 18 (Minna no Nihongo), 「捨てます」 đọc là 「すてます」. Cần phân biệt với các cách đọc dễ nhầm khác: できます, かえます, ひきます.",
           "sourceRefs": [
             6,
             "LESSON 18 / 第18課 (BÀI 18)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ できます, かえます, ひきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「捨てます」."
         },
         {
           "id": "MN-L18-O01",
@@ -7809,10 +7931,11 @@
             "換えます"
           ],
           "answer": "換えます",
-          "explanation": "「かえます」の表記は「換えます」です。",
+          "explanation": "Trong bài 18 (Minna no Nihongo), cách viết đúng của 「かえます」 là 「換えます」. Các phương án còn lại (引きます, 歌います, 捨てます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「換えます」 với 引きます, 歌います, 捨てます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L18-O02",
@@ -7831,10 +7954,11 @@
             "予約します"
           ],
           "answer": "運転します",
-          "explanation": "「うんてんします」の表記は「運転します」です。",
+          "explanation": "Trong bài 18 (Minna no Nihongo), cách viết đúng của 「うんてんします」 là 「運転します」. Các phương án còn lại ([お]祈り, 洗います, 予約します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「運転します」 với [お]祈り, 洗います, 予約します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L18-O03",
@@ -7853,10 +7977,11 @@
             "洗います"
           ],
           "answer": "予約します",
-          "explanation": "「よやくします」の表記は「予約します」です。",
+          "explanation": "Trong bài 18 (Minna no Nihongo), cách viết đúng của 「よやくします」 là 「予約します」. Các phương án còn lại ([お]祈り, 運転します, 洗います) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「予約します」 với [お]祈り, 運転します, 洗います để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L18-CX13",
@@ -8168,11 +8293,12 @@
             "のぼります"
           ],
           "answer": "のぼります",
-          "explanation": "登ります đọc là のぼります.",
+          "explanation": "Trong bài 19 (Minna no Nihongo), 「登ります」 đọc là 「のぼります」. Cần phân biệt với các cách đọc dễ nhầm khác: おわります, とまります, かえります.",
           "sourceRefs": [
             1,
             "LESSON 19 / 第19課 (BÀI 19)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おわります, とまります, かえります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「登ります」."
         },
         {
           "id": "MN-L19-R02",
@@ -8191,11 +8317,12 @@
             "かえります"
           ],
           "answer": "とまります",
-          "explanation": "泊まります đọc là とまります.",
+          "explanation": "Trong bài 19 (Minna no Nihongo), 「泊まります」 đọc là 「とまります」. Cần phân biệt với các cách đọc dễ nhầm khác: おわります, のぼります, かえります.",
           "sourceRefs": [
             2,
             "LESSON 19 / 第19課 (BÀI 19)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おわります, のぼります, かえります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「泊まります」."
         },
         {
           "id": "MN-L19-R03",
@@ -8214,11 +8341,12 @@
             "そうじします"
           ],
           "answer": "そうじします",
-          "explanation": "掃除します đọc là そうじします.",
+          "explanation": "Trong bài 19 (Minna no Nihongo), 「掃除します」 đọc là 「そうじします」. Cần phân biệt với các cách đọc dễ nhầm khác: しょくじします, さんぽします, コピーします.",
           "sourceRefs": [
             3,
             "LESSON 19 / 第19課 (BÀI 19)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しょくじします, さんぽします, コピーします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「掃除します」."
         },
         {
           "id": "MN-L19-R04",
@@ -8237,11 +8365,12 @@
             "りゅうがくします"
           ],
           "answer": "せんたくします",
-          "explanation": "洗濯します đọc là せんたくします.",
+          "explanation": "Trong bài 19 (Minna no Nihongo), 「洗濯します」 đọc là 「せんたくします」. Cần phân biệt với các cách đọc dễ nhầm khác: なくします, よやくします, りゅうがくします.",
           "sourceRefs": [
             4,
             "LESSON 19 / 第19課 (BÀI 19)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ なくします, よやくします, りゅうがくします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「洗濯します」."
         },
         {
           "id": "MN-L19-O01",
@@ -8260,10 +8389,11 @@
             "眠い"
           ],
           "answer": "眠い",
-          "explanation": "「ねむい」の表記は「眠い」です。",
+          "explanation": "Trong bài 19 (Minna no Nihongo), cách viết đúng của 「ねむい」 là 「眠い」. Các phương án còn lại (相撲, 弱い, 強い) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「眠い」 với 相撲, 弱い, 強い để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L19-O02",
@@ -8282,10 +8412,11 @@
             "相撲"
           ],
           "answer": "強い",
-          "explanation": "「つよい」の表記は「強い」です。",
+          "explanation": "Trong bài 19 (Minna no Nihongo), cách viết đúng của 「つよい」 là 「強い」. Các phương án còn lại (弱い, 眠い, 相撲) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「強い」 với 弱い, 眠い, 相撲 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L19-O03",
@@ -8304,10 +8435,11 @@
             "眠い"
           ],
           "answer": "弱い",
-          "explanation": "「よわい」の表記は「弱い」です。",
+          "explanation": "Trong bài 19 (Minna no Nihongo), cách viết đúng của 「よわい」 là 「弱い」. Các phương án còn lại (強い, 相撲, 眠い) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「弱い」 với 強い, 相撲, 眠い để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L19-CX13",
@@ -8620,11 +8752,12 @@
             "きります"
           ],
           "answer": "いります",
-          "explanation": "要ります đọc là いります.",
+          "explanation": "Trong bài 20 (Minna no Nihongo), 「要ります」 đọc là 「いります」. Cần phân biệt với các cách đọc dễ nhầm khác: とります, はいります, きります.",
           "sourceRefs": [
             1,
             "LESSON 20 / 第20課 (BÀI 20)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ とります, はいります, きります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「要ります」."
         },
         {
           "id": "MN-L20-R02",
@@ -8643,11 +8776,12 @@
             "しらべます"
           ],
           "answer": "しらべます",
-          "explanation": "調べます đọc là しらべます.",
+          "explanation": "Trong bài 20 (Minna no Nihongo), 「調べます」 đọc là 「しらべます」. Cần phân biệt với các cách đọc dễ nhầm khác: やすみます, ちがいます, たべます.",
           "sourceRefs": [
             2,
             "LESSON 20 / 第20課 (BÀI 20)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ やすみます, ちがいます, たべます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「調べます」."
         },
         {
           "id": "MN-L20-R03",
@@ -8666,11 +8800,12 @@
             "けっこんします"
           ],
           "answer": "しゅうりします",
-          "explanation": "修理します đọc là しゅうりします.",
+          "explanation": "Trong bài 20 (Minna no Nihongo), 「修理します」 đọc là 「しゅうりします」. Cần phân biệt với các cách đọc dễ nhầm khác: しょくじします, かいものします, けっこんします.",
           "sourceRefs": [
             3,
             "LESSON 20 / 第20課 (BÀI 20)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しょくじします, かいものします, けっこんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「修理します」."
         },
         {
           "id": "MN-L20-R04",
@@ -8689,11 +8824,12 @@
             "ふく"
           ],
           "answer": "ぼく",
-          "explanation": "僕 đọc là ぼく.",
+          "explanation": "Trong bài 20 (Minna no Nihongo), 「僕」 đọc là 「ぼく」. Cần phân biệt với các cách đọc dễ nhầm khác: よく, にく, ふく.",
           "sourceRefs": [
             4,
             "LESSON 20 / 第20課 (BÀI 20)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ よく, にく, ふく — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「僕」."
         },
         {
           "id": "MN-L20-O01",
@@ -8712,10 +8848,11 @@
             "着物"
           ],
           "answer": "君",
-          "explanation": "「きみ」の表記は「君」です。",
+          "explanation": "Trong bài 20 (Minna no Nihongo), cách viết đúng của 「きみ」 là 「君」. Các phương án còn lại (僕, ～君, 着物) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「君」 với 僕, ～君, 着物 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L20-O03",
@@ -8734,10 +8871,11 @@
             "物価"
           ],
           "answer": "着物",
-          "explanation": "「きもの」の表記は「着物」です。",
+          "explanation": "Trong bài 20 (Minna no Nihongo), cách viết đúng của 「きもの」 là 「着物」. Các phương án còn lại (言葉, ～君, 物価) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             11
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「着物」 với 言葉, ～君, 物価 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L20-P01",
@@ -9070,11 +9208,12 @@
             "ちがいます"
           ],
           "answer": "おもいます",
-          "explanation": "思います đọc là おもいます.",
+          "explanation": "Trong bài 21 (Minna no Nihongo), 「思います」 đọc là 「おもいます」. Cần phân biệt với các cách đọc dễ nhầm khác: もらいます, ならいます, ちがいます.",
           "sourceRefs": [
             1,
             "LESSON 21 / 第21課 (BÀI 21)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もらいます, ならいます, ちがいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「思います」."
         },
         {
           "id": "MN-L21-R02",
@@ -9093,11 +9232,12 @@
             "いいます"
           ],
           "answer": "いいます",
-          "explanation": "言います đọc là いいます.",
+          "explanation": "Trong bài 21 (Minna no Nihongo), 「言います」 đọc là 「いいます」. Cần phân biệt với các cách đọc dễ nhầm khác: あいます, すいます, かいます.",
           "sourceRefs": [
             2,
             "LESSON 21 / 第21課 (BÀI 21)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あいます, すいます, かいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「言います」."
         },
         {
           "id": "MN-L21-R03",
@@ -9116,11 +9256,12 @@
             "つけます"
           ],
           "answer": "まけます",
-          "explanation": "負けます đọc là まけます.",
+          "explanation": "Trong bài 21 (Minna no Nihongo), 「負けます」 đọc là 「まけます」. Cần phân biệt với các cách đọc dễ nhầm khác: あけます, かけます, つけます.",
           "sourceRefs": [
             4,
             "LESSON 21 / 第21課 (BÀI 21)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あけます, かけます, つけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「負けます」."
         },
         {
           "id": "MN-L21-R04",
@@ -9139,11 +9280,12 @@
             "まちます"
           ],
           "answer": "やくにたちます",
-          "explanation": "役に立ちます đọc là やくにたちます.",
+          "explanation": "Trong bài 21 (Minna no Nihongo), 「役に立ちます」 đọc là 「やくにたちます」. Cần phân biệt với các cách đọc dễ nhầm khác: たちます, かちます, まちます.",
           "sourceRefs": [
             6,
             "LESSON 21 / 第21課 (BÀI 21)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ たちます, かちます, まちます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「役に立ちます」."
         },
         {
           "id": "MN-L21-O01",
@@ -9162,10 +9304,11 @@
             "思います"
           ],
           "answer": "動きます",
-          "explanation": "「うごきます」の表記は「動きます」です。",
+          "explanation": "Trong bài 21 (Minna no Nihongo), cách viết đúng của 「うごきます」 là 「動きます」. Các phương án còn lại (負けます, 言います, 思います) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「動きます」 với 負けます, 言います, 思います để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L21-O02",
@@ -9184,10 +9327,11 @@
             "負けます"
           ],
           "answer": "辞めます",
-          "explanation": "「やめます」の表記は「辞めます」です。",
+          "explanation": "Trong bài 21 (Minna no Nihongo), cách viết đúng của 「やめます」 là 「辞めます」. Các phương án còn lại (思います, 言います, 負けます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「辞めます」 với 思います, 言います, 負けます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L21-O03",
@@ -9206,10 +9350,11 @@
             "留学します"
           ],
           "answer": "気をつけます",
-          "explanation": "「きをつけます」の表記は「気をつけます」です。",
+          "explanation": "Trong bài 21 (Minna no Nihongo), cách viết đúng của 「きをつけます」 là 「気をつけます」. Các phương án còn lại (不便[な], 役に立ちます, 留学します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「気をつけます」 với 不便[な], 役に立ちます, 留学します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L21-C01",
@@ -9520,11 +9665,12 @@
             "はきます"
           ],
           "answer": "きます",
-          "explanation": "着ます đọc là きます.",
+          "explanation": "Trong bài 22 (Minna no Nihongo), 「着ます」 đọc là 「きます」. Cần phân biệt với các cách đọc dễ nhầm khác: おきます, いきます, はきます.",
           "sourceRefs": [
             1,
             "LESSON 22 / 第22課 (BÀI 22)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おきます, いきます, はきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「着ます」."
         },
         {
           "id": "MN-L22-R02",
@@ -9543,11 +9689,12 @@
             "いれます"
           ],
           "answer": "うまれます",
-          "explanation": "生まれます đọc là うまれます.",
+          "explanation": "Trong bài 22 (Minna no Nihongo), 「生まれます」 đọc là 「うまれます」. Cần phân biệt với các cách đọc dễ nhầm khác: わすれます, くれます, いれます.",
           "sourceRefs": [
             6,
             "LESSON 22 / 第22課 (BÀI 22)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ わすれます, くれます, いれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「生まれます」."
         },
         {
           "id": "MN-L22-R03",
@@ -9566,11 +9713,12 @@
             "きょうし"
           ],
           "answer": "ぼうし",
-          "explanation": "帽子 đọc là ぼうし.",
+          "explanation": "Trong bài 22 (Minna no Nihongo), 「帽子」 đọc là 「ぼうし」. Cần phân biệt với các cách đọc dễ nhầm khác: ちょうし, わたし, きょうし.",
           "sourceRefs": [
             11,
             "LESSON 22 / 第22課 (BÀI 22)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ちょうし, わたし, きょうし — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「帽子」."
         },
         {
           "id": "MN-L22-R04",
@@ -9589,11 +9737,12 @@
             "めがね"
           ],
           "answer": "めがね",
-          "explanation": "眼鏡 đọc là めがね.",
+          "explanation": "Trong bài 22 (Minna no Nihongo), 「眼鏡」 đọc là 「めがね」. Cần phân biệt với các cách đọc dễ nhầm khác: おかね, めいし, ふね.",
           "sourceRefs": [
             12,
             "LESSON 22 / 第22課 (BÀI 22)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おかね, めいし, ふね — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「眼鏡」."
         },
         {
           "id": "MN-L22-O01",
@@ -9612,10 +9761,11 @@
             "着ます"
           ],
           "answer": "[お]弁当",
-          "explanation": "「べんとう」の表記は「[お]弁当」です。",
+          "explanation": "Trong bài 22 (Minna no Nihongo), cách viết đúng của 「べんとう」 là 「[お]弁当」. Các phương án còn lại (生まれます, 帽子, 着ます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             14
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「[お]弁当」 với 生まれます, 帽子, 着ます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L22-O02",
@@ -9634,10 +9784,11 @@
             "都合"
           ],
           "answer": "都合",
-          "explanation": "「つごう」の表記は「都合」です。",
+          "explanation": "Trong bài 22 (Minna no Nihongo), cách viết đúng của 「つごう」 là 「都合」. Các phương án còn lại (着ます, 眼鏡, 帽子) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             17
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「都合」 với 着ます, 眼鏡, 帽子 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L22-C01",
@@ -9970,11 +10121,12 @@
             "おきます"
           ],
           "answer": "ききます",
-          "explanation": "聞きます đọc là ききます.",
+          "explanation": "Trong bài 23 (Minna no Nihongo), 「聞きます」 đọc là 「ききます」. Cần phân biệt với các cách đọc dễ nhầm khác: ひきます, いきます, おきます.",
           "sourceRefs": [
             1,
             "LESSON 23 / 第23課 (BÀI 23)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ひきます, いきます, おきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「聞きます」."
         },
         {
           "id": "MN-L23-R02",
@@ -9993,11 +10145,12 @@
             "まわします"
           ],
           "answer": "まわします",
-          "explanation": "回します đọc là まわします.",
+          "explanation": "Trong bài 23 (Minna no Nihongo), 「回します」 đọc là 「まわします」. Cần phân biệt với các cách đọc dễ nhầm khác: はなします, おろします, でんわします.",
           "sourceRefs": [
             2,
             "LESSON 23 / 第23課 (BÀI 23)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ はなします, おろします, でんわします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「回します」."
         },
         {
           "id": "MN-L23-R04",
@@ -10016,11 +10169,12 @@
             "おしえます"
           ],
           "answer": "かえます",
-          "explanation": "変えます đọc là かえます.",
+          "explanation": "Trong bài 23 (Minna no Nihongo), 「変えます」 đọc là 「かえます」. Cần phân biệt với các cách đọc dễ nhầm khác: むかえます, のりかえます, おしえます.",
           "sourceRefs": [
             4,
             "LESSON 23 / 第23課 (BÀI 23)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ むかえます, のりかえます, おしえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「変えます」."
         },
         {
           "id": "MN-L23-O01",
@@ -10039,10 +10193,11 @@
             "触ります"
           ],
           "answer": "触ります",
-          "explanation": "「さわります」の表記は「触ります」です。",
+          "explanation": "Trong bài 23 (Minna no Nihongo), cách viết đúng của 「さわります」 là 「触ります」. Các phương án còn lại (渡ります, 歩きます, 回します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「触ります」 với 渡ります, 歩きます, 回します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L23-O02",
@@ -10061,10 +10216,11 @@
             "駐車場"
           ],
           "answer": "出ます",
-          "explanation": "「でます」の表記は「出ます」です。",
+          "explanation": "Trong bài 23 (Minna no Nihongo), cách viết đúng của 「でます」 là 「出ます」. Các phương án còn lại (寂しい, 交差点, 駐車場) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「出ます」 với 寂しい, 交差点, 駐車場 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L23-O03",
@@ -10083,10 +10239,11 @@
             "渡ります"
           ],
           "answer": "歩きます",
-          "explanation": "「あるきます」の表記は「歩きます」です。",
+          "explanation": "Trong bài 23 (Minna no Nihongo), cách viết đúng của 「あるきます」 là 「歩きます」. Các phương án còn lại (触ります, 回します, 渡ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「歩きます」 với 触ります, 回します, 渡ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L23-C01",
@@ -10419,11 +10576,12 @@
             "なおします"
           ],
           "answer": "なおします",
-          "explanation": "直します đọc là なおします.",
+          "explanation": "Trong bài 24 (Minna no Nihongo), 「直します」 đọc là 「なおします」. Cần phân biệt với các cách đọc dễ nhầm khác: おします, おろします, はなします.",
           "sourceRefs": [
             2,
             "LESSON 24 / 第24課 (BÀI 24)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おします, おろします, はなします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「直します」."
         },
         {
           "id": "MN-L24-R02",
@@ -10442,11 +10600,12 @@
             "つれていきます"
           ],
           "answer": "つれていきます",
-          "explanation": "連れて行きます đọc là つれていきます.",
+          "explanation": "Trong bài 24 (Minna no Nihongo), 「連れて行きます」 đọc là 「つれていきます」. Cần phân biệt với các cách đọc dễ nhầm khác: もっていきます, つれてきます, いきます.",
           "sourceRefs": [
             3,
             "LESSON 24 / 第24課 (BÀI 24)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もっていきます, つれてきます, いきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「連れて行きます」."
         },
         {
           "id": "MN-L24-R03",
@@ -10465,11 +10624,12 @@
             "つれていきます"
           ],
           "answer": "つれてきます",
-          "explanation": "連れて来ます đọc là つれてきます.",
+          "explanation": "Trong bài 24 (Minna no Nihongo), 「連れて来ます」 đọc là 「つれてきます」. Cần phân biệt với các cách đọc dễ nhầm khác: もってきます, はたらきます, つれていきます.",
           "sourceRefs": [
             4,
             "LESSON 24 / 第24課 (BÀI 24)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もってきます, はたらきます, つれていきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「連れて来ます」."
         },
         {
           "id": "MN-L24-O01",
@@ -10488,10 +10648,11 @@
             "[お]菓子"
           ],
           "answer": "紹介します",
-          "explanation": "「しょうかいします」の表記は「紹介します」です。",
+          "explanation": "Trong bài 24 (Minna no Nihongo), cách viết đúng của 「しょうかいします」 là 「紹介します」. Các phương án còn lại (案内します, 説明します, [お]菓子) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「紹介します」 với 案内します, 説明します, [お]菓子 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L24-O02",
@@ -10510,10 +10671,11 @@
             "紹介します"
           ],
           "answer": "案内します",
-          "explanation": "「あんないします」の表記は「案内します」です。",
+          "explanation": "Trong bài 24 (Minna no Nihongo), cách viết đúng của 「あんないします」 là 「案内します」. Các phương án còn lại ([お]菓子, 説明します, 紹介します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「案内します」 với [お]菓子, 説明します, 紹介します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L24-O03",
@@ -10532,10 +10694,11 @@
             "説明します"
           ],
           "answer": "説明します",
-          "explanation": "「せつめいします」の表記は「説明します」です。",
+          "explanation": "Trong bài 24 (Minna no Nihongo), cách viết đúng của 「せつめいします」 là 「説明します」. Các phương án còn lại (紹介します, [お]菓子, 案内します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「説明します」 với 紹介します, [お]菓子, 案内します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L24-P01",
@@ -10868,11 +11031,12 @@
             "のりかえます"
           ],
           "answer": "かんがえます",
-          "explanation": "考えます đọc là かんがえます.",
+          "explanation": "Trong bài 25 (Minna no Nihongo), 「考えます」 đọc là 「かんがえます」. Cần phân biệt với các cách đọc dễ nhầm khác: むかえます, おしえます, のりかえます.",
           "sourceRefs": [
             1,
             "LESSON 25 / 第25課 (BÀI 25)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ むかえます, おしえます, のりかえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「考えます」."
         },
         {
           "id": "MN-L25-R02",
@@ -10891,11 +11055,12 @@
             "つきます"
           ],
           "answer": "つきます",
-          "explanation": "着きます đọc là つきます.",
+          "explanation": "Trong bài 25 (Minna no Nihongo), 「着きます」 đọc là 「つきます」. Cần phân biệt với các cách đọc dễ nhầm khác: いきます, ききます, おきます.",
           "sourceRefs": [
             2,
             "LESSON 25 / 第25課 (BÀI 25)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ いきます, ききます, おきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「着きます」."
         },
         {
           "id": "MN-L25-R03",
@@ -10914,11 +11079,12 @@
             "せんたくします"
           ],
           "answer": "りゅうがくします",
-          "explanation": "留学します đọc là りゅうがくします.",
+          "explanation": "Trong bài 25 (Minna no Nihongo), 「留学します」 đọc là 「りゅうがくします」. Cần phân biệt với các cách đọc dễ nhầm khác: よやくします, りゅうがくせい, せんたくします.",
           "sourceRefs": [
             3,
             "LESSON 25 / 第25課 (BÀI 25)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ よやくします, りゅうがくせい, せんたくします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「留学します」."
         },
         {
           "id": "MN-L25-R04",
@@ -10937,11 +11103,12 @@
             "とります"
           ],
           "answer": "とります",
-          "explanation": "取ります đọc là とります.",
+          "explanation": "Trong bài 25 (Minna no Nihongo), 「取ります」 đọc là 「とります」. Cần phân biệt với các cách đọc dễ nhầm khác: かります, あります, きります.",
           "sourceRefs": [
             4,
             "LESSON 25 / 第25課 (BÀI 25)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かります, あります, きります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「取ります」."
         },
         {
           "id": "MN-L25-O01",
@@ -10960,10 +11127,11 @@
             "大使館"
           ],
           "answer": "田舎",
-          "explanation": "「いなか」の表記は「田舎」です。",
+          "explanation": "Trong bài 25 (Minna no Nihongo), cách viết đúng của 「いなか」 là 「田舎」. Các phương án còn lại (着きます, 億, 大使館) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「田舎」 với 着きます, 億, 大使館 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L25-O02",
@@ -10982,10 +11150,11 @@
             "取ります"
           ],
           "answer": "大使館",
-          "explanation": "「たいしかん」の表記は「大使館」です。",
+          "explanation": "Trong bài 25 (Minna no Nihongo), cách viết đúng của 「たいしかん」 là 「大使館」. Các phương án còn lại (考えます, 着きます, 取ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「大使館」 với 考えます, 着きます, 取ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L25-O03",
@@ -11004,10 +11173,11 @@
             "着きます"
           ],
           "answer": "億",
-          "explanation": "「おく」の表記は「億」です。",
+          "explanation": "Trong bài 25 (Minna no Nihongo), cách viết đúng của 「おく」 là 「億」. Các phương án còn lại (大使館, 田舎, 着きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「億」 với 大使館, 田舎, 着きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L25-C01",
@@ -11318,11 +11488,12 @@
             "おくれます"
           ],
           "answer": "おくれます",
-          "explanation": "遅れます đọc là おくれます.",
+          "explanation": "Trong bài 26 (Minna no Nihongo), 「遅れます」 đọc là 「おくれます」. Cần phân biệt với các cách đọc dễ nhầm khác: こわれます, やぶれます, よごれます.",
           "sourceRefs": [
             3,
             "LESSON 26 / 第26課 (BÀI 26)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ こわれます, やぶれます, よごれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「遅れます」."
         },
         {
           "id": "MN-L26-R02",
@@ -11341,11 +11512,12 @@
             "まにあいます"
           ],
           "answer": "まにあいます",
-          "explanation": "まに合います đọc là まにあいます.",
+          "explanation": "Trong bài 26 (Minna no Nihongo), 「まに合います」 đọc là 「まにあいます」. Cần phân biệt với các cách đọc dễ nhầm khác: くださいます, おこないます, あいます.",
           "sourceRefs": [
             4,
             "LESSON 26 / 第26課 (BÀI 26)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ くださいます, おこないます, あいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「まに合います」."
         },
         {
           "id": "MN-L26-R03",
@@ -11364,11 +11536,12 @@
             "さそいます"
           ],
           "answer": "ひろいます",
-          "explanation": "拾います đọc là ひろいます.",
+          "explanation": "Trong bài 26 (Minna no Nihongo), 「拾います」 đọc là 「ひろいます」. Cần phân biệt với các cách đọc dễ nhầm khác: しまいます, かよいます, さそいます.",
           "sourceRefs": [
             6,
             "LESSON 26 / 第26課 (BÀI 26)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しまいます, かよいます, さそいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「拾います」."
         },
         {
           "id": "MN-L26-R04",
@@ -11387,11 +11560,12 @@
             "れんらくします"
           ],
           "answer": "れんらくします",
-          "explanation": "連絡します đọc là れんらくします.",
+          "explanation": "Trong bài 26 (Minna no Nihongo), 「連絡します」 đọc là 「れんらくします」. Cần phân biệt với các cách đọc dễ nhầm khác: つうやくします, ほんやくします, ごうかくします.",
           "sourceRefs": [
             7,
             "LESSON 26 / 第26課 (BÀI 26)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つうやくします, ほんやくします, ごうかくします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「連絡します」."
         },
         {
           "id": "MN-L26-O01",
@@ -11410,10 +11584,11 @@
             "燃えるごみ"
           ],
           "answer": "片付きます",
-          "explanation": "「かたづきます」の表記は「片付きます」です。",
+          "explanation": "Trong bài 26 (Minna no Nihongo), cách viết đúng của 「かたづきます」 là 「片付きます」. Các phương án còn lại (連絡します, まに合います, 燃えるごみ) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「片付きます」 với 連絡します, まに合います, 燃えるごみ để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L26-O03",
@@ -11432,10 +11607,11 @@
             "連絡します"
           ],
           "answer": "燃えるごみ",
-          "explanation": "「もえるごみ」の表記は「燃えるごみ」です。",
+          "explanation": "Trong bài 26 (Minna no Nihongo), cách viết đúng của 「もえるごみ」 là 「燃えるごみ」. Các phương án còn lại (遅れます, 片付きます, 連絡します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「燃えるごみ」 với 遅れます, 片付きます, 連絡します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L26-P01",
@@ -11768,11 +11944,12 @@
             "ひろいます"
           ],
           "answer": "かいます",
-          "explanation": "飼います đọc là かいます.",
+          "explanation": "Trong bài 27 (Minna no Nihongo), 「飼います」 đọc là 「かいます」. Cần phân biệt với các cách đọc dễ nhầm khác: かよいます, あいます, ひろいます.",
           "sourceRefs": [
             1,
             "LESSON 27 / 第27課 (BÀI 27)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かよいます, あいます, ひろいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「飼います」."
         },
         {
           "id": "MN-L27-R02",
@@ -11791,11 +11968,12 @@
             "とまります"
           ],
           "answer": "はしります",
-          "explanation": "走ります đọc là はしります.",
+          "explanation": "Trong bài 27 (Minna no Nihongo), 「走ります」 đọc là 「はしります」. Cần phân biệt với các cách đọc dễ nhầm khác: おどります, しまります, とまります.",
           "sourceRefs": [
             2,
             "LESSON 27 / 第27課 (BÀI 27)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おどります, しまります, とまります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「走ります」."
         },
         {
           "id": "MN-L27-R03",
@@ -11814,11 +11992,12 @@
             "うえます"
           ],
           "answer": "みえます",
-          "explanation": "見えます đọc là みえます.",
+          "explanation": "Trong bài 27 (Minna no Nihongo), 「見えます」 đọc là 「みえます」. Cần phân biệt với các cách đọc dễ nhầm khác: きえます, ふえます, うえます.",
           "sourceRefs": [
             3,
             "LESSON 27 / 第27課 (BÀI 27)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きえます, ふえます, うえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「見えます」."
         },
         {
           "id": "MN-L27-R04",
@@ -11837,11 +12016,12 @@
             "きこえます"
           ],
           "answer": "きこえます",
-          "explanation": "聞こえます đọc là きこえます.",
+          "explanation": "Trong bài 27 (Minna no Nihongo), 「聞こえます」 đọc là 「きこえます」. Cần phân biệt với các cách đọc dễ nhầm khác: つたえます, かぞえます, こたえます.",
           "sourceRefs": [
             4,
             "LESSON 27 / 第27課 (BÀI 27)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つたえます, かぞえます, こたえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「聞こえます」."
         },
         {
           "id": "MN-L27-O01",
@@ -11860,10 +12040,11 @@
             "走ります"
           ],
           "answer": "開きます",
-          "explanation": "「ひらきます」の表記は「開きます」です。",
+          "explanation": "Trong bài 27 (Minna no Nihongo), cách viết đúng của 「ひらきます」 là 「開きます」. Các phương án còn lại (見えます, 飼います, 走ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「開きます」 với 見えます, 飼います, 走ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L27-O02",
@@ -11882,10 +12063,11 @@
             "声"
           ],
           "answer": "鳥",
-          "explanation": "「とり」の表記は「鳥」です。",
+          "explanation": "Trong bài 27 (Minna no Nihongo), cách viết đúng của 「とり」 là 「鳥」. Các phương án còn lại (～後, 波, 声) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「鳥」 với ～後, 波, 声 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L27-O03",
@@ -11904,10 +12086,11 @@
             "波"
           ],
           "answer": "声",
-          "explanation": "「こえ」の表記は「声」です。",
+          "explanation": "Trong bài 27 (Minna no Nihongo), cách viết đúng của 「こえ」 là 「声」. Các phương án còn lại (鳥, ～後, 波) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「声」 với 鳥, ～後, 波 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L27-C01",
@@ -12218,11 +12401,12 @@
             "うれます"
           ],
           "answer": "うれます",
-          "explanation": "売れます đọc là うれます.",
+          "explanation": "Trong bài 28 (Minna no Nihongo), 「売れます」 đọc là 「うれます」. Cần phân biệt với các cách đọc dễ nhầm khác: おれます, はれます, われます.",
           "sourceRefs": [
             1,
             "LESSON 28 / 第28課 (BÀI 28)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おれます, はれます, われます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「売れます」."
         },
         {
           "id": "MN-L28-R02",
@@ -12241,11 +12425,12 @@
             "はしります"
           ],
           "answer": "おどります",
-          "explanation": "踊ります đọc là おどります.",
+          "explanation": "Trong bài 28 (Minna no Nihongo), 「踊ります」 đọc là 「おどります」. Cần phân biệt với các cách đọc dễ nhầm khác: とまります, しまります, はしります.",
           "sourceRefs": [
             2,
             "LESSON 28 / 第28課 (BÀI 28)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ とまります, しまります, はしります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「踊ります」."
         },
         {
           "id": "MN-L28-R03",
@@ -12264,11 +12449,12 @@
             "しまいます"
           ],
           "answer": "かよいます",
-          "explanation": "通います đọc là かよいます.",
+          "explanation": "Trong bài 28 (Minna no Nihongo), 「通います」 đọc là 「かよいます」. Cần phân biệt với các cách đọc dễ nhầm khác: ひろいます, さそいます, しまいます.",
           "sourceRefs": [
             5,
             "LESSON 28 / 第28課 (BÀI 28)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ひろいます, さそいます, しまいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「通います」."
         },
         {
           "id": "MN-L28-R04",
@@ -12287,11 +12473,12 @@
             "ねっしん"
           ],
           "answer": "ねっしん",
-          "explanation": "熱心[な] đọc là ねっしん.",
+          "explanation": "Trong bài 28 (Minna no Nihongo), 「熱心[な]」 đọc là 「ねっしん」. Cần phân biệt với các cách đọc dễ nhầm khác: けいけん, じしん, ちゃわん.",
           "sourceRefs": [
             8,
             "LESSON 28 / 第28課 (BÀI 28)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ けいけん, じしん, ちゃわん — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「熱心[な]」."
         },
         {
           "id": "MN-L28-O01",
@@ -12310,10 +12497,11 @@
             "景色"
           ],
           "answer": "偉い",
-          "explanation": "「えらい」の表記は「偉い」です。",
+          "explanation": "Trong bài 28 (Minna no Nihongo), cách viết đúng của 「えらい」 là 「偉い」. Các phương án còn lại (人気, 値段, 景色) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「偉い」 với 人気, 値段, 景色 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L28-O02",
@@ -12332,10 +12520,11 @@
             "偉い"
           ],
           "answer": "景色",
-          "explanation": "「けしき」の表記は「景色」です。",
+          "explanation": "Trong bài 28 (Minna no Nihongo), cách viết đúng của 「けしき」 là 「景色」. Các phương án còn lại (値段, 人気, 偉い) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             11
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「景色」 với 値段, 人気, 偉い để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L28-O03",
@@ -12354,10 +12543,11 @@
             "踊ります"
           ],
           "answer": "美容院",
-          "explanation": "「びよういん」の表記は「美容院」です。",
+          "explanation": "Trong bài 28 (Minna no Nihongo), cách viết đúng của 「びよういん」 là 「美容院」. Các phương án còn lại (娘さん, 小説家, 踊ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             12
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「美容院」 với 娘さん, 小説家, 踊ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L28-P01",
@@ -12668,11 +12858,12 @@
             "ふきます"
           ],
           "answer": "あきます",
-          "explanation": "開きます đọc là あきます.",
+          "explanation": "Trong bài 29 (Minna no Nihongo), 「開きます」 đọc là 「あきます」. Cần phân biệt với các cách đọc dễ nhầm khác: つきます, できます, ふきます.",
           "sourceRefs": [
             1,
             "LESSON 29 / 第29課 (BÀI 29)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つきます, できます, ふきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「開きます」."
         },
         {
           "id": "MN-L29-R02",
@@ -12691,11 +12882,12 @@
             "とまります"
           ],
           "answer": "しまります",
-          "explanation": "閉まります đọc là しまります.",
+          "explanation": "Trong bài 29 (Minna no Nihongo), 「閉まります」 đọc là 「しまります」. Cần phân biệt với các cách đọc dễ nhầm khác: はじまります, こまります, とまります.",
           "sourceRefs": [
             2,
             "LESSON 29 / 第29課 (BÀI 29)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ はじまります, こまります, とまります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「閉まります」."
         },
         {
           "id": "MN-L29-R03",
@@ -12714,11 +12906,12 @@
             "うえます"
           ],
           "answer": "きえます",
-          "explanation": "消えます đọc là きえます.",
+          "explanation": "Trong bài 29 (Minna no Nihongo), 「消えます」 đọc là 「きえます」. Cần phân biệt với các cách đọc dễ nhầm khác: ふえます, みえます, うえます.",
           "sourceRefs": [
             4,
             "LESSON 29 / 第29課 (BÀI 29)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふえます, みえます, うえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「消えます」."
         },
         {
           "id": "MN-L29-R04",
@@ -12737,11 +12930,12 @@
             "よごれます"
           ],
           "answer": "こわれます",
-          "explanation": "壊れます đọc là こわれます.",
+          "explanation": "Trong bài 29 (Minna no Nihongo), 「壊れます」 đọc là 「こわれます」. Cần phân biệt với các cách đọc dễ nhầm khác: やぶれます, われます, よごれます.",
           "sourceRefs": [
             5,
             "LESSON 29 / 第29課 (BÀI 29)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ やぶれます, われます, よごれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「壊れます」."
         },
         {
           "id": "MN-L29-O01",
@@ -12760,10 +12954,11 @@
             "開きます"
           ],
           "answer": "割れます",
-          "explanation": "「われます」の表記は「割れます」です。",
+          "explanation": "Trong bài 29 (Minna no Nihongo), cách viết đúng của 「われます」 là 「割れます」. Các phương án còn lại (消えます, 折れます, 開きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「割れます」 với 消えます, 折れます, 開きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L29-O02",
@@ -12782,10 +12977,11 @@
             "開きます"
           ],
           "answer": "折れます",
-          "explanation": "「おれます」の表記は「折れます」です。",
+          "explanation": "Trong bài 29 (Minna no Nihongo), cách viết đúng của 「おれます」 là 「折れます」. Các phương án còn lại (割れます, 消えます, 開きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「折れます」 với 割れます, 消えます, 開きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L29-O03",
@@ -12804,10 +13000,11 @@
             "外れます"
           ],
           "answer": "破れます",
-          "explanation": "「やぶれます」の表記は「破れます」です。",
+          "explanation": "Trong bài 29 (Minna no Nihongo), cách viết đúng của 「やぶれます」 là 「破れます」. Các phương án còn lại (壊れます, 汚れます, 外れます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「破れます」 với 壊れます, 汚れます, 外れます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L29-C01",
@@ -13118,11 +13315,12 @@
             "つけます"
           ],
           "answer": "かけます",
-          "explanation": "掛けます đọc là かけます.",
+          "explanation": "Trong bài 30 (Minna no Nihongo), 「掛けます」 đọc là 「かけます」. Cần phân biệt với các cách đọc dễ nhầm khác: やけます, うけます, つけます.",
           "sourceRefs": [
             2,
             "LESSON 30 / 第30課 (BÀI 30)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ やけます, うけます, つけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「掛けます」."
         },
         {
           "id": "MN-L30-R02",
@@ -13141,11 +13339,12 @@
             "はしります"
           ],
           "answer": "かざります",
-          "explanation": "飾ります đọc là かざります.",
+          "explanation": "Trong bài 30 (Minna no Nihongo), 「飾ります」 đọc là 「かざります」. Cần phân biệt với các cách đọc dễ nhầm khác: しまります, おどります, はしります.",
           "sourceRefs": [
             3,
             "LESSON 30 / 第30課 (BÀI 30)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しまります, おどります, はしります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「飾ります」."
         },
         {
           "id": "MN-L30-R03",
@@ -13164,11 +13363,12 @@
             "かざります"
           ],
           "answer": "ならべます",
-          "explanation": "並べます đọc là ならべます.",
+          "explanation": "Trong bài 30 (Minna no Nihongo), 「並べます」 đọc là 「ならべます」. Cần phân biệt với các cách đọc dễ nhầm khác: もどします, まとめます, かざります.",
           "sourceRefs": [
             4,
             "LESSON 30 / 第30課 (BÀI 30)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もどします, まとめます, かざります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「並べます」."
         },
         {
           "id": "MN-L30-R04",
@@ -13187,11 +13387,12 @@
             "みえます"
           ],
           "answer": "うえます",
-          "explanation": "植えます đọc là うえます.",
+          "explanation": "Trong bài 30 (Minna no Nihongo), 「植えます」 đọc là 「うえます」. Cần phân biệt với các cách đọc dễ nhầm khác: ふえます, きえます, みえます.",
           "sourceRefs": [
             5,
             "LESSON 30 / 第30課 (BÀI 30)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふえます, きえます, みえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「植えます」."
         },
         {
           "id": "MN-L30-O01",
@@ -13210,10 +13411,11 @@
             "戻します"
           ],
           "answer": "戻します",
-          "explanation": "「もどします」の表記は「戻します」です。",
+          "explanation": "Trong bài 30 (Minna no Nihongo), cách viết đúng của 「もどします」 là 「戻します」. Các phương án còn lại (飾ります, 掛けます, 並べます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「戻します」 với 飾ります, 掛けます, 並べます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L30-O02",
@@ -13232,10 +13434,11 @@
             "お知らせ"
           ],
           "answer": "決めます",
-          "explanation": "「きめます」の表記は「決めます」です。",
+          "explanation": "Trong bài 30 (Minna no Nihongo), cách viết đúng của 「きめます」 là 「決めます」. Các phương án còn lại (掛けます, 植えます, お知らせ) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「決めます」 với 掛けます, 植えます, お知らせ để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L30-O03",
@@ -13254,10 +13457,11 @@
             "並べます"
           ],
           "answer": "予習します",
-          "explanation": "「よしゅうします」の表記は「予習します」です。",
+          "explanation": "Trong bài 30 (Minna no Nihongo), cách viết đúng của 「よしゅうします」 là 「予習します」. Các phương án còn lại (飾ります, 復習します, 並べます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「予習します」 với 飾ります, 復習します, 並べます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L30-CX15",
@@ -13569,11 +13773,12 @@
             "あつまります"
           ],
           "answer": "はじまります",
-          "explanation": "始まります đọc là はじまります.",
+          "explanation": "Trong bài 31 (Minna no Nihongo), 「始まります」 đọc là 「はじまります」. Cần phân biệt với các cách đọc dễ nhầm khác: とまります, しまります, あつまります.",
           "sourceRefs": [
             1,
             "LESSON 31 / 第31課 (BÀI 31)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ とまります, しまります, あつまります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「始まります」."
         },
         {
           "id": "MN-L31-R02",
@@ -13592,11 +13797,12 @@
             "みつけます"
           ],
           "answer": "つづけます",
-          "explanation": "続けます đọc là つづけます.",
+          "explanation": "Trong bài 31 (Minna no Nihongo), 「続けます」 đọc là 「つづけます」. Cần phân biệt với các cách đọc dễ nhầm khác: とどけます, かたづけます, みつけます.",
           "sourceRefs": [
             2,
             "LESSON 31 / 第31課 (BÀI 31)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ とどけます, かたづけます, みつけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「続けます」."
         },
         {
           "id": "MN-L31-R03",
@@ -13615,11 +13821,12 @@
             "とどけます"
           ],
           "answer": "みつけます",
-          "explanation": "見つけます đọc là みつけます.",
+          "explanation": "Trong bài 31 (Minna no Nihongo), 「見つけます」 đọc là 「みつけます」. Cần phân biệt với các cách đọc dễ nhầm khác: つけます, つづけます, とどけます.",
           "sourceRefs": [
             3,
             "LESSON 31 / 第31課 (BÀI 31)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つけます, つづけます, とどけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「見つけます」."
         },
         {
           "id": "MN-L31-R04",
@@ -13638,11 +13845,12 @@
             "れんらくします"
           ],
           "answer": "にゅうがくします",
-          "explanation": "入学します đọc là にゅうがくします.",
+          "explanation": "Trong bài 31 (Minna no Nihongo), 「入学します」 đọc là 「にゅうがくします」. Cần phân biệt với các cách đọc dễ nhầm khác: とうちゃくします, ごうかくします, れんらくします.",
           "sourceRefs": [
             5,
             "LESSON 31 / 第31課 (BÀI 31)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ とうちゃくします, ごうかくします, れんらくします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「入学します」."
         },
         {
           "id": "MN-L31-O01",
@@ -13661,10 +13869,11 @@
             "休憩します"
           ],
           "answer": "卒業します",
-          "explanation": "「そつぎょうします」の表記は「卒業します」です。",
+          "explanation": "Trong bài 31 (Minna no Nihongo), cách viết đúng của 「そつぎょうします」 là 「卒業します」. Các phương án còn lại (出席します, 入学します, 休憩します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「卒業します」 với 出席します, 入学します, 休憩します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L31-O02",
@@ -13683,10 +13892,11 @@
             "入学します"
           ],
           "answer": "出席します",
-          "explanation": "「しゅっせきします」の表記は「出席します」です。",
+          "explanation": "Trong bài 31 (Minna no Nihongo), cách viết đúng của 「しゅっせきします」 là 「出席します」. Các phương án còn lại (休憩します, 卒業します, 入学します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「出席します」 với 休憩します, 卒業します, 入学します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L31-O03",
@@ -13705,10 +13915,11 @@
             "休憩します"
           ],
           "answer": "休憩します",
-          "explanation": "「きゅうけいします」の表記は「休憩します」です。",
+          "explanation": "Trong bài 31 (Minna no Nihongo), cách viết đúng của 「きゅうけいします」 là 「休憩します」. Các phương án còn lại (出席します, 卒業します, 入学します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「休憩します」 với 出席します, 卒業します, 入学します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L31-C01",
@@ -14019,11 +14230,12 @@
             "ゆにゅうします"
           ],
           "answer": "うんどうします",
-          "explanation": "運動します đọc là うんどうします.",
+          "explanation": "Trong bài 32 (Minna no Nihongo), 「運動します」 đọc là 「うんどうします」. Cần phân biệt với các cách đọc dễ nhầm khác: よしゅうします, せいこうします, ゆにゅうします.",
           "sourceRefs": [
             1,
             "LESSON 32 / 第32課 (BÀI 32)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ よしゅうします, せいこうします, ゆにゅうします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「運動します」."
         },
         {
           "id": "MN-L32-R02",
@@ -14042,11 +14254,12 @@
             "うんどうします"
           ],
           "answer": "せいこうします",
-          "explanation": "成功します đọc là せいこうします.",
+          "explanation": "Trong bài 32 (Minna no Nihongo), 「成功します」 đọc là 「せいこうします」. Cần phân biệt với các cách đọc dễ nhầm khác: よしゅうします, ゆにゅうします, うんどうします.",
           "sourceRefs": [
             2,
             "LESSON 32 / 第32課 (BÀI 32)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ よしゅうします, ゆにゅうします, うんどうします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「成功します」."
         },
         {
           "id": "MN-L32-R03",
@@ -14065,11 +14278,12 @@
             "はつめいします"
           ],
           "answer": "しっぱいします",
-          "explanation": "失敗します đọc là しっぱいします.",
+          "explanation": "Trong bài 32 (Minna no Nihongo), 「失敗します」 đọc là 「しっぱいします」. Cần phân biệt với các cách đọc dễ nhầm khác: ちゅういします, せっけいします, はつめいします.",
           "sourceRefs": [
             3,
             "LESSON 32 / 第32課 (BÀI 32)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ちゅういします, せっけいします, はつめいします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「失敗します」."
         },
         {
           "id": "MN-L32-R04",
@@ -14088,11 +14302,12 @@
             "れんらくします"
           ],
           "answer": "ごうかくします",
-          "explanation": "合格します đọc là ごうかくします.",
+          "explanation": "Trong bài 32 (Minna no Nihongo), 「合格します」 đọc là 「ごうかくします」. Cần phân biệt với các cách đọc dễ nhầm khác: ほんやくします, つうやくします, れんらくします.",
           "sourceRefs": [
             4,
             "LESSON 32 / 第32課 (BÀI 32)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ほんやくします, つうやくします, れんらくします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「合格します」."
         },
         {
           "id": "MN-L32-O01",
@@ -14111,10 +14326,11 @@
             "曇ります"
           ],
           "answer": "晴れます",
-          "explanation": "「はれます」の表記は「晴れます」です。",
+          "explanation": "Trong bài 32 (Minna no Nihongo), cách viết đúng của 「はれます」 là 「晴れます」. Các phương án còn lại (続きます, 混みます, 曇ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「晴れます」 với 続きます, 混みます, 曇ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L32-O02",
@@ -14133,10 +14349,11 @@
             "晴れます"
           ],
           "answer": "曇ります",
-          "explanation": "「くもります」の表記は「曇ります」です。",
+          "explanation": "Trong bài 32 (Minna no Nihongo), cách viết đúng của 「くもります」 là 「曇ります」. Các phương án còn lại (続きます, 混みます, 晴れます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「曇ります」 với 続きます, 混みます, 晴れます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L32-O03",
@@ -14155,10 +14372,11 @@
             "混みます"
           ],
           "answer": "続きます",
-          "explanation": "「つづきます」の表記は「続きます」です。",
+          "explanation": "Trong bài 32 (Minna no Nihongo), cách viết đúng của 「つづきます」 là 「続きます」. Các phương án còn lại (曇ります, 晴れます, 混みます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「続きます」 với 曇ります, 晴れます, 混みます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L32-C01",
@@ -14469,11 +14687,12 @@
             "あげます"
           ],
           "answer": "にげます",
-          "explanation": "逃げます đọc là にげます.",
+          "explanation": "Trong bài 33 (Minna no Nihongo), 「逃げます」 đọc là 「にげます」. Cần phân biệt với các cách đọc dễ nhầm khác: なげます, さげます, あげます.",
           "sourceRefs": [
             1,
             "LESSON 33 / 第33課 (BÀI 33)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ なげます, さげます, あげます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「逃げます」."
         },
         {
           "id": "MN-L33-R02",
@@ -14492,11 +14711,12 @@
             "つたえます"
           ],
           "answer": "さわぎます",
-          "explanation": "騒ぎます đọc là さわぎます.",
+          "explanation": "Trong bài 33 (Minna no Nihongo), 「騒ぎます」 đọc là 「さわぎます」. Cần phân biệt với các cách đọc dễ nhầm khác: まもります, すぎます, つたえます.",
           "sourceRefs": [
             2,
             "LESSON 33 / 第33課 (BÀI 33)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ まもります, すぎます, つたえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「騒ぎます」."
         },
         {
           "id": "MN-L33-R03",
@@ -14515,11 +14735,12 @@
             "さげます"
           ],
           "answer": "なげます",
-          "explanation": "投げます đọc là なげます.",
+          "explanation": "Trong bài 33 (Minna no Nihongo), 「投げます」 đọc là 「なげます」. Cần phân biệt với các cách đọc dễ nhầm khác: あげます, にげます, さげます.",
           "sourceRefs": [
             4,
             "LESSON 33 / 第33課 (BÀI 33)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あげます, にげます, さげます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「投げます」."
         },
         {
           "id": "MN-L33-R04",
@@ -14538,11 +14759,12 @@
             "はしります"
           ],
           "answer": "まもります",
-          "explanation": "守ります đọc là まもります.",
+          "explanation": "Trong bài 33 (Minna no Nihongo), 「守ります」 đọc là 「まもります」. Cần phân biệt với các cách đọc dễ nhầm khác: おどります, くもります, はしります.",
           "sourceRefs": [
             5,
             "LESSON 33 / 第33課 (BÀI 33)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おどります, くもります, はしります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「守ります」."
         },
         {
           "id": "MN-L33-O01",
@@ -14561,10 +14783,11 @@
             "下げます"
           ],
           "answer": "上げます",
-          "explanation": "「あげます」の表記は「上げます」です。",
+          "explanation": "Trong bài 33 (Minna no Nihongo), cách viết đúng của 「あげます」 là 「上げます」. Các phương án còn lại (逃げます, 投げます, 下げます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「上げます」 với 逃げます, 投げます, 下げます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L33-O02",
@@ -14583,10 +14806,11 @@
             "上げます"
           ],
           "answer": "下げます",
-          "explanation": "「さげます」の表記は「下げます」です。",
+          "explanation": "Trong bài 33 (Minna no Nihongo), cách viết đúng của 「さげます」 là 「下げます」. Các phương án còn lại (逃げます, 投げます, 上げます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「下げます」 với 逃げます, 投げます, 上げます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L33-O03",
@@ -14605,10 +14829,11 @@
             "守ります"
           ],
           "answer": "伝えます",
-          "explanation": "「つたえます」の表記は「伝えます」です。",
+          "explanation": "Trong bài 33 (Minna no Nihongo), cách viết đúng của 「つたえます」 là 「伝えます」. Các phương án còn lại (騒ぎます, 外します, 守ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「伝えます」 với 騒ぎます, 外します, 守ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L33-C01",
@@ -14919,11 +15144,12 @@
             "とどきます"
           ],
           "answer": "みがきます",
-          "explanation": "磨きます đọc là みがきます.",
+          "explanation": "Trong bài 34 (Minna no Nihongo), 「磨きます」 đọc là 「みがきます」. Cần phân biệt với các cách đọc dễ nhầm khác: ひらきます, つづきます, とどきます.",
           "sourceRefs": [
             1,
             "LESSON 34 / 第34課 (BÀI 34)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ひらきます, つづきます, とどきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「磨きます」."
         },
         {
           "id": "MN-L34-R02",
@@ -14942,11 +15168,12 @@
             "そだてます"
           ],
           "answer": "くみたてます",
-          "explanation": "組み立てます đọc là くみたてます.",
+          "explanation": "Trong bài 34 (Minna no Nihongo), 「組み立てます」 đọc là 「くみたてます」. Cần phân biệt với các cách đọc dễ nhầm khác: みつかります, きがつきます, そだてます.",
           "sourceRefs": [
             2,
             "LESSON 34 / 第34課 (BÀI 34)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ みつかります, きがつきます, そだてます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「組み立てます」."
         },
         {
           "id": "MN-L34-R03",
@@ -14965,11 +15192,12 @@
             "いただきます"
           ],
           "answer": "きがつきます",
-          "explanation": "気がつきます đọc là きがつきます.",
+          "explanation": "Trong bài 34 (Minna no Nihongo), 「気がつきます」 đọc là 「きがつきます」. Cần phân biệt với các cách đọc dễ nhầm khác: かたづきます, つきます, いただきます.",
           "sourceRefs": [
             4,
             "LESSON 34 / 第34課 (BÀI 34)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かたづきます, つきます, いただきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「気がつきます」."
         },
         {
           "id": "MN-L34-R04",
@@ -14988,11 +15216,12 @@
             "しかります"
           ],
           "answer": "みつかります",
-          "explanation": "見つかります đọc là みつかります.",
+          "explanation": "Trong bài 34 (Minna no Nihongo), 「見つかります」 đọc là 「みつかります」. Cần phân biệt với các cách đọc dễ nhầm khác: かかります, はかります, しかります.",
           "sourceRefs": [
             6,
             "LESSON 34 / 第34課 (BÀI 34)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かかります, はかります, しかります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「見つかります」."
         },
         {
           "id": "MN-L34-O01",
@@ -15011,10 +15240,11 @@
             "組み立てます"
           ],
           "answer": "質問します",
-          "explanation": "「しつもんします」の表記は「質問します」です。",
+          "explanation": "Trong bài 34 (Minna no Nihongo), cách viết đúng của 「しつもんします」 là 「質問します」. Các phương án còn lại (気がつきます, 見つかります, 組み立てます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「質問します」 với 気がつきます, 見つかります, 組み立てます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L34-O02",
@@ -15033,10 +15263,11 @@
             "磨きます"
           ],
           "answer": "差します",
-          "explanation": "「さします」の表記は「差します」です。",
+          "explanation": "Trong bài 34 (Minna no Nihongo), cách viết đúng của 「さします」 là 「差します」. Các phương án còn lại ([お]城, 折ります, 磨きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「差します」 với [お]城, 折ります, 磨きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L34-O03",
@@ -15055,10 +15286,11 @@
             "[お]城"
           ],
           "answer": "[お]城",
-          "explanation": "「しろ」の表記は「[お]城」です。",
+          "explanation": "Trong bài 34 (Minna no Nihongo), cách viết đúng của 「しろ」 là 「[お]城」. Các phương án còn lại (差します, 折ります, 磨きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「[お]城」 với 差します, 折ります, 磨きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L34-C01",
@@ -15370,11 +15602,12 @@
             "つきます"
           ],
           "answer": "さきます",
-          "explanation": "咲きます đọc là さきます.",
+          "explanation": "Trong bài 35 (Minna no Nihongo), 「咲きます」 đọc là 「さきます」. Cần phân biệt với các cách đọc dễ nhầm khác: あきます, できます, つきます.",
           "sourceRefs": [
             1,
             "LESSON 35 / 第35課 (BÀI 35)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あきます, できます, つきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「咲きます」."
         },
         {
           "id": "MN-L35-R02",
@@ -15393,11 +15626,12 @@
             "かかります"
           ],
           "answer": "かわります",
-          "explanation": "変わります đọc là かわります.",
+          "explanation": "Trong bài 35 (Minna no Nihongo), 「変わります」 đọc là 「かわります」. Cần phân biệt với các cách đọc dễ nhầm khác: はしります, こまります, かかります.",
           "sourceRefs": [
             2,
             "LESSON 35 / 第35課 (BÀI 35)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ はしります, こまります, かかります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「変わります」."
         },
         {
           "id": "MN-L35-R03",
@@ -15416,11 +15650,12 @@
             "とまります"
           ],
           "answer": "こまります",
-          "explanation": "困ります đọc là こまります.",
+          "explanation": "Trong bài 35 (Minna no Nihongo), 「困ります」 đọc là 「こまります」. Cần phân biệt với các cách đọc dễ nhầm khác: しまります, はじまります, とまります.",
           "sourceRefs": [
             3,
             "LESSON 35 / 第35課 (BÀI 35)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しまります, はじまります, とまります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「困ります」."
         },
         {
           "id": "MN-L35-R04",
@@ -15439,11 +15674,12 @@
             "つけます"
           ],
           "answer": "つけます",
-          "explanation": "付けます đọc là つけます.",
+          "explanation": "Trong bài 35 (Minna no Nihongo), 「付けます」 đọc là 「つけます」. Cần phân biệt với các cách đọc dễ nhầm khác: かけます, うけます, みつけます.",
           "sourceRefs": [
             4,
             "LESSON 35 / 第35課 (BÀI 35)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かけます, うけます, みつけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「付けます」."
         },
         {
           "id": "MN-L35-O01",
@@ -15462,10 +15698,11 @@
             "拾います"
           ],
           "answer": "拾います",
-          "explanation": "「ひろいます」の表記は「拾います」です。",
+          "explanation": "Trong bài 35 (Minna no Nihongo), cách viết đúng của 「ひろいます」 là 「拾います」. Các phương án còn lại (付けます, 困ります, 咲きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「拾います」 với 付けます, 困ります, 咲きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L35-O02",
@@ -15484,10 +15721,11 @@
             "咲きます"
           ],
           "answer": "楽[な]",
-          "explanation": "「らく」の表記は「楽[な]」です。",
+          "explanation": "Trong bài 35 (Minna no Nihongo), cách viết đúng của 「らく」 là 「楽[な]」. Các phương án còn lại (困ります, 付けます, 咲きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「楽[な]」 với 困ります, 付けます, 咲きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L35-O03",
@@ -15506,10 +15744,11 @@
             "正しい"
           ],
           "answer": "正しい",
-          "explanation": "「ただしい」の表記は「正しい」です。",
+          "explanation": "Trong bài 35 (Minna no Nihongo), cách viết đúng của 「ただしい」 là 「正しい」. Các phương án còn lại (珍しい, 楽しみ, 向こう) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「正しい」 với 珍しい, 楽しみ, 向こう để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L35-C01",
@@ -15820,11 +16059,12 @@
             "はっけんします"
           ],
           "answer": "ちょきんします",
-          "explanation": "貯金します đọc là ちょきんします.",
+          "explanation": "Trong bài 36 (Minna no Nihongo), 「貯金します」 đọc là 「ちょきんします」. Cần phân biệt với các cách đọc dễ nhầm khác: たいいんします, しつもんします, はっけんします.",
           "sourceRefs": [
             2,
             "LESSON 36 / 第36課 (BÀI 36)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ たいいんします, しつもんします, はっけんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「貯金します」."
         },
         {
           "id": "MN-L36-R02",
@@ -15843,11 +16083,12 @@
             "すぎます"
           ],
           "answer": "すぎます",
-          "explanation": "過ぎます đọc là すぎます.",
+          "explanation": "Trong bài 36 (Minna no Nihongo), 「過ぎます」 đọc là 「すぎます」. Cần phân biệt với các cách đọc dễ nhầm khác: さわぎます, あいます, なれます.",
           "sourceRefs": [
             3,
             "LESSON 36 / 第36課 (BÀI 36)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ さわぎます, あいます, なれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「過ぎます」."
         },
         {
           "id": "MN-L36-R03",
@@ -15866,11 +16107,12 @@
             "おれます"
           ],
           "answer": "なれます",
-          "explanation": "慣れます đọc là なれます.",
+          "explanation": "Trong bài 36 (Minna no Nihongo), 「慣れます」 đọc là 「なれます」. Cần phân biệt với các cách đọc dễ nhầm khác: うれます, われます, おれます.",
           "sourceRefs": [
             4,
             "LESSON 36 / 第36課 (BÀI 36)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ うれます, われます, おれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「慣れます」."
         },
         {
           "id": "MN-L36-R04",
@@ -15889,11 +16131,12 @@
             "はしります"
           ],
           "answer": "くさります",
-          "explanation": "腐ります đọc là くさります.",
+          "explanation": "Trong bài 36 (Minna no Nihongo), 「腐ります」 đọc là 「くさります」. Cần phân biệt với các cách đọc dễ nhầm khác: しまります, おどります, はしります.",
           "sourceRefs": [
             5,
             "LESSON 36 / 第36課 (BÀI 36)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しまります, おどります, はしります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「腐ります」."
         },
         {
           "id": "MN-L36-O01",
@@ -15912,10 +16155,11 @@
             "必ず"
           ],
           "answer": "宇宙",
-          "explanation": "「うちゅう」の表記は「宇宙」です。",
+          "explanation": "Trong bài 36 (Minna no Nihongo), cách viết đúng của 「うちゅう」 là 「宇宙」. Các phương án còn lại (毎月, 毎週, 必ず) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「宇宙」 với 毎月, 毎週, 必ず để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L36-O02",
@@ -15934,10 +16178,11 @@
             "曲"
           ],
           "answer": "曲",
-          "explanation": "「きょく」の表記は「曲」です。",
+          "explanation": "Trong bài 36 (Minna no Nihongo), cách viết đúng của 「きょく」 là 「曲」. Các phương án còn lại (宇宙, 必ず, 毎月) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「曲」 với 宇宙, 必ず, 毎月 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L36-O03",
@@ -15956,10 +16201,11 @@
             "必ず"
           ],
           "answer": "毎週",
-          "explanation": "「まいしゅう」の表記は「毎週」です。",
+          "explanation": "Trong bài 36 (Minna no Nihongo), cách viết đúng của 「まいしゅう」 là 「毎週」. Các phương án còn lại (宇宙, 毎月, 必ず) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「毎週」 với 宇宙, 毎月, 必ず để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L36-C01",
@@ -16270,11 +16516,12 @@
             "かよいます"
           ],
           "answer": "さそいます",
-          "explanation": "誘います đọc là さそいます.",
+          "explanation": "Trong bài 37 (Minna no Nihongo), 「誘います」 đọc là 「さそいます」. Cần phân biệt với các cách đọc dễ nhầm khác: ひろいます, しまいます, かよいます.",
           "sourceRefs": [
             3,
             "LESSON 37 / 第37課 (BÀI 37)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ひろいます, しまいます, かよいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「誘います」."
         },
         {
           "id": "MN-L37-R02",
@@ -16293,11 +16540,12 @@
             "よごします"
           ],
           "answer": "おこします",
-          "explanation": "起こします đọc là おこします.",
+          "explanation": "Trong bài 37 (Minna no Nihongo), 「起こします」 đọc là 「おこします」. Cần phân biệt với các cách đọc dễ nhầm khác: メモします, こわします, よごします.",
           "sourceRefs": [
             4,
             "LESSON 37 / 第37課 (BÀI 37)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ メモします, こわします, よごします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「起こします」."
         },
         {
           "id": "MN-L37-R03",
@@ -16316,11 +16564,12 @@
             "つつみます"
           ],
           "answer": "たのみます",
-          "explanation": "頼みます đọc là たのみます.",
+          "explanation": "Trong bài 37 (Minna no Nihongo), 「頼みます」 đọc là 「たのみます」. Cần phân biệt với các cách đọc dễ nhầm khác: ふみます, やすみます, つつみます.",
           "sourceRefs": [
             5,
             "LESSON 37 / 第37課 (BÀI 37)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふみます, やすみます, つつみます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「頼みます」."
         },
         {
           "id": "MN-L37-R04",
@@ -16339,11 +16588,12 @@
             "きこえます"
           ],
           "answer": "つたえます",
-          "explanation": "伝えます đọc là つたえます.",
+          "explanation": "Trong bài 37 (Minna no Nihongo), 「伝えます」 đọc là 「つたえます」. Cần phân biệt với các cách đọc dễ nhầm khác: かぞえます, こたえます, きこえます.",
           "sourceRefs": [
             6,
             "LESSON 37 / 第37課 (BÀI 37)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かぞえます, こたえます, きこえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「伝えます」."
         },
         {
           "id": "MN-L37-O01",
@@ -16362,10 +16612,11 @@
             "伝えます"
           ],
           "answer": "踏みます",
-          "explanation": "「ふみます」の表記は「踏みます」です。",
+          "explanation": "Trong bài 37 (Minna no Nihongo), cách viết đúng của 「ふみます」 là 「踏みます」. Các phương án còn lại (頼みます, 誘います, 伝えます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「踏みます」 với 頼みます, 誘います, 伝えます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L37-O02",
@@ -16384,10 +16635,11 @@
             "壊します"
           ],
           "answer": "壊します",
-          "explanation": "「こわします」の表記は「壊します」です。",
+          "explanation": "Trong bài 37 (Minna no Nihongo), cách viết đúng của 「こわします」 là 「壊します」. Các phương án còn lại (伝えます, 頼みます, 誘います) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「壊します」 với 伝えます, 頼みます, 誘います để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L37-O03",
@@ -16406,10 +16658,11 @@
             "頼みます"
           ],
           "answer": "汚します",
-          "explanation": "「よごします」の表記は「汚します」です。",
+          "explanation": "Trong bài 37 (Minna no Nihongo), cách viết đúng của 「よごします」 là 「汚します」. Các phương án còn lại (誘います, 伝えます, 頼みます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「汚します」 với 誘います, 伝えます, 頼みます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L37-P01",
@@ -16720,11 +16973,12 @@
             "さんかします"
           ],
           "answer": "さんかします",
-          "explanation": "参加します đọc là さんかします.",
+          "explanation": "Trong bài 38 (Minna no Nihongo), 「参加します」 đọc là 「さんかします」. Cần phân biệt với các cách đọc dễ nhầm khác: わかします, けんかします, せいりします.",
           "sourceRefs": [
             1,
             "LESSON 38 / 第38課 (BÀI 38)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ わかします, けんかします, せいりします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「参加します」."
         },
         {
           "id": "MN-L38-R02",
@@ -16743,11 +16997,12 @@
             "はこびます"
           ],
           "answer": "そだてます",
-          "explanation": "育てます đọc là そだてます.",
+          "explanation": "Trong bài 38 (Minna no Nihongo), 「育てます」 đọc là 「そだてます」. Cần phân biệt với các cách đọc dễ nhầm khác: くみたてます, おくれます, はこびます.",
           "sourceRefs": [
             2,
             "LESSON 38 / 第38課 (BÀI 38)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ くみたてます, おくれます, はこびます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「育てます」."
         },
         {
           "id": "MN-L38-R03",
@@ -16766,11 +17021,12 @@
             "たいいんします"
           ],
           "answer": "にゅういんします",
-          "explanation": "入院します đọc là にゅういんします.",
+          "explanation": "Trong bài 38 (Minna no Nihongo), 「入院します」 đọc là 「にゅういんします」. Cần phân biệt với các cách đọc dễ nhầm khác: しつもんします, ちょきんします, たいいんします.",
           "sourceRefs": [
             4,
             "LESSON 38 / 第38課 (BÀI 38)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しつもんします, ちょきんします, たいいんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「入院します」."
         },
         {
           "id": "MN-L38-R04",
@@ -16789,11 +17045,12 @@
             "ちょきんします"
           ],
           "answer": "たいいんします",
-          "explanation": "退院します đọc là たいいんします.",
+          "explanation": "Trong bài 38 (Minna no Nihongo), 「退院します」 đọc là 「たいいんします」. Cần phân biệt với các cách đọc dễ nhầm khác: にゅういんします, しつもんします, ちょきんします.",
           "sourceRefs": [
             5,
             "LESSON 38 / 第38課 (BÀI 38)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ にゅういんします, しつもんします, ちょきんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「退院します」."
         },
         {
           "id": "MN-L38-O02",
@@ -16812,10 +17069,11 @@
             "赤ちゃん"
           ],
           "answer": "切ります",
-          "explanation": "「きります」の表記は「切ります」です。",
+          "explanation": "Trong bài 38 (Minna no Nihongo), cách viết đúng của 「きります」 là 「切ります」. Các phương án còn lại (育てます, 入れます, 赤ちゃん) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「切ります」 với 育てます, 入れます, 赤ちゃん để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L38-O03",
@@ -16834,10 +17092,11 @@
             "参加します"
           ],
           "answer": "整理します",
-          "explanation": "「せいりします」の表記は「整理します」です。",
+          "explanation": "Trong bài 38 (Minna no Nihongo), cách viết đúng của 「せいりします」 là 「整理します」. Các phương án còn lại (退院します, 入院します, 参加します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「整理します」 với 退院します, 入院します, 参加します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L38-C01",
@@ -17170,11 +17429,12 @@
             "つたえます"
           ],
           "answer": "こたえます",
-          "explanation": "答えます đọc là こたえます.",
+          "explanation": "Trong bài 39 (Minna no Nihongo), 「答えます」 đọc là 「こたえます」. Cần phân biệt với các cách đọc dễ nhầm khác: きこえます, かぞえます, つたえます.",
           "sourceRefs": [
             1,
             "LESSON 39 / 第39課 (BÀI 39)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ きこえます, かぞえます, つたえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「答えます」."
         },
         {
           "id": "MN-L39-R02",
@@ -17193,11 +17453,12 @@
             "こわれます"
           ],
           "answer": "たおれます",
-          "explanation": "倒れます đọc là たおれます.",
+          "explanation": "Trong bài 39 (Minna no Nihongo), 「倒れます」 đọc là 「たおれます」. Cần phân biệt với các cách đọc dễ nhầm khác: おくれます, おれます, こわれます.",
           "sourceRefs": [
             2,
             "LESSON 39 / 第39課 (BÀI 39)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おくれます, おれます, こわれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「倒れます」."
         },
         {
           "id": "MN-L39-R03",
@@ -17216,11 +17477,12 @@
             "やります"
           ],
           "answer": "しにます",
-          "explanation": "死にます đọc là しにます.",
+          "explanation": "Trong bài 39 (Minna no Nihongo), 「死にます」 đọc là 「しにます」. Cần phân biệt với các cách đọc dễ nhầm khác: だします, やせます, やります.",
           "sourceRefs": [
             4,
             "LESSON 39 / 第39課 (BÀI 39)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ だします, やせます, やります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「死にます」."
         },
         {
           "id": "MN-L39-R04",
@@ -17239,11 +17501,12 @@
             "ちょきんします"
           ],
           "answer": "あんしんします",
-          "explanation": "安心します đọc là あんしんします.",
+          "explanation": "Trong bài 39 (Minna no Nihongo), 「安心します」 đọc là 「あんしんします」. Cần phân biệt với các cách đọc dễ nhầm khác: しつもんします, はっけんします, ちょきんします.",
           "sourceRefs": [
             7,
             "LESSON 39 / 第39課 (BÀI 39)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しつもんします, はっけんします, ちょきんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「安心します」."
         },
         {
           "id": "MN-L39-O01",
@@ -17262,10 +17525,11 @@
             "安心します"
           ],
           "answer": "離婚します",
-          "explanation": "「りこんします」の表記は「離婚します」です。",
+          "explanation": "Trong bài 39 (Minna no Nihongo), cách viết đúng của 「りこんします」 là 「離婚します」. Các phương án còn lại (恥ずかしい, 複雑[な], 安心します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「離婚します」 với 恥ずかしい, 複雑[な], 安心します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L39-O02",
@@ -17284,10 +17548,11 @@
             "倒れます"
           ],
           "answer": "太ります",
-          "explanation": "「ふとります」の表記は「太ります」です。",
+          "explanation": "Trong bài 39 (Minna no Nihongo), cách viết đúng của 「ふとります」 là 「太ります」. Các phương án còn lại (答えます, 軟らかい, 倒れます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「太ります」 với 答えます, 軟らかい, 倒れます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L39-O03",
@@ -17306,10 +17571,11 @@
             "複雑[な]"
           ],
           "answer": "複雑[な]",
-          "explanation": "「ふくざつ」の表記は「複雑[な]」です。",
+          "explanation": "Trong bài 39 (Minna no Nihongo), cách viết đúng của 「ふくざつ」 là 「複雑[な]」. Các phương án còn lại (邪魔[な], 恥ずかしい, 離婚します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             12
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「複雑[な]」 với 邪魔[な], 恥ずかしい, 離婚します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L39-C01",
@@ -17620,11 +17886,12 @@
             "きこえます"
           ],
           "answer": "かぞえます",
-          "explanation": "数えます đọc là かぞえます.",
+          "explanation": "Trong bài 40 (Minna no Nihongo), 「数えます」 đọc là 「かぞえます」. Cần phân biệt với các cách đọc dễ nhầm khác: こたえます, つたえます, きこえます.",
           "sourceRefs": [
             1,
             "LESSON 40 / 第40課 (BÀI 40)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ こたえます, つたえます, きこえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「数えます」."
         },
         {
           "id": "MN-L40-R02",
@@ -17643,11 +17910,12 @@
             "はかります"
           ],
           "answer": "はかります",
-          "explanation": "測ります, 計ります đọc là はかります.",
+          "explanation": "Trong bài 40 (Minna no Nihongo), 「測ります, 計ります」 đọc là 「はかります」. Cần phân biệt với các cách đọc dễ nhầm khác: しかります, みつかります, かかります.",
           "sourceRefs": [
             2,
             "LESSON 40 / 第40課 (BÀI 40)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しかります, みつかります, かかります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「測ります, 計ります」."
         },
         {
           "id": "MN-L40-R03",
@@ -17666,11 +17934,12 @@
             "あきらめます"
           ],
           "answer": "たしかめます",
-          "explanation": "確かめます đọc là たしかめます.",
+          "explanation": "Trong bài 40 (Minna no Nihongo), 「確かめます」 đọc là 「たしかめます」. Cần phân biệt với các cách đọc dễ nhầm khác: つとめます, まとめます, あきらめます.",
           "sourceRefs": [
             3,
             "LESSON 40 / 第40課 (BÀI 40)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ つとめます, まとめます, あきらめます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「確かめます」."
         },
         {
           "id": "MN-L40-R04",
@@ -17689,11 +17958,12 @@
             "まにあいます"
           ],
           "answer": "あいます",
-          "explanation": "合います đọc là あいます.",
+          "explanation": "Trong bài 40 (Minna no Nihongo), 「合います」 đọc là 「あいます」. Cần phân biệt với các cách đọc dễ nhầm khác: かいます, ひろいます, まにあいます.",
           "sourceRefs": [
             4,
             "LESSON 40 / 第40課 (BÀI 40)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かいます, ひろいます, まにあいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「合います」."
         },
         {
           "id": "MN-L40-O01",
@@ -17712,10 +17982,11 @@
             "出発します"
           ],
           "answer": "出発します",
-          "explanation": "「しゅっぱつします」の表記は「出発します」です。",
+          "explanation": "Trong bài 40 (Minna no Nihongo), cách viết đúng của 「しゅっぱつします」 là 「出発します」. Các phương án còn lại (確かめます, 必要[な], 到着します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「出発します」 với 確かめます, 必要[な], 到着します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L40-O02",
@@ -17734,10 +18005,11 @@
             "出発します"
           ],
           "answer": "到着します",
-          "explanation": "「とうちゃくします」の表記は「到着します」です。",
+          "explanation": "Trong bài 40 (Minna no Nihongo), cách viết đúng của 「とうちゃくします」 là 「到着します」. Các phương án còn lại (確かめます, 必要[な], 出発します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「到着します」 với 確かめます, 必要[な], 出発します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L40-O03",
@@ -17756,10 +18028,11 @@
             "危険[な]"
           ],
           "answer": "危険[な]",
-          "explanation": "「きけん」の表記は「危険[な]」です。",
+          "explanation": "Trong bài 40 (Minna no Nihongo), cách viết đúng của 「きけん」 là 「危険[な]」. Các phương án còn lại (必要[な], 確かめます, 出発します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「危険[な]」 với 必要[な], 確かめます, 出発します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L40-P01",
@@ -18070,11 +18343,12 @@
             "にげます"
           ],
           "answer": "あげます",
-          "explanation": "上げます đọc là あげます.",
+          "explanation": "Trong bài 41 (Minna no Nihongo), 「上げます」 đọc là 「あげます」. Cần phân biệt với các cách đọc dễ nhầm khác: なげます, さげます, にげます.",
           "sourceRefs": [
             4,
             "LESSON 41 / 第41課 (BÀI 41)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ なげます, さげます, にげます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「上げます」."
         },
         {
           "id": "MN-L41-R02",
@@ -18093,11 +18367,12 @@
             "にげます"
           ],
           "answer": "さげます",
-          "explanation": "下げます đọc là さげます.",
+          "explanation": "Trong bài 41 (Minna no Nihongo), 「下げます」 đọc là 「さげます」. Cần phân biệt với các cách đọc dễ nhầm khác: あげます, なげます, にげます.",
           "sourceRefs": [
             5,
             "LESSON 41 / 第41課 (BÀI 41)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あげます, なげます, にげます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「下げます」."
         },
         {
           "id": "MN-L41-R03",
@@ -18116,11 +18391,12 @@
             "しんせつにします"
           ],
           "answer": "しんせつにします",
-          "explanation": "親切にします đọc là しんせつにします.",
+          "explanation": "Trong bài 41 (Minna no Nihongo), 「親切にします」 đọc là 「しんせつにします」. Cần phân biệt với các cách đọc dễ nhầm khác: ふくしゅうします, そのままにします, にゅうがくします.",
           "sourceRefs": [
             6,
             "LESSON 41 / 第41課 (BÀI 41)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ふくしゅうします, そのままにします, にゅうがくします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「親切にします」."
         },
         {
           "id": "MN-L41-R04",
@@ -18139,11 +18415,12 @@
             "めずらしい"
           ],
           "answer": "めずらしい",
-          "explanation": "珍しい đọc là めずらしい.",
+          "explanation": "Trong bài 41 (Minna no Nihongo), 「珍しい」 đọc là 「めずらしい」. Cần phân biệt với các cách đọc dễ nhầm khác: おかしい, はずかしい, ただしい.",
           "sourceRefs": [
             8,
             "LESSON 41 / 第41課 (BÀI 41)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おかしい, はずかしい, ただしい — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「珍しい」."
         },
         {
           "id": "MN-L41-O01",
@@ -18162,10 +18439,11 @@
             "お年玉"
           ],
           "answer": "お祝い",
-          "explanation": "「おいわい」の表記は「お祝い」です。",
+          "explanation": "Trong bài 41 (Minna no Nihongo), cách viết đúng của 「おいわい」 là 「お祝い」. Các phương án còn lại (珍しい, 幼稚園, お年玉) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「お祝い」 với 珍しい, 幼稚園, お年玉 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L41-O02",
@@ -18184,10 +18462,11 @@
             "お祝い"
           ],
           "answer": "お年玉",
-          "explanation": "「おとしだま」の表記は「お年玉」です。",
+          "explanation": "Trong bài 41 (Minna no Nihongo), cách viết đúng của 「おとしだま」 là 「お年玉」. Các phương án còn lại (珍しい, 幼稚園, お祝い) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「お年玉」 với 珍しい, 幼稚園, お祝い để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L41-O03",
@@ -18206,10 +18485,11 @@
             "親切にします"
           ],
           "answer": "[お]見舞い",
-          "explanation": "「みまい」の表記は「[お]見舞い」です。",
+          "explanation": "Trong bài 41 (Minna no Nihongo), cách viết đúng của 「みまい」 là 「[お]見舞い」. Các phương án còn lại (下げます, 上げます, 親切にします) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             11
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「[お]見舞い」 với 下げます, 上げます, 親切にします để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L41-P01",
@@ -18520,11 +18800,12 @@
             "かみます"
           ],
           "answer": "つつみます",
-          "explanation": "包みます đọc là つつみます.",
+          "explanation": "Trong bài 42 (Minna no Nihongo), 「包みます」 đọc là 「つつみます」. Cần phân biệt với các cách đọc dễ nhầm khác: やすみます, たのみます, かみます.",
           "sourceRefs": [
             1,
             "LESSON 42 / 第42課 (BÀI 42)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ やすみます, たのみます, かみます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「包みます」."
         },
         {
           "id": "MN-L42-R02",
@@ -18543,11 +18824,12 @@
             "けんかします"
           ],
           "answer": "わかします",
-          "explanation": "沸かします đọc là わかします.",
+          "explanation": "Trong bài 42 (Minna no Nihongo), 「沸かします」 đọc là 「わかします」. Cần phân biệt với các cách đọc dễ nhầm khác: メモします, さんかします, けんかします.",
           "sourceRefs": [
             2,
             "LESSON 42 / 第42課 (BÀI 42)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ メモします, さんかします, けんかします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「沸かします」."
         },
         {
           "id": "MN-L42-R03",
@@ -18566,11 +18848,12 @@
             "だします"
           ],
           "answer": "まぜます",
-          "explanation": "混ぜます đọc là まぜます.",
+          "explanation": "Trong bài 42 (Minna no Nihongo), 「混ぜます」 đọc là 「まぜます」. Cần phân biệt với các cách đọc dễ nhầm khác: かいます, やります, だします.",
           "sourceRefs": [
             3,
             "LESSON 42 / 第42課 (BÀI 42)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かいます, やります, だします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「混ぜます」."
         },
         {
           "id": "MN-L42-R04",
@@ -18589,11 +18872,12 @@
             "けいさんします"
           ],
           "answer": "けいさんします",
-          "explanation": "計算します đọc là けいさんします.",
+          "explanation": "Trong bài 42 (Minna no Nihongo), 「計算します」 đọc là 「けいさんします」. Cần phân biệt với các cách đọc dễ nhầm khác: しつもんします, はっけんします, ちょきんします.",
           "sourceRefs": [
             4,
             "LESSON 42 / 第42課 (BÀI 42)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しつもんします, はっけんします, ちょきんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「計算します」."
         },
         {
           "id": "MN-L42-O01",
@@ -18612,10 +18896,11 @@
             "沸かします"
           ],
           "answer": "並びます",
-          "explanation": "「ならびます」の表記は「並びます」です。",
+          "explanation": "Trong bài 42 (Minna no Nihongo), cách viết đúng của 「ならびます」 là 「並びます」. Các phương án còn lại (混ぜます, 包みます, 沸かします) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「並びます」 với 混ぜます, 包みます, 沸かします để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L42-O02",
@@ -18634,10 +18919,11 @@
             "計算します"
           ],
           "answer": "丈夫[な]",
-          "explanation": "「じょうぶ」の表記は「丈夫[な]」です。",
+          "explanation": "Trong bài 42 (Minna no Nihongo), cách viết đúng của 「じょうぶ」 là 「丈夫[な]」. Các phương án còn lại (沸かします, 子どもたち, 計算します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「丈夫[な]」 với 沸かします, 子どもたち, 計算します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L42-O03",
@@ -18656,10 +18942,11 @@
             "弁護士"
           ],
           "answer": "弁護士",
-          "explanation": "「べんごし」の表記は「弁護士」です。",
+          "explanation": "Trong bài 42 (Minna no Nihongo), cách viết đúng của 「べんごし」 là 「弁護士」. Các phương án còn lại (缶切り, 栓抜き, 音楽家) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「弁護士」 với 缶切り, 栓抜き, 音楽家 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L42-P01",
@@ -18970,11 +19257,12 @@
             "うえます"
           ],
           "answer": "ふえます",
-          "explanation": "増えます đọc là ふえます.",
+          "explanation": "Trong bài 43 (Minna no Nihongo), 「増えます」 đọc là 「ふえます」. Cần phân biệt với các cách đọc dễ nhầm khác: みえます, きえます, うえます.",
           "sourceRefs": [
             1,
             "LESSON 43 / 第43課 (BÀI 43)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ みえます, きえます, うえます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「増えます」."
         },
         {
           "id": "MN-L43-R02",
@@ -18993,11 +19281,12 @@
             "きります"
           ],
           "answer": "へります",
-          "explanation": "減ります đọc là へります.",
+          "explanation": "Trong bài 43 (Minna no Nihongo), 「減ります」 đọc là 「へります」. Cần phân biệt với các cách đọc dễ nhầm khác: はります, やります, きります.",
           "sourceRefs": [
             2,
             "LESSON 43 / 第43課 (BÀI 43)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ はります, やります, きります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「減ります」."
         },
         {
           "id": "MN-L43-R03",
@@ -19016,11 +19305,12 @@
             "あがります"
           ],
           "answer": "あがります",
-          "explanation": "上がります đọc là あがります.",
+          "explanation": "Trong bài 43 (Minna no Nihongo), 「上がります」 đọc là 「あがります」. Cần phân biệt với các cách đọc dễ nhầm khác: めしあがります, さがります, はしります.",
           "sourceRefs": [
             3,
             "LESSON 43 / 第43課 (BÀI 43)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ めしあがります, さがります, はしります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「上がります」."
         },
         {
           "id": "MN-L43-R04",
@@ -19039,11 +19329,12 @@
             "さがります"
           ],
           "answer": "さがります",
-          "explanation": "下がります đọc là さがります.",
+          "explanation": "Trong bài 43 (Minna no Nihongo), 「下がります」 đọc là 「さがります」. Cần phân biệt với các cách đọc dễ nhầm khác: めしあがります, はしります, あがります.",
           "sourceRefs": [
             4,
             "LESSON 43 / 第43課 (BÀI 43)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ めしあがります, はしります, あがります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「下がります」."
         },
         {
           "id": "MN-L43-O01",
@@ -19062,10 +19353,11 @@
             "増えます"
           ],
           "answer": "切れます",
-          "explanation": "「きれます」の表記は「切れます」です。",
+          "explanation": "Trong bài 43 (Minna no Nihongo), cách viết đúng của 「きれます」 là 「切れます」. Các phương án còn lại (落ちます, 減ります, 増えます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「切れます」 với 落ちます, 減ります, 増えます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L43-O02",
@@ -19084,10 +19376,11 @@
             "増えます"
           ],
           "answer": "落ちます",
-          "explanation": "「おちます」の表記は「落ちます」です。",
+          "explanation": "Trong bài 43 (Minna no Nihongo), cách viết đúng của 「おちます」 là 「落ちます」. Các phương án còn lại (減ります, 切れます, 増えます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「落ちます」 với 減ります, 切れます, 増えます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L43-C01",
@@ -19420,11 +19713,12 @@
             "なきます"
           ],
           "answer": "なきます",
-          "explanation": "泣きます đọc là なきます.",
+          "explanation": "Trong bài 44 (Minna no Nihongo), 「泣きます」 đọc là 「なきます」. Cần phân biệt với các cách đọc dễ nhầm khác: あきます, できます, おきます.",
           "sourceRefs": [
             1,
             "LESSON 44 / 第44課 (BÀI 44)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あきます, できます, おきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「泣きます」."
         },
         {
           "id": "MN-L44-R02",
@@ -19443,11 +19737,12 @@
             "しまいます"
           ],
           "answer": "わらいます",
-          "explanation": "笑います đọc là わらいます.",
+          "explanation": "Trong bài 44 (Minna no Nihongo), 「笑います」 đọc là 「わらいます」. Cần phân biệt với các cách đọc dễ nhầm khác: ひろいます, かよいます, しまいます.",
           "sourceRefs": [
             2,
             "LESSON 44 / 第44課 (BÀI 44)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ ひろいます, かよいます, しまいます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「笑います」."
         },
         {
           "id": "MN-L44-R04",
@@ -19466,11 +19761,12 @@
             "ゆしゅつします"
           ],
           "answer": "ちょうせつします",
-          "explanation": "調節します đọc là ちょうせつします.",
+          "explanation": "Trong bài 44 (Minna no Nihongo), 「調節します」 đọc là 「ちょうせつします」. Cần phân biệt với các cách đọc dễ nhầm khác: しゅっぱつします, ふくしゅうします, ゆしゅつします.",
           "sourceRefs": [
             7,
             "LESSON 44 / 第44課 (BÀI 44)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しゅっぱつします, ふくしゅうします, ゆしゅつします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「調節します」."
         },
         {
           "id": "MN-L44-O01",
@@ -19489,10 +19785,11 @@
             "丁寧[な]"
           ],
           "answer": "安全[な]",
-          "explanation": "「あんぜん」の表記は「安全[な]」です。",
+          "explanation": "Trong bài 44 (Minna no Nihongo), cách viết đúng của 「あんぜん」 là 「安全[な]」. Các phương án còn lại (泣きます, 調節します, 丁寧[な]) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「安全[な]」 với 泣きます, 調節します, 丁寧[な] để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L44-O02",
@@ -19511,10 +19808,11 @@
             "泣きます"
           ],
           "answer": "丁寧[な]",
-          "explanation": "「ていねい」の表記は「丁寧[な]」です。",
+          "explanation": "Trong bài 44 (Minna no Nihongo), cách viết đúng của 「ていねい」 là 「丁寧[な]」. Các phương án còn lại (調節します, 安全[な], 泣きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「丁寧[な]」 với 調節します, 安全[な], 泣きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L44-O03",
@@ -19533,10 +19831,11 @@
             "起きます"
           ],
           "answer": "細かい",
-          "explanation": "「こまかい」の表記は「細かい」です。",
+          "explanation": "Trong bài 44 (Minna no Nihongo), cách viết đúng của 「こまかい」 là 「細かい」. Các phương án còn lại (洗濯物, 泣きます, 起きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「細かい」 với 洗濯物, 泣きます, 起きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L44-P01",
@@ -19869,11 +20168,12 @@
             "しんじます"
           ],
           "answer": "しんじます",
-          "explanation": "信じます đọc là しんじます.",
+          "explanation": "Trong bài 45 (Minna no Nihongo), 「信じます」 đọc là 「しんじます」. Cần phân biệt với các cách đọc dễ nhầm khác: おくれます, ぞんじます, しらせます.",
           "sourceRefs": [
             1,
             "LESSON 45 / 第45課 (BÀI 45)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おくれます, ぞんじます, しらせます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「信じます」."
         },
         {
           "id": "MN-L45-R02",
@@ -19892,11 +20192,12 @@
             "やせます"
           ],
           "answer": "しらせます",
-          "explanation": "知らせます đọc là しらせます.",
+          "explanation": "Trong bài 45 (Minna no Nihongo), 「知らせます」 đọc là 「しらせます」. Cần phân biệt với các cách đọc dễ nhầm khác: おくれます, しんじます, やせます.",
           "sourceRefs": [
             3,
             "LESSON 45 / 第45課 (BÀI 45)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おくれます, しんじます, やせます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「知らせます」."
         },
         {
           "id": "MN-L45-R03",
@@ -19915,11 +20216,12 @@
             "せつめいしょ"
           ],
           "answer": "ほしょうしょ",
-          "explanation": "保証書 đọc là ほしょうしょ.",
+          "explanation": "Trong bài 45 (Minna no Nihongo), 「保証書」 đọc là 「ほしょうしょ」. Cần phân biệt với các cách đọc dễ nhầm khác: りょうしゅうしょ, ほし, せつめいしょ.",
           "sourceRefs": [
             4,
             "LESSON 45 / 第45課 (BÀI 45)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ りょうしゅうしょ, ほし, せつめいしょ — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「保証書」."
         },
         {
           "id": "MN-L45-R04",
@@ -19938,11 +20240,12 @@
             "りょう"
           ],
           "answer": "りょうしゅうしょ",
-          "explanation": "領収書 đọc là りょうしゅうしょ.",
+          "explanation": "Trong bài 45 (Minna no Nihongo), 「領収書」 đọc là 「りょうしゅうしょ」. Cần phân biệt với các cách đọc dễ nhầm khác: せつめいしょ, ほしょうしょ, りょう.",
           "sourceRefs": [
             5,
             "LESSON 45 / 第45課 (BÀI 45)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ せつめいしょ, ほしょうしょ, りょう — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「領収書」."
         },
         {
           "id": "MN-L45-O01",
@@ -19961,10 +20264,11 @@
             "信じます"
           ],
           "answer": "贈り物",
-          "explanation": "「おくりもの」の表記は「贈り物」です。",
+          "explanation": "Trong bài 45 (Minna no Nihongo), cách viết đúng của 「おくりもの」 là 「贈り物」. Các phương án còn lại (保証書, 領収書, 信じます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「贈り物」 với 保証書, 領収書, 信じます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L45-O02",
@@ -19983,10 +20287,11 @@
             "間違い電話"
           ],
           "answer": "間違い電話",
-          "explanation": "「まちがいでんわ」の表記は「間違い電話」です。",
+          "explanation": "Trong bài 45 (Minna no Nihongo), cách viết đúng của 「まちがいでんわ」 là 「間違い電話」. Các phương án còn lại (保証書, 信じます, 知らせます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「間違い電話」 với 保証書, 信じます, 知らせます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L45-O03",
@@ -20005,10 +20310,11 @@
             "点"
           ],
           "answer": "係",
-          "explanation": "「かかり」の表記は「係」です。",
+          "explanation": "Trong bài 45 (Minna no Nihongo), cách viết đúng của 「かかり」 là 「係」. Các phương án còn lại (中止, 急に, 点) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「係」 với 中止, 急に, 点 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L45-C01",
@@ -20320,11 +20626,12 @@
             "メモします"
           ],
           "answer": "わたします",
-          "explanation": "渡します đọc là わたします.",
+          "explanation": "Trong bài 46 (Minna no Nihongo), 「渡します」 đọc là 「わたします」. Cần phân biệt với các cách đọc dễ nhầm khác: おとします, いたします, メモします.",
           "sourceRefs": [
             1,
             "LESSON 46 / 第46課 (BÀI 46)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おとします, いたします, メモします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「渡します」."
         },
         {
           "id": "MN-L46-R02",
@@ -20343,11 +20650,12 @@
             "いただきます"
           ],
           "answer": "かえってきます",
-          "explanation": "帰って来ます đọc là かえってきます.",
+          "explanation": "Trong bài 46 (Minna no Nihongo), 「帰って来ます」 đọc là 「かえってきます」. Cần phân biệt với các cách đọc dễ nhầm khác: かたづきます, きがつきます, いただきます.",
           "sourceRefs": [
             2,
             "LESSON 46 / 第46課 (BÀI 46)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ かたづきます, きがつきます, いただきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「帰って来ます」."
         },
         {
           "id": "MN-L46-R03",
@@ -20366,11 +20674,12 @@
             "やきます"
           ],
           "answer": "でます",
-          "explanation": "出ます đọc là でます.",
+          "explanation": "Trong bài 46 (Minna no Nihongo), 「出ます」 đọc là 「でます」. Cần phân biệt với các cách đọc dễ nhầm khác: やります, やけます, やきます.",
           "sourceRefs": [
             3,
             "LESSON 46 / 第46課 (BÀI 46)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ やります, やけます, やきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「出ます」."
         },
         {
           "id": "MN-L46-R04",
@@ -20389,11 +20698,12 @@
             "とどきます"
           ],
           "answer": "とどきます",
-          "explanation": "届きます đọc là とどきます.",
+          "explanation": "Trong bài 46 (Minna no Nihongo), 「届きます」 đọc là 「とどきます」. Cần phân biệt với các cách đọc dễ nhầm khác: みがきます, つづきます, ひらきます.",
           "sourceRefs": [
             4,
             "LESSON 46 / 第46課 (BÀI 46)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ みがきます, つづきます, ひらきます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「届きます」."
         },
         {
           "id": "MN-L46-O01",
@@ -20412,10 +20722,11 @@
             "帰って来ます"
           ],
           "answer": "入学します",
-          "explanation": "「にゅうがくします」の表記は「入学します」です。",
+          "explanation": "Trong bài 46 (Minna no Nihongo), cách viết đúng của 「にゅうがくします」 là 「入学します」. Các phương án còn lại (渡します, 卒業します, 帰って来ます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「入学します」 với 渡します, 卒業します, 帰って来ます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L46-O03",
@@ -20434,10 +20745,11 @@
             "届きます"
           ],
           "answer": "焼きます",
-          "explanation": "「やきます」の表記は「焼きます」です。",
+          "explanation": "Trong bài 46 (Minna no Nihongo), cách viết đúng của 「やきます」 là 「焼きます」. Các phương án còn lại (焼けます, 渡します, 届きます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「焼きます」 với 焼けます, 渡します, 届きます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L46-C01",
@@ -20770,11 +21082,12 @@
             "とまります"
           ],
           "answer": "あつまります",
-          "explanation": "集まります đọc là あつまります.",
+          "explanation": "Trong bài 47 (Minna no Nihongo), 「集まります」 đọc là 「あつまります」. Cần phân biệt với các cách đọc dễ nhầm khác: はじまります, しまります, とまります.",
           "sourceRefs": [
             1,
             "LESSON 47 / 第47課 (BÀI 47)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ はじまります, しまります, とまります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「集まります」."
         },
         {
           "id": "MN-L47-R02",
@@ -20793,11 +21106,12 @@
             "やぶれます"
           ],
           "answer": "わかれます",
-          "explanation": "別れます đọc là わかれます.",
+          "explanation": "Trong bài 47 (Minna no Nihongo), 「別れます」 đọc là 「わかれます」. Cần phân biệt với các cách đọc dễ nhầm khác: こわれます, おくれます, やぶれます.",
           "sourceRefs": [
             2,
             "LESSON 47 / 第47課 (BÀI 47)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ こわれます, おくれます, やぶれます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「別れます」."
         },
         {
           "id": "MN-L47-R03",
@@ -20816,11 +21130,12 @@
             "においがします"
           ],
           "answer": "ながいきします",
-          "explanation": "長生きします đọc là ながいきします.",
+          "explanation": "Trong bài 47 (Minna no Nihongo), 「長生きします」 đọc là 「ながいきします」. Cần phân biệt với các cách đọc dễ nhầm khác: しゅっせきします, れんらくします, においがします.",
           "sourceRefs": [
             3,
             "LESSON 47 / 第47課 (BÀI 47)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しゅっせきします, れんらくします, においがします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「長生きします」."
         },
         {
           "id": "MN-L47-R04",
@@ -20839,11 +21154,12 @@
             "こえがします"
           ],
           "answer": "おとがします",
-          "explanation": "音がします đọc là おとがします.",
+          "explanation": "Trong bài 47 (Minna no Nihongo), 「音がします」 đọc là 「おとがします」. Cần phân biệt với các cách đọc dễ nhầm khác: においがします, あじがします, こえがします.",
           "sourceRefs": [
             4,
             "LESSON 47 / 第47課 (BÀI 47)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ においがします, あじがします, こえがします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「音がします」."
         },
         {
           "id": "MN-L47-O01",
@@ -20862,10 +21178,11 @@
             "音がします"
           ],
           "answer": "声がします",
-          "explanation": "「こえがします」の表記は「声がします」です。",
+          "explanation": "Trong bài 47 (Minna no Nihongo), cách viết đúng của 「こえがします」 là 「声がします」. Các phương án còn lại (集まります, 味がします, 音がします) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「声がします」 với 集まります, 味がします, 音がします để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L47-O02",
@@ -20884,10 +21201,11 @@
             "集まります"
           ],
           "answer": "味がします",
-          "explanation": "「あじがします」の表記は「味がします」です。",
+          "explanation": "Trong bài 47 (Minna no Nihongo), cách viết đúng của 「あじがします」 là 「味がします」. Các phương án còn lại (声がします, 音がします, 集まります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「味がします」 với 声がします, 音がします, 集まります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L47-O03",
@@ -20906,10 +21224,11 @@
             "音がします"
           ],
           "answer": "匂いがします",
-          "explanation": "「においがします」の表記は「匂いがします」です。",
+          "explanation": "Trong bài 47 (Minna no Nihongo), cách viết đúng của 「においがします」 là 「匂いがします」. Các phương án còn lại (長生きします, 集まります, 音がします) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「匂いがします」 với 長生きします, 集まります, 音がします để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L47-C01",
@@ -21221,11 +21540,12 @@
             "おとします"
           ],
           "answer": "おろします",
-          "explanation": "下ろします đọc là おろします.",
+          "explanation": "Trong bài 48 (Minna no Nihongo), 「下ろします」 đọc là 「おろします」. Cần phân biệt với các cách đọc dễ nhầm khác: もどします, メモします, おとします.",
           "sourceRefs": [
             1,
             "LESSON 48 / 第48課 (BÀI 48)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もどします, メモします, おとします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「下ろします」."
         },
         {
           "id": "MN-L48-R02",
@@ -21244,11 +21564,12 @@
             "とどけます"
           ],
           "answer": "とどけます",
-          "explanation": "届けます đọc là とどけます.",
+          "explanation": "Trong bài 48 (Minna no Nihongo), 「届けます」 đọc là 「とどけます」. Cần phân biệt với các cách đọc dễ nhầm khác: みつけます, かたづけます, つづけます.",
           "sourceRefs": [
             2,
             "LESSON 48 / 第48課 (BÀI 48)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ みつけます, かたづけます, つづけます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「届けます」."
         },
         {
           "id": "MN-L48-R03",
@@ -21267,11 +21588,12 @@
             "せいりします"
           ],
           "answer": "せわをします",
-          "explanation": "世話をします đọc là せわをします.",
+          "explanation": "Trong bài 48 (Minna no Nihongo), 「世話をします」 đọc là 「せわをします」. Cần phân biệt với các cách đọc dễ nhầm khác: むりをします, さんかします, せいりします.",
           "sourceRefs": [
             3,
             "LESSON 48 / 第48課 (BÀI 48)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ むりをします, さんかします, せいりします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「世話をします」."
         },
         {
           "id": "MN-L48-R04",
@@ -21290,11 +21612,12 @@
             "いや"
           ],
           "answer": "いや",
-          "explanation": "嫌[な] đọc là いや.",
+          "explanation": "Trong bài 48 (Minna no Nihongo), 「嫌[な]」 đọc là 「いや」. Cần phân biệt với các cách đọc dễ nhầm khác: いろ, いけ, こんや.",
           "sourceRefs": [
             4,
             "LESSON 48 / 第48課 (BÀI 48)"
-          ]
+          ],
+          "distractorNotes": "Loại trừ いろ, いけ, こんや — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「嫌[な]」."
         },
         {
           "id": "MN-L48-O01",
@@ -21313,10 +21636,11 @@
             "自由に"
           ],
           "answer": "厳しい",
-          "explanation": "「きびしい」の表記は「厳しい」です。",
+          "explanation": "Trong bài 48 (Minna no Nihongo), cách viết đúng của 「きびしい」 là 「厳しい」. Các phương án còn lại (届けます, 生徒, 自由に) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             5
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「厳しい」 với 届けます, 生徒, 自由に để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L48-O02",
@@ -21335,10 +21659,11 @@
             "者"
           ],
           "answer": "塾",
-          "explanation": "「じゅく」の表記は「塾」です。",
+          "explanation": "Trong bài 48 (Minna no Nihongo), cách viết đúng của 「じゅく」 là 「塾」. Các phương án còn lại (～間, 生徒, 者) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             6
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「塾」 với ～間, 生徒, 者 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L48-O03",
@@ -21357,10 +21682,11 @@
             "～間"
           ],
           "answer": "生徒",
-          "explanation": "「せいと」の表記は「生徒」です。",
+          "explanation": "Trong bài 48 (Minna no Nihongo), cách viết đúng của 「せいと」 là 「生徒」. Các phương án còn lại (入管, 塾, ～間) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「生徒」 với 入管, 塾, ～間 để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L48-P01",
@@ -21671,11 +21997,12 @@
             "つとめます"
           ],
           "answer": "つとめます",
-          "explanation": "務めます đọc là つとめます.",
+          "explanation": "Trong bài 49 (Minna no Nihongo), 「務めます」 đọc là 「つとめます」. Cần phân biệt với các cách đọc dễ nhầm khác: あきらめます, まとめます, きめます.",
           "sourceRefs": [
             1,
             "LESSON 49 / 第49課 (BÀI 49) - KÍNH NGỮ ( tôn kính ngữ )"
-          ]
+          ],
+          "distractorNotes": "Loại trừ あきらめます, まとめます, きめます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「務めます」."
         },
         {
           "id": "MN-L49-R04",
@@ -21694,11 +22021,12 @@
             "メモします"
           ],
           "answer": "すごします",
-          "explanation": "過ごします đọc là すごします.",
+          "explanation": "Trong bài 49 (Minna no Nihongo), 「過ごします」 đọc là 「すごします」. Cần phân biệt với các cách đọc dễ nhầm khác: おとします, よごします, メモします.",
           "sourceRefs": [
             4,
             "LESSON 49 / 第49課 (BÀI 49) - KÍNH NGỮ ( tôn kính ngữ )"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おとします, よごします, メモします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「過ごします」."
         },
         {
           "id": "MN-L49-O01",
@@ -21717,10 +22045,11 @@
             "ご覧になります"
           ],
           "answer": "召し上がります",
-          "explanation": "「めしあがります」の表記は「召し上がります」です。",
+          "explanation": "Trong bài 49 (Minna no Nihongo), cách viết đúng của 「めしあがります」 là 「召し上がります」. Các phương án còn lại (過ごします, ご存じです, ご覧になります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             7
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「召し上がります」 với 過ごします, ご存じです, ご覧になります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L49-O02",
@@ -21739,10 +22068,11 @@
             "過ごします"
           ],
           "answer": "ご覧になります",
-          "explanation": "「ごらんになります」の表記は「ご覧になります」です。",
+          "explanation": "Trong bài 49 (Minna no Nihongo), cách viết đúng của 「ごらんになります」 là 「ご覧になります」. Các phương án còn lại (ご存じです, 召し上がります, 過ごします) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「ご覧になります」 với ご存じです, 召し上がります, 過ごします để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L49-O03",
@@ -21761,10 +22091,11 @@
             "務めます"
           ],
           "answer": "ご存じです",
-          "explanation": "「ごぞんじです」の表記は「ご存じです」です。",
+          "explanation": "Trong bài 49 (Minna no Nihongo), cách viết đúng của 「ごぞんじです」 là 「ご存じです」. Các phương án còn lại (過ごします, 休みます, 務めます) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             10
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「ご存じです」 với 過ごします, 休みます, 務めます để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L49-C01",
@@ -22119,11 +22450,12 @@
             "しまります"
           ],
           "answer": "まいります",
-          "explanation": "参ります đọc là まいります.",
+          "explanation": "Trong bài 50 (Minna no Nihongo), 「参ります」 đọc là 「まいります」. Cần phân biệt với các cách đọc dễ nhầm khác: おどります, はしります, しまります.",
           "sourceRefs": [
             1,
             "LESSON 50 / 第50課 (BÀI 50) - KÍNH NGỮ ( khiêm nhường ngữ )"
-          ]
+          ],
+          "distractorNotes": "Loại trừ おどります, はしります, しまります — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「参ります」."
         },
         {
           "id": "MN-L50-R02",
@@ -22142,11 +22474,12 @@
             "うんどうします"
           ],
           "answer": "もうします",
-          "explanation": "申します đọc là もうします.",
+          "explanation": "Trong bài 50 (Minna no Nihongo), 「申します」 đọc là 「もうします」. Cần phân biệt với các cách đọc dễ nhầm khác: よしゅうします, せいこうします, うんどうします.",
           "sourceRefs": [
             4,
             "LESSON 50 / 第50課 (BÀI 50) - KÍNH NGỮ ( khiêm nhường ngữ )"
-          ]
+          ],
+          "distractorNotes": "Loại trừ よしゅうします, せいこうします, うんどうします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「申します」."
         },
         {
           "id": "MN-L50-R03",
@@ -22165,11 +22498,12 @@
             "はいけんします"
           ],
           "answer": "はいけんします",
-          "explanation": "拝見します đọc là はいけんします.",
+          "explanation": "Trong bài 50 (Minna no Nihongo), 「拝見します」 đọc là 「はいけんします」. Cần phân biệt với các cách đọc dễ nhầm khác: しつもんします, はっけんします, ちょきんします.",
           "sourceRefs": [
             6,
             "LESSON 50 / 第50課 (BÀI 50) - KÍNH NGỮ ( khiêm nhường ngữ )"
-          ]
+          ],
+          "distractorNotes": "Loại trừ しつもんします, はっけんします, ちょきんします — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「拝見します」."
         },
         {
           "id": "MN-L50-R04",
@@ -22188,11 +22522,12 @@
             "しんじます"
           ],
           "answer": "ぞんじます",
-          "explanation": "存じます đọc là ぞんじます.",
+          "explanation": "Trong bài 50 (Minna no Nihongo), 「存じます」 đọc là 「ぞんじます」. Cần phân biệt với các cách đọc dễ nhầm khác: もうします, まいります, しんじます.",
           "sourceRefs": [
             7,
             "LESSON 50 / 第50課 (BÀI 50) - KÍNH NGỮ ( khiêm nhường ngữ )"
-          ]
+          ],
+          "distractorNotes": "Loại trừ もうします, まいります, しんじます — kiểm tra kỹ âm đọc, âm đục/không đục và trường âm của 「存じます」."
         },
         {
           "id": "MN-L50-O01",
@@ -22211,10 +22546,11 @@
             "参ります"
           ],
           "answer": "伺います",
-          "explanation": "「うかがいます」の表記は「伺います」です。",
+          "explanation": "Trong bài 50 (Minna no Nihongo), cách viết đúng của 「うかがいます」 là 「伺います」. Các phương án còn lại (申します, 存じます, 参ります) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             8
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「伺います」 với 申します, 存じます, 参ります để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L50-O02",
@@ -22233,10 +22569,11 @@
             "拝見します"
           ],
           "answer": "お目にかかります",
-          "explanation": "「おめにかかります」の表記は「お目にかかります」です。",
+          "explanation": "Trong bài 50 (Minna no Nihongo), cách viết đúng của 「おめにかかります」 là 「お目にかかります」. Các phương án còn lại (用意します, 感謝します, 拝見します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             9
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「お目にかかります」 với 用意します, 感謝します, 拝見します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L50-O03",
@@ -22255,10 +22592,11 @@
             "感謝します"
           ],
           "answer": "用意します",
-          "explanation": "「よういします」の表記は「用意します」です。",
+          "explanation": "Trong bài 50 (Minna no Nihongo), cách viết đúng của 「よういします」 là 「用意します」. Các phương án còn lại (伺います, 拝見します, 感謝します) là những chữ/từ dễ nhầm trong cùng nhóm.",
           "sourceRefs": [
             11
-          ]
+          ],
+          "distractorNotes": "Đối chiếu mặt chữ 「用意します」 với 伺います, 拝見します, 感謝します để tránh nhầm bộ thủ hoặc từ đồng âm."
         },
         {
           "id": "MN-L50-C01",
