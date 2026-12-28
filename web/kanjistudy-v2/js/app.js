@@ -6,12 +6,17 @@
 
   const state = {
     theme: "light",
+    showFurigana: false,
     kanjiKnown: {},
     mistakes: {},      // { [id]: questionObj }
     history: [],       // array of exam summaries
     typeStats: {},     // { [typeLabel]: { correct, total } }
     lastUnit: 1,
   };
+
+  const selectedLessons = new Set(Array.from({ length: 50 }, (_, i) => i + 1));
+  const kanjiFuriMap = new Map();
+  const KANJI_RE = /[一-龯々]/;
 
   const data = {
     v2Questions: [],
@@ -61,8 +66,44 @@
     }[c]));
   }
 
-  function highlightPrompt(text) {
-    return escapeHtml(text).replace(/【([^】]+)】/g, '<span class="target-hi">$1</span>');
+  function buildFuriganaMap() {
+    kanjiFuriMap.clear();
+    // Single-kanji fallback readings from kanji_dictionary.json
+    for (const [ch, meta] of Object.entries(data.kanjiDict || {})) {
+      if (!KANJI_RE.test(ch)) continue;
+      const kun = (meta.kun_readings || [])
+        .map((r) => r.split(".")[0].replace(/-/g, ""))
+        .find((r) => /^[\u3040-\u309fー]+$/.test(r));
+      const on = (meta.on_readings || [])
+        .map((r) => r.replace(/[\u30a1-\u30f6]/g, (m) => String.fromCharCode(m.charCodeAt(0) - 0x60)))
+        .find((r) => /^[\u3040-\u309fー]+$/.test(r));
+      const reading = kun || on;
+      if (reading) kanjiFuriMap.set(ch, reading);
+    }
+  }
+
+  function addRuby(rawText) {
+    if (!state.showFurigana || !kanjiFuriMap.size) return escapeHtml(rawText);
+    let out = "";
+    for (const ch of String(rawText ?? "")) {
+      const r = kanjiFuriMap.get(ch);
+      if (r) out += `<ruby>${escapeHtml(ch)}<rt>${escapeHtml(r)}</rt></ruby>`;
+      else out += escapeHtml(ch);
+    }
+    return out;
+  }
+
+  function highlightPrompt(text, skipInsideBrackets = false) {
+    const src = String(text ?? "");
+    const parts = src.split(/(【[^】]+】)/g);
+    return parts.map((part) => {
+      if (part.startsWith("【") && part.endsWith("】")) {
+        const inner = part.slice(1, -1);
+        const body = skipInsideBrackets ? escapeHtml(inner) : addRuby(inner);
+        return `<span class="target-hi">${body}</span>`;
+      }
+      return addRuby(part);
+    }).join("");
   }
 
   function shuffle(arr) {
@@ -150,6 +191,7 @@
     return {
       id: q.id,
       source,
+      lesson: q.lesson || null,
       jlptLevel: q.jlptLevel || "N5",
       module: mod,
       questionType: q.questionType || "V01",
@@ -184,6 +226,8 @@
       data.kanjiUnits = units.units || [];
       data.loaded = true;
       kanjiUI.unit = state.lastUnit || 1;
+      buildFuriganaMap();
+      renderLessonPicker();
       updatePoolInfo();
       renderDashboard();
       renderUnitPills();
@@ -206,13 +250,38 @@
     else pool = [...data.v2Questions, ...data.qbQuestions, ...data.minnaQuestions];
 
     return pool.filter((q) => {
+      if (src === "minna" && q.lesson && !selectedLessons.has(q.lesson)) return false;
+      if (src === "all" && q.source === "minna" && q.lesson && !selectedLessons.has(q.lesson)) return false;
       if (lvl !== "ALL" && q.jlptLevel !== lvl) return false;
       if (mod !== "ALL" && q.module !== mod) return false;
       return q.options.length >= 2;
     });
   }
 
+  function renderLessonPicker() {
+    const picker = $("#lessonPicker");
+    const src = $("#cfgSource").value;
+    picker.hidden = !(src === "minna" || src === "all");
+    $("#selectedLessonCount").textContent = selectedLessons.size;
+    $("#lessonPills").innerHTML = Array.from({ length: 50 }, (_, i) => {
+      const n = i + 1;
+      return `<button class="lesson-pill ${selectedLessons.has(n) ? "active" : ""}" type="button" data-lnum="${n}">B${n}</button>`;
+    }).join("");
+    $("#lessonPills").querySelectorAll("[data-lnum]").forEach((btn) => {
+      btn.onclick = () => {
+        const n = Number(btn.dataset.lnum);
+        if (selectedLessons.has(n)) selectedLessons.delete(n);
+        else selectedLessons.add(n);
+        renderLessonPicker();
+        updatePoolInfo();
+      };
+    });
+  }
+
   function updatePoolInfo() {
+    const src = $("#cfgSource").value;
+    const picker = $("#lessonPicker");
+    if (picker) picker.hidden = !(src === "minna" || src === "all");
     if (!data.loaded) return;
     const pool = getFilteredPool();
     $("#cfgPoolInfo").textContent = `Tìm thấy ${pool.length} câu phù hợp với bộ lọc hiện tại.`;
@@ -343,7 +412,7 @@
     const pEl = $("#qPassage");
     if (q.passageId && data.qbPassages[q.passageId]) {
       const p = data.qbPassages[q.passageId];
-      pEl.innerHTML = `<div class="passage-box">${escapeHtml(p.text || p.content || "")}</div>`;
+      pEl.innerHTML = `<div class="passage-box">${addRuby(p.text || p.content || "")}</div>`;
     } else {
       pEl.innerHTML = "";
     }
@@ -360,7 +429,10 @@
       aEl.innerHTML = "";
     }
 
-    $("#qPrompt").innerHTML = highlightPrompt(q.prompt);
+    const isReadingQ = q.questionType === "V01" || q.questionType === "kanji_reading";
+    $("#qPrompt").innerHTML = highlightPrompt(q.prompt, isReadingQ);
+    const furiBtn = $("#furiToggleBtn");
+    if (furiBtn) furiBtn.classList.toggle("active", state.showFurigana);
 
     const optEl = $("#qOptions");
     optEl.innerHTML = q.options.map((opt, idx) => {
@@ -373,7 +445,7 @@
       }
       return `<button class="${cls}" type="button" data-opt-idx="${idx}" ${showFeedback ? "disabled" : ""}>
         <span class="opt-key">${idx + 1}</span>
-        <span>${escapeHtml(opt)}</span>
+        <span>${isReadingQ ? escapeHtml(opt) : addRuby(opt)}</span>
       </button>`;
     }).join("");
 
@@ -722,6 +794,74 @@
     };
 
     ["#cfgSource", "#cfgLevel", "#cfgModule"].forEach((s) => $(s).onchange = updatePoolInfo);
+    $("#cfgFurigana").checked = state.showFurigana;
+    $("#cfgFurigana").onchange = (e) => {
+      state.showFurigana = e.target.checked;
+      saveState();
+      if (!$("#examRunner").hidden) renderQuestion();
+    };
+    $("#furiToggleBtn").onclick = () => {
+      state.showFurigana = !state.showFurigana;
+      $("#cfgFurigana").checked = state.showFurigana;
+      saveState();
+      renderQuestion();
+      toast(state.showFurigana ? "Đã bật Furigana" : "Đã tắt Furigana");
+    };
+    $("#lpAll").onclick = () => {
+      selectedLessons.clear();
+      for (let i = 1; i <= 50; i++) selectedLessons.add(i);
+      renderLessonPicker();
+      updatePoolInfo();
+    };
+    $("#lpBook1").onclick = () => {
+      selectedLessons.clear();
+      for (let i = 1; i <= 25; i++) selectedLessons.add(i);
+      renderLessonPicker();
+      updatePoolInfo();
+    };
+    $("#lpBook2").onclick = () => {
+      selectedLessons.clear();
+      for (let i = 26; i <= 50; i++) selectedLessons.add(i);
+      renderLessonPicker();
+      updatePoolInfo();
+    };
+    $("#lpNone").onclick = () => {
+      selectedLessons.clear();
+      renderLessonPicker();
+      updatePoolInfo();
+    };
+    const applyLessonRange = () => {
+      const raw = ($("#lessonRangeInput").value || "").trim();
+      if (!raw) return;
+      const next = new Set();
+      raw.split(/[,\s;]+/).forEach((tok) => {
+        const range = tok.match(/^(\d+)-(\d+)$/);
+        if (range) {
+          const a = Math.max(1, Math.min(50, Number(range[1])));
+          const b = Math.max(1, Math.min(50, Number(range[2])));
+          for (let i = Math.min(a, b); i <= Math.max(a, b); i++) next.add(i);
+        } else if (/^\d+$/.test(tok)) {
+          const n = Number(tok);
+          if (n >= 1 && n <= 50) next.add(n);
+        }
+      });
+      if (!next.size) {
+        toast("Không tìm thấy số bài hợp lệ (1–50).");
+        return;
+      }
+      selectedLessons.clear();
+      next.forEach((n) => selectedLessons.add(n));
+      renderLessonPicker();
+      updatePoolInfo();
+      toast(`Đã chọn ${selectedLessons.size} bài.`);
+    };
+    $("#applyLessonRangeBtn").onclick = applyLessonRange;
+    $("#lessonRangeInput").onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyLessonRange();
+      }
+    };
     $("#startExamBtn").onclick = () => startExam();
     $("#prevQBtn").onclick = () => { if (exam.index > 0) { exam.index -= 1; renderQuestion(); } };
     $("#nextQBtn").onclick = () => { if (exam.index < exam.questions.length - 1) { exam.index += 1; renderQuestion(); } };
